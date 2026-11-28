@@ -2,7 +2,7 @@
 "sport": "multi",
 "date": "2026-11-28",
 "lock": "2026-11-28T22:00:00+00:00",
-"frozen_at": "2026-11-28T18:41:57.277108+00:00",
+"frozen_at": "2026-11-28T18:50:38.137893+00:00",
 "books": [
 "Hard Rock",
 "Kalshi",
@@ -22,7 +22,7 @@
 "line": 3.5,
 "name": "jared mccain",
 "lab": "Jared McCain 4+ reb",
-"p": 0.4074,
+"p": 0.4077,
 "price": 167,
 "book": "Novig",
 "f": [
@@ -36,80 +36,19 @@
 {
 "gid": "401910048",
 "start": "2026-11-29T01:00Z",
-"kind": "ast",
-"side": "o",
-"line": 2.5,
-"name": "jalen smith",
-"lab": "Jalen Smith 3+ ast",
-"p": 0.383,
-"price": 175,
-"book": "Hard Rock",
-"f": [
-"usage",
-"rotation",
-"game",
-"price"
-],
-"sport": "nba"
-},
-{
-"gid": "2026020422",
-"start": "2026-11-29T00:00:00Z",
-"kind": "goal",
-"side": "o",
-"line": 0.5,
-"name": "robert thomas",
-"lab": "Robert Thomas to score",
-"p": 0.2955,
-"price": 245,
-"book": "Novig",
-"sport": "nhl"
-}
-],
-"p": 0.04611,
-"d": 25.332,
-"first": "2026-11-29T00:00:00+00:00",
-"res": null
-},
-{
-"card": "Multisport longshots",
-"tier": "3 legs \u00b7 NBA + NHL",
-"legs": [
-{
-"gid": "401910049",
-"start": "2026-11-29T01:00Z",
-"kind": "reb",
+"kind": "fg3m",
 "side": "o",
 "line": 3.5,
-"name": "jared mccain",
-"lab": "Jared McCain 4+ reb",
-"p": 0.4074,
-"price": 167,
-"book": "Novig",
+"name": "matas buzelis",
+"lab": "Matas Buzelis 4+ threes",
+"p": 0.2719,
+"price": 266,
+"book": "Kalshi",
 "f": [
 "usage",
+"matchup",
 "rotation",
-"game",
-"price"
-],
-"sport": "nba"
-},
-{
-"gid": "401910048",
-"start": "2026-11-29T01:00Z",
-"kind": "ast",
-"side": "o",
-"line": 2.5,
-"name": "jalen smith",
-"lab": "Jalen Smith 3+ ast",
-"p": 0.383,
-"price": 175,
-"book": "Hard Rock",
-"f": [
-"usage",
-"rotation",
-"game",
-"price"
+"game"
 ],
 "sport": "nba"
 },
@@ -127,9 +66,70 @@
 "sport": "nhl"
 }
 ],
-"p": 0.05399,
-"d": 21.293,
+"p": 0.03836,
+"d": 28.339,
 "first": "2026-11-28T23:00:00+00:00",
+"res": null
+},
+{
+"card": "Multisport longshots",
+"tier": "3 legs \u00b7 NBA + NHL",
+"legs": [
+{
+"gid": "401910049",
+"start": "2026-11-29T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 3.5,
+"name": "jared mccain",
+"lab": "Jared McCain 4+ reb",
+"p": 0.4077,
+"price": 167,
+"book": "Novig",
+"f": [
+"usage",
+"rotation",
+"game",
+"price"
+],
+"sport": "nba"
+},
+{
+"gid": "401910048",
+"start": "2026-11-29T01:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 3.5,
+"name": "matas buzelis",
+"lab": "Matas Buzelis 4+ threes",
+"p": 0.2719,
+"price": 266,
+"book": "Kalshi",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+],
+"sport": "nba"
+},
+{
+"gid": "2026020422",
+"start": "2026-11-29T00:00:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "dylan holloway",
+"lab": "Dylan Holloway to score",
+"p": 0.3456,
+"price": 190,
+"book": "Novig",
+"sport": "nhl"
+}
+],
+"p": 0.03831,
+"d": 28.339,
+"first": "2026-11-29T00:00:00+00:00",
 "res": null
 },
 {
@@ -139,13 +139,13 @@
 {
 "gid": "401910046",
 "start": "2026-11-28T22:00Z",
-"kind": "ast",
+"kind": "reb",
 "side": "o",
-"line": 2.5,
+"line": 10.5,
 "name": "wendell carter",
-"lab": "Wendell Carter Jr. 3+ ast",
-"p": 0.3073,
-"price": 230,
+"lab": "Wendell Carter Jr. 11+ reb",
+"p": 0.2634,
+"price": 275,
 "book": "Hard Rock",
 "f": [
 "usage",
@@ -174,19 +174,6 @@
 "sport": "nba"
 },
 {
-"gid": "2026020422",
-"start": "2026-11-29T00:00:00Z",
-"kind": "goal",
-"side": "o",
-"line": 0.5,
-"name": "robert thomas",
-"lab": "Robert Thomas to score",
-"p": 0.2955,
-"price": 245,
-"book": "Novig",
-"sport": "nhl"
-},
-{
 "gid": "2026020416",
 "start": "2026-11-28T23:00:00Z",
 "kind": "goal",
@@ -198,10 +185,23 @@
 "price": 190,
 "book": "Novig",
 "sport": "nhl"
+},
+{
+"gid": "2026020422",
+"start": "2026-11-29T00:00:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "dylan holloway",
+"lab": "Dylan Holloway to score",
+"p": 0.3456,
+"price": 190,
+"book": "Novig",
+"sport": "nhl"
 }
 ],
-"p": 0.01274,
-"d": 90.465,
+"p": 0.01278,
+"d": 86.413,
 "first": "2026-11-28T22:00:00+00:00",
 "res": null
 }
