@@ -2,7 +2,7 @@
 "sport": "nfl",
 "date": "2026-11-29",
 "lock": "2026-11-29T18:00:00+00:00",
-"frozen_at": "2026-11-28T17:26:30.623Z",
+"frozen_at": "2026-11-28T17:43:59.261Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -110,53 +110,8 @@
 "first": "2026-11-29T21:05:00+00:00"
 },
 {
-"card": "Ladder longshots (experimental)",
-"tier": "3-leg",
-"legs": [
-{
-"gid": "2026_12_NO_CIN",
-"start": "2026-11-29T13:00:00",
-"kind": "rec_yds",
-"side": "o",
-"line": 39.5,
-"name": "chase brown",
-"lab": "Chase Brown 40+ rec yds",
-"p": 0.26,
-"price": 252,
-"book": "Kalshi"
-},
-{
-"gid": "2026_12_WAS_ARI",
-"start": "2026-11-29T16:25:00",
-"kind": "rec_yds",
-"side": "o",
-"line": 59.5,
-"name": "chig okonkwo",
-"lab": "Chig Okonkwo 60+ rec yds",
-"p": 0.235,
-"price": 280,
-"book": "Kalshi"
-},
-{
-"gid": "2026_12_NYG_IND",
-"start": "2026-11-29T13:00:00",
-"kind": "rec",
-"side": "o",
-"line": 5.5,
-"name": "tyler warren",
-"lab": "Tyler Warren 6+ catches",
-"p": 0.23,
-"price": 280,
-"book": "Kalshi"
-}
-],
-"p": 0.01405,
-"d": 50.894,
-"first": "2026-11-29T18:00:00+00:00"
-},
-{
 "card": "Parlays by payout (your books)",
-"tier": "+250 to +600",
+"tier": "+600 to +1500",
 "legs": [
 {
 "gid": "2026_12_SEA_SF",
@@ -166,43 +121,9 @@
 "line": 0.5,
 "name": "tory horton",
 "lab": "Tory Horton over 0.5 receptions",
-"p": 0.588,
+"p": 0.5895,
 "price": -117,
 "book": "Novig"
-},
-{
-"gid": "2026_12_WAS_ARI",
-"start": "2026-11-29T16:25:00",
-"kind": "rec",
-"side": "o",
-"line": 1.5,
-"name": "tyler allgeier",
-"lab": "Tyler Allgeier over 1.5 receptions",
-"p": 0.4287,
-"price": 153,
-"book": "Novig"
-}
-],
-"p": 0.25209,
-"d": 4.692,
-"first": "2026-11-29T21:25:00+00:00",
-"pick": "core"
-},
-{
-"card": "Parlays by payout (your books)",
-"tier": "+600 to +1500",
-"legs": [
-{
-"gid": "2026_12_SEA_SF",
-"start": "2026-11-29T16:25:00",
-"kind": "rec_yds",
-"side": "o",
-"line": 4.5,
-"name": "tory horton",
-"lab": "Tory Horton over 4.5 rec yds",
-"p": 0.5654,
-"price": -111,
-"book": "Kalshi"
 },
 {
 "gid": "2026_12_WAS_ARI",
@@ -217,9 +138,10 @@
 "book": "Novig"
 }
 ],
-"p": 0.15377,
-"d": 7.452,
-"first": "2026-11-29T21:25:00+00:00"
+"p": 0.16032,
+"d": 7.27,
+"first": "2026-11-29T21:25:00+00:00",
+"pick": "core"
 },
 {
 "card": "Parlays by payout (your books)",
@@ -23553,8 +23475,8 @@
 "line": 59.5,
 "name": "trey mcbride",
 "lab": "Trey McBride over 59.5 rec yds",
-"p": 0.4921,
-"price": 106,
+"p": 0.4901,
+"price": 104,
 "book": "Novig",
 "f": [
 "usage",
@@ -23568,7 +23490,7 @@
 "lc"
 ],
 "sport": "nfl",
-"edge": 0.1208
+"edge": 0.1069
 },
 {
 "gid": "2026_12_NE_LAC",
@@ -23597,9 +23519,50 @@
 "edge": 0.0431
 }
 ],
-"p": 0.2523,
-"d": 3.933,
+"p": 0.25127,
+"d": 3.895,
 "first": "2026-11-29T21:05:00+00:00"
+},
+{
+"card": "Sweet-spot edge parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "2026_12_TEN_JAX",
+"start": "2026-11-29T18:00:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "xavier restrepo",
+"lab": "Xavier Restrepo over 1.5 receptions",
+"p": 0.2915,
+"price": 292,
+"book": "Kalshi",
+"sport": "nfl",
+"edge": 0.1427,
+"fair": 0.225,
+"main": false
+},
+{
+"gid": "2026_12_WAS_ARI",
+"start": "2026-11-29T21:25:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "tyler allgeier",
+"lab": "Tyler Allgeier over 1.5 receptions",
+"p": 0.4297,
+"price": 153,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.0873,
+"fair": 0.3845,
+"main": true
+}
+],
+"p": 0.12526,
+"d": 9.918,
+"first": "2026-11-29T18:00:00+00:00"
 },
 {
 "card": "Sweet-spot edge parlays (experimental)",
@@ -23611,15 +23574,15 @@
 "kind": "rec",
 "side": "o",
 "line": 1.5,
-"name": "calvin ridley",
-"lab": "Calvin Ridley over 1.5 receptions",
-"p": 0.4308,
-"price": 156,
-"book": "Novig",
+"name": "xavier restrepo",
+"lab": "Xavier Restrepo over 1.5 receptions",
+"p": 0.2915,
+"price": 292,
+"book": "Kalshi",
 "sport": "nfl",
-"edge": 0.1028,
-"fair": 0.3789,
-"main": true
+"edge": 0.1427,
+"fair": 0.225,
+"main": false
 },
 {
 "gid": "2026_12_WAS_ARI",
@@ -23645,17 +23608,17 @@
 "line": 1.5,
 "name": "quinshon judkins",
 "lab": "Quinshon Judkins over 1.5 receptions",
-"p": 0.4639,
+"p": 0.4635,
 "price": 127,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.053,
-"fair": 0.4333,
+"edge": 0.0521,
+"fair": 0.4328,
 "main": true
 }
 ],
-"p": 0.08587,
-"d": 14.702,
+"p": 0.05806,
+"d": 22.513,
 "first": "2026-11-29T18:00:00+00:00"
 },
 {
@@ -23689,24 +23652,24 @@
 "tier": "straight",
 "legs": [
 {
-"gid": "2026_12_NYG_IND",
+"gid": "2026_12_TEN_JAX",
 "start": "2026-11-29T18:00:00+00:00",
 "kind": "rec",
 "side": "o",
-"line": 2.5,
-"name": "jonathan taylor",
-"lab": "Jonathan Taylor over 2.5 receptions",
-"p": 0.5088,
-"price": 113,
+"line": 0.5,
+"name": "xavier restrepo",
+"lab": "Xavier Restrepo over 0.5 receptions",
+"p": 0.5675,
+"price": -108,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0837,
-"fair": 0.452,
+"edge": 0.0929,
+"fair": 0.4929,
 "main": true
 }
 ],
-"p": 0.5088,
-"d": 2.13,
+"p": 0.5675,
+"d": 1.926,
 "first": "2026-11-29T18:00:00+00:00",
 "pick": "straight"
 },
@@ -23715,24 +23678,24 @@
 "tier": "straight",
 "legs": [
 {
-"gid": "2026_12_TEN_JAX",
+"gid": "2026_12_NYG_IND",
 "start": "2026-11-29T18:00:00+00:00",
 "kind": "rec",
 "side": "o",
-"line": 0.5,
-"name": "xavier restrepo",
-"lab": "Xavier Restrepo over 0.5 receptions",
-"p": 0.5613,
-"price": -108,
+"line": 2.5,
+"name": "jonathan taylor",
+"lab": "Jonathan Taylor over 2.5 receptions",
+"p": 0.5084,
+"price": 113,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0809,
-"fair": 0.4846,
+"edge": 0.0828,
+"fair": 0.4514,
 "main": true
 }
 ],
-"p": 0.5613,
-"d": 1.926,
+"p": 0.5084,
+"d": 2.13,
 "first": "2026-11-29T18:00:00+00:00",
 "pick": "straight"
 },
@@ -23748,16 +23711,16 @@
 "line": 2.5,
 "name": "tony pollard",
 "lab": "Tony Pollard over 2.5 receptions",
-"p": 0.5415,
+"p": 0.5528,
 "price": -105,
 "book": "Hard Rock",
 "sport": "nfl",
-"edge": 0.0572,
-"fair": 0.573,
+"edge": 0.0793,
+"fair": 0.5881,
 "main": true
 }
 ],
-"p": 0.5415,
+"p": 0.5528,
 "d": 1.952,
 "first": "2026-11-29T18:00:00+00:00",
 "pick": "straight"
@@ -23774,17 +23737,17 @@
 "line": 59.5,
 "name": "trey mcbride",
 "lab": "Trey McBride over 59.5 rec yds",
-"p": 0.5441,
-"price": 106,
+"p": 0.5426,
+"price": 104,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.1208,
-"fair": 0.4921,
+"edge": 0.1069,
+"fair": 0.4901,
 "main": true
 }
 ],
-"p": 0.5441,
-"d": 2.06,
+"p": 0.5426,
+"d": 2.04,
 "first": "2026-11-29T21:25:00+00:00",
 "pick": "straight"
 },
@@ -23826,16 +23789,16 @@
 "line": 1.5,
 "name": "quinshon judkins",
 "lab": "Quinshon Judkins over 1.5 receptions",
-"p": 0.4639,
+"p": 0.4635,
 "price": 127,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.053,
-"fair": 0.4333,
+"edge": 0.0521,
+"fair": 0.4328,
 "main": true
 }
 ],
-"p": 0.4639,
+"p": 0.4635,
 "d": 2.27,
 "first": "2026-11-30T01:20:00+00:00"
 }

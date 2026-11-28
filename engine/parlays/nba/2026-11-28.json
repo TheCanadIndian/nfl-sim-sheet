@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-11-28",
 "lock": "2026-11-28T22:00:00+00:00",
-"frozen_at": "2026-11-28T17:26:32.476Z",
+"frozen_at": "2026-11-28T17:44:01.531Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -15,21 +15,22 @@
 "tier": "2-leg",
 "legs": [
 {
-"gid": "401910048",
-"start": "2026-11-29T01:00Z",
-"kind": "fg3m",
+"gid": "401910046",
+"start": "2026-11-28T22:00Z",
+"kind": "ast",
 "side": "o",
 "line": 2.5,
-"name": "jalen smith",
-"lab": "Jalen Smith 3+ threes",
-"p": 0.3413,
-"price": 186,
-"book": "Novig",
+"name": "wendell carter",
+"lab": "Wendell Carter Jr. 3+ ast",
+"p": 0.3258,
+"price": 230,
+"book": "Hard Rock",
 "f": [
 "usage",
 "matchup",
 "rotation",
-"game"
+"game",
+"price"
 ]
 },
 {
@@ -51,9 +52,9 @@
 ]
 }
 ],
-"p": 0.13896,
-"d": 7.636,
-"first": "2026-11-29T01:00:00+00:00",
+"p": 0.13264,
+"d": 8.811,
+"first": "2026-11-28T22:00:00+00:00",
 "pick": "core",
 "res": null
 },
@@ -67,39 +68,40 @@
 "kind": "ast",
 "side": "o",
 "line": 2.5,
-"name": "anthony davis",
-"lab": "Anthony Davis 3+ ast",
-"p": 0.3753,
-"price": 160,
-"book": "Novig",
+"name": "wendell carter",
+"lab": "Wendell Carter Jr. 3+ ast",
+"p": 0.3258,
+"price": 230,
+"book": "Hard Rock",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game",
+"price"
+]
+},
+{
+"gid": "401910048",
+"start": "2026-11-29T01:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 3.5,
+"name": "matas buzelis",
+"lab": "Matas Buzelis 4+ threes",
+"p": 0.2727,
+"price": 266,
+"book": "Kalshi",
 "f": [
 "usage",
 "matchup",
 "rotation",
 "game"
 ]
-},
-{
-"gid": "401910049",
-"start": "2026-11-29T01:00Z",
-"kind": "reb",
-"side": "o",
-"line": 3.5,
-"name": "jared mccain",
-"lab": "Jared McCain 4+ reb",
-"p": 0.4072,
-"price": 167,
-"book": "Novig",
-"f": [
-"usage",
-"rotation",
-"game",
-"price"
-]
 }
 ],
-"p": 0.15281,
-"d": 6.942,
+"p": 0.08884,
+"d": 12.078,
 "first": "2026-11-28T22:00:00+00:00",
 "pick": "core",
 "res": null
@@ -116,71 +118,8 @@
 "line": 2.5,
 "name": "anthony davis",
 "lab": "Anthony Davis 3+ ast",
-"p": 0.3753,
+"p": 0.379,
 "price": 160,
-"book": "Novig",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-]
-},
-{
-"gid": "401910048",
-"start": "2026-11-29T01:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "jalen smith",
-"lab": "Jalen Smith 3+ threes",
-"p": 0.3413,
-"price": 186,
-"book": "Novig",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-]
-},
-{
-"gid": "401910050",
-"start": "2026-11-29T01:30Z",
-"kind": "reb",
-"side": "o",
-"line": 3.5,
-"name": "tyrese maxey",
-"lab": "Tyrese Maxey 4+ reb",
-"p": 0.4135,
-"price": 159,
-"book": "Kalshi",
-"f": [
-"usage",
-"rotation",
-"price"
-]
-}
-],
-"p": 0.05296,
-"d": 19.259,
-"first": "2026-11-28T22:00:00+00:00",
-"res": null
-},
-{
-"card": "Path longshots",
-"tier": "3-leg",
-"legs": [
-{
-"gid": "401910046",
-"start": "2026-11-28T22:00Z",
-"kind": "ast",
-"side": "o",
-"line": 4.5,
-"name": "anthony black",
-"lab": "Anthony Black 5+ ast",
-"p": 0.4489,
-"price": 117,
 "book": "Novig",
 "f": [
 "usage",
@@ -198,7 +137,72 @@
 "name": "matas buzelis",
 "lab": "Matas Buzelis 4+ threes",
 "p": 0.2727,
-"price": 257,
+"price": 266,
+"book": "Kalshi",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910049",
+"start": "2026-11-29T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 3.5,
+"name": "jared mccain",
+"lab": "Jared McCain 4+ reb",
+"p": 0.4072,
+"price": 167,
+"book": "Novig",
+"f": [
+"usage",
+"rotation",
+"game",
+"price"
+]
+}
+],
+"p": 0.04209,
+"d": 25.408,
+"first": "2026-11-28T22:00:00+00:00",
+"pick": "longshot",
+"res": null
+},
+{
+"card": "Path longshots",
+"tier": "3-leg",
+"legs": [
+{
+"gid": "401910046",
+"start": "2026-11-28T22:00Z",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "anthony davis",
+"lab": "Anthony Davis 3+ ast",
+"p": 0.379,
+"price": 160,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910048",
+"start": "2026-11-29T01:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "jalen smith",
+"lab": "Jalen Smith 3+ threes",
+"p": 0.3413,
+"price": 186,
 "book": "Novig",
 "f": [
 "usage",
@@ -215,9 +219,9 @@
 "line": 3.5,
 "name": "tyrese maxey",
 "lab": "Tyrese Maxey 4+ reb",
-"p": 0.4135,
-"price": 159,
-"book": "Kalshi",
+"p": 0.4052,
+"price": 174,
+"book": "Novig",
 "f": [
 "usage",
 "rotation",
@@ -225,59 +229,10 @@
 ]
 }
 ],
-"p": 0.05062,
-"d": 20.064,
+"p": 0.05241,
+"d": 20.375,
 "first": "2026-11-28T22:00:00+00:00",
-"res": null
-},
-{
-"card": "Sharp move parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401910046",
-"start": "2026-11-28T22:00Z",
-"kind": "reb",
-"side": "o",
-"line": 9.5,
-"name": "wendell carter",
-"lab": "Wendell Carter Jr. over 9.5 rebounds",
-"p": 0.3475,
-"fair": 0.3458,
-"price": 174,
-"book": "Novig",
-"sport": "nba",
-"edge": -0.0478,
-"v": [
-"Pinnacle odds drop",
-"consensus odds drop",
-"one rung above the main line (8.5)",
-"soft matchup"
-]
-},
-{
-"gid": "401910049",
-"start": "2026-11-29T01:00Z",
-"kind": "reb",
-"side": "o",
-"line": 4.5,
-"name": "tyler herro",
-"lab": "Tyler Herro over 4.5 rebounds",
-"p": 0.4412,
-"fair": 0.4454,
-"price": 155,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.1251,
-"v": [
-"consensus odds drop",
-"one rung above the main line (3.5)"
-]
-}
-],
-"p": 0.15402,
-"d": 6.987,
-"first": "2026-11-28T22:00:00+00:00",
+"pick": "longshot",
 "res": null
 },
 {
@@ -285,6 +240,26 @@
 "tier": "3 legs",
 "legs": [
 {
+"gid": "401910047",
+"start": "2026-11-28T23:00Z",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "coby white",
+"lab": "Coby White over 5.5 assists",
+"p": 0.3299,
+"fair": 0.3347,
+"price": 240,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.1216,
+"v": [
+"Pinnacle odds drop",
+"consensus odds drop",
+"one rung above the main line (4.5)"
+]
+},
+{
 "gid": "401910046",
 "start": "2026-11-28T22:00Z",
 "kind": "reb",
@@ -292,12 +267,12 @@
 "line": 9.5,
 "name": "wendell carter",
 "lab": "Wendell Carter Jr. over 9.5 rebounds",
-"p": 0.3475,
-"fair": 0.3458,
-"price": 174,
-"book": "Novig",
+"p": 0.3663,
+"fair": 0.3656,
+"price": 170,
+"book": "Hard Rock",
 "sport": "nba",
-"edge": -0.0478,
+"edge": -0.0109,
 "v": [
 "Pinnacle odds drop",
 "consensus odds drop",
@@ -321,31 +296,13 @@
 "edge": 0.1251,
 "v": [
 "consensus odds drop",
-"one rung above the main line (3.5)"
-]
-},
-{
-"gid": "401910050",
-"start": "2026-11-29T01:30Z",
-"kind": "fg3m",
-"side": "o",
-"line": 1.5,
-"name": "tari eason",
-"lab": "Tari Eason over 1.5 threes",
-"p": 0.327,
-"fair": 0.3289,
-"price": 208,
-"book": "Novig",
-"sport": "nba",
-"edge": 0.0072,
-"v": [
-"consensus odds drop",
-"one rung above the main line (0.5)"
+"one rung above the main line (3.5)",
+"LC"
 ]
 }
 ],
-"p": 0.05066,
-"d": 21.52,
+"p": 0.0545,
+"d": 23.409,
 "first": "2026-11-28T22:00:00+00:00",
 "res": null
 },
@@ -354,6 +311,26 @@
 "tier": "2 legs",
 "legs": [
 {
+"gid": "401910049",
+"start": "2026-11-29T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 4.5,
+"name": "tyler herro",
+"lab": "Tyler Herro over 4.5 rebounds",
+"p": 0.4412,
+"fair": 0.4454,
+"price": 155,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.1251,
+"v": [
+"consensus odds drop",
+"one rung above the main line (3.5)",
+"LC"
+]
+},
+{
 "gid": "401910050",
 "start": "2026-11-29T01:30Z",
 "kind": "fg3m",
@@ -361,40 +338,63 @@
 "line": 1.5,
 "name": "tari eason",
 "lab": "Tari Eason over 1.5 threes",
-"p": 0.327,
-"fair": 0.3289,
-"price": 208,
+"p": 0.3241,
+"fair": 0.3258,
+"price": 213,
 "book": "Novig",
 "sport": "nba",
-"edge": 0.0072,
+"edge": 0.0143,
 "v": [
 "consensus odds drop",
 "one rung above the main line (0.5)"
 ]
+}
+],
+"p": 0.14511,
+"d": 7.981,
+"first": "2026-11-29T01:00:00+00:00",
+"res": null
 },
 {
-"gid": "401910048",
-"start": "2026-11-29T01:00Z",
+"card": "Sweet-spot edge parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910050",
+"start": "2026-11-29T01:30:00+00:00",
 "kind": "reb",
 "side": "o",
 "line": 3.5,
-"name": "isaac okoro",
-"lab": "Isaac Okoro over 3.5 rebounds",
-"p": 0.3972,
-"fair": 0.3975,
-"price": 144,
+"name": "tyrese maxey",
+"lab": "Tyrese Maxey over 3.5 rebounds",
+"p": 0.4073,
+"price": 174,
 "book": "Novig",
 "sport": "nba",
-"edge": -0.0309,
-"v": [
-"consensus odds drop",
-"one rung above the main line (2.5)"
-]
+"edge": 0.116,
+"fair": 0.4032,
+"main": false
+},
+{
+"gid": "401910047",
+"start": "2026-11-28T23:00:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "coby white",
+"lab": "Coby White over 5.5 assists",
+"p": 0.3251,
+"price": 240,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.1053,
+"fair": 0.3347,
+"main": false
 }
 ],
-"p": 0.13074,
-"d": 7.515,
-"first": "2026-11-29T01:00:00+00:00",
+"p": 0.13241,
+"d": 9.316,
+"first": "2026-11-28T23:00:00+00:00",
 "res": null
 }
 ],
