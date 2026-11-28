@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-11-28",
 "lock": "2026-11-28T22:00:00+00:00",
-"frozen_at": "2026-11-28T20:23:20.788Z",
+"frozen_at": "2026-11-28T20:29:24.288Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -19,10 +19,56 @@
 "start": "2026-11-28T22:00Z",
 "kind": "ast",
 "side": "o",
+"line": 2.5,
+"name": "anthony davis",
+"lab": "Anthony Davis 3+ ast",
+"p": 0.3752,
+"price": 167,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910050",
+"start": "2026-11-29T01:30Z",
+"kind": "reb",
+"side": "o",
+"line": 3.5,
+"name": "tyrese maxey",
+"lab": "Tyrese Maxey 4+ reb",
+"p": 0.4204,
+"price": 167,
+"book": "Novig",
+"f": [
+"usage",
+"rotation",
+"price"
+]
+}
+],
+"p": 0.15775,
+"d": 7.129,
+"first": "2026-11-28T22:00:00+00:00",
+"pick": "core",
+"res": null
+},
+{
+"card": "Path longshots",
+"tier": "2-leg",
+"legs": [
+{
+"gid": "401910046",
+"start": "2026-11-28T22:00Z",
+"kind": "ast",
+"side": "o",
 "line": 4.5,
 "name": "anthony black",
 "lab": "Anthony Black 5+ ast",
-"p": 0.4396,
+"p": 0.4384,
 "price": 125,
 "book": "Novig",
 "f": [
@@ -50,7 +96,7 @@
 ]
 }
 ],
-"p": 0.18484,
+"p": 0.18432,
 "d": 6.008,
 "first": "2026-11-28T22:00:00+00:00",
 "pick": "core",
@@ -58,8 +104,26 @@
 },
 {
 "card": "Path longshots",
-"tier": "2-leg",
+"tier": "3-leg",
 "legs": [
+{
+"gid": "401910046",
+"start": "2026-11-28T22:00Z",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "anthony davis",
+"lab": "Anthony Davis 3+ ast",
+"p": 0.3752,
+"price": 167,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
 {
 "gid": "401910048",
 "start": "2026-11-29T01:00Z",
@@ -83,12 +147,12 @@
 "start": "2026-11-29T01:30Z",
 "kind": "reb",
 "side": "o",
-"line": 3.5,
-"name": "tyrese maxey",
-"lab": "Tyrese Maxey 4+ reb",
-"p": 0.4204,
-"price": 167,
-"book": "Novig",
+"line": 2.5,
+"name": "anfernee simons",
+"lab": "Anfernee Simons 3+ reb",
+"p": 0.4493,
+"price": 135,
+"book": "Hard Rock",
 "f": [
 "usage",
 "rotation",
@@ -96,10 +160,9 @@
 ]
 }
 ],
-"p": 0.10894,
-"d": 10.066,
-"first": "2026-11-29T01:00:00+00:00",
-"pick": "core",
+"p": 0.04369,
+"d": 23.655,
+"first": "2026-11-28T22:00:00+00:00",
 "res": null
 },
 {
@@ -112,11 +175,11 @@
 "kind": "ast",
 "side": "o",
 "line": 4.5,
-"name": "desmond bane",
-"lab": "Desmond Bane 5+ ast",
-"p": 0.3038,
-"price": 220,
-"book": "Hard Rock",
+"name": "anthony black",
+"lab": "Anthony Black 5+ ast",
+"p": 0.4384,
+"price": 125,
+"book": "Novig",
 "f": [
 "usage",
 "matchup",
@@ -125,20 +188,21 @@
 ]
 },
 {
-"gid": "401910049",
+"gid": "401910048",
 "start": "2026-11-29T01:00Z",
-"kind": "ast",
+"kind": "fg3m",
 "side": "o",
-"line": 2.5,
-"name": "myles turner",
-"lab": "Myles Turner 3+ ast",
-"p": 0.3286,
-"price": 220,
-"book": "Hard Rock",
+"line": 3.5,
+"name": "matas buzelis",
+"lab": "Matas Buzelis 4+ threes",
+"p": 0.2591,
+"price": 277,
+"book": "Novig",
 "f": [
 "usage",
+"matchup",
 "rotation",
-"price"
+"game"
 ]
 },
 {
@@ -159,16 +223,33 @@
 ]
 }
 ],
-"p": 0.04485,
-"d": 24.064,
+"p": 0.05104,
+"d": 19.934,
 "first": "2026-11-28T22:00:00+00:00",
-"pick": "longshot",
 "res": null
 },
 {
 "card": "Learning parlays (experimental)",
 "tier": "2 legs",
 "legs": [
+{
+"gid": "401910046",
+"start": "2026-11-28T22:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 1.5,
+"name": "alex sarr",
+"lab": "Alex Sarr over 1.5 threes",
+"p": 0.4072,
+"price": 195,
+"book": "Hard Rock",
+"f": [
+"rotation",
+"game"
+],
+"sport": "nba",
+"edge": 0.2012
+},
 {
 "gid": "401910048",
 "start": "2026-11-29T01:00Z",
@@ -187,35 +268,107 @@
 ],
 "sport": "nba",
 "edge": 0.1066
-},
-{
-"gid": "401910050",
-"start": "2026-11-29T01:30Z",
-"kind": "reb",
-"side": "o",
-"line": 2.5,
-"name": "anfernee simons",
-"lab": "Anfernee Simons over 2.5 rebounds",
-"p": 0.4493,
-"price": 135,
-"book": "Hard Rock",
-"f": [
-"usage",
-"rotation"
-],
-"sport": "nba",
-"edge": 0.0559
 }
 ],
-"p": 0.1808,
-"d": 6.463,
-"first": "2026-11-29T01:00:00+00:00",
+"p": 0.16386,
+"d": 8.113,
+"first": "2026-11-28T22:00:00+00:00",
 "res": null
 },
 {
 "card": "Confluence parlays (experimental)",
 "tier": "2 legs",
 "legs": [
+{
+"gid": "401910046",
+"start": "2026-11-28T22:00Z",
+"kind": "ast",
+"side": "o",
+"line": 4.5,
+"name": "kyshawn george",
+"lab": "Kyshawn George over 4.5 assists",
+"p": 0.4596,
+"price": 125,
+"book": "Hard Rock",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"matchup",
+"rotation",
+"game",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.0229
+},
+{
+"gid": "401910049",
+"start": "2026-11-29T01:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 1.5,
+"name": "ryan rollins",
+"lab": "Ryan Rollins over 1.5 threes",
+"p": 0.4584,
+"price": 115,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation"
+],
+"v": [
+"usage",
+"matchup",
+"rotation",
+"our model above fair",
+"lc"
+],
+"sport": "nba",
+"edge": 0.0038
+}
+],
+"p": 0.21068,
+"d": 4.837,
+"first": "2026-11-28T22:00:00+00:00",
+"res": null
+},
+{
+"card": "Confluence parlays (experimental)",
+"tier": "4-leg longshot",
+"legs": [
+{
+"gid": "401910046",
+"start": "2026-11-28T22:00Z",
+"kind": "ast",
+"side": "o",
+"line": 4.5,
+"name": "kyshawn george",
+"lab": "Kyshawn George over 4.5 assists",
+"p": 0.4596,
+"price": 125,
+"book": "Hard Rock",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"matchup",
+"rotation",
+"game",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.0229
+},
 {
 "gid": "401910049",
 "start": "2026-11-29T01:00Z",
@@ -264,11 +417,36 @@
 ],
 "sport": "nba",
 "edge": 0.0037
+},
+{
+"gid": "401910048",
+"start": "2026-11-29T01:00Z",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "jalen smith",
+"lab": "Jalen Smith over 2.5 assists",
+"p": 0.4057,
+"price": 175,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.1066
 }
 ],
-"p": 0.22837,
-"d": 4.3,
-"first": "2026-11-29T01:00:00+00:00",
+"p": 0.04258,
+"d": 26.606,
+"first": "2026-11-28T22:00:00+00:00",
 "res": null
 },
 {
@@ -381,6 +559,7 @@
 "edge": -0.0346,
 "v": [
 "Pinnacle odds drop",
+"consensus odds drop",
 "one rung above the main line (8.5)",
 "soft matchup"
 ]
@@ -411,6 +590,7 @@
 "edge": -0.0346,
 "v": [
 "Pinnacle odds drop",
+"consensus odds drop",
 "one rung above the main line (8.5)",
 "soft matchup"
 ]
@@ -437,6 +617,48 @@
 ],
 "p": 0.11827,
 "d": 8.48,
+"first": "2026-11-28T22:00:00+00:00",
+"res": null
+},
+{
+"card": "Sweet-spot edge parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910048",
+"start": "2026-11-29T01:00:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "tre jones",
+"lab": "Tre Jones over 5.5 assists",
+"p": 0.5207,
+"price": 165,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.3799,
+"fair": 0.5514,
+"main": false
+},
+{
+"gid": "401910046",
+"start": "2026-11-28T22:00:00+00:00",
+"kind": "reb",
+"side": "o",
+"line": 7.5,
+"name": "alex sarr",
+"lab": "Alex Sarr over 7.5 rebounds",
+"p": 0.4389,
+"price": 200,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.3166,
+"fair": 0.4521,
+"main": false
+}
+],
+"p": 0.22854,
+"d": 7.95,
 "first": "2026-11-28T22:00:00+00:00",
 "res": null
 }
