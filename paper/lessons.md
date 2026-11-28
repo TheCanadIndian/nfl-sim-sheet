@@ -32,3 +32,4 @@
 - **2026-11-26 evening:** skipped. Thanksgiving night had one game left (KC @ BUF), and Friday / Sunday main-line catches show gaps of only 3-5 pts. Don't hold a parlay across days for a soft gap; wait for the Sunday 11:30 run and re-check the catches / rec yds 8+ pt theme.
 - **2026-11-27:** Friday 11:30 run: skipped. NHL anytime goals at Novig show +5..8% edges that are only price vs fair (ours = fair); SOG paused per the Nov 25 rule. A price better than fair at Novig with ours = fair is not an edge I can verify.
 - **2026-11-27 evening:** skipped. Friday NBA/NHL slate: no Novig/Kalshi main-line leg priced 30-60% had ours above fair (non-points). Big NBA edges were Hard Rock after Pinnacle moves or alts. Record unchanged: 2 of 20 parlays.
+- **2026-11-28:** Saturday 11:30 run: skipped. Only two games start before 6 PM ET (one NBA, one NHL) and no leg there has ours above fair outside paused SOG. Sunday NFL catches are for the Sunday 11:30 run.
