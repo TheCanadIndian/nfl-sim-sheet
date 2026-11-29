@@ -2,7 +2,7 @@
 "sport": "nfl",
 "date": "2026-11-29",
 "lock": "2026-11-29T18:00:00+00:00",
-"frozen_at": "2026-11-29T12:18:43.327Z",
+"frozen_at": "2026-11-29T12:31:02.719Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -22,7 +22,7 @@
 "line": 59.5,
 "name": "josh cameron",
 "lab": "Josh Cameron 60+ rec yds",
-"p": 0.3,
+"p": 0.305,
 "price": 208,
 "book": "Kalshi"
 },
@@ -39,7 +39,7 @@
 "book": "Kalshi"
 }
 ],
-"p": 0.0855,
+"p": 0.08693,
 "d": 10.109,
 "first": "2026-11-29T18:00:00+00:00",
 "res": null
@@ -56,7 +56,7 @@
 "line": 59.5,
 "name": "josh cameron",
 "lab": "Josh Cameron 60+ rec yds",
-"p": 0.3,
+"p": 0.305,
 "price": 208,
 "book": "Kalshi"
 },
@@ -73,7 +73,7 @@
 "book": "Kalshi"
 }
 ],
-"p": 0.0795,
+"p": 0.08083,
 "d": 10.843,
 "first": "2026-11-29T18:00:00+00:00",
 "res": null
@@ -141,20 +141,20 @@
 "book": "Novig"
 },
 {
-"gid": "2026_12_NYJ_MIA",
+"gid": "2026_12_ATL_MIN",
 "start": "2026-11-29T13:00:00",
-"kind": "rec_yds",
+"kind": "rec",
 "side": "o",
-"line": 2.5,
-"name": "braelon allen",
-"lab": "Braelon Allen over 2.5 rec yds",
-"p": 0.5476,
-"price": -108,
+"line": 1.5,
+"name": "aaron jones",
+"lab": "Aaron Jones over 1.5 receptions",
+"p": 0.4683,
+"price": 125,
 "book": "Novig"
 }
 ],
-"p": 0.16878,
-"d": 7.081,
+"p": 0.14433,
+"d": 8.273,
 "first": "2026-11-29T18:00:00+00:00",
 "pick": "core",
 "res": null
@@ -176,6 +176,18 @@
 "book": "Hard Rock"
 },
 {
+"gid": "2026_12_NYG_IND",
+"start": "2026-11-29T13:00:00",
+"kind": "ml",
+"side": "home",
+"line": null,
+"name": null,
+"lab": "IND moneyline",
+"p": 0.3231,
+"price": 228,
+"book": "Novig"
+},
+{
 "gid": "2026_12_TEN_JAX",
 "start": "2026-11-29T13:00:00",
 "kind": "rec",
@@ -186,22 +198,10 @@
 "p": 0.5486,
 "price": -108,
 "book": "Novig"
-},
-{
-"gid": "2026_12_SEA_SF",
-"start": "2026-11-29T16:25:00",
-"kind": "rec_yds",
-"side": "o",
-"line": 3.5,
-"name": "tory horton",
-"lab": "Tory Horton over 3.5 rec yds",
-"p": 0.5226,
-"price": 102,
-"book": "Novig"
 }
 ],
-"p": 0.16109,
-"d": 7.427,
+"p": 0.0996,
+"d": 12.06,
 "first": "2026-11-29T18:00:00+00:00",
 "pick": "core",
 "res": null
@@ -23044,7 +23044,7 @@
 },
 {
 "card": "Sweet-spot edge parlays (experimental)",
-"tier": "3 legs",
+"tier": "2 legs",
 "legs": [
 {
 "gid": "2026_12_NYG_IND",
@@ -23077,26 +23077,10 @@
 "edge": 0.147,
 "fair": 0.3472,
 "main": true
-},
-{
-"gid": "2026_12_ATL_MIN",
-"start": "2026-11-29T18:00:00+00:00",
-"kind": "rec",
-"side": "o",
-"line": 1.5,
-"name": "aaron jones",
-"lab": "Aaron Jones over 1.5 receptions",
-"p": 0.4679,
-"price": 125,
-"book": "Novig",
-"sport": "nfl",
-"edge": 0.0528,
-"fair": 0.4411,
-"main": true
 }
 ],
-"p": 0.09473,
-"d": 14.784,
+"p": 0.20246,
+"d": 6.571,
 "first": "2026-11-29T18:00:00+00:00",
 "res": null
 },
@@ -23267,25 +23251,25 @@
 "tier": "straight",
 "legs": [
 {
-"gid": "2026_12_SEA_SF",
-"start": "2026-11-29T21:25:00+00:00",
-"kind": "rec",
+"gid": "2026_12_NYJ_MIA",
+"start": "2026-11-29T18:00:00+00:00",
+"kind": "rec_yds",
 "side": "o",
-"line": 0.5,
-"name": "tory horton",
-"lab": "Tory Horton over 0.5 receptions",
-"p": 0.553,
-"price": -102,
+"line": 2.5,
+"name": "braelon allen",
+"lab": "Braelon Allen over 2.5 rec yds",
+"p": 0.5454,
+"price": -108,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0952,
-"fair": 0.4954,
+"edge": 0.0503,
+"fair": 0.5138,
 "main": true
 }
 ],
-"p": 0.553,
-"d": 1.98,
-"first": "2026-11-29T21:25:00+00:00",
+"p": 0.5454,
+"d": 1.926,
+"first": "2026-11-29T18:00:00+00:00",
 "res": null
 }
 ],
