@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-11-29",
 "lock": "2026-11-29T20:30:00+00:00",
-"frozen_at": "2026-11-29T19:34:26.465Z",
+"frozen_at": "2026-11-29T19:42:13.198Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -329,6 +329,92 @@
 },
 {
 "card": "Confluence parlays (experimental)",
+"tier": "3 legs",
+"legs": [
+{
+"gid": "401910059",
+"start": "2026-11-30T01:30Z",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "draymond green",
+"lab": "Draymond Green over 5.5 assists",
+"p": 0.4577,
+"price": 125,
+"book": "Hard Rock",
+"f": [
+"rotation",
+"game"
+],
+"v": [
+"rotation",
+"game",
+"our model above fair",
+"consensus up",
+"pinnacle up"
+],
+"sport": "nba",
+"edge": 0.0323
+},
+{
+"gid": "401910051",
+"start": "2026-11-29T21:00Z",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "cam spencer",
+"lab": "Cam Spencer over 5.5 assists",
+"p": 0.4561,
+"price": 120,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"our model above fair",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.0133
+},
+{
+"gid": "401910052",
+"start": "2026-11-29T21:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "victor wembanyama",
+"lab": "Victor Wembanyama over 2.5 threes",
+"p": 0.4673,
+"price": 120,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"pinnacle up"
+],
+"sport": "nba",
+"edge": 0.0099
+}
+],
+"p": 0.09755,
+"d": 10.89,
+"first": "2026-11-29T21:00:00+00:00",
+"res": null
+},
+{
+"card": "Confluence parlays (experimental)",
 "tier": "4-leg longshot",
 "legs": [
 {
@@ -384,6 +470,31 @@
 "edge": 0.089
 },
 {
+"gid": "401910059",
+"start": "2026-11-30T01:30Z",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "draymond green",
+"lab": "Draymond Green over 5.5 assists",
+"p": 0.4577,
+"price": 125,
+"book": "Hard Rock",
+"f": [
+"rotation",
+"game"
+],
+"v": [
+"rotation",
+"game",
+"our model above fair",
+"consensus up",
+"pinnacle up"
+],
+"sport": "nba",
+"edge": 0.0323
+},
+{
 "gid": "401910051",
 "start": "2026-11-29T21:00Z",
 "kind": "ast",
@@ -408,83 +519,60 @@
 ],
 "sport": "nba",
 "edge": 0.0133
+}
+],
+"p": 0.05357,
+"d": 21.78,
+"first": "2026-11-29T21:00:00+00:00",
+"res": null
 },
+{
+"card": "Sharp move parlays (experimental)",
+"tier": "2 legs",
+"legs": [
 {
 "gid": "401910059",
 "start": "2026-11-30T01:30Z",
 "kind": "ast",
 "side": "o",
 "line": 6.5,
-"name": "darius garland",
-"lab": "Darius Garland over 6.5 assists",
-"p": 0.4912,
-"price": 115,
+"name": "draymond green",
+"lab": "Draymond Green over 6.5 assists",
+"p": 0.3064,
+"fair": 0.3055,
+"price": 230,
 "book": "Hard Rock",
-"f": [
-"usage",
-"rotation",
-"game"
-],
-"v": [
-"usage",
-"rotation",
-"game",
-"consensus up"
-],
 "sport": "nba",
-"edge": 0.053
-}
-],
-"p": 0.05749,
-"d": 20.812,
-"first": "2026-11-29T21:00:00+00:00",
-"res": null
-},
-{
-"card": "Study-pick parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401910054",
-"start": "2026-11-29T20:30:00+00:00",
-"kind": "ast",
-"side": "o",
-"line": 2.5,
-"name": "klay thompson",
-"lab": "Klay Thompson over 2.5 assists",
-"p": 0.4138,
-"fair": 0.4138,
-"price": 138,
-"book": "Novig",
-"sport": "nba",
-"grp": "cs",
+"edge": 0.0112,
 "v": [
-"consensus line up + odds drop",
-"soft matchup (6%+) on this stat"
+"Pinnacle odds drop",
+"consensus odds drop",
+"one rung above the main line (5.5)"
 ]
 },
 {
-"gid": "401910052",
-"start": "2026-11-29T21:00:00+00:00",
+"gid": "401910054",
+"start": "2026-11-29T20:30Z",
 "kind": "reb",
 "side": "o",
-"line": 3.5,
-"name": "hugo gonzalez",
-"lab": "Hugo Gonzalez over 3.5 rebounds",
-"p": 0.4288,
-"fair": 0.4288,
+"line": 9.5,
+"name": "bam adebayo",
+"lab": "Bam Adebayo over 9.5 rebounds",
+"p": 0.4481,
+"fair": 0.4494,
 "price": 122,
 "book": "Novig",
 "sport": "nba",
-"grp": "cs",
+"edge": -0.0052,
 "v": [
-"consensus line up + odds drop",
-"soft matchup (6%+) on this stat"
+"Pinnacle odds drop",
+"consensus odds drop",
+"one rung above the main line (8.5)"
 ]
 }
 ],
-"p": 0.17744,
-"d": 5.284,
+"p": 0.13729,
+"d": 7.326,
 "first": "2026-11-29T20:30:00+00:00",
 "res": null
 },
@@ -500,8 +588,8 @@
 "line": 4.5,
 "name": "cam spencer",
 "lab": "Cam Spencer over 4.5 threes",
-"p": 0.04,
-"fair": 0.04,
+"p": 0.035,
+"fair": 0.035,
 "ours": 0.0738,
 "price": 1775,
 "book": "Kalshi",
@@ -537,7 +625,7 @@
 ]
 }
 ],
-"p": 0.0046,
+"p": 0.00403,
 "d": 147.188,
 "first": "2026-11-29T20:30:00+00:00",
 "res": null
@@ -552,20 +640,20 @@
 "kind": "reb",
 "side": "o",
 "line": 5.5,
-"name": "jake laravia",
-"lab": "Jake LaRavia over 5.5 rebounds",
-"p": 0.225,
-"fair": 0.225,
-"ours": 0.3311,
-"price": 313,
+"name": "cam spencer",
+"lab": "Cam Spencer over 5.5 rebounds",
+"p": 0.08,
+"fair": 0.08,
+"ours": 0.1305,
+"price": 945,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.3659,
+"edge": 0.3632,
 "grp": "k15n",
 "v": [
-"Kalshi 6+ rebounds: our chance 33% vs 24% with the fee (+37%)",
+"Kalshi 6+ rebounds: our chance 13% vs 10% with the fee (+36%)",
 "game total 230.5",
-"projected 29 min"
+"projected 26 min"
 ]
 },
 {
@@ -591,8 +679,8 @@
 ]
 }
 ],
-"p": 0.02588,
-"d": 32.42,
+"p": 0.0092,
+"d": 82.032,
 "first": "2026-11-29T20:30:00+00:00",
 "res": null
 }
