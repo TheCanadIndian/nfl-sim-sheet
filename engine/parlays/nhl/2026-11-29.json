@@ -2,7 +2,7 @@
 "sport": "nhl",
 "date": "2026-11-29",
 "lock": "2026-11-29T19:00:00+00:00",
-"frozen_at": "2026-11-29T14:47:40.009Z",
+"frozen_at": "2026-11-29T15:02:30.782Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -177,7 +177,7 @@
 "name": null,
 "lab": "MIN moneyline",
 "p": 0.6994,
-"price": -228,
+"price": -233,
 "book": "Novig"
 }
 ],
@@ -279,7 +279,7 @@
 "name": null,
 "lab": "MIN moneyline",
 "p": 0.6994,
-"price": -228,
+"price": -233,
 "book": "Novig"
 }
 ],
@@ -392,7 +392,7 @@
 },
 {
 "card": "Same-game combos (experimental)",
-"tier": "3+ shots + goal",
+"tier": "Goal + over 5.5",
 "legs": [
 {
 "gid": "2026020429",
@@ -400,27 +400,27 @@
 "kind": "goal",
 "side": "o",
 "line": 0.5,
-"name": "jj peterka",
-"lab": "JJ Peterka to score",
-"p": 0.373,
-"price": 178,
+"name": "morgan geekie",
+"lab": "Morgan Geekie to score",
+"p": 0.3704,
+"price": 174,
 "book": "Novig"
 },
 {
 "gid": "2026020429",
 "start": "2026-11-29T22:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 2.5,
-"name": "jj peterka",
-"lab": "JJ Peterka 3+ shots",
-"p": 0.4395,
-"price": 117,
-"book": "Novig"
+"kind": "total",
+"side": "over",
+"line": 5.5,
+"name": null,
+"lab": "VAN-BOS over 5.5",
+"p": 0.6025,
+"price": -174,
+"book": "Poly US"
 }
 ],
-"p": 0.25005,
-"d": 3.999,
+"p": 0.2613,
+"d": 3.827,
 "first": "2026-11-29T22:00:00+00:00",
 "res": null
 },
@@ -436,41 +436,7 @@
 "line": 5.5,
 "name": null,
 "lab": "MIN-CHI under 5.5",
-"p": 0.5176,
-"price": 115,
-"book": "Hard Rock"
-},
-{
-"gid": "2026020429",
-"start": "2026-11-29T22:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 1.5,
-"name": "filip hronek",
-"lab": "Filip Hronek over 1.5 shots",
-"p": 0.4899,
-"price": 120,
-"book": "Novig"
-}
-],
-"p": 0.25354,
-"d": 4.73,
-"first": "2026-11-29T19:00:00+00:00",
-"res": null
-},
-{
-"card": "Parlays by payout (your books)",
-"tier": "+250 to +600",
-"legs": [
-{
-"gid": "2026020428",
-"start": "2026-11-29T19:00:00Z",
-"kind": "total",
-"side": "under",
-"line": 5.5,
-"name": null,
-"lab": "MIN-CHI under 5.5",
-"p": 0.5176,
+"p": 0.5171,
 "price": 115,
 "book": "Hard Rock"
 },
@@ -480,15 +446,15 @@
 "kind": "sog",
 "side": "u",
 "line": 1.5,
-"name": "brock boeser",
-"lab": "Brock Boeser under 1.5 shots",
-"p": 0.4768,
-"price": 120,
-"book": "Novig"
+"name": "marco rossi",
+"lab": "Marco Rossi under 1.5 shots",
+"p": 0.5431,
+"price": -110,
+"book": "Hard Rock"
 }
 ],
-"p": 0.24679,
-"d": 4.73,
+"p": 0.28087,
+"d": 4.105,
 "first": "2026-11-29T19:00:00+00:00",
 "res": null
 },
@@ -512,6 +478,40 @@
 "gid": "2026020429",
 "start": "2026-11-29T22:00:00Z",
 "kind": "sog",
+"side": "u",
+"line": 1.5,
+"name": "marco rossi",
+"lab": "Marco Rossi under 1.5 shots",
+"p": 0.5431,
+"price": -110,
+"book": "Hard Rock"
+}
+],
+"p": 0.26238,
+"d": 4.2,
+"first": "2026-11-29T19:00:00+00:00",
+"res": null
+},
+{
+"card": "Parlays by payout (your books)",
+"tier": "+250 to +600",
+"legs": [
+{
+"gid": "2026020428",
+"start": "2026-11-29T19:00:00Z",
+"kind": "total",
+"side": "under",
+"line": 5.5,
+"name": null,
+"lab": "MIN-CHI under 5.5",
+"p": 0.5171,
+"price": 115,
+"book": "Hard Rock"
+},
+{
+"gid": "2026020429",
+"start": "2026-11-29T22:00:00Z",
+"kind": "sog",
 "side": "o",
 "line": 1.5,
 "name": "filip hronek",
@@ -521,8 +521,8 @@
 "book": "Novig"
 }
 ],
-"p": 0.23664,
-"d": 4.84,
+"p": 0.25331,
+"d": 4.73,
 "first": "2026-11-29T19:00:00+00:00",
 "res": null
 }
