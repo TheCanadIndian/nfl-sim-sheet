@@ -2,7 +2,7 @@
 "sport": "nfl",
 "date": "2026-11-29",
 "lock": "2026-11-29T18:00:00+00:00",
-"frozen_at": "2026-11-29T20:45:27.957Z",
+"frozen_at": "2026-11-29T20:54:59.853Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -14991,31 +14991,6 @@
 "tier": "2 legs",
 "legs": [
 {
-"gid": "2026_12_WAS_ARI",
-"start": "2026-11-29T16:25:00",
-"kind": "rec_yds",
-"side": "o",
-"line": 59.5,
-"name": "trey mcbride",
-"lab": "Trey McBride over 59.5 rec yds",
-"p": 0.5312,
-"price": -117,
-"book": "Novig",
-"f": [
-"usage",
-"matchup"
-],
-"v": [
-"usage",
-"matchup",
-"our model above fair",
-"consensus up",
-"lc"
-],
-"sport": "nfl",
-"edge": 0.0681
-},
-{
 "gid": "2026_12_NE_LAC",
 "start": "2026-11-29T16:05:00",
 "kind": "rec",
@@ -15024,7 +14999,7 @@
 "name": "tre harris",
 "lab": "Tre Harris over 2.5 receptions",
 "p": 0.4822,
-"price": 111,
+"price": 108,
 "book": "Novig",
 "f": [
 "matchup"
@@ -15036,11 +15011,35 @@
 "pinnacle up"
 ],
 "sport": "nfl",
-"edge": 0.0328
+"edge": 0.0189
+},
+{
+"gid": "2026_12_WAS_ARI",
+"start": "2026-11-29T16:25:00",
+"kind": "rec",
+"side": "o",
+"line": 7.5,
+"name": "trey mcbride",
+"lab": "Trey McBride over 7.5 receptions",
+"p": 0.46,
+"price": 110,
+"book": "Hard Rock",
+"f": [
+"usage",
+"matchup"
+],
+"v": [
+"usage",
+"matchup",
+"our model above fair",
+"consensus up"
+],
+"sport": "nfl",
+"edge": 0.0338
 }
 ],
-"p": 0.25614,
-"d": 3.913,
+"p": 0.22181,
+"d": 4.368,
 "first": "2026-11-29T21:05:00+00:00",
 "res": null,
 "locked": true
@@ -15057,20 +15056,122 @@
 "line": 0.5,
 "name": "tory horton",
 "lab": "Tory Horton over 0.5 receptions",
-"p": 0.553,
-"price": -102,
+"p": 0.5503,
+"price": 104,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0952,
-"fair": 0.4956,
+"edge": 0.1227,
+"fair": 0.4912,
 "main": true
 }
 ],
-"p": 0.553,
-"d": 1.98,
+"p": 0.5503,
+"d": 2.04,
 "first": "2026-11-29T21:25:00+00:00",
 "res": null,
 "locked": true
+},
+{
+"card": "Ladder longshots (experimental)",
+"tier": "2-leg",
+"legs": [
+{
+"gid": "2026_12_LV_CLE",
+"start": "2026-11-29T20:20:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 69.5,
+"name": "kc concepcion",
+"lab": "KC Concepcion 70+ rec yds",
+"p": 0.24,
+"price": 266,
+"book": "Kalshi"
+},
+{
+"gid": "2026_12_WAS_ARI",
+"start": "2026-11-29T16:25:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 89.5,
+"name": "trey mcbride",
+"lab": "Trey McBride 90+ rec yds",
+"p": 0.235,
+"price": 296,
+"book": "Kalshi"
+}
+],
+"p": 0.0564,
+"d": 14.467,
+"first": "2026-11-29T21:25:00+00:00",
+"res": null
+},
+{
+"card": "Parlays by payout (your books)",
+"tier": "+250 to +600",
+"legs": [
+{
+"gid": "2026_12_WAS_ARI",
+"start": "2026-11-29T16:25:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 59.5,
+"name": "trey mcbride",
+"lab": "Trey Mcbride over 59.5 rec yds",
+"p": 0.5709,
+"price": -113,
+"book": "Novig"
+},
+{
+"gid": "2026_12_SEA_SF",
+"start": "2026-11-29T16:25:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "jadarian price",
+"lab": "Jadarian Price over 1.5 receptions",
+"p": 0.5488,
+"price": -106,
+"book": "Novig"
+}
+],
+"p": 0.31336,
+"d": 3.663,
+"first": "2026-11-29T21:25:00+00:00",
+"res": null
+},
+{
+"card": "Parlays by payout (your books)",
+"tier": "+250 to +600",
+"legs": [
+{
+"gid": "2026_12_WAS_ARI",
+"start": "2026-11-29T16:25:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "tyler allgeier",
+"lab": "Tyler Allgeier over 1.5 receptions",
+"p": 0.4732,
+"price": 135,
+"book": "Novig"
+},
+{
+"gid": "2026_12_SEA_SF",
+"start": "2026-11-29T16:25:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "jadarian price",
+"lab": "Jadarian Price over 1.5 receptions",
+"p": 0.5488,
+"price": -106,
+"book": "Novig"
+}
+],
+"p": 0.25971,
+"d": 4.567,
+"first": "2026-11-29T21:25:00+00:00",
+"res": null
 },
 {
 "card": "Same-game parlays",
