@@ -2,7 +2,7 @@
 "sport": "nhl",
 "date": "2026-11-28",
 "lock": "2026-11-28T21:00:00+00:00",
-"frozen_at": "2026-11-29T01:59:09.576Z",
+"frozen_at": "2026-11-29T02:05:21.283Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -1334,7 +1334,8 @@
 "p": 0.30196,
 "d": 3.312,
 "first": "2026-11-29T02:00:00+00:00",
-"res": null
+"res": null,
+"locked": true
 },
 {
 "card": "Same-game combos (experimental)",
@@ -1368,7 +1369,8 @@
 "p": 0.241,
 "d": 4.149,
 "first": "2026-11-29T02:00:00+00:00",
-"res": null
+"res": null,
+"locked": true
 },
 {
 "card": "Same-game combos (experimental)",
@@ -1402,7 +1404,8 @@
 "p": 0.23948,
 "d": 4.176,
 "first": "2026-11-29T02:00:00+00:00",
-"res": null
+"res": null,
+"locked": true
 },
 {
 "card": "Same-game combos (experimental)",
@@ -1436,7 +1439,8 @@
 "p": 0.23103,
 "d": 4.328,
 "first": "2026-11-29T02:00:00+00:00",
-"res": null
+"res": null,
+"locked": true
 },
 {
 "card": "Same-game combos (experimental)",
@@ -1470,7 +1474,8 @@
 "p": 0.26382,
 "d": 3.79,
 "first": "2026-11-29T02:00:00+00:00",
-"res": null
+"res": null,
+"locked": true
 },
 {
 "card": "Same-game combos (experimental)",
@@ -1504,7 +1509,8 @@
 "p": 0.25852,
 "d": 3.868,
 "first": "2026-11-29T02:00:00+00:00",
-"res": null
+"res": null,
+"locked": true
 },
 {
 "card": "Same-game combos (experimental)",
@@ -1538,7 +1544,8 @@
 "p": 0.2585,
 "d": 3.869,
 "first": "2026-11-29T02:00:00+00:00",
-"res": null
+"res": null,
+"locked": true
 },
 {
 "card": "Same-game combos (experimental)",
@@ -1572,7 +1579,195 @@
 "p": 0.25334,
 "d": 3.947,
 "first": "2026-11-29T02:00:00+00:00",
-"res": null
+"res": null,
+"locked": true
+},
+{
+"card": "Parlays by payout (your books)",
+"tier": "+250 to +600",
+"legs": [
+{
+"gid": "2026020425",
+"start": "2026-11-29T02:00:00Z",
+"kind": "total",
+"side": "under",
+"line": 6.5,
+"name": null,
+"lab": "SJS-COL under 6.5",
+"p": 0.5585,
+"price": -111,
+"book": "Novig"
+},
+{
+"gid": "2026020426",
+"start": "2026-11-29T02:00:00Z",
+"kind": "total",
+"side": "under",
+"line": 6.5,
+"name": null,
+"lab": "ANA-LAK under 6.5",
+"p": 0.5513,
+"price": -104,
+"book": "Novig"
+}
+],
+"p": 0.30791,
+"d": 3.729,
+"first": "2026-11-29T02:00:00+00:00",
+"res": null,
+"locked": true
+},
+{
+"card": "Shots + moneyline parlays",
+"tier": "+250 to +600",
+"legs": [
+{
+"gid": "2026020425",
+"start": "2026-11-29T02:00:00Z",
+"kind": "sog",
+"side": "o",
+"line": 1.5,
+"name": "ivar stenberg",
+"lab": "Ivar Stenberg over 1.5 shots",
+"p": 0.5103,
+"price": 100,
+"book": "Novig"
+},
+{
+"gid": "2026020427",
+"start": "2026-11-29T03:00:00Z",
+"kind": "ml",
+"side": "home",
+"line": null,
+"name": null,
+"lab": "SEA moneyline",
+"p": 0.4288,
+"price": 147,
+"book": "Novig"
+}
+],
+"p": 0.2188,
+"d": 4.94,
+"first": "2026-11-29T02:00:00+00:00",
+"res": null,
+"locked": true
+},
+{
+"card": "Shots + moneyline parlays",
+"tier": "+600 to +1500",
+"legs": [
+{
+"gid": "2026020425",
+"start": "2026-11-29T02:00:00Z",
+"kind": "ml",
+"side": "away",
+"line": null,
+"name": null,
+"lab": "SJS moneyline",
+"p": 0.3423,
+"price": 205,
+"book": "Bally Bet"
+},
+{
+"gid": "2026020426",
+"start": "2026-11-29T02:00:00Z",
+"kind": "sog",
+"side": "o",
+"line": 1.5,
+"name": "tristan luneau",
+"lab": "Tristan Luneau over 1.5 shots",
+"p": 0.4295,
+"price": 135,
+"book": "Novig"
+}
+],
+"p": 0.147,
+"d": 7.167,
+"first": "2026-11-29T02:00:00+00:00",
+"res": null,
+"locked": true
+},
+{
+"card": "Shots + moneyline parlays",
+"tier": "+600 to +1500",
+"legs": [
+{
+"gid": "2026020425",
+"start": "2026-11-29T02:00:00Z",
+"kind": "ml",
+"side": "away",
+"line": null,
+"name": null,
+"lab": "SJS moneyline",
+"p": 0.3423,
+"price": 205,
+"book": "Bally Bet"
+},
+{
+"gid": "2026020427",
+"start": "2026-11-29T03:00:00Z",
+"kind": "sog",
+"side": "o",
+"line": 2.5,
+"name": "brandon montour",
+"lab": "Brandon Montour over 2.5 shots",
+"p": 0.4106,
+"price": 160,
+"book": "Novig"
+}
+],
+"p": 0.14055,
+"d": 7.93,
+"first": "2026-11-29T02:00:00+00:00",
+"res": null,
+"locked": true
+},
+{
+"card": "Shots + moneyline parlays",
+"tier": "+600 to +1500",
+"legs": [
+{
+"gid": "2026020425",
+"start": "2026-11-29T02:00:00Z",
+"kind": "sog",
+"side": "o",
+"line": 1.5,
+"name": "ivar stenberg",
+"lab": "Ivar Stenberg over 1.5 shots",
+"p": 0.5103,
+"price": 100,
+"book": "Novig"
+},
+{
+"gid": "2026020426",
+"start": "2026-11-29T02:00:00Z",
+"kind": "sog",
+"side": "o",
+"line": 1.5,
+"name": "troy terry",
+"lab": "Troy Terry over 1.5 shots",
+"p": 0.5384,
+"price": -115,
+"book": "theScore"
+},
+{
+"gid": "2026020427",
+"start": "2026-11-29T03:00:00Z",
+"kind": "ml",
+"side": "home",
+"line": null,
+"name": null,
+"lab": "SEA moneyline",
+"p": 0.4288,
+"price": 147,
+"book": "Novig"
+}
+],
+"p": 0.11779,
+"d": 9.236,
+"first": "2026-11-29T02:00:00+00:00",
+"res": null,
+"locked": true
 },
 {
 "card": "Same-game combos (experimental)",
@@ -1708,188 +1903,6 @@
 "p": 0.2891,
 "d": 3.459,
 "first": "2026-11-29T03:00:00+00:00",
-"res": null
-},
-{
-"card": "Parlays by payout (your books)",
-"tier": "+250 to +600",
-"legs": [
-{
-"gid": "2026020425",
-"start": "2026-11-29T02:00:00Z",
-"kind": "total",
-"side": "under",
-"line": 6.5,
-"name": null,
-"lab": "SJS-COL under 6.5",
-"p": 0.5585,
-"price": -111,
-"book": "Novig"
-},
-{
-"gid": "2026020426",
-"start": "2026-11-29T02:00:00Z",
-"kind": "total",
-"side": "under",
-"line": 6.5,
-"name": null,
-"lab": "ANA-LAK under 6.5",
-"p": 0.5513,
-"price": -104,
-"book": "Novig"
-}
-],
-"p": 0.30791,
-"d": 3.729,
-"first": "2026-11-29T02:00:00+00:00",
-"res": null
-},
-{
-"card": "Shots + moneyline parlays",
-"tier": "+250 to +600",
-"legs": [
-{
-"gid": "2026020425",
-"start": "2026-11-29T02:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 1.5,
-"name": "ivar stenberg",
-"lab": "Ivar Stenberg over 1.5 shots",
-"p": 0.5103,
-"price": 100,
-"book": "Novig"
-},
-{
-"gid": "2026020427",
-"start": "2026-11-29T03:00:00Z",
-"kind": "ml",
-"side": "home",
-"line": null,
-"name": null,
-"lab": "SEA moneyline",
-"p": 0.4288,
-"price": 147,
-"book": "Novig"
-}
-],
-"p": 0.2188,
-"d": 4.94,
-"first": "2026-11-29T02:00:00+00:00",
-"res": null
-},
-{
-"card": "Shots + moneyline parlays",
-"tier": "+600 to +1500",
-"legs": [
-{
-"gid": "2026020425",
-"start": "2026-11-29T02:00:00Z",
-"kind": "ml",
-"side": "away",
-"line": null,
-"name": null,
-"lab": "SJS moneyline",
-"p": 0.3423,
-"price": 205,
-"book": "Bally Bet"
-},
-{
-"gid": "2026020426",
-"start": "2026-11-29T02:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 1.5,
-"name": "tristan luneau",
-"lab": "Tristan Luneau over 1.5 shots",
-"p": 0.4295,
-"price": 135,
-"book": "Novig"
-}
-],
-"p": 0.147,
-"d": 7.167,
-"first": "2026-11-29T02:00:00+00:00",
-"res": null
-},
-{
-"card": "Shots + moneyline parlays",
-"tier": "+600 to +1500",
-"legs": [
-{
-"gid": "2026020425",
-"start": "2026-11-29T02:00:00Z",
-"kind": "ml",
-"side": "away",
-"line": null,
-"name": null,
-"lab": "SJS moneyline",
-"p": 0.3423,
-"price": 205,
-"book": "Bally Bet"
-},
-{
-"gid": "2026020427",
-"start": "2026-11-29T03:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 2.5,
-"name": "brandon montour",
-"lab": "Brandon Montour over 2.5 shots",
-"p": 0.4106,
-"price": 160,
-"book": "Novig"
-}
-],
-"p": 0.14055,
-"d": 7.93,
-"first": "2026-11-29T02:00:00+00:00",
-"res": null
-},
-{
-"card": "Shots + moneyline parlays",
-"tier": "+600 to +1500",
-"legs": [
-{
-"gid": "2026020425",
-"start": "2026-11-29T02:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 1.5,
-"name": "ivar stenberg",
-"lab": "Ivar Stenberg over 1.5 shots",
-"p": 0.5103,
-"price": 100,
-"book": "Novig"
-},
-{
-"gid": "2026020426",
-"start": "2026-11-29T02:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 1.5,
-"name": "troy terry",
-"lab": "Troy Terry over 1.5 shots",
-"p": 0.5384,
-"price": -115,
-"book": "theScore"
-},
-{
-"gid": "2026020427",
-"start": "2026-11-29T03:00:00Z",
-"kind": "ml",
-"side": "home",
-"line": null,
-"name": null,
-"lab": "SEA moneyline",
-"p": 0.4288,
-"price": 147,
-"book": "Novig"
-}
-],
-"p": 0.11779,
-"d": 9.236,
-"first": "2026-11-29T02:00:00+00:00",
 "res": null
 }
 ],
