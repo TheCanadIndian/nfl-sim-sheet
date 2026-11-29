@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-11-29",
 "lock": "2026-11-29T20:30:00+00:00",
-"frozen_at": "2026-11-29T22:38:45.354Z",
+"frozen_at": "2026-11-29T22:47:22.896Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -250,7 +250,7 @@
 "line": 7.5,
 "name": "paul reed",
 "lab": "Paul Reed 8+ reb",
-"p": 0.4128,
+"p": 0.4129,
 "price": 163,
 "book": "Novig",
 "f": [
@@ -268,7 +268,7 @@
 "line": 14.5,
 "name": "donovan clingan",
 "lab": "Donovan Clingan 15+ reb",
-"p": 0.2669,
+"p": 0.2739,
 "price": 300,
 "book": "Hard Rock",
 "f": [
@@ -279,8 +279,55 @@
 ]
 }
 ],
-"p": 0.11018,
+"p": 0.11307,
 "d": 10.52,
+"first": "2026-11-29T23:00:00+00:00",
+"pick": "core",
+"res": null
+},
+{
+"card": "Path longshots",
+"tier": "2-leg",
+"legs": [
+{
+"gid": "401910055",
+"start": "2026-11-29T23:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 1.5,
+"name": "john collins",
+"lab": "John Collins 2+ threes",
+"p": 0.3717,
+"price": 170,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910058",
+"start": "2026-11-29T23:00Z",
+"kind": "reb",
+"side": "o",
+"line": 14.5,
+"name": "donovan clingan",
+"lab": "Donovan Clingan 15+ reb",
+"p": 0.2739,
+"price": 300,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game",
+"price"
+]
+}
+],
+"p": 0.10179,
+"d": 10.8,
 "first": "2026-11-29T23:00:00+00:00",
 "pick": "core",
 "res": null
@@ -297,7 +344,7 @@
 "line": 4.5,
 "name": "domantas sabonis",
 "lab": "Domantas Sabonis over 4.5 assists",
-"p": 0.5502,
+"p": 0.5497,
 "price": -105,
 "book": "Hard Rock",
 "f": [
@@ -305,7 +352,7 @@
 "rotation"
 ],
 "sport": "nba",
-"edge": 0.0743
+"edge": 0.0732
 },
 {
 "gid": "401910059",
@@ -315,7 +362,7 @@
 "line": 6.5,
 "name": "darius garland",
 "lab": "Darius Garland over 6.5 assists",
-"p": 0.4897,
+"p": 0.4902,
 "price": 115,
 "book": "Hard Rock",
 "f": [
@@ -324,10 +371,10 @@
 "game"
 ],
 "sport": "nba",
-"edge": 0.0529
+"edge": 0.054
 }
 ],
-"p": 0.26943,
+"p": 0.26946,
 "d": 4.198,
 "first": "2026-11-30T01:30:00+00:00",
 "res": null
@@ -362,8 +409,43 @@
 "consensus up"
 ],
 "sport": "nba",
-"edge": 0.0129
+"edge": 0.0134
 },
+{
+"gid": "401910056",
+"start": "2026-11-29T23:00Z",
+"kind": "reb",
+"side": "o",
+"line": 3.5,
+"name": "jalen brunson",
+"lab": "Jalen Brunson over 3.5 rebounds",
+"p": 0.4325,
+"price": 130,
+"book": "Novig",
+"f": [
+"usage",
+"rotation"
+],
+"v": [
+"usage",
+"rotation",
+"our model above fair",
+"consensus up",
+"pinnacle up"
+],
+"sport": "nba",
+"edge": 0.0001
+}
+],
+"p": 0.22386,
+"d": 4.47,
+"first": "2026-11-29T23:00:00+00:00",
+"res": null
+},
+{
+"card": "Confluence parlays (experimental)",
+"tier": "3 legs",
+"legs": [
 {
 "gid": "401910060",
 "start": "2026-11-30T02:00Z",
@@ -388,11 +470,62 @@
 "consensus up"
 ],
 "sport": "nba",
-"edge": 0.002
+"edge": 0.0016
+},
+{
+"gid": "401910055",
+"start": "2026-11-29T23:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 1.5,
+"name": "anthony black",
+"lab": "Anthony Black over 1.5 threes",
+"p": 0.4511,
+"price": 122,
+"book": "Novig",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"our model above fair",
+"lc"
+],
+"sport": "nba",
+"edge": 0.0015
+},
+{
+"gid": "401910059",
+"start": "2026-11-30T01:30Z",
+"kind": "ast",
+"side": "o",
+"line": 6.5,
+"name": "darius garland",
+"lab": "Darius Garland over 6.5 assists",
+"p": 0.4912,
+"price": 115,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.054
 }
 ],
-"p": 0.20544,
-"d": 4.858,
+"p": 0.08795,
+"d": 11.932,
 "first": "2026-11-29T23:00:00+00:00",
 "res": null
 },
@@ -426,7 +559,32 @@
 "consensus up"
 ],
 "sport": "nba",
-"edge": 0.0129
+"edge": 0.0134
+},
+{
+"gid": "401910056",
+"start": "2026-11-29T23:00Z",
+"kind": "reb",
+"side": "o",
+"line": 3.5,
+"name": "jalen brunson",
+"lab": "Jalen Brunson over 3.5 rebounds",
+"p": 0.4325,
+"price": 130,
+"book": "Novig",
+"f": [
+"usage",
+"rotation"
+],
+"v": [
+"usage",
+"rotation",
+"our model above fair",
+"consensus up",
+"pinnacle up"
+],
+"sport": "nba",
+"edge": 0.0001
 },
 {
 "gid": "401910060",
@@ -452,7 +610,7 @@
 "consensus up"
 ],
 "sport": "nba",
-"edge": 0.002
+"edge": 0.0016
 },
 {
 "gid": "401910055",
@@ -460,40 +618,13 @@
 "kind": "fg3m",
 "side": "o",
 "line": 1.5,
-"name": "john collins",
-"lab": "John Collins over 1.5 threes",
-"p": 0.3682,
-"price": 170,
+"name": "anthony black",
+"lab": "Anthony Black over 1.5 threes",
+"p": 0.4511,
+"price": 122,
 "book": "Novig",
 "f": [
 "usage",
-"matchup",
-"rotation",
-"game"
-],
-"v": [
-"usage",
-"matchup",
-"rotation",
-"game",
-"our model above fair"
-],
-"sport": "nba",
-"edge": 0.0037
-},
-{
-"gid": "401910059",
-"start": "2026-11-30T01:30Z",
-"kind": "ast",
-"side": "o",
-"line": 6.5,
-"name": "darius garland",
-"lab": "Darius Garland over 6.5 assists",
-"p": 0.4912,
-"price": 115,
-"book": "Hard Rock",
-"f": [
-"usage",
 "rotation",
 "game"
 ],
@@ -501,14 +632,15 @@
 "usage",
 "rotation",
 "game",
-"consensus up"
+"our model above fair",
+"lc"
 ],
 "sport": "nba",
-"edge": 0.0529
+"edge": 0.0015
 }
 ],
-"p": 0.03716,
-"d": 28.204,
+"p": 0.04008,
+"d": 24.807,
 "first": "2026-11-29T23:00:00+00:00",
 "res": null
 },
@@ -517,6 +649,26 @@
 "tier": "2 legs",
 "legs": [
 {
+"gid": "401910058",
+"start": "2026-11-29T23:00Z",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "trey murphy",
+"lab": "Trey Murphy III over 3.5 assists",
+"p": 0.3439,
+"fair": 0.3425,
+"price": 178,
+"book": "Novig",
+"sport": "nba",
+"edge": -0.0439,
+"v": [
+"Pinnacle odds drop",
+"consensus odds drop",
+"one rung above the main line (2.5)"
+]
+},
+{
 "gid": "401910056",
 "start": "2026-11-29T23:00Z",
 "kind": "reb",
@@ -524,41 +676,21 @@
 "line": 4.5,
 "name": "jalen brunson",
 "lab": "Jalen Brunson over 4.5 rebounds",
-"p": 0.2917,
-"fair": 0.2902,
+"p": 0.28,
+"fair": 0.278,
 "price": 240,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": -0.0082,
+"edge": -0.0481,
 "v": [
 "Pinnacle odds drop",
 "consensus line up",
 "one rung above the main line (3.5)"
 ]
-},
-{
-"gid": "401910058",
-"start": "2026-11-29T23:00Z",
-"kind": "reb",
-"side": "o",
-"line": 6.5,
-"name": "trey murphy",
-"lab": "Trey Murphy III over 6.5 rebounds",
-"p": 0.2951,
-"fair": 0.298,
-"price": 230,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": -0.0261,
-"v": [
-"Pinnacle line up",
-"consensus line up + odds drop",
-"one rung above the main line (5.5)"
-]
 }
 ],
-"p": 0.08648,
-"d": 11.22,
+"p": 0.09522,
+"d": 9.452,
 "first": "2026-11-29T23:00:00+00:00",
 "res": null
 }
