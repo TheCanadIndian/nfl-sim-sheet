@@ -2,7 +2,7 @@
 "sport": "nfl",
 "date": "2026-11-29",
 "lock": "2026-11-29T18:00:00+00:00",
-"frozen_at": "2026-11-29T12:48:10.285Z",
+"frozen_at": "2026-11-29T13:01:17.853Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -117,18 +117,6 @@
 "tier": "+250 to +600",
 "legs": [
 {
-"gid": "2026_12_NE_LAC",
-"start": "2026-11-29T16:05:00",
-"kind": "rec",
-"side": "o",
-"line": 2.5,
-"name": "mack hollins",
-"lab": "Mack Hollins over 2.5 receptions",
-"p": 0.5587,
-"price": -110,
-"book": "Hard Rock"
-},
-{
 "gid": "2026_12_TEN_JAX",
 "start": "2026-11-29T13:00:00",
 "kind": "rec",
@@ -139,29 +127,6 @@
 "p": 0.5488,
 "price": -106,
 "book": "Novig"
-}
-],
-"p": 0.3066,
-"d": 3.71,
-"first": "2026-11-29T18:00:00+00:00",
-"pick": "core",
-"res": null
-},
-{
-"card": "Parlays by payout (your books)",
-"tier": "+250 to +600",
-"legs": [
-{
-"gid": "2026_12_NE_LAC",
-"start": "2026-11-29T16:05:00",
-"kind": "rec",
-"side": "o",
-"line": 2.5,
-"name": "mack hollins",
-"lab": "Mack Hollins over 2.5 receptions",
-"p": 0.5587,
-"price": -110,
-"book": "Hard Rock"
 },
 {
 "gid": "2026_12_ATL_MIN",
@@ -176,8 +141,43 @@
 "book": "Novig"
 }
 ],
-"p": 0.26227,
-"d": 4.295,
+"p": 0.25758,
+"d": 4.373,
+"first": "2026-11-29T18:00:00+00:00",
+"pick": "core",
+"res": null
+},
+{
+"card": "Parlays by payout (your books)",
+"tier": "+250 to +600",
+"legs": [
+{
+"gid": "2026_12_TEN_JAX",
+"start": "2026-11-29T13:00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "travis hunter",
+"lab": "Travis Hunter over 1.5 receptions",
+"p": 0.5488,
+"price": -106,
+"book": "Novig"
+},
+{
+"gid": "2026_12_WAS_ARI",
+"start": "2026-11-29T16:25:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "tyler allgeier",
+"lab": "Tyler Allgeier over 1.5 receptions",
+"p": 0.4517,
+"price": 133,
+"book": "Novig"
+}
+],
+"p": 0.24785,
+"d": 4.528,
 "first": "2026-11-29T18:00:00+00:00",
 "pick": "core",
 "res": null
@@ -199,20 +199,20 @@
 "book": "Novig"
 },
 {
-"gid": "2026_12_NYG_IND",
-"start": "2026-11-29T13:00:00",
+"gid": "2026_12_WAS_ARI",
+"start": "2026-11-29T16:25:00",
 "kind": "ml",
 "side": "home",
 "line": null,
 "name": null,
-"lab": "IND moneyline",
-"p": 0.3231,
-"price": 228,
+"lab": "ARI moneyline",
+"p": 0.2842,
+"price": 270,
 "book": "Novig"
 }
 ],
-"p": 0.15313,
-"d": 7.282,
+"p": 0.13468,
+"d": 8.214,
 "first": "2026-11-29T18:00:00+00:00",
 "res": null
 },
@@ -228,7 +228,7 @@
 "line": 2.5,
 "name": "chuba hubbard",
 "lab": "Chuba Hubbard under 2.5 receptions",
-"p": 0.4654,
+"p": 0.4638,
 "price": 133,
 "book": "Novig"
 },
@@ -245,7 +245,7 @@
 "book": "Novig"
 }
 ],
-"p": 0.20642,
+"p": 0.20568,
 "d": 5.615,
 "first": "2026-11-29T18:00:00+00:00",
 "res": null
@@ -23471,16 +23471,16 @@
 "start": "2026-11-29T18:00:00+00:00",
 "kind": "rec",
 "side": "o",
-"line": 2.5,
-"name": "jonathan taylor",
-"lab": "Jonathan Taylor over 2.5 receptions",
-"p": 0.4951,
-"price": 135,
-"book": "Novig",
+"line": 4.5,
+"name": "tyler warren",
+"lab": "Tyler Warren over 4.5 receptions",
+"p": 0.4027,
+"price": 190,
+"book": "Hard Rock",
 "sport": "nfl",
-"edge": 0.1635,
-"fair": 0.4344,
-"main": true
+"edge": 0.1678,
+"fair": 0.3441,
+"main": false
 },
 {
 "gid": "2026_12_TEN_JAX",
@@ -23515,8 +23515,8 @@
 "main": true
 }
 ],
-"p": 0.09112,
-"d": 15.66,
+"p": 0.07411,
+"d": 19.325,
 "first": "2026-11-29T18:00:00+00:00",
 "res": null
 },
@@ -23706,6 +23706,32 @@
 "p": 0.4737,
 "d": 2.22,
 "first": "2026-11-29T18:00:00+00:00",
+"res": null
+},
+{
+"card": "NFL edge straights (experimental)",
+"tier": "straight",
+"legs": [
+{
+"gid": "2026_12_SEA_SF",
+"start": "2026-11-29T21:25:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 0.5,
+"name": "tory horton",
+"lab": "Tory Horton over 0.5 receptions",
+"p": 0.5554,
+"price": -104,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.0895,
+"fair": 0.4972,
+"main": true
+}
+],
+"p": 0.5554,
+"d": 1.962,
+"first": "2026-11-29T21:25:00+00:00",
 "res": null
 }
 ],
