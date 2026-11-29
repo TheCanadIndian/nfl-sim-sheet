@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-11-29",
 "lock": "2026-11-29T20:30:00+00:00",
-"frozen_at": "2026-11-29T21:45:27.417Z",
+"frozen_at": "2026-11-29T21:52:01.614Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -207,8 +207,8 @@
 "line": 7.5,
 "name": "paul reed",
 "lab": "Paul Reed 8+ reb",
-"p": 0.4168,
-"price": 156,
+"p": 0.414,
+"price": 160,
 "book": "Novig",
 "f": [
 "usage",
@@ -220,24 +220,24 @@
 {
 "gid": "401910058",
 "start": "2026-11-29T23:00Z",
-"kind": "reb",
+"kind": "fg3m",
 "side": "o",
-"line": 5.5,
-"name": "zion williamson",
-"lab": "Zion Williamson 6+ reb",
-"p": 0.4272,
-"price": 146,
-"book": "Kalshi",
+"line": 1.5,
+"name": "ja morant",
+"lab": "Ja Morant 2+ threes",
+"p": 0.3249,
+"price": 217,
+"book": "Novig",
 "f": [
 "usage",
+"matchup",
 "rotation",
-"game",
-"price"
+"game"
 ]
 }
 ],
-"p": 0.17804,
-"d": 6.298,
+"p": 0.13452,
+"d": 8.242,
 "first": "2026-11-29T23:00:00+00:00",
 "pick": "core",
 "res": null
@@ -265,44 +265,43 @@
 ]
 },
 {
-"gid": "401910057",
+"gid": "401910056",
 "start": "2026-11-29T23:00Z",
-"kind": "ast",
+"kind": "reb",
 "side": "o",
-"line": 7.5,
-"name": "scottie barnes",
-"lab": "Scottie Barnes 8+ ast",
-"p": 0.277,
-"price": 266,
-"book": "Kalshi",
+"line": 5.5,
+"name": "og anunoby",
+"lab": "OG Anunoby 6+ reb",
+"p": 0.4119,
+"price": 156,
+"book": "Novig",
+"f": [
+"usage",
+"rotation",
+"price"
+]
+},
+{
+"gid": "401910058",
+"start": "2026-11-29T23:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 1.5,
+"name": "ja morant",
+"lab": "Ja Morant 2+ threes",
+"p": 0.3249,
+"price": 217,
+"book": "Novig",
 "f": [
 "usage",
 "matchup",
 "rotation",
 "game"
 ]
-},
-{
-"gid": "401910058",
-"start": "2026-11-29T23:00Z",
-"kind": "reb",
-"side": "o",
-"line": 5.5,
-"name": "zion williamson",
-"lab": "Zion Williamson 6+ reb",
-"p": 0.4272,
-"price": 146,
-"book": "Kalshi",
-"f": [
-"usage",
-"rotation",
-"game",
-"price"
-]
 }
 ],
-"p": 0.0443,
-"d": 24.04,
+"p": 0.05011,
+"d": 21.668,
 "first": "2026-11-29T23:00:00+00:00",
 "pick": "longshot",
 "res": null
@@ -359,32 +358,6 @@
 "tier": "2 legs",
 "legs": [
 {
-"gid": "401910055",
-"start": "2026-11-29T23:00Z",
-"kind": "reb",
-"side": "o",
-"line": 6.5,
-"name": "paul reed",
-"lab": "Paul Reed over 6.5 rebounds",
-"p": 0.5108,
-"price": -104,
-"book": "Novig",
-"f": [
-"usage",
-"rotation",
-"game"
-],
-"v": [
-"usage",
-"rotation",
-"game",
-"our model above fair",
-"consensus up"
-],
-"sport": "nba",
-"edge": 0.0063
-},
-{
 "gid": "401910060",
 "start": "2026-11-30T02:00Z",
 "kind": "ast",
@@ -407,10 +380,37 @@
 ],
 "sport": "nba",
 "edge": 0.0919
+},
+{
+"gid": "401910058",
+"start": "2026-11-29T23:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "jrue holiday",
+"lab": "Jrue Holiday over 2.5 threes",
+"p": 0.4975,
+"price": 100,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"matchup",
+"rotation",
+"game",
+"our model above fair"
+],
+"sport": "nba",
+"edge": 0.0012
 }
 ],
-"p": 0.28646,
-"d": 3.83,
+"p": 0.279,
+"d": 3.905,
 "first": "2026-11-29T23:00:00+00:00",
 "res": null
 },
