@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-11-30",
 "lock": "2026-12-01T00:00:00+00:00",
-"frozen_at": "2026-11-30T15:53:48.832Z",
+"frozen_at": "2026-11-30T16:01:09.645Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -17,19 +17,19 @@
 {
 "gid": "401910061",
 "start": "2026-12-01T00:00Z",
-"kind": "fg3m",
+"kind": "ast",
 "side": "o",
 "line": 2.5,
-"name": "trae young",
-"lab": "Trae Young 3+ threes",
-"p": 0.3598,
-"price": 186,
-"book": "Novig",
+"name": "sion james",
+"lab": "Sion James 3+ ast",
+"p": 0.4226,
+"price": 150,
+"book": "Hard Rock",
 "f": [
-"usage",
 "matchup",
 "rotation",
-"game"
+"game",
+"price"
 ]
 },
 {
@@ -41,8 +41,8 @@
 "name": "domantas sabonis",
 "lab": "Domantas Sabonis 6+ ast",
 "p": 0.4018,
-"price": 150,
-"book": "Novig",
+"price": 152,
+"book": "Kalshi",
 "f": [
 "usage",
 "matchup",
@@ -51,9 +51,10 @@
 ]
 }
 ],
-"p": 0.14458,
-"d": 7.15,
+"p": 0.16983,
+"d": 6.3,
 "first": "2026-12-01T00:00:00+00:00",
+"pick": "core",
 "res": null
 },
 {
@@ -63,19 +64,19 @@
 {
 "gid": "401910061",
 "start": "2026-12-01T00:00Z",
-"kind": "fg3m",
+"kind": "ast",
 "side": "o",
 "line": 2.5,
-"name": "trae young",
-"lab": "Trae Young 3+ threes",
-"p": 0.3598,
-"price": 186,
-"book": "Novig",
+"name": "sion james",
+"lab": "Sion James 3+ ast",
+"p": 0.4226,
+"price": 150,
+"book": "Hard Rock",
 "f": [
-"usage",
 "matchup",
 "rotation",
-"game"
+"game",
+"price"
 ]
 },
 {
@@ -86,7 +87,7 @@
 "line": 1.5,
 "name": "john collins",
 "lab": "John Collins 2+ threes",
-"p": 0.3597,
+"p": 0.3572,
 "price": 178,
 "book": "Novig",
 "f": [
@@ -97,8 +98,71 @@
 ]
 }
 ],
-"p": 0.12941,
-"d": 7.951,
+"p": 0.15097,
+"d": 6.95,
+"first": "2026-12-01T00:00:00+00:00",
+"res": null
+},
+{
+"card": "Path longshots",
+"tier": "3-leg",
+"legs": [
+{
+"gid": "401910062",
+"start": "2026-12-01T00:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 1.5,
+"name": "john collins",
+"lab": "John Collins 2+ threes",
+"p": 0.3572,
+"price": 178,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910063",
+"start": "2026-12-01T00:30Z",
+"kind": "ast",
+"side": "o",
+"line": 6.5,
+"name": "shai gilgeousalexander",
+"lab": "Shai Gilgeous-Alexander 7+ ast",
+"p": 0.4257,
+"price": 135,
+"book": "Hard Rock",
+"f": [
+"usage",
+"matchup",
+"rotation"
+]
+},
+{
+"gid": "401910067",
+"start": "2026-12-01T03:00Z",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "domantas sabonis",
+"lab": "Domantas Sabonis 6+ ast",
+"p": 0.4018,
+"price": 152,
+"book": "Kalshi",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+}
+],
+"p": 0.06111,
+"d": 16.463,
 "first": "2026-12-01T00:00:00+00:00",
 "res": null
 },
@@ -138,29 +202,29 @@
 "start": "2026-12-01T00:00Z",
 "kind": "ast",
 "side": "o",
-"line": 2.5,
-"name": "sion james",
-"lab": "Sion James over 2.5 assists",
-"p": 0.4108,
-"price": 150,
+"line": 4.5,
+"name": "coby white",
+"lab": "Coby White over 4.5 assists",
+"p": 0.5251,
+"price": 110,
 "book": "Hard Rock",
 "f": [
+"usage",
 "matchup",
-"rotation",
 "game"
 ],
 "v": [
+"usage",
 "matchup",
-"rotation",
 "game",
-"our model above fair"
+"consensus up"
 ],
 "sport": "nba",
-"edge": 0.0445
+"edge": 0.0853
 }
 ],
-"p": 0.23284,
-"d": 4.674,
+"p": 0.29763,
+"d": 3.926,
 "first": "2026-12-01T00:00:00+00:00",
 "res": null
 },
@@ -169,6 +233,26 @@
 "tier": "2 legs",
 "legs": [
 {
+"gid": "401910061",
+"start": "2026-12-01T00:00Z",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "coby white",
+"lab": "Coby White over 5.5 assists",
+"p": 0.3618,
+"fair": 0.3689,
+"price": 220,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.1579,
+"v": [
+"consensus odds drop",
+"one rung above the main line (4.5)",
+"soft matchup"
+]
+},
+{
 "gid": "401910064",
 "start": "2026-12-01T00:30Z",
 "kind": "ast",
@@ -186,30 +270,11 @@
 "consensus odds drop",
 "one rung above the main line (3.5)"
 ]
-},
-{
-"gid": "401910065",
-"start": "2026-12-01T01:00Z",
-"kind": "ast",
-"side": "o",
-"line": 6.5,
-"name": "cooper flagg",
-"lab": "Cooper Flagg over 6.5 assists",
-"p": 0.4362,
-"fair": 0.4425,
-"price": 135,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.0251,
-"v": [
-"consensus odds drop",
-"one rung above the main line (5.5)"
-]
 }
 ],
-"p": 0.12753,
-"d": 8.812,
-"first": "2026-12-01T00:30:00+00:00",
+"p": 0.10632,
+"d": 12.0,
+"first": "2026-12-01T00:00:00+00:00",
 "res": null
 },
 {
@@ -217,6 +282,26 @@
 "tier": "3 legs",
 "legs": [
 {
+"gid": "401910061",
+"start": "2026-12-01T00:00Z",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "coby white",
+"lab": "Coby White over 5.5 assists",
+"p": 0.3618,
+"fair": 0.3689,
+"price": 220,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.1579,
+"v": [
+"consensus odds drop",
+"one rung above the main line (4.5)",
+"soft matchup"
+]
+},
+{
 "gid": "401910064",
 "start": "2026-12-01T00:30Z",
 "kind": "ast",
@@ -233,6 +318,54 @@
 "v": [
 "consensus odds drop",
 "one rung above the main line (3.5)"
+]
+},
+{
+"gid": "401910062",
+"start": "2026-12-01T00:00Z",
+"kind": "reb",
+"side": "o",
+"line": 12.5,
+"name": "nikola jokic",
+"lab": "Nikola Jokic over 12.5 rebounds",
+"p": 0.4301,
+"fair": 0.4388,
+"price": 140,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.0323,
+"v": [
+"consensus odds drop",
+"one rung above the main line (11.5)"
+]
+}
+],
+"p": 0.04665,
+"d": 28.8,
+"first": "2026-12-01T00:00:00+00:00",
+"res": null
+},
+{
+"card": "Sharp move parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910062",
+"start": "2026-12-01T00:00Z",
+"kind": "reb",
+"side": "o",
+"line": 12.5,
+"name": "nikola jokic",
+"lab": "Nikola Jokic over 12.5 rebounds",
+"p": 0.4301,
+"fair": 0.4388,
+"price": 140,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.0323,
+"v": [
+"consensus odds drop",
+"one rung above the main line (11.5)"
 ]
 },
 {
@@ -253,79 +386,10 @@
 "consensus odds drop",
 "one rung above the main line (5.5)"
 ]
-},
-{
-"gid": "401910063",
-"start": "2026-12-01T00:30Z",
-"kind": "ast",
-"side": "o",
-"line": 6.5,
-"name": "shai gilgeousalexander",
-"lab": "Shai Gilgeous-Alexander over 6.5 assists",
-"p": 0.4257,
-"fair": 0.4265,
-"price": 135,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.0004,
-"v": [
-"consensus odds drop",
-"one rung above the main line (5.5)",
-"soft matchup"
-]
 }
 ],
-"p": 0.05439,
-"d": 20.709,
-"first": "2026-12-01T00:30:00+00:00",
-"res": null
-},
-{
-"card": "Sharp move parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401910063",
-"start": "2026-12-01T00:30Z",
-"kind": "ast",
-"side": "o",
-"line": 6.5,
-"name": "shai gilgeousalexander",
-"lab": "Shai Gilgeous-Alexander over 6.5 assists",
-"p": 0.4257,
-"fair": 0.4265,
-"price": 135,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.0004,
-"v": [
-"consensus odds drop",
-"one rung above the main line (5.5)",
-"soft matchup"
-]
-},
-{
-"gid": "401910061",
-"start": "2026-12-01T00:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 1.5,
-"name": "alex sarr",
-"lab": "Alex Sarr over 1.5 threes",
-"p": 0.3278,
-"fair": 0.3286,
-"price": 198,
-"book": "Kalshi",
-"sport": "nba",
-"edge": -0.0232,
-"v": [
-"consensus odds drop",
-"one rung above the main line (0.5)"
-]
-}
-],
-"p": 0.14015,
-"d": 7.003,
+"p": 0.19417,
+"d": 5.64,
 "first": "2026-12-01T00:00:00+00:00",
 "res": null
 }
