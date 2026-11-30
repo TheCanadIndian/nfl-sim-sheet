@@ -406,6 +406,13 @@ def nba_ladder_rows(date, mk, R, GM):
                     c_ = MUK.get(key)
                     if date >= "2026-11-21" and c_ and c_[2] and c_[1] >= 1 and (c_[3] is None or c_[3] > -1):
                         out.append(dict(row, cat="NBA study pick + best matchup: Kalshi rung 15-40% over the cost, his team’s best matchup in that stat, D rating above −1.0 (experimental)"))
+                    # + neutral matchup (owner 2026-11-30 'Sure'; ledger 115 + 121): the same pick when his cell for that stat on the Matchups sheet
+                    # is neutral (within 2% of the league). 15-40% edges on neutral cells: Kalshi archive Jan - Nov 15 +23% on 394 (up in all 4
+                    # periods), live Nov 11-24 +35% on 145 (where it was noticed), Nov 25-29 +28% on 49 (after); green / red lost in that last
+                    # stretch (-35% / -30%). From Nov 25 (the first nights after it was flagged). Pass mark set in advance: 150+ bets, both
+                    # date halves up, won more than priced at the ask + fee. The plain row grades beside it.
+                    if date >= "2026-11-25" and c_ and c_[1] == 0:
+                        out.append(dict(row, cat="NBA study pick + neutral matchup: Kalshi rung 15-40% over the cost, his matchup cell for that stat neutral (experimental)"))
     return out
 
 
@@ -873,7 +880,7 @@ def tag_label(e):
 # Short chips for every tag a bet had (owner 2026-11-25: 'show all the tags for the people on the profit page'); first match wins,
 # a ladder rule's '+ consensus ...' twin adds the move chip too
 TAG_SHORT = [
-    ("study pick + best matchup", "15%+ K + best matchup"), ("study pick (narrowed)", "15%+ K · 230+"), ("study pick: kalshi rung", "15%+ K pick"),
+    ("study pick + neutral matchup", "15%+ K + neutral"), ("study pick + best matchup", "15%+ K + best matchup"), ("study pick (narrowed)", "15%+ K · 230+"), ("study pick: kalshi rung", "15%+ K pick"),
     ("study pick: consensus line up + odds drop, soft", "Study: CONS + soft"), ("study pick: consensus line up + odds drop, pinnacle", "Study: CONS + PIN rung"),
     ("ladder candidates", "Ladder candidate"), ("ladder edge", "Ladder edge"), ("threes: one rung per player", "Threes rule"), ("rebounds: one rung per player", "Reb rule"),
     ("receiving yards: one rung per player", "Rec yds rule"), ("anytime td: kalshi under the sharp line", "TD under sharp"),
