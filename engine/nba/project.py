@@ -156,11 +156,13 @@ def stat_avgs(season, pids):
     and his last 10 games played. Display only (Ladder edges rung chips)."""
     import sqlite3
     con = sqlite3.connect(M.DB)
-    q = f"""SELECT p.player_id, g.season, g.date, {', '.join('p.' + c for c in AV_STATS)} FROM players p JOIN games g USING (game_id)
+    q = f"""SELECT p.player_id, g.season, g.date, {', '.join('p.' + c for c in AV_STATS)}, p.stl, p.blk FROM players p JOIN games g USING (game_id)
              WHERE p.min > 0 AND g.game_type != 1 AND g.season IN ({season}, {season - 1})
              AND p.player_id IN ({','.join(map(str, pids)) or 0})"""
     d = pd.read_sql(q, con).sort_values("date")
-    cols = ["player_id", "av_gp", "av_season", "av_cur"] +[f"av_{c}" for c in AV_STATS] + [f"av_{c}10" for c in AV_STATS]
+    ten = (d[["pts", "reb", "ast", "stl", "blk"]].fillna(0) >= 10).sum(axis=1)       # double / triple-doubles (owner 2026-11-30: DD / TD screener filter)
+    d["dd"], d["td"] = (ten >= 2).astype(int), (ten >= 3).astype(int)
+    cols = ["player_id", "av_gp", "av_season", "av_cur"] +[f"av_{c}" for c in AV_STATS] + [f"av_{c}10" for c in AV_STATS] + ["av_dd", "av_td", "av_dd10", "av_td10", "av_n10"]
     out = []
     for pid, x in d.groupby("player_id"):
         cur = x[x.season == season]
@@ -171,6 +173,7 @@ def stat_avgs(season, pids):
         for c in AV_STATS:
             r[f"av_{c}"] = float(use[c].mean())
             r[f"av_{c}10"] = float(x.tail(10)[c].mean())
+        r.update(av_dd=int(use.dd.sum()), av_td=int(use.td.sum()), av_dd10=int(x.tail(10).dd.sum()), av_td10=int(x.tail(10).td.sum()), av_n10=int(len(x.tail(10))))
         out.append(r)
     return pd.DataFrame(out, columns=cols)
 

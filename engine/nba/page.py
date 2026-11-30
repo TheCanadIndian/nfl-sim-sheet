@@ -36,7 +36,8 @@ def player_payload(tab, meta, dists):
                                           ("ach", "x_ach"), ("ar", "x_ar"), ("reb", "x_reb"), ("ast", "x_ast"), ("on", "x_on"))},
                         av=None if mm is None or "av_gp" not in mm.index or pd.isna(mm.av_gp) else dict(
                             gp=int(mm.av_gp), season=int(mm.av_season), cur=bool(mm.av_cur),
-                            **{c: [round(float(mm[f"av_{c}"]), 1), round(float(mm[f"av_{c}10"]), 1)] for c in ("pts", "reb", "ast", "fg3m")}),
+                            **{c: [round(float(mm[f"av_{c}"]), 1), round(float(mm[f"av_{c}10"]), 1)] for c in ("pts", "reb", "ast", "fg3m")},
+                            **({t: [int(mm[f"av_{t}"]), int(mm[f"av_{t}10"]), int(mm.av_n10)] for t in ("dd", "td")} if "av_dd" in mm.index and pd.notna(mm.av_dd) else {})),
                         pp=None if mm is None or pd.isna(mm.p_play) else round(float(mm.p_play), 3),
                         nm=None if mm is None or "nm_gain" not in mm.index or pd.isna(mm.nm_gain) or mm.nm_gain < 2 else [round(float(mm.nm_gain), 1), round(float(mm.e_min_usual), 1)],
                         bx=None if mm is None or "bx" not in mm.index or not isinstance(mm.bx, dict) else mm.bx,
