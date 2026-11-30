@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-11-30",
 "lock": "2026-12-01T00:00:00+00:00",
-"frozen_at": "2026-11-30T21:35:33.741Z",
+"frozen_at": "2026-11-30T21:42:02.536Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -203,7 +203,7 @@
 "line": 2.5,
 "name": "sion james",
 "lab": "Sion James over 2.5 assists",
-"p": 0.4721,
+"p": 0.465,
 "price": 150,
 "book": "Hard Rock",
 "f": [
@@ -212,7 +212,7 @@
 "game"
 ],
 "sport": "nba",
-"edge": 0.1803
+"edge": 0.1625
 },
 {
 "gid": "401910062",
@@ -222,7 +222,7 @@
 "line": 6.5,
 "name": "daniss jenkins",
 "lab": "Daniss Jenkins over 6.5 assists",
-"p": 0.4498,
+"p": 0.4427,
 "price": 145,
 "book": "Hard Rock",
 "f": [
@@ -231,10 +231,10 @@
 "game"
 ],
 "sport": "nba",
-"edge": 0.102
+"edge": 0.0845
 }
 ],
-"p": 0.21235,
+"p": 0.20586,
 "d": 6.125,
 "first": "2026-12-01T00:00:00+00:00",
 "res": null
@@ -251,7 +251,7 @@
 "line": 5.5,
 "name": "john collins",
 "lab": "John Collins over 5.5 rebounds",
-"p": 0.4829,
+"p": 0.4917,
 "price": 110,
 "book": "Hard Rock",
 "f": [
@@ -268,7 +268,7 @@
 "pinnacle up"
 ],
 "sport": "nba",
-"edge": 0.0208
+"edge": 0.0384
 },
 {
 "gid": "401910061",
@@ -322,7 +322,7 @@
 "edge": 0.0068
 }
 ],
-"p": 0.09017,
+"p": 0.09181,
 "d": 12.096,
 "first": "2026-12-01T00:00:00+00:00",
 "res": null
@@ -433,12 +433,12 @@
 "line": 7.5,
 "name": "daniss jenkins",
 "lab": "Daniss Jenkins over 7.5 assists",
-"p": 0.3183,
-"fair": 0.3205,
+"p": 0.3196,
+"fair": 0.3219,
 "price": 250,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.1141,
+"edge": 0.1188,
 "v": [
 "Pinnacle line up + odds drop",
 "consensus line up",
@@ -446,7 +446,7 @@
 ]
 }
 ],
-"p": 0.05957,
+"p": 0.05983,
 "d": 30.975,
 "first": "2026-12-01T00:00:00+00:00",
 "res": null
@@ -479,12 +479,12 @@
 "line": 2.5,
 "name": "sion james",
 "lab": "Sion James over 2.5 assists",
-"p": 0.4764,
+"p": 0.4697,
 "price": 150,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.1911,
-"fair": 0.4678,
+"edge": 0.1742,
+"fair": 0.4603,
 "main": true
 },
 {
@@ -504,7 +504,7 @@
 "main": true
 }
 ],
-"p": 0.08551,
+"p": 0.08431,
 "d": 21.7,
 "first": "2026-12-01T00:00:00+00:00",
 "res": null
@@ -537,16 +537,16 @@
 "line": 7.5,
 "name": "daniss jenkins",
 "lab": "Daniss Jenkins over 7.5 assists",
-"p": 0.3161,
+"p": 0.3174,
 "price": 250,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.1065,
-"fair": 0.3205,
+"edge": 0.1109,
+"fair": 0.3219,
 "main": false
 }
 ],
-"p": 0.13216,
+"p": 0.1327,
 "d": 9.8,
 "first": "2026-12-01T00:00:00+00:00",
 "res": null
@@ -597,6 +597,54 @@
 "p": 0.23912,
 "d": 4.3,
 "first": "2026-12-01T01:00:00+00:00",
+"res": null
+},
+{
+"card": "Study-pick parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910067",
+"start": "2026-12-01T03:00:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "deandre hunter",
+"lab": "Deandre Hunter over 2.5 assists",
+"p": 0.5,
+"fair": 0.5,
+"price": -3126,
+"book": "Novig",
+"sport": "nba",
+"grp": "cs",
+"v": [
+"consensus line up + odds drop",
+"soft matchup (6%+) on this stat"
+]
+},
+{
+"gid": "401910062",
+"start": "2026-12-01T00:00:00+00:00",
+"kind": "pts",
+"side": "o",
+"line": 22.5,
+"name": "jamal murray",
+"lab": "Jamal Murray over 22.5 points",
+"p": 0.51,
+"fair": 0.51,
+"price": -113,
+"book": "Novig",
+"sport": "nba",
+"grp": "cr",
+"v": [
+"consensus line up + odds drop",
+"Pinnacle higher-rung outlier"
+]
+}
+],
+"p": 0.255,
+"d": 1.945,
+"first": "2026-12-01T00:00:00+00:00",
 "res": null
 }
 ],
