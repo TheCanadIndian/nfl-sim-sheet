@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-11-30",
 "lock": "2026-12-01T00:00:00+00:00",
-"frozen_at": "2026-11-30T14:25:44.614Z",
+"frozen_at": "2026-11-30T14:42:06.279Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -35,43 +35,13 @@
 {
 "gid": "401910067",
 "start": "2026-12-01T03:00Z",
-"kind": "reb",
+"kind": "ast",
 "side": "o",
-"line": 14.5,
+"line": 5.5,
 "name": "domantas sabonis",
-"lab": "Domantas Sabonis 15+ reb",
-"p": 0.3786,
-"price": 195,
-"book": "Hard Rock",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game",
-"price"
-]
-}
-],
-"p": 0.13639,
-"d": 8.437,
-"first": "2026-12-01T00:00:00+00:00",
-"pick": "core",
-"res": null
-},
-{
-"card": "Path longshots",
-"tier": "2-leg",
-"legs": [
-{
-"gid": "401910062",
-"start": "2026-12-01T00:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 1.5,
-"name": "john collins",
-"lab": "John Collins 2+ threes",
-"p": 0.3594,
-"price": 178,
+"lab": "Domantas Sabonis 6+ ast",
+"p": 0.4019,
+"price": 150,
 "book": "Novig",
 "f": [
 "usage",
@@ -79,36 +49,16 @@
 "rotation",
 "game"
 ]
-},
-{
-"gid": "401910067",
-"start": "2026-12-01T03:00Z",
-"kind": "reb",
-"side": "o",
-"line": 14.5,
-"name": "domantas sabonis",
-"lab": "Domantas Sabonis 15+ reb",
-"p": 0.3786,
-"price": 195,
-"book": "Hard Rock",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game",
-"price"
-]
 }
 ],
-"p": 0.13608,
-"d": 8.201,
+"p": 0.14479,
+"d": 7.15,
 "first": "2026-12-01T00:00:00+00:00",
-"pick": "core",
 "res": null
 },
 {
 "card": "Path longshots",
-"tier": "3-leg",
+"tier": "2-leg",
 "legs": [
 {
 "gid": "401910061",
@@ -136,7 +86,7 @@
 "line": 1.5,
 "name": "john collins",
 "lab": "John Collins 2+ threes",
-"p": 0.3594,
+"p": 0.3596,
 "price": 178,
 "book": "Novig",
 "f": [
@@ -145,27 +95,10 @@
 "rotation",
 "game"
 ]
-},
-{
-"gid": "401910063",
-"start": "2026-12-01T00:30Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "jared mccain",
-"lab": "Jared McCain 3+ threes",
-"p": 0.4224,
-"price": 138,
-"book": "Novig",
-"f": [
-"usage",
-"matchup",
-"rotation"
-]
 }
 ],
-"p": 0.05471,
-"d": 18.923,
+"p": 0.12955,
+"d": 7.951,
 "first": "2026-12-01T00:00:00+00:00",
 "res": null
 },
@@ -198,7 +131,7 @@
 "knee"
 ],
 "sport": "nba",
-"edge": 0.0581
+"edge": 0.0484
 },
 {
 "gid": "401910061",
@@ -223,123 +156,11 @@
 "our model above fair"
 ],
 "sport": "nba",
-"edge": 0.0449
+"edge": 0.0444
 }
 ],
 "p": 0.23284,
 "d": 4.674,
-"first": "2026-12-01T00:00:00+00:00",
-"res": null
-},
-{
-"card": "Confluence parlays (experimental)",
-"tier": "4-leg longshot",
-"legs": [
-{
-"gid": "401910067",
-"start": "2026-12-01T03:00Z",
-"kind": "reb",
-"side": "o",
-"line": 12.5,
-"name": "domantas sabonis",
-"lab": "Domantas Sabonis over 12.5 rebounds",
-"p": 0.5668,
-"price": -115,
-"book": "Hard Rock",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-],
-"v": [
-"usage",
-"matchup",
-"rotation",
-"game",
-"knee"
-],
-"sport": "nba",
-"edge": 0.0581
-},
-{
-"gid": "401910061",
-"start": "2026-12-01T00:00Z",
-"kind": "ast",
-"side": "o",
-"line": 2.5,
-"name": "sion james",
-"lab": "Sion James over 2.5 assists",
-"p": 0.4108,
-"price": 150,
-"book": "Hard Rock",
-"f": [
-"matchup",
-"rotation",
-"game"
-],
-"v": [
-"matchup",
-"rotation",
-"game",
-"our model above fair"
-],
-"sport": "nba",
-"edge": 0.0449
-},
-{
-"gid": "401910063",
-"start": "2026-12-01T00:30Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "jared mccain",
-"lab": "Jared McCain over 2.5 threes",
-"p": 0.4159,
-"price": 138,
-"book": "Novig",
-"f": [
-"usage",
-"matchup",
-"rotation"
-],
-"v": [
-"usage",
-"matchup",
-"rotation",
-"our model above fair"
-],
-"sport": "nba",
-"edge": 0.0054
-},
-{
-"gid": "401910062",
-"start": "2026-12-01T00:00Z",
-"kind": "reb",
-"side": "o",
-"line": 5.5,
-"name": "john collins",
-"lab": "John Collins over 5.5 rebounds",
-"p": 0.4402,
-"price": 125,
-"book": "Novig",
-"f": [
-"usage",
-"rotation",
-"game"
-],
-"v": [
-"usage",
-"rotation",
-"game",
-"our model above fair"
-],
-"sport": "nba",
-"edge": 0.0028
-}
-],
-"p": 0.04263,
-"d": 25.029,
 "first": "2026-12-01T00:00:00+00:00",
 "res": null
 },
@@ -355,12 +176,12 @@
 "line": 4.5,
 "name": "amen thompson",
 "lab": "Amen Thompson over 4.5 assists",
-"p": 0.2816,
-"fair": 0.2787,
+"p": 0.2834,
+"fair": 0.2803,
 "price": 275,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.056,
+"edge": 0.0626,
 "v": [
 "consensus odds drop",
 "one rung above the main line (3.5)"
@@ -374,19 +195,19 @@
 "line": 6.5,
 "name": "cooper flagg",
 "lab": "Cooper Flagg over 6.5 assists",
-"p": 0.4364,
+"p": 0.4362,
 "fair": 0.4425,
 "price": 135,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0255,
+"edge": 0.0252,
 "v": [
 "consensus odds drop",
 "one rung above the main line (5.5)"
 ]
 }
 ],
-"p": 0.12332,
+"p": 0.12403,
 "d": 8.812,
 "first": "2026-12-01T00:30:00+00:00",
 "res": null
@@ -403,12 +224,12 @@
 "line": 4.5,
 "name": "amen thompson",
 "lab": "Amen Thompson over 4.5 assists",
-"p": 0.2816,
-"fair": 0.2787,
+"p": 0.2834,
+"fair": 0.2803,
 "price": 275,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.056,
+"edge": 0.0626,
 "v": [
 "consensus odds drop",
 "one rung above the main line (3.5)"
@@ -422,12 +243,12 @@
 "line": 6.5,
 "name": "cooper flagg",
 "lab": "Cooper Flagg over 6.5 assists",
-"p": 0.4364,
+"p": 0.4362,
 "fair": 0.4425,
 "price": 135,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0255,
+"edge": 0.0252,
 "v": [
 "consensus odds drop",
 "one rung above the main line (5.5)"
@@ -441,12 +262,12 @@
 "line": 6.5,
 "name": "shai gilgeousalexander",
 "lab": "Shai Gilgeous-Alexander over 6.5 assists",
-"p": 0.4299,
-"fair": 0.4318,
+"p": 0.4284,
+"fair": 0.4292,
 "price": 135,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0102,
+"edge": 0.0067,
 "v": [
 "consensus odds drop",
 "one rung above the main line (5.5)",
@@ -454,7 +275,7 @@
 ]
 }
 ],
-"p": 0.05325,
+"p": 0.05323,
 "d": 20.709,
 "first": "2026-12-01T00:30:00+00:00",
 "res": null
@@ -471,12 +292,12 @@
 "line": 6.5,
 "name": "shai gilgeousalexander",
 "lab": "Shai Gilgeous-Alexander over 6.5 assists",
-"p": 0.4299,
-"fair": 0.4318,
+"p": 0.4284,
+"fair": 0.4292,
 "price": 135,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0102,
+"edge": 0.0067,
 "v": [
 "consensus odds drop",
 "one rung above the main line (5.5)",
@@ -491,19 +312,19 @@
 "line": 1.5,
 "name": "alex sarr",
 "lab": "Alex Sarr over 1.5 threes",
-"p": 0.3277,
+"p": 0.3276,
 "fair": 0.3286,
 "price": 198,
 "book": "Kalshi",
 "sport": "nba",
-"edge": -0.0233,
+"edge": -0.0237,
 "v": [
 "consensus odds drop",
 "one rung above the main line (0.5)"
 ]
 }
 ],
-"p": 0.14189,
+"p": 0.14104,
 "d": 7.003,
 "first": "2026-12-01T00:00:00+00:00",
 "res": null
