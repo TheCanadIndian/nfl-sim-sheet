@@ -347,6 +347,32 @@ def nba_ladder_rows(date, mk, R, GM):
                 if y is not None:
                     out.append(dict(date=date, sport="nba", cat="NBA threes: one rung per player, 5%+ edge (experimental)", src="kalshi", kind="fg3m",
                                     title=best[1].get("title"), t0=best[1].get("start"), bet="YES", cost=round(best[2], 4), q=round(best[4], 4), p=round(best[3], 4), won=int(y), pnl=round(y / best[2] - 1, 4), h=_rh(H, best[1])))
+    # rebounds, one rung per player: the threes recipe for the other stats (owner 2026-11-30: 'Can we try to create a similar model for
+    # the other stats' -> 'Both'; research/nba_stat_rules.py + .txt, ledger 118): constants fit on the Kalshi archive Jan 16 - Nov 2
+    # (logit +.0215 + .9740 logit mid, moved .25 to ours); judged once on the live quotes Nov 4-24: +30% at the ask on 114 (halves
+    # +31 / +30, won 23 vs 20.1 priced) vs every rebounds rung -8%; random one-rung picks at those prices beat it 1.8% of the time,
+    # outcomes drawn from the mid 7.2%; archive walk-forward +7% on 491 but its Oct - Nov 2 period -40% on 81. Points (w .20) and
+    # assists (w .15) fired too rarely to judge. Forward record only, from 2026-11-30.
+    if date >= "2026-11-30":
+        lg = lambda v: math.log(v / (1 - v))
+        for key, L in by.items():
+            if key[2] != "reb":
+                continue
+            best = None
+            for x in L.values():
+                b_, a_ = x["yes_bid"], x["yes_ask"]; m_ = (a_ + b_) / 2; po = (x.get("ours") or {}).get("vegas")
+                if po is None or a_ - b_ > .05 or not .03 <= m_ <= .97 or a_ >= .97:
+                    continue
+                mk_ = .0215 + .9740 * lg(min(max(m_, .005), .995))
+                q_ = 1 / (1 + math.exp(-(mk_ + .25 * (lg(min(max(po, .002), .998)) - mk_))))
+                cy = a_ + FEE["kalshi"] * a_ * (1 - a_)
+                if .05 <= q_ / cy - 1 <= .6 and (best is None or q_ / cy > best[0]):
+                    best = (q_ / cy, x, cy, q_, m_)
+            if best:
+                y = GM.outcome("nba", best[1], R)
+                if y is not None:
+                    out.append(dict(date=date, sport="nba", cat="NBA rebounds: one rung per player, 5%+ edge (experimental)", src="kalshi", kind="reb",
+                                    title=best[1].get("title"), t0=best[1].get("start"), bet="YES", cost=round(best[2], 4), q=round(best[4], 4), p=round(best[3], 4), won=int(y), pnl=round(y / best[2] - 1, 4), h=_rh(H, best[1])))
     # study pick 'K 15%+' (owner 2026-11-11: 'yes add it'; research/nba_criteria_kalshi.py: one rung per player-stat at 15-40%,
     # +11.6% on 1,864 Jan - Nov 2026, up in all four periods): every Kalshi pts / reb / ast / 3PM rung, spread 5c or less, mid
     # 3-97c, our chance (the market file's 'ours', the live model) 15-40% over the ask + fee; the player-stat's biggest edge
@@ -849,7 +875,7 @@ def tag_label(e):
 TAG_SHORT = [
     ("study pick + best matchup", "15%+ K + best matchup"), ("study pick (narrowed)", "15%+ K · 230+"), ("study pick: kalshi rung", "15%+ K pick"),
     ("study pick: consensus line up + odds drop, soft", "Study: CONS + soft"), ("study pick: consensus line up + odds drop, pinnacle", "Study: CONS + PIN rung"),
-    ("ladder candidates", "Ladder candidate"), ("ladder edge", "Ladder edge"), ("threes: one rung per player", "Threes rule"),
+    ("ladder candidates", "Ladder candidate"), ("ladder edge", "Ladder edge"), ("threes: one rung per player", "Threes rule"), ("rebounds: one rung per player", "Reb rule"),
     ("receiving yards: one rung per player", "Rec yds rule"), ("anytime td: kalshi under the sharp line", "TD under sharp"),
     ("anytime goals (top 3)", "Goal top 3"), ("home runs (value)", "HR Value"), ("player props", "Kalshi props rule"), ("game lines", "Game line"),
     ("value tags", "Value"), ("lc tags", "LC"), ("off-market", "Off market"), ("early opener", "Opener"), ("ladder knee", "Knee"),
