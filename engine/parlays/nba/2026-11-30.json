@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-11-30",
 "lock": "2026-12-01T00:00:00+00:00",
-"frozen_at": "2026-11-30T22:05:54.921Z",
+"frozen_at": "2026-11-30T22:12:06.062Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -40,7 +40,7 @@
 "line": 1.5,
 "name": "deaaron fox",
 "lab": "De'Aaron Fox 2+ threes",
-"p": 0.4126,
+"p": 0.411,
 "price": 175,
 "book": "Hard Rock",
 "f": [
@@ -53,14 +53,14 @@
 {
 "gid": "401910067",
 "start": "2026-12-01T03:00Z",
-"kind": "reb",
+"kind": "ast",
 "side": "o",
-"line": 14.5,
-"name": "domantas sabonis",
-"lab": "Domantas Sabonis 15+ reb",
-"p": 0.3692,
-"price": 195,
-"book": "Hard Rock",
+"line": 3.5,
+"name": "saddiq bey",
+"lab": "Saddiq Bey 4+ ast",
+"p": 0.3138,
+"price": 266,
+"book": "Kalshi",
 "f": [
 "usage",
 "matchup",
@@ -70,8 +70,8 @@
 ]
 }
 ],
-"p": 0.06493,
-"d": 20.281,
+"p": 0.05499,
+"d": 25.163,
 "first": "2026-12-01T00:30:00+00:00",
 "pick": "longshot",
 "res": null
@@ -106,7 +106,7 @@
 "line": 1.5,
 "name": "deaaron fox",
 "lab": "De'Aaron Fox 2+ threes",
-"p": 0.4126,
+"p": 0.411,
 "price": 175,
 "book": "Hard Rock",
 "f": [
@@ -121,11 +121,11 @@
 "start": "2026-12-01T03:00Z",
 "kind": "reb",
 "side": "o",
-"line": 6.5,
-"name": "keegan murray",
-"lab": "Keegan Murray 7+ reb",
-"p": 0.2857,
-"price": 275,
+"line": 14.5,
+"name": "domantas sabonis",
+"lab": "Domantas Sabonis 15+ reb",
+"p": 0.3692,
+"price": 195,
 "book": "Hard Rock",
 "f": [
 "usage",
@@ -136,8 +136,8 @@
 ]
 }
 ],
-"p": 0.05025,
-"d": 25.781,
+"p": 0.06469,
+"d": 20.281,
 "first": "2026-12-01T00:30:00+00:00",
 "pick": "longshot",
 "res": null
@@ -154,7 +154,7 @@
 "line": 2.5,
 "name": "stephon castle",
 "lab": "Stephon Castle over 2.5 threes",
-"p": 0.4302,
+"p": 0.4261,
 "price": 210,
 "book": "Hard Rock",
 "f": [
@@ -163,7 +163,7 @@
 "rotation"
 ],
 "sport": "nba",
-"edge": 0.3337
+"edge": 0.321
 },
 {
 "gid": "401910067",
@@ -186,7 +186,7 @@
 "edge": 0.1939
 }
 ],
-"p": 0.24457,
+"p": 0.24224,
 "d": 6.51,
 "first": "2026-12-01T01:00:00+00:00",
 "res": null
@@ -198,13 +198,13 @@
 {
 "gid": "401910065",
 "start": "2026-12-01T01:00Z",
-"kind": "fg3m",
+"kind": "ast",
 "side": "o",
-"line": 2.5,
+"line": 4.5,
 "name": "derrick white",
-"lab": "Derrick White over 2.5 threes",
-"p": 0.4197,
-"price": 140,
+"lab": "Derrick White over 4.5 assists",
+"p": 0.5714,
+"price": -120,
 "book": "Hard Rock",
 "f": [
 "usage",
@@ -219,7 +219,33 @@
 "pinnacle up"
 ],
 "sport": "nba",
-"edge": 0.0068
+"edge": 0.0407
+},
+{
+"gid": "401910061",
+"start": "2026-12-01T00:00Z",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "sion james",
+"lab": "Sion James over 2.5 assists",
+"p": 0.4631,
+"price": 115,
+"book": "Novig",
+"f": [
+"matchup",
+"rotation",
+"game"
+],
+"v": [
+"matchup",
+"rotation",
+"game",
+"our model above fair",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.0055
 },
 {
 "gid": "401910063",
@@ -243,35 +269,10 @@
 ],
 "sport": "nba",
 "edge": 0.0656
-},
-{
-"gid": "401910062",
-"start": "2026-12-01T00:00Z",
-"kind": "ast",
-"side": "o",
-"line": 3.5,
-"name": "kevin huerter",
-"lab": "Kevin Huerter over 3.5 assists",
-"p": 0.4775,
-"price": 108,
-"book": "Novig",
-"f": [
-"usage",
-"rotation",
-"game"
-],
-"v": [
-"usage",
-"rotation",
-"game",
-"our model above fair"
-],
-"sport": "nba",
-"edge": 0.0035
 }
 ],
-"p": 0.08888,
-"d": 11.981,
+"p": 0.11736,
+"d": 9.46,
 "first": "2026-12-01T00:00:00+00:00",
 "res": null
 },
@@ -381,12 +382,12 @@
 "line": 5.5,
 "name": "derrick white",
 "lab": "Derrick White over 5.5 assists",
-"p": 0.4213,
-"fair": 0.4248,
+"p": 0.412,
+"fair": 0.415,
 "price": 160,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0953,
+"edge": 0.0711,
 "v": [
 "Pinnacle odds drop",
 "consensus odds drop",
@@ -394,7 +395,7 @@
 ]
 }
 ],
-"p": 0.07896,
+"p": 0.07714,
 "d": 23.01,
 "first": "2026-12-01T01:00:00+00:00",
 "res": null
@@ -411,12 +412,12 @@
 "line": 5.5,
 "name": "derrick white",
 "lab": "Derrick White over 5.5 assists",
-"p": 0.4213,
-"fair": 0.4248,
+"p": 0.412,
+"fair": 0.415,
 "price": 160,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0953,
+"edge": 0.0711,
 "v": [
 "Pinnacle odds drop",
 "consensus odds drop",
@@ -426,26 +427,26 @@
 {
 "gid": "401910062",
 "start": "2026-12-01T00:00Z",
-"kind": "ast",
+"kind": "reb",
 "side": "o",
-"line": 7.5,
-"name": "daniss jenkins",
-"lab": "Daniss Jenkins over 7.5 assists",
-"p": 0.3196,
-"fair": 0.3219,
-"price": 203,
+"line": 8.5,
+"name": "ausar thompson",
+"lab": "Ausar Thompson over 8.5 rebounds",
+"p": 0.4414,
+"fair": 0.4443,
+"price": 122,
 "book": "Novig",
 "sport": "nba",
-"edge": -0.0315,
+"edge": -0.0202,
 "v": [
-"Pinnacle line up + odds drop",
-"consensus line up",
-"one rung above the main line (6.5)"
+"Pinnacle line up",
+"consensus odds drop",
+"one rung above the main line (7.5)"
 ]
 }
 ],
-"p": 0.13674,
-"d": 7.878,
+"p": 0.18438,
+"d": 5.772,
 "first": "2026-12-01T00:00:00+00:00",
 "res": null
 },
@@ -461,12 +462,12 @@
 "line": 2.5,
 "name": "stephon castle",
 "lab": "Stephon Castle over 2.5 threes",
-"p": 0.4293,
+"p": 0.4254,
 "price": 210,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.3307,
-"fair": 0.4312,
+"edge": 0.3187,
+"fair": 0.4269,
 "main": true
 },
 {
@@ -477,12 +478,12 @@
 "line": 5.5,
 "name": "morez johnson",
 "lab": "Morez Johnson over 5.5 rebounds",
-"p": 0.4181,
+"p": 0.4153,
 "price": 180,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.1708,
-"fair": 0.4317,
+"edge": 0.1628,
+"fair": 0.4285,
 "main": true
 },
 {
@@ -493,66 +494,18 @@
 "line": 2.5,
 "name": "bennett stirtz",
 "lab": "Bennett Stirtz over 2.5 assists",
-"p": 0.3016,
+"p": 0.3051,
 "price": 260,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0859,
-"fair": 0.2992,
+"edge": 0.0985,
+"fair": 0.3031,
 "main": false
 }
 ],
-"p": 0.05413,
+"p": 0.0539,
 "d": 31.248,
 "first": "2026-12-01T00:30:00+00:00",
-"res": null
-},
-{
-"card": "Study-pick parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401910066",
-"start": "2026-12-01T01:00:00+00:00",
-"kind": "reb",
-"side": "o",
-"line": 4.5,
-"name": "ryan rollins",
-"lab": "Ryan Rollins over 4.5 rebounds",
-"p": 0.4685,
-"fair": 0.4685,
-"price": 130,
-"book": "Hard Rock",
-"sport": "nba",
-"grp": "cs",
-"v": [
-"consensus line up + odds drop",
-"soft matchup (6%+) on this stat"
-]
-},
-{
-"gid": "401910067",
-"start": "2026-12-01T03:00:00+00:00",
-"kind": "pts",
-"side": "o",
-"line": 23.5,
-"name": "zion williamson",
-"lab": "Zion Williamson over 23.5 points",
-"p": 0.5104,
-"fair": 0.5104,
-"price": -115,
-"book": "Hard Rock",
-"sport": "nba",
-"grp": "cr",
-"v": [
-"consensus line up + odds drop",
-"Pinnacle higher-rung outlier"
-]
-}
-],
-"p": 0.23912,
-"d": 4.3,
-"first": "2026-12-01T01:00:00+00:00",
 "res": null
 }
 ],
