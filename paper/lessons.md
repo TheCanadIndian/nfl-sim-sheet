@@ -36,3 +36,4 @@
 - **2026-11-28 evening:** skipped Saturday. 963 Novig/Kalshi main legs at 30-60% pass the price filter, but all non-NFL ones have ours = fair or a model-noise gap (Burries +16 pts, edge -1%). Record unchanged, 2 of 20 parlays. Sunday 11:30: re-check NFL catches / rec yds with 8+ pt gaps (Restrepo, Warren, Ridley, Taylor show ours well above fair; gaps over ~25 pts are noise).
 - **2026-11-29:** Sunday NFL 11:30: bet two small 2-legs of main-line catches at Novig (gaps 9-18 pts, skipped 22+ as noise). First test of the catches theme live; judge on the 4 legs vs price.
 - **2026-11-29 evening:** one half-unit 2-leg of main-line catches (gaps 9-12 pts) at Novig. Catches theme now 6 legs live; judge it on legs vs price, not the parlay.
+- **2026-11-30:** Monday 11:30 run: skipped. Only OTT @ NSH starts before 6 PM ET, so no parlay is possible. Record 2 of 22 parlays, legs 9 of 29 vs 12.9 priced; the 4 catches legs from 11-29 are still pending.
