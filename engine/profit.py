@@ -18,6 +18,7 @@ Sources and rules (what the site actually tells you to bet):
 Flat 1-unit stakes. Verdict per row: Proven (95% range of the return above 0, 30+ bets), Losing (95% range below 0),
 Promising (beats the closing line, z >= 2), Too early (< 30 bets), otherwise Unproven.
 """
+import collections
 import datetime as dt
 import glob
 import json
@@ -83,6 +84,110 @@ def rung_heights(mk):
 
 def _rh(H, r):
     return H.get((str(r.get("game")), str(r.get("pid")), r.get("kind"), float(r["line"]) if r.get("line") is not None else None))
+
+
+def _file_rows(sport, date, mk, R, GM, PP, PL, CL):
+    """One daily Kalshi / Polymarket file's rule picks (market_rows' loop body, 2026-11-30: best_bets runs the same code on the
+    quotes of games not started yet, so the home page's picks are exactly the Profit rows' rules)."""
+    rows = []
+    H = rung_heights(mk)
+    # NHL: our top 3 per game among the listed scorers
+    rank = {}
+    if sport == "nhl":
+        gl = [r for r in mk if r.get("kind") == "goal" and (r.get("line") or .5) < 1 and r.get("source") == "kalshi"]
+        by = {}
+        for r in gl:
+            o = r["ours"].get("model")
+            if o is not None:
+                by.setdefault(r["game"], []).append((o, r.get("pid")))
+        for g, xs in by.items():
+            for i, (_, pid) in enumerate(sorted(xs, key=lambda t: -t[0])):
+                rank[(g, pid)] = i + 1
+    for r in mk:
+        k, src = r.get("kind"), r.get("source")
+        p = r["ours"].get("vegas", r["ours"].get("model"))
+        ya, yb, na = r.get("yes_ask"), r.get("yes_bid"), r.get("no_ask")
+        if p is None or not ya or src not in FEE:
+            continue
+        m = (ya + yb) / 2 if yb is not None and yb > 0 else ya
+        fee = FEE[src]
+        cy = ya + fee * ya * (1 - ya)
+        cn = na + fee * na * (1 - na) if na else None
+        if sport == "mlb":
+            if k != "hr" or (r.get("line") or .5) >= 1:
+                continue
+            cat, q, need, sides = "MLB home runs (VALUE)", p, .06, ("YES",)
+            # twin (2026-10-21, research/mlb_hr_anchor.py: Aug-Oct 2026 the blend's log-loss .3455 ~ Kalshi .3452 and the
+            # 50/50 mix .3447 beat both; VALUE +21% on 98 bets, 25/75-anchored 5%+ edge +16% on 45, neither proven):
+            # the market-anchored version, graded on the same quotes so next season decides
+            qa = .25 * p + .75 * m
+            if qa / cy - 1 >= .05:
+                ya_ = GM.outcome(sport, r, R)
+                if ya_ is not None:
+                    rows.append(dict(date=date, sport=sport, cat="MLB home runs (VALUE) · market-anchored", src=src, kind=k, title=r.get("title"), t0=r.get("start"),
+                                     bet="YES", cost=round(cy, 4), q=round(qa, 4), won=int(ya_), pnl=round(ya_ / cy - 1, 4), clv=None))
+        elif sport == "nhl" and k == "goal":
+            if (r.get("line") or .5) >= 1 or rank.get((r["game"], r.get("pid")), 99) > 3:
+                continue
+            cat, q, need, sides = "NHL anytime goals (top 3)", .5 * p + .5 * m, 0.0, ("YES",)
+        elif k in LINE_KINDS:
+            cat, q, need, sides = f"{sport.upper()} game lines", .5 * p + .5 * m, .03, ("YES", "NO")
+        elif k in PROP_KINDS:
+            # props judged like mkt.js pq since 2026-10-21: our weight by Kalshi depth (10% at $1,000+ within 3c, 25% at
+            # $100+, else 50%), no edge at a 4c+ spread; the old 50/50 rule is graded beside it
+            dep = float((r.get("book") or {}).get("ask_3c") or 0) if r.get("book") else 1000.0
+            wk = .10 if dep >= 1000 else .25 if dep >= 100 else .5
+            if (ya - (yb or 0)) <= .035 and yb:
+                q50 = .5 * p + .5 * m
+                if q50 / cy - 1 > .05 and (sport != "nfl" or k not in ("rec", "rec_yds", "rush_yds", "pass_yds") or (p >= .5 and abs(p - m) >= .10 and cy >= .15)):
+                    yo = GM.outcome(sport, r, R)
+                    if yo is not None:
+                        rows.append(dict(date=date, sport=sport, cat=f"{sport.upper()} player props · old 50/50", src=src, kind=k, title=r.get("title"), t0=r.get("start"),
+                                         bet="YES", cost=round(cy, 4), q=round(q50, 4), won=int(yo), pnl=round(yo / cy - 1, 4), clv=None))
+                cat, q, need, sides = f"{sport.upper()} player props", wk * p + (1 - wk) * m, .05, ("YES", "NO")
+            else:
+                continue
+        else:
+            continue                                   # first scorer etc.: not something the site recommends
+        fy = close_fair(sport, r, PP, PL)                      # Pinnacle's fair closing chance (YES side)
+        if fy is not None and k in WPIN.get(sport, {}):          # the Pinnacle-anchored rule judges every quote on its own
+            rows += pin_rule(date, sport, cat, src, k, r, p, fy, cy, cn, ya, na, need, sides, R, GM)
+        rows += experimental(date, sport, src, k, r, fy, cy, cn, R, GM)
+        fc = close_cons(sport, r, CL) if k in WPIN.get(sport, {}) else None
+        if fc is not None:                                         # and its consensus twin (Pinnacle + Novig + ProphetX)
+            rows += pin_rule(date, sport, cat, src, k, r, p, fc, cy, cn, ya, na, need, sides, R, GM, tag="consensus-anchored")
+            # liquidity consensus (owner 2026-10-21; research/pm_liquidity_consensus.py, Oct 18-21, 1,050 quotes: Kalshi's
+            # deep mid -0.0026 log-loss vs the consensus, z -1.5; NBA / NFL for Kalshi, NHL against): the consensus and
+            # Kalshi's mid in log-odds, Kalshi weighted 2 x depth / (depth + $200) (depth = dollars to buy within 3c)
+            dep = float((r.get("book") or {}).get("ask_3c") or 0)
+            if dep > 0 and yb and ya - yb <= .035:
+                wl = 2 * dep / (dep + 200)
+                lo = lambda v: math.log(min(max(v, 1e-4), 1 - 1e-4) / (1 - min(max(v, 1e-4), 1 - 1e-4)))
+                flc = 1 / (1 + math.exp(-(lo(fc) + wl * lo(m)) / (1 + wl)))
+                rows += pin_rule(date, sport, cat, src, k, r, p, flc, cy, cn, ya, na, need, sides, R, GM, tag="liquidity consensus")
+        bet = None
+        # NFL yardage / catch props: the side our median is on, our number 10+ pts from the mid, a tight 15c+ market
+        nflp = sport == "nfl" and k in ("rec", "rec_yds", "rush_yds", "pass_yds")
+        ok = lambda ps, c_: not nflp or (ps >= .5 and abs(p - m) >= .10 and (ya - (yb or ya)) <= .035 and c_ >= .15)
+        if "YES" in sides and q / cy - 1 > need and ok(p, ya):
+            bet, cost, win = "YES", cy, q
+        elif "NO" in sides and cn and (1 - q) / cn - 1 > need and ok(1 - p, na):
+            bet, cost, win = "NO", cn, 1 - q
+        if not bet:
+            continue
+        y = GM.outcome(sport, r, R)
+        if y is None:
+            continue
+        hit = y if bet == "YES" else 1 - y
+        fair = None if fy is None else (fy if bet == "YES" else 1 - fy)
+        rows.append(dict(date=date, sport=sport, cat=cat, src=src, kind=k, title=r.get("title"), t0=r.get("start"), bet=bet, cost=round(cost, 4),
+                         q=round(win, 4), won=int(hit), pnl=round(hit / cost - 1, 4),
+                         clv=None if fair is None else round(fair - cost, 4), h=_rh(H, r) if src == "kalshi" and k in LADDER_KINDS else None))
+    if sport == "nfl":
+        rows += ladder_rows(date, mk, R, GM)
+    if sport == "nba":
+        rows += nba_ladder_rows(date, mk, R, GM)
+    return rows
 
 
 def ladder_rows(date, mk, R, GM):
@@ -468,103 +573,7 @@ def market_rows(sport):
     for f in files:
         date = os.path.basename(f)[len(sport) + 1:len(sport) + 11]
         mk = [r for r in json.load(open(f)).get("markets", []) if not r.get("ticker") or last.get(r["ticker"]) == f]
-        H = rung_heights(mk)
-        # NHL: our top 3 per game among the listed scorers
-        rank = {}
-        if sport == "nhl":
-            gl = [r for r in mk if r.get("kind") == "goal" and (r.get("line") or .5) < 1 and r.get("source") == "kalshi"]
-            by = {}
-            for r in gl:
-                o = r["ours"].get("model")
-                if o is not None:
-                    by.setdefault(r["game"], []).append((o, r.get("pid")))
-            for g, xs in by.items():
-                for i, (_, pid) in enumerate(sorted(xs, key=lambda t: -t[0])):
-                    rank[(g, pid)] = i + 1
-        for r in mk:
-            k, src = r.get("kind"), r.get("source")
-            p = r["ours"].get("vegas", r["ours"].get("model"))
-            ya, yb, na = r.get("yes_ask"), r.get("yes_bid"), r.get("no_ask")
-            if p is None or not ya or src not in FEE:
-                continue
-            m = (ya + yb) / 2 if yb is not None and yb > 0 else ya
-            fee = FEE[src]
-            cy = ya + fee * ya * (1 - ya)
-            cn = na + fee * na * (1 - na) if na else None
-            if sport == "mlb":
-                if k != "hr" or (r.get("line") or .5) >= 1:
-                    continue
-                cat, q, need, sides = "MLB home runs (VALUE)", p, .06, ("YES",)
-                # twin (2026-10-21, research/mlb_hr_anchor.py: Aug-Oct 2026 the blend's log-loss .3455 ~ Kalshi .3452 and the
-                # 50/50 mix .3447 beat both; VALUE +21% on 98 bets, 25/75-anchored 5%+ edge +16% on 45, neither proven):
-                # the market-anchored version, graded on the same quotes so next season decides
-                qa = .25 * p + .75 * m
-                if qa / cy - 1 >= .05:
-                    ya_ = GM.outcome(sport, r, R)
-                    if ya_ is not None:
-                        rows.append(dict(date=date, sport=sport, cat="MLB home runs (VALUE) · market-anchored", src=src, kind=k, title=r.get("title"), t0=r.get("start"),
-                                         bet="YES", cost=round(cy, 4), q=round(qa, 4), won=int(ya_), pnl=round(ya_ / cy - 1, 4), clv=None))
-            elif sport == "nhl" and k == "goal":
-                if (r.get("line") or .5) >= 1 or rank.get((r["game"], r.get("pid")), 99) > 3:
-                    continue
-                cat, q, need, sides = "NHL anytime goals (top 3)", .5 * p + .5 * m, 0.0, ("YES",)
-            elif k in LINE_KINDS:
-                cat, q, need, sides = f"{sport.upper()} game lines", .5 * p + .5 * m, .03, ("YES", "NO")
-            elif k in PROP_KINDS:
-                # props judged like mkt.js pq since 2026-10-21: our weight by Kalshi depth (10% at $1,000+ within 3c, 25% at
-                # $100+, else 50%), no edge at a 4c+ spread; the old 50/50 rule is graded beside it
-                dep = float((r.get("book") or {}).get("ask_3c") or 0) if r.get("book") else 1000.0
-                wk = .10 if dep >= 1000 else .25 if dep >= 100 else .5
-                if (ya - (yb or 0)) <= .035 and yb:
-                    q50 = .5 * p + .5 * m
-                    if q50 / cy - 1 > .05 and (sport != "nfl" or k not in ("rec", "rec_yds", "rush_yds", "pass_yds") or (p >= .5 and abs(p - m) >= .10 and cy >= .15)):
-                        yo = GM.outcome(sport, r, R)
-                        if yo is not None:
-                            rows.append(dict(date=date, sport=sport, cat=f"{sport.upper()} player props · old 50/50", src=src, kind=k, title=r.get("title"), t0=r.get("start"),
-                                             bet="YES", cost=round(cy, 4), q=round(q50, 4), won=int(yo), pnl=round(yo / cy - 1, 4), clv=None))
-                    cat, q, need, sides = f"{sport.upper()} player props", wk * p + (1 - wk) * m, .05, ("YES", "NO")
-                else:
-                    continue
-            else:
-                continue                                   # first scorer etc.: not something the site recommends
-            fy = close_fair(sport, r, PP, PL)                      # Pinnacle's fair closing chance (YES side)
-            if fy is not None and k in WPIN.get(sport, {}):          # the Pinnacle-anchored rule judges every quote on its own
-                rows += pin_rule(date, sport, cat, src, k, r, p, fy, cy, cn, ya, na, need, sides, R, GM)
-            rows += experimental(date, sport, src, k, r, fy, cy, cn, R, GM)
-            fc = close_cons(sport, r, CL) if k in WPIN.get(sport, {}) else None
-            if fc is not None:                                         # and its consensus twin (Pinnacle + Novig + ProphetX)
-                rows += pin_rule(date, sport, cat, src, k, r, p, fc, cy, cn, ya, na, need, sides, R, GM, tag="consensus-anchored")
-                # liquidity consensus (owner 2026-10-21; research/pm_liquidity_consensus.py, Oct 18-21, 1,050 quotes: Kalshi's
-                # deep mid -0.0026 log-loss vs the consensus, z -1.5; NBA / NFL for Kalshi, NHL against): the consensus and
-                # Kalshi's mid in log-odds, Kalshi weighted 2 x depth / (depth + $200) (depth = dollars to buy within 3c)
-                dep = float((r.get("book") or {}).get("ask_3c") or 0)
-                if dep > 0 and yb and ya - yb <= .035:
-                    wl = 2 * dep / (dep + 200)
-                    lo = lambda v: math.log(min(max(v, 1e-4), 1 - 1e-4) / (1 - min(max(v, 1e-4), 1 - 1e-4)))
-                    flc = 1 / (1 + math.exp(-(lo(fc) + wl * lo(m)) / (1 + wl)))
-                    rows += pin_rule(date, sport, cat, src, k, r, p, flc, cy, cn, ya, na, need, sides, R, GM, tag="liquidity consensus")
-            bet = None
-            # NFL yardage / catch props: the side our median is on, our number 10+ pts from the mid, a tight 15c+ market
-            nflp = sport == "nfl" and k in ("rec", "rec_yds", "rush_yds", "pass_yds")
-            ok = lambda ps, c_: not nflp or (ps >= .5 and abs(p - m) >= .10 and (ya - (yb or ya)) <= .035 and c_ >= .15)
-            if "YES" in sides and q / cy - 1 > need and ok(p, ya):
-                bet, cost, win = "YES", cy, q
-            elif "NO" in sides and cn and (1 - q) / cn - 1 > need and ok(1 - p, na):
-                bet, cost, win = "NO", cn, 1 - q
-            if not bet:
-                continue
-            y = GM.outcome(sport, r, R)
-            if y is None:
-                continue
-            hit = y if bet == "YES" else 1 - y
-            fair = None if fy is None else (fy if bet == "YES" else 1 - fy)
-            rows.append(dict(date=date, sport=sport, cat=cat, src=src, kind=k, title=r.get("title"), t0=r.get("start"), bet=bet, cost=round(cost, 4),
-                             q=round(win, 4), won=int(hit), pnl=round(hit / cost - 1, 4),
-                             clv=None if fair is None else round(fair - cost, 4), h=_rh(H, r) if src == "kalshi" and k in LADDER_KINDS else None))
-        if sport == "nfl":
-            rows += ladder_rows(date, mk, R, GM)
-        if sport == "nba":
-            rows += nba_ladder_rows(date, mk, R, GM)
+        rows += _file_rows(sport, date, mk, R, GM, PP, PL, CL)
     if sport == "nba":
         rows += nba_ladder_move_rows(rows)
     for x in rows:                                     # rung height only where there is one (keeps the file small)
@@ -936,6 +945,8 @@ def tags():
             log.setdefault(k_, e_)
     except (OSError, ValueError):
         pass
+    log = _Seen(log)                       # remembers what this run flags again, for the home page's best bets (best_bets)
+    log.now = {}
     now = dt.datetime.now(dt.timezone.utc)
     starts = _starts()
     for sport in ("nfl", "nhl", "nba"):
@@ -1638,6 +1649,10 @@ def tags():
                 e["res"] = PL.settle(dict(L, name=e["name"]), g)
     json.dump(log, open(fp, "w"), separators=(",", ":"))
     print(f"profit tags: {len(log)} logged, {sum(1 for e in log.values() if e.get('res') in ('W', 'L'))} settled")
+    try:                                   # the home page's best bets (owner 2026-11-30)
+        best_bets(log, now)
+    except Exception as e:                 # noqa: BLE001  (display only: never fail the tags step)
+        print(f"best bets: skipped ({type(e).__name__}: {e})")
 
 
 # ---------------------------------------------------------------- page
@@ -2747,6 +2762,244 @@ def rung_records():
     except OSError:
         pass
     open(p, "w", encoding="utf-8").write(txt)
+
+
+# ---------------------------------------------------------------- best bets on the home page (owner 2026-11-30: 'Can i get an overall best bets list
+# on the home page'). Data-driven, so it follows the record: a rule joins the list while its overs / YES bets at your books (Hard Rock, Novig,
+# Kalshi) are 100+ graded, up 5%+ and up in both halves of its bet days (the Profit page's cut); its open picks are then listed at the
+# current price -- Kalshi rules re-run on the latest quotes of games not started (_file_rows with _OpenGM: the exact rule code the Profit
+# rows grade), tag rules only while this run still flags them (tags() records what it saw, _Seen). Display only: no rule, card or record
+# changes, nothing new graded. markets/bestbets.json (publish.py LIVE_JSON), read by bestbets.js on the home page.
+BB_OWN = ("Hard Rock", "Novig", "Kalshi")
+BB_MIN_N, BB_MIN_ROI = 100, .05
+BB_SKIP = ("baseline", "retired", "expected to lose", "look-ahead", "polymarket", "parlays", "today's card", "same-game")
+BB_TWIN = (" · pinnacle-anchored", " · consensus-anchored", " · liquidity consensus", " · old 50/50", " · market-anchored")
+
+
+class _OpenGM:
+    """grade_markets stand-in for games not started: every such market 'settles' 0, so the rule code hands back its open picks."""
+    def __init__(self, now):
+        self.now = now
+
+    def outcome(self, sport, r, R):
+        t = _tparse(r.get("start"))
+        return 0 if t is not None and t > self.now else None
+
+
+class _Seen(dict):
+    """profit_tags log that also remembers which tags this run flagged again and at what price (setdefault is called with the
+    current sighting each run the source still shows it)."""
+    now = None
+
+    def setdefault(self, k, v=None):
+        if self.now is not None and isinstance(v, dict) and v.get("o") is not None:
+            self.now[k] = {x: v[x] for x in ("book", "o", "p", "m") if v.get(x) is not None}
+        return super().setdefault(k, v)
+
+
+def _bb_over(bet):
+    b = str(bet or "").strip().lower()
+    return bool(b) and not b.startswith(("under", "no ")) and b != "no"
+
+
+def _bb_am(d):
+    """decimal payout -> American odds (int)"""
+    if not d or d <= 1:
+        return None
+    return int(round((d - 1) * 100)) if d >= 2 else int(round(-100 / (d - 1)))
+
+
+def _bb_rec(rs):
+    """rs: [(ET date, pnl, priced)] -> the rule's record: bets, won, priced, return, halves by bet day (the Profit page's cut),
+    the day-clustered 95% range."""
+    a = np.array([x[1] for x in rs], float)
+    days = np.array([x[0] for x in rs])
+    ds = sorted(set(days))
+    h1 = h2 = None
+    if len(ds) > 1:
+        cut = ds[len(ds) // 2 - 1]
+        m1, m2 = days <= cut, days > cut
+        h1 = round(float(a[m1].mean()), 4) if m1.any() else None
+        h2 = round(float(a[m2].mean()), 4) if m2.any() else None
+    se = _cl_se(a, days) if len(a) > 1 else None
+    return dict(n=int(len(a)), won=int((a > 0).sum()), priced=round(float(sum(x[2] for x in rs)), 1), roi=round(float(a.mean()), 4),
+                h1=h1, h2=h2, moe=round(1.96 * se, 4) if se else None, days=len(ds), since=ds[0] if ds else None)
+
+
+def _bb_short(cat):
+    c = cat.lower()
+    if "one rung per ladder" in c:
+        return "Ladder candidate · 1 rung"
+    if c.startswith(("nba player props (kalshi)", "nfl player props (kalshi)", "nhl player props (kalshi)")):
+        return "Kalshi props rule"
+    return (tag_short(cat) or [cat])[0]
+
+
+def best_bets(log=None, now=None):
+    """Write <site>/markets/bestbets.json (see the block comment above). `log` = this run's profit_tags (a _Seen with .now), so
+    tag rules only list what the run still flags; without it (standalone) only the Kalshi rules list picks."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    if log is None:
+        try:
+            log = json.load(open(os.path.join(OUT, "profit_tags.json")))
+        except (OSError, ValueError):
+            log = {}
+    seen_now = getattr(log, "now", None) or {}
+    # 1. each rule's record: overs / YES at your books, each bet once
+    R = {}
+    for sp in ("nfl", "nhl", "nba", "mlb"):
+        try:
+            rows = json.load(open(os.path.join(OUT, f"profit_{sp}.json"))).get("rows", [])
+        except (OSError, ValueError):
+            continue
+        seen = set()
+        for r in rows:
+            if r.get("src") != "kalshi" or r.get("bet") != "YES" or not r.get("cost"):
+                continue
+            cat = f"{r['cat']} (Kalshi)"
+            k = (cat, r["date"], r.get("title"))
+            if k in seen:
+                continue
+            seen.add(k)
+            R.setdefault((sp, cat), []).append((r["date"], r["pnl"], r["cost"]))
+    for e in log.values():
+        if e.get("res") not in ("W", "L") or e.get("book") not in BB_OWN or not _bb_over(e.get("bet")) or not e.get("o"):
+            continue
+        d_ = dec(e["o"])
+        R.setdefault((e["sport"], f"{e['sport'].upper()} {tag_label(e)}"), []).append(
+            (_et_day(e.get("start") or e["first"]), (d_ - 1) if e["res"] == "W" else -1.0, 1 / d_))
+    rules = {}
+    for (sp, cat), rs in R.items():
+        lc = cat.lower()
+        if len(rs) < BB_MIN_N or any(w in lc for w in BB_SKIP) or any(w in lc for w in BB_TWIN):
+            continue
+        rec = _bb_rec(rs)
+        if rec["roi"] >= BB_MIN_ROI and (rec["h1"] or 0) > 0 and (rec["h2"] or 0) > 0:
+            rules[cat] = dict(cat=cat, sport=sp, short=_bb_short(cat), **rec)
+    # 2. names and games from the Kalshi daily files (tags store normalized names and bare game ids)
+    NAMES, GAMES, picks = {}, {}, []
+    for sp in ("nfl", "nhl", "nba", "mlb"):
+        fs = [f for f in sorted(glob.glob(os.path.join(OUT, f"{sp}_20??-??-??.json")))[-10:]]
+        last, data = {}, {}
+        for f in fs:
+            try:
+                d = json.load(open(f))
+            except (OSError, ValueError):
+                continue
+            if str(d.get("fetched", "")).startswith("backfill"):
+                continue
+            data[f] = d.get("markets", [])
+            for r in data[f]:
+                if r.get("ticker"):
+                    last[r["ticker"]] = f
+                nm = str(r.get("title") or "").split(":")[0].strip() if r.get("pid") is not None else ""
+                if nm:
+                    NAMES.setdefault((sp, _norm(nm)), nm)
+                if r.get("game") is not None and r.get("away"):
+                    GAMES[(sp, str(r["game"]))] = (f"{r['away']} @ {r['home']}", r.get("start"))
+        want = {c for c, x in rules.items() if x["sport"] == sp and c.endswith("(Kalshi)")}
+        if not want:
+            continue
+        try:
+            import grade_markets as _gm                                    # noqa: F401  (rule code imports it lazily)
+            PP, PL = pin_close(sp)
+            CL = {str(e["gid"]): e for e in json.load(open(os.path.join(OUT, f"close_{sp}.json")))}
+        except Exception:                                                  # noqa: BLE001
+            PP, PL, CL = {}, {}, {}
+        G = _OpenGM(now)
+        for f, mk in data.items():
+            op = [r for r in mk if (not r.get("ticker") or last.get(r["ticker"]) == f) and G.outcome(sp, r, None) == 0]
+            if not op:
+                continue
+            date = os.path.basename(f)[len(sp) + 1:len(sp) + 11]
+            by = {(r.get("title"), r.get("kind"), r.get("start")): r for r in op}
+            for x in _file_rows(sp, date, op, None, G, PP, PL, CL):
+                cat = f"{x['cat']} (Kalshi)"
+                if x.get("src") != "kalshi" or x.get("bet") != "YES" or cat not in want:
+                    continue
+                r = by.get((x.get("title"), x.get("kind"), x.get("t0")))
+                if r is None:
+                    continue
+                m = _re.match(r"^(.+?): (\d+)\+ ", str(x.get("title") or ""))
+                name = m.group(1) if m else str(x.get("title") or "")
+                lab = _prop_lab(x.get("kind"), int(m.group(2)) - .5) if m else str(x.get("title") or "")
+                ch = x.get("p") if "p" in x else x.get("q")
+                picks.append(dict(sport=sp, g=str(r["game"]), n=name, lab=lab, k=x.get("kind"), l=r.get("line"), bk="Kalshi",
+                                  o=_bb_am(1 / x["cost"]), c=x["cost"], ya=r.get("yes_ask"), p=ch, e=None if ch is None else round(ch / x["cost"] - 1, 4),
+                                  h=x.get("h"), start=r.get("start"), rule=cat))
+    # 3. tag rules: open tags this run still flags, at the price it saw now
+    for key, e in log.items():
+        if e.get("res") in ("W", "L") or key not in seen_now:
+            continue
+        cat = f"{e['sport'].upper()} {tag_label(e)}"
+        cur = seen_now[key]
+        if cat not in rules or cur.get("book", e.get("book")) not in BB_OWN or not _bb_over(e.get("bet")):
+            continue
+        t = _tparse(e.get("start"))
+        if t is None or t <= now:
+            continue
+        sp, gid = e["sport"], str(e.get("gid"))
+        stat, line = _tag_prop(e.get("bet"))
+        d_ = dec(cur["o"])
+        p_ = cur.get("p", e.get("p"))
+        picks.append(dict(sport=sp, g=gid, n=NAMES.get((sp, _norm(e.get("name") or ""))) or " ".join(w[:1].upper() + w[1:] for w in str(e.get("name") or "").split()),
+                          lab=_prop_lab(stat, line), k=stat, l=line, bk=cur.get("book", e.get("book")), o=int(cur["o"]), p=p_,
+                          e=None if p_ is None else round(p_ * d_ - 1, 4), start=e.get("start"), f=e.get("first"), rule=cat))
+    # 4. a rule that picks several rungs of one ladder (NFL ladder candidates: every rung 2+ above the 50/50 one) keeps one: the rung
+    # another rule also picked, else the lowest; then one row per player-prop with every rule that lists it, the best price shown
+    pairs = collections.Counter((x["sport"], x["g"], _norm(x["n"]), x["lab"]) for x in picks)
+    one = {}
+    for x in picks:
+        k = (x["rule"], x["sport"], x["g"], _norm(x["n"]), str(x.get("k")))
+        y = one.get(k)
+        rank = lambda v: (-pairs[(v["sport"], v["g"], _norm(v["n"]), v["lab"])], v.get("l") if v.get("l") is not None else 99)
+        if y is None or rank(x) < rank(y):
+            one[k] = x
+    picks = list(one.values())
+    out = {}
+    for x in picks:
+        k = (x["sport"], x["g"], _norm(x["n"]), x["lab"])
+        y = out.get(k)
+        if y is None:
+            y = out[k] = dict(x, r=[], offers=[])
+            y.pop("rule", None)
+        if x["rule"] not in y["r"]:
+            y["r"].append(x["rule"])
+        y["offers"].append([x["bk"], x["o"]])
+        if dec(x["o"]) > dec(y["o"]):
+            for f_ in ("bk", "o", "c", "ya", "p", "e", "h"):
+                y[f_] = x.get(f_)
+    z = lambda c: (rules[c]["roi"] / (rules[c]["moe"] / 1.96)) if rules[c].get("moe") else 0
+    rows = []
+    for y in out.values():
+        gl, gs = GAMES.get((y["sport"], y["g"]), (None, None))
+        if not gl and y["sport"] == "nfl" and y["g"].count("_") >= 3:
+            a_, h_ = y["g"].split("_")[2:4]
+            gl = f"{a_} @ {h_}"
+        y["gl"] = gl
+        t_ = _tparse(y.get("start") or gs)
+        y["start"] = t_.isoformat() if t_ else None                       # one format for the page ('2026-12-01 00:00:00+00:00' -> ISO)
+        y["offers"] = sorted({tuple(o) for o in y["offers"]}, key=lambda o: -dec(o[1]))
+        y["offers"] = [list(o) for o in y["offers"]] if len(y["offers"]) > 1 else None
+        y["r"].sort(key=lambda c: -z(c))
+        y["z"] = round(max(z(c) for c in y["r"]), 2)
+        for f_ in [f_ for f_, v in y.items() if v is None]:
+            y.pop(f_)
+        rows.append(y)
+    # each rule's best pick in turn (strongest record first), then each rule's second, ... -- so one busy rule can't fill the top
+    nth = collections.Counter()
+    for y in sorted(rows, key=lambda y: (-y["z"], -(y.get("e") or 0))):
+        y["i"] = nth[y["r"][0]]
+        nth[y["r"][0]] += 1
+    rows.sort(key=lambda y: (y.pop("i"), -y["z"], -(y.get("e") or 0)))
+    rl = sorted(rules.values(), key=lambda x: -z(x["cat"]))
+    for x in rl:
+        x["z"] = round(z(x["cat"]), 2)
+    res = dict(t=now.isoformat(timespec="seconds"), bar=dict(n=BB_MIN_N, roi=BB_MIN_ROI), rules=rl, picks=rows)
+    site = os.environ.get("SIM_SITE") or os.path.join(HERE, "site")
+    json.dump(res, open(os.path.join(site, "markets", "bestbets.json"), "w", encoding="utf-8"), separators=(",", ":"), ensure_ascii=False)
+    print(f"best bets: {len(rl)} rules qualify ({', '.join(x['short'] for x in rl)}); {len(rows)} open picks")
+    return res
 
 
 def page():

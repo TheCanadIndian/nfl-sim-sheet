@@ -672,6 +672,47 @@ def write_screener():
 
 
 HOME_CARDS = {"nfl": nfl_card, "nhl": nhl_card, "nba": nba_card, "mlb": mlb_card}
+# Best bets on the home page (owner 2026-11-30; bestbets.js reads markets/bestbets.json from profit.py best_bets)
+BB_CSS = """
+.bbsec{display:grid;gap:10px;background:var(--surface);border:1px solid var(--faint);border-radius:10px;padding:18px 20px;min-width:0}
+.bbsec .sechead{margin-top:0}
+.bbbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.bbbar small{color:inherit;opacity:.7;font-size:12px;margin-left:2px}
+.bbs{list-style:none;margin:0;padding:0;display:grid}
+.bbi{display:grid;grid-template-columns:22px minmax(0,1fr) auto 34px;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--faint)}
+.bbi:last-child{border-bottom:0}
+.bbn{font-family:var(--display);font-weight:700;font-size:18px;color:var(--muted);align-self:start;line-height:1.3}
+.bbm{display:grid;gap:3px;min-width:0}
+.bbt{font-size:15.5px;line-height:1.3}
+.bbt b{font-weight:650}
+.bbl{color:var(--ink)}
+.bbrh{font-style:normal;font-size:11px;font-weight:600;border:1px solid var(--faint);border-radius:999px;padding:0 6px;margin-left:6px;color:var(--muted);white-space:nowrap;vertical-align:1px}
+.bbg{font-size:12.5px;color:var(--muted)}
+.bbrs{display:flex;flex-wrap:wrap;gap:4px}
+.bbr{font-size:11.5px;border-radius:999px;padding:1px 8px;background:color-mix(in srgb,var(--good) 12%,transparent);color:var(--ink);cursor:help;white-space:nowrap}
+.bbr b{color:var(--good);font-weight:650}
+.bbr em{font-style:normal;color:var(--muted)}
+.bbp{display:grid;justify-items:end;gap:1px;text-align:right}
+.bbo{font-family:var(--display);font-size:22px;font-weight:700;line-height:1}
+.bbk{font-size:12px;color:var(--muted)}
+.bbc{font-size:12px;color:var(--muted);white-space:nowrap}
+.bbc .up,.bbtab .up{color:var(--good);font-weight:600}
+.bbc .dn,.bbtab .dn{color:var(--bad)}
+.bba{justify-self:end}
+.bbft{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.bbmore{border:1px solid var(--faint);background:none;border-radius:999px;padding:5px 12px;cursor:pointer;font-size:13px;color:var(--ink)}
+.bbage{margin-left:auto;font-size:12px;color:var(--muted)}
+.bbhow summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:13.5px}
+.bbhow p{font-size:13.5px;color:var(--muted);line-height:1.55;margin:8px 0}
+.bbhow a{color:var(--accent);font-weight:600;text-decoration:none}
+.bbtab{width:100%;border-collapse:collapse;font-size:13px}
+.bbtab th{text-align:left;font-weight:600;color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;padding:4px 6px;border-bottom:1px solid var(--faint)}
+.bbtab td{padding:6px;border-bottom:1px solid var(--faint);vertical-align:top}
+.bbtab small{color:var(--muted)}
+@media (max-width:600px){.bbsec{padding:14px}.bbi{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"m p" "m a";align-items:start}
+  .bbn{display:none}.bbm{grid-area:m}.bbp{grid-area:p}.bba{grid-area:a}.bbage{margin-left:0;width:100%}
+  .bbtab th:nth-child(3),.bbtab td:nth-child(3){display:none}}
+"""
 
 
 def home():
@@ -689,6 +730,13 @@ def home():
     <p class="sub">Every game is simulated thousands of times from play-by-play data. For each player you get the
       most likely result, a realistic range, the chance to score, and the fair odds that chance is worth.</p>
   </header>
+  <style>{BB_CSS}</style>
+  <section class="bbsec" id="best-bets">
+    <div class="sechead"><h2>Best bets</h2><span class="badge">Experimental</span></div>
+    <p class="lead">Today’s open picks from the rules that are ahead right now on your books (Hard Rock, Novig, Kalshi), across every sport. Tap a rule for its record.</p>
+    <div id="bestbets"><p class="lead">Loading best bets…</p></div>
+  </section>
+  <script src="slip.js"></script><script src="bestbets.js"></script>
   <ol class="steps">
     <li><b>Pick a sport</b><span>Use the tabs at the top. Each sport has the next slate and a Results page.</span></li>
     <li><b>Open a game</b><span>See each player's median (the coin-flip number), the range of likely outcomes, and the chance to score.</span></li>
@@ -1035,6 +1083,7 @@ def main():
     shutil.copy2(os.path.join(HERE, "slip.js"), os.path.join(SITE, "slip.js"))
     shutil.copy2(os.path.join(HERE, "watch.js"), os.path.join(SITE, "watch.js"))   # watchlist + odds charts, every page
     shutil.copy2(os.path.join(HERE, "screener.js"), os.path.join(SITE, "screener.js"))
+    shutil.copy2(os.path.join(HERE, "bestbets.js"), os.path.join(SITE, "bestbets.js"))   # home page best bets (2026-11-30)
     # saved simulations for the slip (current slate only: replace the folder)
     for src, dst in ((os.path.join(HERE, "projections", "draws"), os.path.join(SITE, "nfl", "draws")),
                      (os.path.join(HERE, "nba", "projections", "draws"), os.path.join(SITE, "nba", "draws"))):
