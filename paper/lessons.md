@@ -37,3 +37,4 @@
 - **2026-11-29:** Sunday NFL 11:30: bet two small 2-legs of main-line catches at Novig (gaps 9-18 pts, skipped 22+ as noise). First test of the catches theme live; judge on the 4 legs vs price.
 - **2026-11-29 evening:** one half-unit 2-leg of main-line catches (gaps 9-12 pts) at Novig. Catches theme now 6 legs live; judge it on legs vs price, not the parlay.
 - **2026-11-30:** Monday 11:30 run: skipped. Only OTT @ NSH starts before 6 PM ET, so no parlay is possible. Record 2 of 22 parlays, legs 9 of 29 vs 12.9 priced; the 4 catches legs from 11-29 are still pending.
+- **2026-11-30 evening:** skipped Monday. NBA's large edges are Hard Rock alts after Pinnacle moves (ours = fair); NHL Novig goals have ours <= fair. Account -68% on 22 settled (legs 9 of 29 vs 12.9 priced); the 6 catches legs are the only live test of a theme with ours clearly above fair.
