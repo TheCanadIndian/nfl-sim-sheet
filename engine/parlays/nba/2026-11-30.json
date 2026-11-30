@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-11-30",
 "lock": "2026-12-01T00:00:00+00:00",
-"frozen_at": "2026-11-30T18:40:22.799Z",
+"frozen_at": "2026-11-30T18:56:28.391Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -22,7 +22,7 @@
 "line": 2.5,
 "name": "moussa diabate",
 "lab": "Moussa Diabate 3+ ast",
-"p": 0.3768,
+"p": 0.3808,
 "price": 185,
 "book": "Hard Rock",
 "f": [
@@ -40,7 +40,7 @@
 "line": 5.5,
 "name": "domantas sabonis",
 "lab": "Domantas Sabonis 6+ ast",
-"p": 0.4016,
+"p": 0.4017,
 "price": 152,
 "book": "Kalshi",
 "f": [
@@ -51,7 +51,7 @@
 ]
 }
 ],
-"p": 0.15135,
+"p": 0.153,
 "d": 7.182,
 "first": "2026-12-01T00:00:00+00:00",
 "pick": "core",
@@ -69,7 +69,7 @@
 "line": 2.5,
 "name": "moussa diabate",
 "lab": "Moussa Diabate 3+ ast",
-"p": 0.3768,
+"p": 0.3808,
 "price": 185,
 "book": "Hard Rock",
 "f": [
@@ -87,7 +87,7 @@
 "line": 1.5,
 "name": "john collins",
 "lab": "John Collins 2+ threes",
-"p": 0.3551,
+"p": 0.3548,
 "price": 182,
 "book": "Novig",
 "f": [
@@ -98,7 +98,7 @@
 ]
 }
 ],
-"p": 0.13382,
+"p": 0.13511,
 "d": 8.037,
 "first": "2026-12-01T00:00:00+00:00",
 "pick": "core",
@@ -116,7 +116,7 @@
 "line": 2.5,
 "name": "naz reid",
 "lab": "Naz Reid 3+ threes",
-"p": 0.4122,
+"p": 0.4124,
 "price": 141,
 "book": "Novig",
 "f": [
@@ -134,7 +134,7 @@
 "line": 1.5,
 "name": "john collins",
 "lab": "John Collins 2+ threes",
-"p": 0.3551,
+"p": 0.3548,
 "price": 182,
 "book": "Novig",
 "f": [
@@ -152,7 +152,7 @@
 "line": 5.5,
 "name": "domantas sabonis",
 "lab": "Domantas Sabonis 6+ ast",
-"p": 0.4016,
+"p": 0.4017,
 "price": 152,
 "book": "Kalshi",
 "f": [
@@ -163,76 +163,14 @@
 ]
 }
 ],
-"p": 0.05879,
+"p": 0.05878,
 "d": 17.126,
 "first": "2026-12-01T00:00:00+00:00",
 "res": null
 },
 {
-"card": "Path longshots",
-"tier": "3-leg",
-"legs": [
-{
-"gid": "401910061",
-"start": "2026-12-01T00:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "naz reid",
-"lab": "Naz Reid 3+ threes",
-"p": 0.4122,
-"price": 141,
-"book": "Novig",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-]
-},
-{
-"gid": "401910062",
-"start": "2026-12-01T00:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "daniss jenkins",
-"lab": "Daniss Jenkins 3+ threes",
-"p": 0.3799,
-"price": 174,
-"book": "Novig",
-"f": [
-"usage",
-"rotation",
-"game"
-]
-},
-{
-"gid": "401910063",
-"start": "2026-12-01T00:30Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "jared mccain",
-"lab": "Jared McCain 3+ threes",
-"p": 0.4132,
-"price": 141,
-"book": "Novig",
-"f": [
-"usage",
-"matchup",
-"rotation"
-]
-}
-],
-"p": 0.0647,
-"d": 15.914,
-"first": "2026-12-01T00:00:00+00:00",
-"res": null
-},
-{
-"card": "Parlays by payout (your books)",
-"tier": "+250 to +600",
+"card": "Learning parlays (experimental)",
+"tier": "2 legs",
 "legs": [
 {
 "gid": "401910061",
@@ -242,27 +180,39 @@
 "line": 2.5,
 "name": "sion james",
 "lab": "Sion James over 2.5 assists",
-"p": 0.4553,
+"p": 0.4551,
 "price": 150,
-"book": "Hard Rock"
+"book": "Hard Rock",
+"f": [
+"matchup",
+"rotation",
+"game"
+],
+"sport": "nba",
+"edge": 0.1377
 },
 {
-"gid": "401910062",
-"start": "2026-12-01T00:00Z",
-"kind": "spread",
-"side": "away",
-"line": 1.5,
-"name": null,
-"lab": "DEN +1.5",
-"p": 0.4789,
-"price": 120,
-"book": "Novig"
+"gid": "401910065",
+"start": "2026-12-01T01:00Z",
+"kind": "ast",
+"side": "o",
+"line": 6.5,
+"name": "cooper flagg",
+"lab": "Cooper Flagg over 6.5 assists",
+"p": 0.4663,
+"price": 135,
+"book": "Hard Rock",
+"f": [
+"usage",
+"game"
+],
+"sport": "nba",
+"edge": 0.0958
 }
 ],
-"p": 0.21806,
-"d": 5.5,
+"p": 0.21221,
+"d": 5.875,
 "first": "2026-12-01T00:00:00+00:00",
-"pick": "core",
 "res": null
 },
 {
@@ -293,7 +243,7 @@
 "lc"
 ],
 "sport": "nba",
-"edge": 0.008
+"edge": 0.0062
 },
 {
 "gid": "401910064",
@@ -340,7 +290,7 @@
 "consensus up"
 ],
 "sport": "nba",
-"edge": 0.0117
+"edge": 0.0113
 }
 ],
 "p": 0.11349,
@@ -352,6 +302,26 @@
 "card": "Sharp move parlays (experimental)",
 "tier": "3 legs",
 "legs": [
+{
+"gid": "401910061",
+"start": "2026-12-01T00:00Z",
+"kind": "reb",
+"side": "o",
+"line": 4.5,
+"name": "coby white",
+"lab": "Coby White over 4.5 rebounds",
+"p": 0.2871,
+"fair": 0.2913,
+"price": 275,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.0765,
+"v": [
+"Pinnacle odds drop",
+"consensus odds drop",
+"one rung above the main line (3.5)"
+]
+},
 {
 "gid": "401910064",
 "start": "2026-12-01T00:30Z",
@@ -373,26 +343,6 @@
 ]
 },
 {
-"gid": "401910061",
-"start": "2026-12-01T00:00Z",
-"kind": "reb",
-"side": "o",
-"line": 4.5,
-"name": "coby white",
-"lab": "Coby White over 4.5 rebounds",
-"p": 0.2793,
-"fair": 0.2834,
-"price": 275,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.0474,
-"v": [
-"Pinnacle odds drop",
-"consensus odds drop",
-"one rung above the main line (3.5)"
-]
-},
-{
 "gid": "401910063",
 "start": "2026-12-01T00:30Z",
 "kind": "fg3m",
@@ -400,12 +350,12 @@
 "line": 2.5,
 "name": "danny wolf",
 "lab": "Danny Wolf over 2.5 threes",
-"p": 0.262,
+"p": 0.2617,
 "fair": 0.2618,
 "price": 300,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0478,
+"edge": 0.0468,
 "v": [
 "consensus odds drop",
 "one rung above the main line (1.5)",
@@ -413,7 +363,7 @@
 ]
 }
 ],
-"p": 0.02813,
+"p": 0.02891,
 "d": 42.0,
 "first": "2026-12-01T00:00:00+00:00",
 "res": null
@@ -430,12 +380,12 @@
 "line": 2.5,
 "name": "danny wolf",
 "lab": "Danny Wolf over 2.5 threes",
-"p": 0.262,
+"p": 0.2617,
 "fair": 0.2618,
 "price": 300,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0478,
+"edge": 0.0468,
 "v": [
 "consensus odds drop",
 "one rung above the main line (1.5)",
@@ -455,7 +405,7 @@
 "price": 145,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0463,
+"edge": 0.0464,
 "v": [
 "consensus odds drop",
 "one rung above the main line (4.5)"
@@ -479,11 +429,11 @@
 "line": 2.5,
 "name": "sion james",
 "lab": "Sion James over 2.5 assists",
-"p": 0.4606,
+"p": 0.4601,
 "price": 150,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.1515,
+"edge": 0.1503,
 "fair": 0.45,
 "main": true
 },
@@ -495,11 +445,11 @@
 "line": 6.5,
 "name": "cooper flagg",
 "lab": "Cooper Flagg over 6.5 assists",
-"p": 0.46,
+"p": 0.4588,
 "price": 135,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0809,
+"edge": 0.0782,
 "fair": 0.4738,
 "main": true
 },
@@ -520,7 +470,7 @@
 "main": false
 }
 ],
-"p": 0.08075,
+"p": 0.08045,
 "d": 16.45,
 "first": "2026-12-01T00:00:00+00:00",
 "res": null
