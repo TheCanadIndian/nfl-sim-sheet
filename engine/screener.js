@@ -132,6 +132,7 @@ function scStar(r, b){
   const PROMO = {
     k15: {t: 'K 15%+', tip: 'Our chance is 15–40% over Kalshi’s ask with the fee (his best rung). Kalshi NBA points / rebounds / assists / threes Jan 16 – Nov 2 2026, one rung per player: +11.6% on 1,864, up in all four periods (z +2.0). That used the research model’s walk-forward chance; the live model flags about 3x as many (7 a game vs 2), so prefer the narrowed K 15%+ · 230+ tag. Not proven.'},
     k15n: {t: 'K 15%+ · 230+', tip: 'The K 15%+ rung in a game totaled 230+, not a points rung, for a player projected 24–32 minutes. Inside the Kalshi study, these cuts chosen on earlier periods only (scored on later ones) returned +24% to +33% vs +9% for every K 15%+ pick, mostly in one test period (2026-27). The live K 15%+ flags ~3x the study’s rate, so this is the version to watch. Not proven; tracked on the Profit page.'},
+    k15z: {t: 'K 15%+ · neutral', tip: 'The K 15%+ rung when his matchup cell for that stat is neutral (Matchups sheet, within 2% of the league). Kalshi archive Jan – Nov 15 +23% on 394 (up in all 4 periods), live Nov 11–24 +35% on 145 (where it was noticed), Nov 25–29 +28% on 49 (after; green −35%, red −30% the same nights). Tracked on the Profit page from Nov 25, pass mark 150+ bets. Not proven.'},
     cs: {t: 'CONS ▲▼ + soft', tip: 'The sharp consensus moved the line up AND the over shorter, with a soft matchup (6%+) on this stat. Hard Rock + Novig NBA overs Oct 20 – Nov 10: +20% on 197, both halves (z +1.4). Best of 557 mixes tested; not proven.'},
     cr: {t: 'CONS ▲▼ + PIN rung', tip: 'The sharp consensus moved the line up AND the over shorter, and Pinnacle flagged a higher-rung outlier on this stat. Hard Rock + Novig NBA overs Oct 20 – Nov 10: +13% on 208, both halves (z +0.8). Not proven.'},
   };
@@ -371,7 +372,9 @@ function scStar(r, b){
     for (const r of out) if (r.k15 != null){ const key = `${r.gid}|${r.nm}|${r.k}`; if (!kb[key] || r.k15 > kb[key].k15) kb[key] = r; }
     for (const r of Object.values(kb)){ r.promo.push('k15');
       // narrowed (owner 2026-11-12): game total 230+, no points rung, projected 24-32 min (profit.py 'NBA study pick (narrowed)')
-      if (r.k !== 'pts' && r.tt != null && r.tt >= 230 && r.mn != null && r.mn >= 24 && r.mn < 32) r.promo.push('k15n'); }
+      if (r.k !== 'pts' && r.tt != null && r.tt >= 230 && r.mn != null && r.mn >= 24 && r.mn < 32) r.promo.push('k15n');
+      // neutral matchup cell (owner 2026-11-30; profit.py 'NBA study pick + neutral matchup')
+      if (r.mu && r.mu[1] === 0) r.promo.push('k15z'); }
     // Off-market prices (sharp.off_market -> flags "off"; owner 2026-10-28: 'move the off-market prices to the screener'):
     // one row per flagged price at its own book and fair (incl. Polymarket and Kalshi rungs the props file lacks); only under the Off market chip
     for (const x of F.off || []){
@@ -444,12 +447,12 @@ function scStar(r, b){
       const pm = r.promo || [];
       if (!lsp && !pm.length) continue;
       const ps = r.prices.filter(x => mine.has(x.b)).sort((a, b) => dec(b.o) - dec(a.o));
-      const best = lsp ? r.prices.find(x => x.b === lsp.b) : pm.some(t => t === 'k15' || t === 'k15n') ? r.prices.find(x => x.b === 'Kalshi') : (ps.find(x => x.b === 'Hard Rock' || x.b === 'Novig') || ps[0]);
+      const best = lsp ? r.prices.find(x => x.b === lsp.b) : pm.some(t => t === 'k15' || t === 'k15n' || t === 'k15z') ? r.prices.find(x => x.b === 'Kalshi') : (ps.find(x => x.b === 'Hard Rock' || x.b === 'Novig') || ps[0]);
       if (!best) continue;
       const mu = r.mu, lv = mu ? mu[1] : 0, dch = mu && mu[3] != null ? +mu[3] : null, tough = lv < 0 || (dch != null && dch <= -1);
       const ev = lsp && lsp.ch != null ? lsp.ch * dec(best.o) - 1 : best.edge;
       // signals that agree: each list once (the longshot combinations overlap; K 15%+ and its narrowed version are one list)
-      const nsig = (lsp ? 1 : 0) + (pm.some(t => t === 'k15' || t === 'k15n') ? 1 : 0) + (pm.includes('cs') ? 1 : 0) + (pm.includes('cr') ? 1 : 0);
+      const nsig = (lsp ? 1 : 0) + (pm.some(t => t === 'k15' || t === 'k15n' || t === 'k15z') ? 1 : 0) + (pm.includes('cs') ? 1 : 0) + (pm.includes('cr') ? 1 : 0);
       out.push({...r, best, n: ps.length, lsp, lsMet, tier: tough ? 2 : lv >= 1 ? 0 : 1, lv, nsig, ev});
     }
     return out.sort((a, b) => a.tier - b.tier || b.lv - a.lv || b.nsig - a.nsig || (b.ev ?? -9) - (a.ev ?? -9));
@@ -503,7 +506,7 @@ function scStar(r, b){
       // Ladder knees filter: the knee's own book (that book's ladder has the kink), and no edge floor (shape, not edge)
       const kb = lsp ? r.prices.find(x => x.b === lsp.b) : S.knee && r.knee ? ps.find(x => x.b === r.knee.bk) : S.open && r.open ? r.prices.find(x => x.b === r.open.bk)
         : S.path && r.path ? (r.prices.find(x => x.b === r.path.book) || ps[0])
-        : S.promo && r.promo && (S.promok === 'k15' || S.promok === 'k15n' || (S.promok === 'all' && r.promo.length && r.promo.every(t => t === 'k15' || t === 'k15n'))) ? r.prices.find(x => x.b === 'Kalshi')
+        : S.promo && r.promo && (S.promok === 'k15' || S.promok === 'k15n' || S.promok === 'k15z' || (S.promok === 'all' && r.promo.length && r.promo.every(t => t === 'k15' || t === 'k15n' || t === 'k15z'))) ? r.prices.find(x => x.b === 'Kalshi')
         : S.promo && r.promo && (S.promok === 'cs' || S.promok === 'cr' || (S.promok === 'all' && r.promo.some(t => t === 'cs' || t === 'cr'))) ? (ps.find(x => x.b === 'Hard Rock' || x.b === 'Novig') || ps[0])
         : S.gap8 && r.gap8 ? (r.prices.find(x => x.b === r.gap8.b) || ps[0]) : null;
       if ((S.knee || S.open || S.path || S.ls) && !kb) continue;
