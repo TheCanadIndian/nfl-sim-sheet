@@ -1,4 +1,4 @@
-"""NBA rebounds / assists built in steps + a refit spread for points, rebounds and assists (owner 2026-11-03, the threes method;
+"""NBA rebounds / assists (and from 2026-11-30 steals / blocks / turnovers) built in steps + a refit spread for points, rebounds and assists (owner 2026-11-03, the threes method;
 research/nba_tails*.py, nba_steps.py, kladder_market.py). Step mean: minutes -> team total tonight (the team's and the opponent-
 allowed totals, short + long memory, implied points; Poisson) -> his share (per-minute rate, short + long memory, x minutes, normalized
 in the team). model.project uses SCALE x mean_new^W x its own mean^(1 - W) (rebounds W .75, assists .5; points keeps its own mean),
@@ -15,8 +15,11 @@ import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 PARAMS = os.path.join(HERE, "steps_params.json")
-STATS = ("reb", "ast")
-LG = {"reb": 44.0, "ast": 26.0}
+# steals / blocks / turnovers joined 2026-11-30 (owner: 'similar model for the other stats' -> 'Both'; research/nba_steps_minor.py:
+# blend .75, walk-forward deviance vs the live sims stl -20 / -23 / -40 / -48e-4, blk -37 / -38 / -31 / -44, tov -65 / -87 / -135 / -52
+# by held-out half, average miss stl .7139 -> .7116, blk .5067 -> .4996, tov .8872 -> .8849, rungs better nearly everywhere)
+STATS = ("reb", "ast", "stl", "blk", "tov")
+LG = {"reb": 44.0, "ast": 26.0, "stl": 7.82, "blk": 4.88, "tov": 13.39}
 
 
 def feats(fr):
@@ -111,10 +114,11 @@ def fit():
         S["w_short"] = best[1]
         P[c] = S
         print(c, json.dumps(S["team"]), "short weight", S["w_short"])
-    P["W"] = {"reb": .75, "ast": .5, "pts": 0.0}
-    P["SCALE"] = {"reb": .997, "ast": 1.000, "pts": 1.002}
-    P["nb"] = {"reb": dict(K0=1.44, G=1.27), "ast": dict(K0=3.15, G=1.13), "pts": dict(K0=.14, G=1.40)}
-    P["fit"] = "2024-26 seasons, 2026-11-03"
+    P["W"] = {"reb": .75, "ast": .5, "pts": 0.0, "stl": .75, "blk": .75, "tov": .75}
+    P["SCALE"] = {"reb": .997, "ast": 1.000, "pts": 1.002, "stl": .984, "blk": .987, "tov": 1.003}
+    P["nb"] = {"reb": dict(K0=1.44, G=1.27), "ast": dict(K0=3.15, G=1.13), "pts": dict(K0=.14, G=1.40),
+               "stl": dict(K0=9.944, G=1.42), "blk": dict(K0=6.332, G=.64), "tov": dict(K0=16.329, G=1.732)}   # stl / blk / tov: research/nba_steps_minor.py fold_params
+    P["fit"] = "2024-26 seasons, 2026-11-03 (stl / blk / tov 2026-11-30)"
     json.dump(P, open(PARAMS, "w"), indent=1)
 
 
