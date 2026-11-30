@@ -116,7 +116,7 @@ function scStar(r, b){
   // ---------------------------------------------------------------- state (remembered per device)
   // alt lines on (owner 2026-10-25: "I feel like we are missing prices"): every rung shows; their fair is carried from
   // the main line (shown with ≈ where only our distribution carries it). Devices that had saved 'off' are switched on once.
-  const DEF = {sport: 'all', books: 'mine', edge: 5, price: 'all', stat: 'all', q: '', tagged: false, pinmv: false, consmv: false, knee: false, open: false, path: false, lad: false, ladc: 'all', consk: 'all', due: false, offm: false, softm: false, mub: false, soon: false, alts: true, promo: false, promok: 'all', pink: 'all', gap8: false, ls: 0, lsk: 'e5', sl: false, ddt: '', ddb: 'all', ddh: false, sort: 'edge'};
+  const DEF = {sport: 'all', books: 'mine', edge: 5, price: 'all', stat: 'all', q: '', tagged: false, pinmv: false, consmv: false, knee: false, open: false, path: false, lad: false, ladc: 'all', consk: 'all', due: false, offm: false, softm: false, mub: false, soon: false, alts: true, promo: false, promok: 'all', pink: 'all', gap8: false, ls: 0, lsk: 'e5', sl: false, ddt: '', ddb: 'all', ddh: false, slg: 'list', sort: 'edge'};
   let S = {...DEF};
   try { Object.assign(S, JSON.parse(localStorage.getItem('simscreen-v2') || '{}')); } catch (e) {}
   if (!S.v3){ S.alts = true; S.v3 = 1; }
@@ -432,6 +432,20 @@ function scStar(r, b){
   // and D rating; tiers: good = light green or better and D above -1, tough = a red cell or D -1 or lower, else neutral; then the cell,
   // how many signals agree, edge. Display only.
   const SL_T = ['Good matchup', 'Neutral matchup', 'Tough matchup or D rating'];
+  // shortlist by list (owner 2026-11-30: 'make the different criteria under it collapsable'): each row once, in the first list it
+  // belongs to; every section folds (closed ones remembered: localStorage simscreen-slsec). By matchup = the old tiers.
+  const SL_G = {z: {t: '★ 15%+ K on a neutral matchup', d: 'tracked from Nov 25: +28% on 49 (15 won vs 11.5 priced) · the version of the pick that has held up best · not proven', c: 0},
+                k: {t: '★ 15%+ K, other matchups', d: 'every 15%+ K pick +7% since Nov 11, later half −5% · green −11%, red −6% since Nov 21', c: 1},
+                l: {t: 'NBA longshots +350', d: 'Novig / Kalshi, meets a tested combination · edge 5%+ about even overall · long dry spells', c: 1},
+                c: {t: '★ Consensus study picks', d: 'CONS line up + odds drop with a soft matchup or a Pinnacle higher-rung outlier · tracked, not proven', c: 1}};
+  const SL_GO = ['z', 'k', 'l', 'c'];
+  let SLC = new Set();
+  try { SLC = new Set(JSON.parse(localStorage.getItem('simscreen-slsec') || '["list-l"]')); } catch (e) {}   // the big longshots list starts folded
+  document.addEventListener('toggle', e => { const d = e.target; if (!d.matches || !d.matches('details[data-slsec]')) return;
+    if (d.open) SLC.delete(d.dataset.slsec); else SLC.add(d.dataset.slsec);
+    try { localStorage.setItem('simscreen-slsec', JSON.stringify([...SLC])); } catch (x) {} }, true);
+  const slKey = r => S.slg === 'tier' ? 't' + r.tier : r.grp;
+  const slHead = (k, n) => k[0] === 't' && k.length === 2 ? {t: SL_T[+k[1]], d: '', c: +k[1]} : SL_G[k];
   // the combinations a longshot meets, short: 'edge 5%+ · home · moved', '3-and-D soft · starter'
   const LS_SH = {e5h: 'home', e5m: 'moved', e5t: 'O/U 220–230', p15: 'PIN odds ▼ · ours 15%+', d3s: '3-and-D soft', d3st: '3-and-D starter', rimc: 'rim protector · CONS odds ▼'};
   const lsShort = met => { const e = met.filter(t => t === 'e5' || t === 'e5h' || t === 'e5m' || t === 'e5t'), o = met.filter(t => !e.includes(t));
@@ -453,9 +467,11 @@ function scStar(r, b){
       const ev = lsp && lsp.ch != null ? lsp.ch * dec(best.o) - 1 : best.edge;
       // signals that agree: each list once (the longshot combinations overlap; K 15%+ and its narrowed version are one list)
       const nsig = (lsp ? 1 : 0) + (pm.some(t => t === 'k15' || t === 'k15n' || t === 'k15z') ? 1 : 0) + (pm.includes('cs') ? 1 : 0) + (pm.includes('cr') ? 1 : 0);
-      out.push({...r, best, n: ps.length, lsp, lsMet, tier: tough ? 2 : lv >= 1 ? 0 : 1, lv, nsig, ev});
+      const grp = pm.includes('k15z') ? 'z' : pm.some(t => t === 'k15' || t === 'k15n') ? 'k' : lsp ? 'l' : 'c';
+      out.push({...r, best, n: ps.length, lsp, lsMet, tier: tough ? 2 : lv >= 1 ? 0 : 1, lv, nsig, ev, grp});
     }
-    return out.sort((a, b) => a.tier - b.tier || b.lv - a.lv || b.nsig - a.nsig || (b.ev ?? -9) - (a.ev ?? -9));
+    const byT = (a, b) => a.tier - b.tier || b.lv - a.lv || b.nsig - a.nsig || (b.ev ?? -9) - (a.ev ?? -9);
+    return out.sort((a, b) => S.slg === 'tier' ? byT(a, b) : (SL_GO.indexOf(a.grp) - SL_GO.indexOf(b.grp)) || byT(a, b));
   }
   function slText(V){                                                         // Copy list: plain text, one line a bet, by tier
     const tm = t => t ? new Date(t).toLocaleString([], {weekday: 'short', hour: 'numeric', minute: '2-digit'}) : '';
@@ -463,7 +479,7 @@ function scStar(r, b){
       'Longshots (+350 and longer, Novig / Kalshi) and study picks, sorted by tonight’s matchup sheet. None proven: check each price before betting.'];
     let t = -1, i = 0;
     for (const r of V){
-      if (r.tier !== t){ t = r.tier; L.push('', SL_T[t].toUpperCase()); }
+      if (slKey(r) !== t){ t = slKey(r); L.push('', slHead(t).t.replace('★ ', '').toUpperCase()); }
       const b = r.best, mu = r.mu, sig = [...(r.lsp ? [`LS +350 (${lsShort(r.lsMet)})`] : []), ...(r.promo || []).map(k => PROMO[k].t)];
       const mut = mu ? `${SC_MSL[r.k]} matchup ${mu[0] >= 0 ? '+' : '-'}${Math.abs(mu[0]).toFixed(1)}% ${SC_MUL[mu[1]]}${mu[2] && mu[1] >= 1 ? ', best on team' : ''}${mu[3] != null ? ` · D ${mu[3] > 0 ? '+' : ''}${(+mu[3]).toFixed(1)}` : ''}` : 'no matchup cell';
       L.push(`${++i}. ${r.name} ${r.bet} · ${am(b.o)} ${b.b}${r.ev != null ? ` · edge ${r.ev >= 0 ? '+' : '-'}${Math.abs(Math.round(r.ev * 100))}%` : ''} · ${sig.join(' + ')} · ${mut} · ${r.game} ${tm(r.start)}`);
@@ -601,11 +617,12 @@ function scStar(r, b){
       ${S.ddt ? `<p class="sc-promo"><b>NBA ${S.ddt === 'dd' ? 'double' : 'triple'}-doubles</b>: every Yes at ${S.books === 'mine' ? 'your books' : 'every book'}, any edge. Each row shows his own record (last 10 · this season) and how that price range has done: ${Object.keys(DDB).filter(b => b !== 'all').map(b => `${DDB[b].t} ${ddRec(S.ddt, b)}`).join('; ')}. No range or form filter has beaten the price on both your books and Kalshi; the longshot ranges lose the most, so treat these as fun bets, not edges.</p>` : ''}
       ${S.ls && LSK[S.lsk] ? (() => { const a = LSALL[S.ls];
         return `<p class="sc-promo"><b>NBA longshots +${S.ls} · ${esc(LSK[S.lsk].t)}</b>: ${esc(lsRec(S.ls, S.lsk))}. Every +${S.ls} over at Novig / Kalshi: ${sgn(a[3])} (${a[1].toLocaleString()} won of ${a[0].toLocaleString()}). Green = up both before and after Nov 9, but picked after looking at the results${S.ls === 350 ? '; at +350 such picks did no better than every +350 bet on later games' : '; at +800 such picks made −1% on Nov 9–15 vs −26% for every +800 bet, but the five best-looking lost 43%'}. Not proven.</p>`; })() : ''}
-      ${S.sl ? `<p class="sc-promo"><b>NBA shortlist</b>: every NBA longshot (+350 and longer at Novig / Kalshi meeting any of the tested combinations) and every ★ study pick, each checked against tonight’s Matchups sheet (the NBA page): <b>good</b> = his stat’s cell is light green or better and the D rating is above −1; <b>tough</b> = a red cell or a D rating of −1 or lower. Sorted by the cell, then how many signals agree, then edge. A sorting of lists that are each unproven (the model already uses the matchups), not a tested rule. <span class="sc-slb"><button class="sc-chip on" id="sc-copy">Copy list</button>${navigator.share ? '<button class="sc-chip" id="sc-share">Share</button>' : ''}<span id="sc-cmsg" class="sc-cmsg" aria-live="polite"></span></span></p>` : ''}
+      ${S.sl ? `<p class="sc-promo"><b>NBA shortlist</b>: every NBA longshot (+350 and longer at Novig / Kalshi meeting any of the tested combinations) and every ★ study pick, each checked against tonight’s Matchups sheet (the NBA page): <b>good</b> = his stat’s cell is light green or better and the D rating is above −1; <b>tough</b> = a red cell or a D rating of −1 or lower. Grouped by list (or by matchup); tap a section to fold it. Inside, sorted by the cell, then how many signals agree, then edge. A sorting of lists that are each unproven (the model already uses the matchups), not a tested rule. <span class="sc-slb"><span class="sc-l">Group</span>${chip('slg', 'list', 'Lists', S.slg !== 'tier')}${chip('slg', 'tier', 'Matchup', S.slg === 'tier')}<button class="sc-chip on" id="sc-copy">Copy list</button>${navigator.share ? '<button class="sc-chip" id="sc-share">Share</button>' : ''}<span id="sc-cmsg" class="sc-cmsg" aria-live="polite"></span></span></p>` : ''}
       <p class="sc-count"><b>${V.length}</b> over price${V.length === 1 ? '' : 's'}${S.books === 'mine' ? ' at ' + esc(MY.join(', ')) : ' at every book'}${when ? ` · prices as of ${esc(when)}` : ''}</p>
-      <div class="sc-list">${(S.sl ? V.slice(0, SHOW).map((r, i, A) => (i && A[i - 1].tier === r.tier ? '' : `<h3 class="sc-tier t${r.tier}">${SL_T[r.tier]} · ${V.filter(x => x.tier === r.tier).length}</h3>`) + row(r)).join('')
+      <div class="sc-list">${(S.sl ? [...new Set(V.map(slKey))].map(k => { const R = V.filter(r => slKey(r) === k), h = slHead(k);
+          return `<details class="sc-sec" data-slsec="${S.slg}-${k}"${SLC.has(`${S.slg}-${k}`) ? '' : ' open'}><summary class="sc-tier t${h.c}">${esc(h.t)} · ${R.length}${h.d ? ` <i class="sc-secd">${esc(h.d)}</i>` : ''}</summary>${R.map(row).join('')}</details>`; }).join('')
         : V.slice(0, SHOW).map(row).join('')) || `<p class="sc-empty">${S.sl ? 'No NBA longshots or study picks on the board right now.' : 'Nothing matches. Try a lower edge or All books.'}</p>`}</div>
-      ${V.length > SHOW ? `<button class="sc-more" id="sc-more">Show ${Math.min(60, V.length - SHOW)} more</button>` : ''}`;
+      ${!S.sl && V.length > SHOW ? `<button class="sc-more" id="sc-more">Show ${Math.min(60, V.length - SHOW)} more</button>` : ''}`;
   }
   document.addEventListener('click', e => {
     const c = e.target.closest('.sc-chip[data-k]');
