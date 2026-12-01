@@ -39,3 +39,4 @@
 - **2026-11-30:** Monday 11:30 run: skipped. Only OTT @ NSH starts before 6 PM ET, so no parlay is possible. Record 2 of 22 parlays, legs 9 of 29 vs 12.9 priced; the 4 catches legs from 11-29 are still pending.
 - **2026-11-30 evening:** skipped Monday. NBA's large edges are Hard Rock alts after Pinnacle moves (ours = fair); NHL Novig goals have ours <= fair. Account -68% on 22 settled (legs 9 of 29 vs 12.9 priced); the 6 catches legs are the only live test of a theme with ours clearly above fair.
 - **2026-12-01:** Tuesday 11:30 run: no games before 6 PM ET, so no bets. Record 2 of 23 parlays, legs 10 of 31 vs 13.8 priced; NFL catches legs 4 of 8 vs 3.4 priced, too few to judge.
+- **2026-12-01 evening:** skipped Tuesday. 136 filtered legs, none with ours clearly above fair; the 8+ pt catches gaps are all in the Thursday KC @ LA game, so they pair only on Thursday with another game's legs. Record 2 of 23 parlays, legs 10 of 31 vs 13.8 priced.
