@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-01",
 "lock": "2026-12-02T00:00:00+00:00",
-"frozen_at": "2026-12-01T20:56:48.550Z",
+"frozen_at": "2026-12-01T21:07:33.121Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -238,24 +238,6 @@
 "tier": "2 legs",
 "legs": [
 {
-"gid": "401910071",
-"start": "2026-12-02T01:00Z",
-"kind": "ast",
-"side": "o",
-"line": 8.5,
-"name": "josh giddey",
-"lab": "Josh Giddey over 8.5 assists",
-"p": 0.4847,
-"price": 125,
-"book": "Hard Rock",
-"f": [
-"usage",
-"rotation"
-],
-"sport": "nba",
-"edge": 0.0907
-},
-{
 "gid": "401910073",
 "start": "2026-12-02T02:00Z",
 "kind": "ast",
@@ -272,9 +254,27 @@
 ],
 "sport": "nba",
 "edge": 0.0709
+},
+{
+"gid": "401910071",
+"start": "2026-12-02T01:00Z",
+"kind": "ast",
+"side": "o",
+"line": 8.5,
+"name": "josh giddey",
+"lab": "Josh Giddey over 8.5 assists",
+"p": 0.4697,
+"price": 125,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation"
+],
+"sport": "nba",
+"edge": 0.0569
 }
 ],
-"p": 0.20353,
+"p": 0.19723,
 "d": 5.737,
 "first": "2026-12-02T01:00:00+00:00",
 "res": null
@@ -382,12 +382,12 @@
 "line": 9.5,
 "name": "josh giddey",
 "lab": "Josh Giddey over 9.5 assists",
-"p": 0.351,
-"fair": 0.3508,
+"p": 0.3466,
+"fair": 0.3461,
 "price": 210,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0882,
+"edge": 0.0743,
 "v": [
 "Pinnacle odds drop",
 "consensus line up",
@@ -414,7 +414,7 @@
 ]
 }
 ],
-"p": 0.09924,
+"p": 0.09791,
 "d": 10.695,
 "first": "2026-12-02T00:00:00+00:00",
 "res": null
@@ -431,12 +431,12 @@
 "line": 9.5,
 "name": "josh giddey",
 "lab": "Josh Giddey over 9.5 assists",
-"p": 0.351,
-"fair": 0.3508,
+"p": 0.3466,
+"fair": 0.3461,
 "price": 210,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0882,
+"edge": 0.0743,
 "v": [
 "Pinnacle odds drop",
 "consensus line up",
@@ -482,7 +482,7 @@
 ]
 }
 ],
-"p": 0.03938,
+"p": 0.03885,
 "d": 26.417,
 "first": "2026-12-02T00:00:00+00:00",
 "res": null
@@ -534,48 +534,6 @@
 "p": 0.14328,
 "d": 6.298,
 "first": "2026-12-02T00:00:00+00:00",
-"res": null
-},
-{
-"card": "Sweet-spot edge parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401910071",
-"start": "2026-12-02T01:00:00+00:00",
-"kind": "ast",
-"side": "o",
-"line": 5.5,
-"name": "josh hart",
-"lab": "Josh Hart over 5.5 assists",
-"p": 0.4126,
-"price": 180,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.1552,
-"fair": 0.4312,
-"main": false
-},
-{
-"gid": "401910070",
-"start": "2026-12-02T00:30:00+00:00",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "aaron wiggins",
-"lab": "Aaron Wiggins over 2.5 threes",
-"p": 0.4499,
-"price": 155,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.1472,
-"fair": 0.4603,
-"main": true
-}
-],
-"p": 0.18563,
-"d": 7.14,
-"first": "2026-12-02T00:30:00+00:00",
 "res": null
 },
 {
@@ -745,6 +703,28 @@
 "tier": "2 legs",
 "legs": [
 {
+"gid": "401910068",
+"start": "2026-12-02T00:00:00+00:00",
+"kind": "reb",
+"side": "o",
+"line": 7.5,
+"name": "kelly oubre",
+"lab": "Kelly Oubre Jr. over 7.5 rebounds",
+"p": 0.065,
+"fair": 0.065,
+"ours": 0.0899,
+"price": 1241,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.2058,
+"grp": "k15n",
+"v": [
+"Kalshi 8+ rebounds: our chance 9% vs 7% with the fee (+21%)",
+"game total 238.5",
+"projected 26 min"
+]
+},
+{
 "gid": "401910070",
 "start": "2026-12-02T00:30:00+00:00",
 "kind": "ast",
@@ -764,6 +744,38 @@
 "Kalshi 6+ assists: our chance 15% vs 13% with the fee (+16%)",
 "game total 234.5",
 "projected 28 min"
+]
+}
+],
+"p": 0.00748,
+"d": 105.269,
+"first": "2026-12-02T00:00:00+00:00",
+"res": null
+},
+{
+"card": "Study-pick parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910070",
+"start": "2026-12-02T00:30:00+00:00",
+"kind": "reb",
+"side": "o",
+"line": 5.5,
+"name": "klay thompson",
+"lab": "Klay Thompson over 5.5 rebounds",
+"p": 0.04,
+"fair": 0.04,
+"ours": 0.062,
+"price": 1775,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.1627,
+"grp": "k15n",
+"v": [
+"Kalshi 6+ rebounds: our chance 6% vs 5% with the fee (+16%)",
+"game total 234.5",
+"projected 25 min"
 ]
 },
 {
@@ -789,8 +801,8 @@
 ]
 }
 ],
-"p": 0.01553,
-"d": 52.909,
+"p": 0.0054,
+"d": 126.375,
 "first": "2026-12-02T00:00:00+00:00",
 "res": null
 }
