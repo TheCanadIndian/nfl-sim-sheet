@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-01",
 "lock": "2026-12-02T00:00:00+00:00",
-"frozen_at": "2026-12-01T21:07:33.121Z",
+"frozen_at": "2026-12-01T21:13:33.471Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -22,7 +22,7 @@
 "line": 3.5,
 "name": "nickeil alexanderwalker",
 "lab": "Nickeil Alexander-Walker 4+ reb",
-"p": 0.3929,
+"p": 0.3901,
 "price": 170,
 "book": "Novig",
 "f": [
@@ -51,7 +51,7 @@
 ]
 }
 ],
-"p": 0.16699,
+"p": 0.16578,
 "d": 7.02,
 "first": "2026-12-02T00:30:00+00:00",
 "pick": "core",
@@ -152,7 +152,7 @@
 "line": 3.5,
 "name": "nickeil alexanderwalker",
 "lab": "Nickeil Alexander-Walker 4+ reb",
-"p": 0.3929,
+"p": 0.3901,
 "price": 170,
 "book": "Novig",
 "f": [
@@ -163,7 +163,7 @@
 ]
 }
 ],
-"p": 0.0469,
+"p": 0.04656,
 "d": 23.79,
 "first": "2026-12-02T00:00:00+00:00",
 "pick": "longshot",
@@ -199,8 +199,8 @@
 "line": 3.5,
 "name": "ty jerome",
 "lab": "Ty Jerome 4+ reb",
-"p": 0.4071,
-"price": 147,
+"p": 0.4216,
+"price": 141,
 "book": "Novig",
 "f": [
 "usage",
@@ -228,9 +228,10 @@
 ]
 }
 ],
-"p": 0.04001,
-"d": 26.083,
+"p": 0.04144,
+"d": 25.45,
 "first": "2026-12-02T00:00:00+00:00",
+"pick": "longshot",
 "res": null
 },
 {
@@ -284,33 +285,6 @@
 "tier": "3 legs",
 "legs": [
 {
-"gid": "401910069",
-"start": "2026-12-02T00:00Z",
-"kind": "reb",
-"side": "o",
-"line": 3.5,
-"name": "ty jerome",
-"lab": "Ty Jerome over 3.5 rebounds",
-"p": 0.4018,
-"price": 147,
-"book": "Novig",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-],
-"v": [
-"usage",
-"matchup",
-"rotation",
-"game",
-"our model above fair"
-],
-"sport": "nba",
-"edge": 0.0055
-},
-{
 "gid": "401910068",
 "start": "2026-12-02T00:00Z",
 "kind": "ast",
@@ -318,7 +292,7 @@
 "line": 6.5,
 "name": "andrew nembhard",
 "lab": "Andrew Nembhard over 6.5 assists",
-"p": 0.4376,
+"p": 0.4396,
 "price": 125,
 "book": "Novig",
 "f": [
@@ -335,18 +309,18 @@
 "our model above fair"
 ],
 "sport": "nba",
-"edge": 0.0054
+"edge": 0.0097
 },
 {
 "gid": "401910070",
 "start": "2026-12-02T00:30Z",
-"kind": "ast",
+"kind": "reb",
 "side": "o",
-"line": 2.5,
+"line": 7.5,
 "name": "onyeka okongwu",
-"lab": "Onyeka Okongwu over 2.5 assists",
-"p": 0.4879,
-"price": 104,
+"lab": "Onyeka Okongwu over 7.5 rebounds",
+"p": 0.5399,
+"price": -117,
 "book": "Novig",
 "f": [
 "usage",
@@ -362,11 +336,36 @@
 "our model above fair"
 ],
 "sport": "nba",
-"edge": 0.002
+"edge": 0.0081
+},
+{
+"gid": "401910069",
+"start": "2026-12-02T00:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "ty jerome",
+"lab": "Ty Jerome over 2.5 threes",
+"p": 0.4986,
+"price": 100,
+"book": "Novig",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"our model above fair"
+],
+"sport": "nba",
+"edge": 0.0011
 }
 ],
-"p": 0.08579,
-"d": 11.337,
+"p": 0.11834,
+"d": 8.346,
 "first": "2026-12-02T00:00:00+00:00",
 "res": null
 },
@@ -395,28 +394,28 @@
 ]
 },
 {
-"gid": "401910069",
-"start": "2026-12-02T00:00Z",
-"kind": "ast",
+"gid": "401910070",
+"start": "2026-12-02T00:30Z",
+"kind": "reb",
 "side": "o",
-"line": 5.5,
-"name": "vj edgecombe",
-"lab": "VJ Edgecombe over 5.5 assists",
-"p": 0.2784,
-"fair": 0.2829,
-"price": 245,
+"line": 13.5,
+"name": "giannis antetokounmpo",
+"lab": "Giannis Antetokounmpo over 13.5 rebounds",
+"p": 0.3807,
+"fair": 0.3894,
+"price": 153,
 "book": "Novig",
 "sport": "nba",
-"edge": -0.0395,
+"edge": -0.0369,
 "v": [
 "Pinnacle odds drop",
-"one rung above the main line (4.5)"
+"one rung above the main line (12.5)"
 ]
 }
 ],
-"p": 0.09791,
-"d": 10.695,
-"first": "2026-12-02T00:00:00+00:00",
+"p": 0.13477,
+"d": 7.843,
+"first": "2026-12-02T00:30:00+00:00",
 "res": null
 },
 {
@@ -444,6 +443,25 @@
 ]
 },
 {
+"gid": "401910070",
+"start": "2026-12-02T00:30Z",
+"kind": "reb",
+"side": "o",
+"line": 13.5,
+"name": "giannis antetokounmpo",
+"lab": "Giannis Antetokounmpo over 13.5 rebounds",
+"p": 0.3807,
+"fair": 0.3894,
+"price": 153,
+"book": "Novig",
+"sport": "nba",
+"edge": -0.0369,
+"v": [
+"Pinnacle odds drop",
+"one rung above the main line (12.5)"
+]
+},
+{
 "gid": "401910069",
 "start": "2026-12-02T00:00Z",
 "kind": "ast",
@@ -461,29 +479,10 @@
 "Pinnacle odds drop",
 "one rung above the main line (4.5)"
 ]
-},
-{
-"gid": "401910070",
-"start": "2026-12-02T00:30Z",
-"kind": "reb",
-"side": "o",
-"line": 13.5,
-"name": "giannis antetokounmpo",
-"lab": "Giannis Antetokounmpo over 13.5 rebounds",
-"p": 0.3877,
-"fair": 0.3968,
-"price": 147,
-"book": "Novig",
-"sport": "nba",
-"edge": -0.0424,
-"v": [
-"Pinnacle odds drop",
-"one rung above the main line (12.5)"
-]
 }
 ],
-"p": 0.03885,
-"d": 26.417,
+"p": 0.03813,
+"d": 27.058,
 "first": "2026-12-02T00:00:00+00:00",
 "res": null
 },
@@ -492,22 +491,22 @@
 "tier": "2 legs",
 "legs": [
 {
-"gid": "401910070",
-"start": "2026-12-02T00:30Z",
-"kind": "reb",
+"gid": "401910069",
+"start": "2026-12-02T00:00Z",
+"kind": "ast",
 "side": "o",
-"line": 13.5,
-"name": "giannis antetokounmpo",
-"lab": "Giannis Antetokounmpo over 13.5 rebounds",
-"p": 0.3877,
-"fair": 0.3968,
-"price": 147,
+"line": 5.5,
+"name": "vj edgecombe",
+"lab": "VJ Edgecombe over 5.5 assists",
+"p": 0.2784,
+"fair": 0.2829,
+"price": 245,
 "book": "Novig",
 "sport": "nba",
-"edge": -0.0424,
+"edge": -0.0395,
 "v": [
 "Pinnacle odds drop",
-"one rung above the main line (12.5)"
+"one rung above the main line (4.5)"
 ]
 },
 {
@@ -531,8 +530,8 @@
 ]
 }
 ],
-"p": 0.14328,
-"d": 6.298,
+"p": 0.10216,
+"d": 8.797,
 "first": "2026-12-02T00:00:00+00:00",
 "res": null
 },
