@@ -2,7 +2,7 @@
 "sport": "multi",
 "date": "2026-12-01",
 "lock": "2026-12-02T00:00:00+00:00",
-"frozen_at": "2026-12-01T19:56:19.813864+00:00",
+"frozen_at": "2026-12-01T20:11:15.577604+00:00",
 "books": [
 "Hard Rock",
 "Kalshi",
@@ -15,21 +15,21 @@
 "tier": "3 legs \u00b7 NBA + NHL",
 "legs": [
 {
-"gid": "401910068",
-"start": "2026-12-02T00:00Z",
-"kind": "fg3m",
+"gid": "401910074",
+"start": "2026-12-02T04:00Z",
+"kind": "ast",
 "side": "o",
 "line": 2.5,
-"name": "aaron nesmith",
-"lab": "Aaron Nesmith 3+ threes",
-"p": 0.3074,
-"price": 230,
+"name": "jonathan kuminga",
+"lab": "Jonathan Kuminga 3+ ast",
+"p": 0.425,
+"price": 160,
 "book": "Hard Rock",
 "f": [
 "usage",
-"matchup",
 "rotation",
-"game"
+"game",
+"price"
 ],
 "sport": "nba"
 },
@@ -41,7 +41,7 @@
 "line": 3.5,
 "name": "ty jerome",
 "lab": "Ty Jerome 4+ reb",
-"p": 0.4133,
+"p": 0.4258,
 "price": 141,
 "book": "Novig",
 "f": [
@@ -66,8 +66,8 @@
 "sport": "nhl"
 }
 ],
-"p": 0.03994,
-"d": 26.483,
+"p": 0.0569,
+"d": 20.866,
 "first": "2026-12-02T00:00:00+00:00",
 "res": null
 },
@@ -76,6 +76,25 @@
 "tier": "3 legs \u00b7 NBA + NHL",
 "legs": [
 {
+"gid": "401910074",
+"start": "2026-12-02T04:00Z",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "jonathan kuminga",
+"lab": "Jonathan Kuminga 3+ ast",
+"p": 0.425,
+"price": 160,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game",
+"price"
+],
+"sport": "nba"
+},
+{
 "gid": "401910068",
 "start": "2026-12-02T00:00Z",
 "kind": "fg3m",
@@ -83,27 +102,8 @@
 "line": 2.5,
 "name": "aaron nesmith",
 "lab": "Aaron Nesmith 3+ threes",
-"p": 0.3074,
+"p": 0.3102,
 "price": 230,
-"book": "Hard Rock",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-],
-"sport": "nba"
-},
-{
-"gid": "401910074",
-"start": "2026-12-02T04:00Z",
-"kind": "ast",
-"side": "o",
-"line": 2.5,
-"name": "rudy gobert",
-"lab": "Rudy Gobert 3+ ast",
-"p": 0.3103,
-"price": 220,
 "book": "Hard Rock",
 "f": [
 "usage",
@@ -127,8 +127,8 @@
 "sport": "nhl"
 }
 ],
-"p": 0.02999,
-"d": 35.165,
+"p": 0.04145,
+"d": 28.571,
 "first": "2026-12-02T00:00:00+00:00",
 "res": null
 },
@@ -144,7 +144,7 @@
 "line": 3.5,
 "name": "ty jerome",
 "lab": "Ty Jerome 4+ reb",
-"p": 0.4133,
+"p": 0.4258,
 "price": 141,
 "book": "Novig",
 "f": [
@@ -156,39 +156,21 @@
 "sport": "nba"
 },
 {
-"gid": "401910074",
-"start": "2026-12-02T04:00Z",
-"kind": "ast",
+"gid": "401910068",
+"start": "2026-12-02T00:00Z",
+"kind": "fg3m",
 "side": "o",
 "line": 2.5,
-"name": "rudy gobert",
-"lab": "Rudy Gobert 3+ ast",
-"p": 0.3103,
-"price": 220,
+"name": "aaron nesmith",
+"lab": "Aaron Nesmith 3+ threes",
+"p": 0.3102,
+"price": 230,
 "book": "Hard Rock",
 "f": [
 "usage",
 "matchup",
 "rotation",
 "game"
-],
-"sport": "nba"
-},
-{
-"gid": "401910071",
-"start": "2026-12-02T01:00Z",
-"kind": "ast",
-"side": "o",
-"line": 9.5,
-"name": "josh giddey",
-"lab": "Josh Giddey 10+ ast",
-"p": 0.351,
-"price": 210,
-"book": "Hard Rock",
-"f": [
-"usage",
-"rotation",
-"price"
 ],
 "sport": "nba"
 },
@@ -204,10 +186,23 @@
 "price": 292,
 "book": "Novig",
 "sport": "nhl"
+},
+{
+"gid": "2026020436",
+"start": "2026-12-02T00:00:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "viktor arvidsson",
+"lab": "Viktor Arvidsson to score",
+"p": 0.3288,
+"price": 213,
+"book": "Novig",
+"sport": "nhl"
 }
 ],
-"p": 0.01198,
-"d": 93.716,
+"p": 0.01156,
+"d": 97.58,
 "first": "2026-12-02T00:00:00+00:00",
 "res": null
 }
