@@ -1,7 +1,7 @@
 {
-"updated": "2026-12-01T05:51:14+00:00",
-"rows": 1550,
-"live_rows": 1244,
+"updated": "2026-12-01T06:06:19+00:00",
+"rows": 1551,
+"live_rows": 1245,
 "segments": [
 {
 "seg": "NHL",
@@ -194,11 +194,11 @@
 },
 {
 "seg": "NBA",
-"n": 85,
-"ret": 0.0838,
+"n": 86,
+"ret": 0.0985,
 "h1": -0.2797,
-"h2": 0.2925,
-"z": 0.54,
+"h2": 0.3117,
+"z": 0.65,
 "status": "Watching"
 },
 {
@@ -212,11 +212,11 @@
 },
 {
 "seg": "NBA \u00b7 Hard Rock",
-"n": 80,
-"ret": 0.0748,
+"n": 81,
+"ret": 0.0905,
 "h1": -0.3528,
-"h2": 0.3453,
-"z": 0.47,
+"h2": 0.3654,
+"z": 0.58,
 "status": "Watching"
 },
 {
@@ -257,11 +257,11 @@
 },
 {
 "seg": "NBA \u00b7 fits a path",
-"n": 62,
-"ret": 0.0298,
+"n": 63,
+"ret": 0.0507,
 "h1": -0.3696,
-"h2": 0.2494,
-"z": 0.17,
+"h2": 0.2763,
+"z": 0.29,
 "status": "Watching"
 },
 {
@@ -283,6 +283,15 @@
 "status": "Watching"
 },
 {
+"seg": "NBA \u00b7 game",
+"n": 60,
+"ret": 0.177,
+"h1": -0.2372,
+"h2": 0.4001,
+"z": 0.93,
+"status": "Watching"
+},
+{
 "seg": "NFL \u00b7 receptions",
 "n": 60,
 "ret": 0.3009,
@@ -290,15 +299,6 @@
 "h2": 0.1217,
 "z": 2.1,
 "status": "Proven"
-},
-{
-"seg": "NBA \u00b7 game",
-"n": 59,
-"ret": 0.1571,
-"h1": -0.2372,
-"h2": 0.3751,
-"z": 0.81,
-"status": "Watching"
 },
 {
 "seg": "NFL \u00b7 matchup",
@@ -437,11 +437,20 @@
 },
 {
 "seg": "NBA \u00b7 2 reasons",
-"n": 25,
-"ret": 0.1684,
+"n": 26,
+"ret": 0.2138,
 "h1": 0.4836,
-"h2": -0.0793,
-"z": 0.7,
+"h2": 0.016,
+"z": 0.91,
+"status": "Learning"
+},
+{
+"seg": "NBA \u00b7 rebounds",
+"n": 25,
+"ret": -0.01,
+"h1": -0.325,
+"h2": 0.2,
+"z": -0.04,
 "status": "Learning"
 },
 {
@@ -451,15 +460,6 @@
 "h1": -1.0,
 "h2": 0.395,
 "z": -1.71,
-"status": "Learning"
-},
-{
-"seg": "NBA \u00b7 rebounds",
-"n": 24,
-"ret": -0.0667,
-"h1": -0.325,
-"h2": 0.1179,
-"z": -0.28,
 "status": "Learning"
 },
 {
@@ -508,21 +508,21 @@
 "status": "Learning"
 },
 {
+"seg": "NBA \u00b7 rebounds \u00b7 coin flip",
+"n": 22,
+"ret": 0.0045,
+"h1": -0.325,
+"h2": 0.2792,
+"z": 0.02,
+"status": "Learning"
+},
+{
 "seg": "NHL \u00b7 2+ shots \u00b7 coin flip",
 "n": 22,
 "ret": 0.0286,
 "h1": -0.2202,
 "h2": 0.2359,
 "z": 0.15,
-"status": "Learning"
-},
-{
-"seg": "NBA \u00b7 rebounds \u00b7 coin flip",
-"n": 21,
-"ret": -0.0595,
-"h1": -0.325,
-"h2": 0.1818,
-"z": -0.25,
 "status": "Learning"
 },
 {
@@ -580,21 +580,21 @@
 "status": "Learning"
 },
 {
+"seg": "NBA \u00b7 matchup",
+"n": 18,
+"ret": 0.081,
+"h1": -0.7125,
+"h2": 0.7158,
+"z": 0.32,
+"status": "Learning"
+},
+{
 "seg": "NHL \u00b7 3+ shots \u00b7 edge 10-20%",
 "n": 18,
 "ret": -0.4967,
 "h1": -1.0,
 "h2": -0.1764,
 "z": -2.17,
-"status": "Learning"
-},
-{
-"seg": "NBA \u00b7 matchup",
-"n": 17,
-"ret": 0.0064,
-"h1": -0.7125,
-"h2": 0.6454,
-"z": 0.02,
 "status": "Learning"
 },
 {
@@ -644,11 +644,11 @@
 },
 {
 "seg": "NBA \u00b7 rebounds \u00b7 edge 5-10%",
-"n": 14,
-"ret": 0.2929,
+"n": 15,
+"ret": 0.3633,
 "h1": -0.0357,
-"h2": 0.6214,
-"z": 0.94,
+"h2": 0.7125,
+"z": 1.21,
 "status": "Learning"
 },
 {
