@@ -2,7 +2,7 @@
 "sport": "nhl",
 "date": "2026-12-02",
 "lock": "2026-12-03T00:30:00+00:00",
-"frozen_at": "2026-12-02T16:41:26.920Z",
+"frozen_at": "2026-12-02T16:55:13.309Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -83,6 +83,41 @@
 "tier": "Best 2-leg",
 "legs": [
 {
+"gid": "2026020446",
+"start": "2026-12-03T01:00:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "robert thomas",
+"lab": "Robert Thomas to score",
+"p": 0.2876,
+"price": 269,
+"book": "Novig"
+},
+{
+"gid": "2026020447",
+"start": "2026-12-03T02:30:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "mark scheifele",
+"lab": "Mark Scheifele to score",
+"p": 0.3207,
+"price": 216,
+"book": "Novig"
+}
+],
+"p": 0.09226,
+"d": 11.66,
+"first": "2026-12-03T01:00:00+00:00",
+"pick": "core",
+"res": null
+},
+{
+"card": "Anytime-goal parlays",
+"tier": "Best 3-leg",
+"legs": [
+{
 "gid": "2026020445",
 "start": "2026-12-03T00:30:00Z",
 "kind": "goal",
@@ -105,12 +140,24 @@
 "p": 0.2876,
 "price": 269,
 "book": "Novig"
+},
+{
+"gid": "2026020447",
+"start": "2026-12-03T02:30:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "mark scheifele",
+"lab": "Mark Scheifele to score",
+"p": 0.3207,
+"price": 216,
+"book": "Novig"
 }
 ],
-"p": 0.1122,
-"d": 9.52,
+"p": 0.03599,
+"d": 30.084,
 "first": "2026-12-03T00:30:00+00:00",
-"pick": "core",
+"pick": "longshot",
 "res": null
 },
 {
@@ -137,13 +184,13 @@
 "line": 2.5,
 "name": "cole caufield",
 "lab": "Cole Caufield 3+ shots",
-"p": 0.5168,
+"p": 0.5131,
 "price": -134,
 "book": "Novig"
 }
 ],
-"p": 0.29569,
-"d": 3.382,
+"p": 0.29361,
+"d": 3.406,
 "first": "2026-12-03T00:30:00+00:00",
 "res": null
 },
@@ -171,13 +218,13 @@
 "line": null,
 "name": null,
 "lab": "MTL moneyline",
-"p": 0.522,
+"p": 0.523,
 "price": -126,
 "book": "Novig"
 }
 ],
-"p": 0.26814,
-"d": 3.729,
+"p": 0.26865,
+"d": 3.722,
 "first": "2026-12-03T00:30:00+00:00",
 "res": null
 },
@@ -194,7 +241,7 @@
 "name": "jake guentzel",
 "lab": "Jake Guentzel to score",
 "p": 0.3821,
-"price": 155,
+"price": 148,
 "book": "Novig"
 },
 {
@@ -205,13 +252,13 @@
 "line": 2.5,
 "name": "jake guentzel",
 "lab": "Jake Guentzel 3+ shots",
-"p": 0.4453,
+"p": 0.4518,
 "price": 121,
 "book": "Novig"
 }
 ],
-"p": 0.25094,
-"d": 3.985,
+"p": 0.25463,
+"d": 3.927,
 "first": "2026-12-03T00:30:00+00:00",
 "res": null
 },
@@ -273,13 +320,13 @@
 "line": null,
 "name": null,
 "lab": "STL moneyline",
-"p": 0.5732,
+"p": 0.5728,
 "price": -129,
 "book": "Novig"
 }
 ],
-"p": 0.23921,
-"d": 4.18,
+"p": 0.23904,
+"d": 4.183,
 "first": "2026-12-03T01:00:00+00:00",
 "res": null
 },
@@ -375,48 +422,14 @@
 "line": null,
 "name": null,
 "lab": "STL moneyline",
-"p": 0.5732,
+"p": 0.5728,
 "price": -129,
 "book": "Novig"
 }
 ],
-"p": 0.20414,
-"d": 4.899,
+"p": 0.20399,
+"d": 4.902,
 "first": "2026-12-03T01:00:00+00:00",
-"res": null
-},
-{
-"card": "Same-game combos (experimental)",
-"tier": "3+ shots + goal",
-"legs": [
-{
-"gid": "2026020447",
-"start": "2026-12-03T02:30:00Z",
-"kind": "goal",
-"side": "o",
-"line": 0.5,
-"name": "kyle connor",
-"lab": "Kyle Connor to score",
-"p": 0.4217,
-"price": 126,
-"book": "Novig"
-},
-{
-"gid": "2026020447",
-"start": "2026-12-03T02:30:00Z",
-"kind": "sog",
-"side": "o",
-"line": 2.5,
-"name": "kyle connor",
-"lab": "Kyle Connor 3+ shots",
-"p": 0.601,
-"price": -275,
-"book": "ProphetX"
-}
-],
-"p": 0.33051,
-"d": 3.026,
-"first": "2026-12-03T02:30:00+00:00",
 "res": null
 },
 {
@@ -522,6 +535,40 @@
 "res": null
 },
 {
+"card": "Same-game combos (experimental)",
+"tier": "Goal + win",
+"legs": [
+{
+"gid": "2026020447",
+"start": "2026-12-03T02:30:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "mark scheifele",
+"lab": "Mark Scheifele to score",
+"p": 0.3207,
+"price": 216,
+"book": "Novig"
+},
+{
+"gid": "2026020447",
+"start": "2026-12-03T02:30:00Z",
+"kind": "ml",
+"side": "away",
+"line": null,
+"name": null,
+"lab": "WPG moneyline",
+"p": 0.466,
+"price": 111,
+"book": "Novig"
+}
+],
+"p": 0.19804,
+"d": 5.049,
+"first": "2026-12-03T02:30:00+00:00",
+"res": null
+},
+{
 "card": "Parlays by payout (your books)",
 "tier": "+250 to +600",
 "legs": [
@@ -533,7 +580,7 @@
 "line": 1.5,
 "name": "connor mcmichael",
 "lab": "Connor Mcmichael under 1.5 shots",
-"p": 0.5645,
+"p": 0.566,
 "price": 100,
 "book": "Hard Rock"
 },
@@ -550,7 +597,7 @@
 "book": "Hard Rock"
 }
 ],
-"p": 0.33035,
+"p": 0.33118,
 "d": 3.667,
 "first": "2026-12-03T01:00:00+00:00",
 "res": null
@@ -579,7 +626,7 @@
 "line": 1.5,
 "name": "connor mcmichael",
 "lab": "Connor Mcmichael under 1.5 shots",
-"p": 0.5645,
+"p": 0.566,
 "price": 100,
 "book": "Hard Rock"
 },
@@ -596,7 +643,7 @@
 "book": "Hard Rock"
 }
 ],
-"p": 0.167,
+"p": 0.16742,
 "d": 7.663,
 "first": "2026-12-03T00:30:00+00:00",
 "res": null
@@ -613,7 +660,7 @@
 "line": null,
 "name": null,
 "lab": "TBL moneyline",
-"p": 0.478,
+"p": 0.477,
 "price": 121,
 "book": "ProphetX"
 },
@@ -625,7 +672,7 @@
 "line": 2.5,
 "name": "dylan holloway",
 "lab": "Dylan Holloway over 2.5 shots",
-"p": 0.4659,
+"p": 0.4658,
 "price": 123,
 "book": "Novig"
 },
@@ -635,15 +682,15 @@
 "kind": "sog",
 "side": "o",
 "line": 1.5,
-"name": "morgan barron",
-"lab": "Morgan Barron over 1.5 shots",
-"p": 0.4217,
-"price": 139,
+"name": "josh morrissey",
+"lab": "Josh Morrissey over 1.5 shots",
+"p": 0.5561,
+"price": -121,
 "book": "Novig"
 }
 ],
-"p": 0.09392,
-"d": 11.779,
+"p": 0.12357,
+"d": 9.001,
 "first": "2026-12-03T00:30:00+00:00",
 "res": null
 },
@@ -659,7 +706,7 @@
 "line": null,
 "name": null,
 "lab": "TBL moneyline",
-"p": 0.478,
+"p": 0.477,
 "price": 121,
 "book": "ProphetX"
 },
@@ -671,7 +718,7 @@
 "line": 2.5,
 "name": "dylan holloway",
 "lab": "Dylan Holloway over 2.5 shots",
-"p": 0.4659,
+"p": 0.4658,
 "price": 123,
 "book": "Novig"
 },
@@ -681,15 +728,15 @@
 "kind": "sog",
 "side": "o",
 "line": 1.5,
-"name": "morgan barron",
-"lab": "Morgan Barron over 1.5 shots",
-"p": 0.4217,
-"price": 139,
+"name": "josh morrissey",
+"lab": "Josh Morrissey over 1.5 shots",
+"p": 0.5561,
+"price": -121,
 "book": "Novig"
 }
 ],
-"p": 0.09392,
-"d": 11.779,
+"p": 0.12357,
+"d": 9.001,
 "first": "2026-12-03T00:30:00+00:00",
 "res": null
 }
