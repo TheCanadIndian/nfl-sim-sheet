@@ -41,3 +41,4 @@
 - **2026-12-01:** Tuesday 11:30 run: no games before 6 PM ET, so no bets. Record 2 of 23 parlays, legs 10 of 31 vs 13.8 priced; NFL catches legs 4 of 8 vs 3.4 priced, too few to judge.
 - **2026-12-01 evening:** skipped Tuesday. 136 filtered legs, none with ours clearly above fair; the 8+ pt catches gaps are all in the Thursday KC @ LA game, so they pair only on Thursday with another game's legs. Record 2 of 23 parlays, legs 10 of 31 vs 13.8 priced.
 - **2026-12-02:** Wednesday 11:30 run: no games before 6 PM ET (NBA from 7, NHL from 7:30), so no bets. Record unchanged, 2 of 23 parlays.
+- **2026-12-02 evening:** skipped Wednesday. Hard Rock alt "edges" of 30-45% follow Pinnacle moves with ours = fair. Novig main legs with ours above fair have 15-25 pt gaps (model noise). Record unchanged, 2 of 23 parlays.
