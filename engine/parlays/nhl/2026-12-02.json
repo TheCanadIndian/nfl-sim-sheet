@@ -2,7 +2,7 @@
 "sport": "nhl",
 "date": "2026-12-02",
 "lock": "2026-12-03T00:30:00+00:00",
-"frozen_at": "2026-12-02T16:26:43.215Z",
+"frozen_at": "2026-12-02T16:41:26.920Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -54,10 +54,10 @@
 "kind": "goal",
 "side": "o",
 "line": 0.5,
-"name": "jake guentzel",
-"lab": "Jake Guentzel to score",
-"p": 0.3718,
-"price": 155,
+"name": "cole caufield",
+"lab": "Cole Caufield to score",
+"p": 0.3901,
+"price": 158,
 "book": "Novig"
 },
 {
@@ -73,9 +73,44 @@
 "book": "Novig"
 }
 ],
-"p": 0.12543,
-"d": 7.675,
+"p": 0.13159,
+"d": 7.766,
 "first": "2026-12-03T00:30:00+00:00",
+"res": null
+},
+{
+"card": "Anytime-goal parlays",
+"tier": "Best 2-leg",
+"legs": [
+{
+"gid": "2026020445",
+"start": "2026-12-03T00:30:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "cole caufield",
+"lab": "Cole Caufield to score",
+"p": 0.3901,
+"price": 158,
+"book": "Novig"
+},
+{
+"gid": "2026020446",
+"start": "2026-12-03T01:00:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "robert thomas",
+"lab": "Robert Thomas to score",
+"p": 0.2876,
+"price": 269,
+"book": "Novig"
+}
+],
+"p": 0.1122,
+"d": 9.52,
+"first": "2026-12-03T00:30:00+00:00",
+"pick": "core",
 "res": null
 },
 {
@@ -90,7 +125,7 @@
 "line": 0.5,
 "name": "cole caufield",
 "lab": "Cole Caufield to score",
-"p": 0.3468,
+"p": 0.3901,
 "price": 158,
 "book": "Novig"
 },
@@ -107,42 +142,8 @@
 "book": "Novig"
 }
 ],
-"p": 0.26294,
-"d": 3.803,
-"first": "2026-12-03T00:30:00+00:00",
-"res": null
-},
-{
-"card": "Same-game combos (experimental)",
-"tier": "3+ shots + goal",
-"legs": [
-{
-"gid": "2026020445",
-"start": "2026-12-03T00:30:00Z",
-"kind": "goal",
-"side": "o",
-"line": 0.5,
-"name": "jake guentzel",
-"lab": "Jake Guentzel to score",
-"p": 0.3718,
-"price": 155,
-"book": "Novig"
-},
-{
-"gid": "2026020445",
-"start": "2026-12-03T00:30:00Z",
-"kind": "sog",
-"side": "o",
-"line": 2.5,
-"name": "jake guentzel",
-"lab": "Jake Guentzel 3+ shots",
-"p": 0.4453,
-"price": 121,
-"book": "Novig"
-}
-],
-"p": 0.24418,
-"d": 4.095,
+"p": 0.29569,
+"d": 3.382,
 "first": "2026-12-03T00:30:00+00:00",
 "res": null
 },
@@ -158,7 +159,7 @@
 "line": 0.5,
 "name": "cole caufield",
 "lab": "Cole Caufield to score",
-"p": 0.3468,
+"p": 0.3901,
 "price": 158,
 "book": "Novig"
 },
@@ -175,14 +176,14 @@
 "book": "Novig"
 }
 ],
-"p": 0.23844,
-"d": 4.194,
+"p": 0.26814,
+"d": 3.729,
 "first": "2026-12-03T00:30:00+00:00",
 "res": null
 },
 {
 "card": "Same-game combos (experimental)",
-"tier": "Goal + win",
+"tier": "3+ shots + goal",
 "legs": [
 {
 "gid": "2026020445",
@@ -192,25 +193,59 @@
 "line": 0.5,
 "name": "jake guentzel",
 "lab": "Jake Guentzel to score",
-"p": 0.3718,
+"p": 0.3821,
 "price": 155,
 "book": "Novig"
 },
 {
 "gid": "2026020445",
 "start": "2026-12-03T00:30:00Z",
-"kind": "ml",
-"side": "away",
-"line": null,
-"name": null,
-"lab": "TBL moneyline",
-"p": 0.478,
-"price": 116,
+"kind": "sog",
+"side": "o",
+"line": 2.5,
+"name": "jake guentzel",
+"lab": "Jake Guentzel 3+ shots",
+"p": 0.4453,
+"price": 121,
 "book": "Novig"
 }
 ],
-"p": 0.23514,
-"d": 4.253,
+"p": 0.25094,
+"d": 3.985,
+"first": "2026-12-03T00:30:00+00:00",
+"res": null
+},
+{
+"card": "Same-game combos (experimental)",
+"tier": "Goal + over 5.5",
+"legs": [
+{
+"gid": "2026020445",
+"start": "2026-12-03T00:30:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "cole caufield",
+"lab": "Cole Caufield to score",
+"p": 0.3901,
+"price": 158,
+"book": "Novig"
+},
+{
+"gid": "2026020445",
+"start": "2026-12-03T00:30:00Z",
+"kind": "total",
+"side": "over",
+"line": 5.5,
+"name": null,
+"lab": "TBL-MTL over 5.5",
+"p": 0.4945,
+"price": -119,
+"book": "Novig"
+}
+],
+"p": 0.25016,
+"d": 3.997,
 "first": "2026-12-03T00:30:00+00:00",
 "res": null
 },
@@ -579,7 +614,7 @@
 "name": null,
 "lab": "TBL moneyline",
 "p": 0.478,
-"price": 120,
+"price": 121,
 "book": "ProphetX"
 },
 {
@@ -590,7 +625,7 @@
 "line": 2.5,
 "name": "dylan holloway",
 "lab": "Dylan Holloway over 2.5 shots",
-"p": 0.4658,
+"p": 0.4659,
 "price": 123,
 "book": "Novig"
 },
@@ -602,13 +637,13 @@
 "line": 1.5,
 "name": "morgan barron",
 "lab": "Morgan Barron over 1.5 shots",
-"p": 0.4269,
+"p": 0.4217,
 "price": 139,
 "book": "Novig"
 }
 ],
-"p": 0.09507,
-"d": 11.725,
+"p": 0.09392,
+"d": 11.779,
 "first": "2026-12-03T00:30:00+00:00",
 "res": null
 },
@@ -625,7 +660,7 @@
 "name": null,
 "lab": "TBL moneyline",
 "p": 0.478,
-"price": 120,
+"price": 121,
 "book": "ProphetX"
 },
 {
@@ -636,7 +671,7 @@
 "line": 2.5,
 "name": "dylan holloway",
 "lab": "Dylan Holloway over 2.5 shots",
-"p": 0.4658,
+"p": 0.4659,
 "price": 123,
 "book": "Novig"
 },
@@ -648,13 +683,13 @@
 "line": 1.5,
 "name": "morgan barron",
 "lab": "Morgan Barron over 1.5 shots",
-"p": 0.4269,
+"p": 0.4217,
 "price": 139,
 "book": "Novig"
 }
 ],
-"p": 0.09507,
-"d": 11.725,
+"p": 0.09392,
+"d": 11.779,
 "first": "2026-12-03T00:30:00+00:00",
 "res": null
 }
