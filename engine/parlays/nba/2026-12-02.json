@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-02",
 "lock": "2026-12-03T00:00:00+00:00",
-"frozen_at": "2026-12-02T21:34:56.862Z",
+"frozen_at": "2026-12-02T21:41:18.225Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -63,52 +63,6 @@
 {
 "gid": "401910076",
 "start": "2026-12-03T00:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 3.5,
-"name": "duncan robinson",
-"lab": "Duncan Robinson 4+ threes",
-"p": 0.3155,
-"price": 240,
-"book": "Hard Rock",
-"f": [
-"usage",
-"rotation",
-"game",
-"price"
-]
-},
-{
-"gid": "401910088",
-"start": "2026-12-03T01:00Z",
-"kind": "ast",
-"side": "o",
-"line": 6.5,
-"name": "scottie barnes",
-"lab": "Scottie Barnes 7+ ast",
-"p": 0.3326,
-"price": 250,
-"book": "Hard Rock",
-"f": [
-"usage",
-"rotation",
-"price"
-]
-}
-],
-"p": 0.10494,
-"d": 11.9,
-"first": "2026-12-03T00:00:00+00:00",
-"pick": "core",
-"res": null
-},
-{
-"card": "Path longshots",
-"tier": "3-leg",
-"legs": [
-{
-"gid": "401910076",
-"start": "2026-12-03T00:00Z",
 "kind": "reb",
 "side": "o",
 "line": 4.5,
@@ -122,6 +76,52 @@
 "matchup",
 "rotation",
 "game"
+]
+},
+{
+"gid": "401910077",
+"start": "2026-12-03T00:00Z",
+"kind": "reb",
+"side": "o",
+"line": 3.5,
+"name": "kentavious caldwellpope",
+"lab": "Kentavious Caldwell-Pope 4+ reb",
+"p": 0.4201,
+"price": 200,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"price"
+]
+}
+],
+"p": 0.10404,
+"d": 12,
+"first": "2026-12-03T00:00:00+00:00",
+"pick": "core",
+"res": null
+},
+{
+"card": "Path longshots",
+"tier": "3-leg",
+"legs": [
+{
+"gid": "401910076",
+"start": "2026-12-03T00:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 3.5,
+"name": "duncan robinson",
+"lab": "Duncan Robinson 4+ threes",
+"p": 0.3155,
+"price": 240,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game",
+"price"
 ]
 },
 {
@@ -144,13 +144,13 @@
 {
 "gid": "401910088",
 "start": "2026-12-03T01:00Z",
-"kind": "reb",
+"kind": "ast",
 "side": "o",
 "line": 6.5,
-"name": "allen graves",
-"lab": "Allen Graves 7+ reb",
-"p": 0.3361,
-"price": 240,
+"name": "scottie barnes",
+"lab": "Scottie Barnes 7+ ast",
+"p": 0.3292,
+"price": 250,
 "book": "Hard Rock",
 "f": [
 "usage",
@@ -159,8 +159,8 @@
 ]
 }
 ],
-"p": 0.0253,
-"d": 48.96,
+"p": 0.03158,
+"d": 42.84,
 "first": "2026-12-03T00:00:00+00:00",
 "pick": "longshot",
 "res": null
@@ -189,12 +189,12 @@
 "line": 5.5,
 "name": "scottie barnes",
 "lab": "Scottie Barnes over 5.5 assists",
-"p": 0.4701,
+"p": 0.4661,
 "price": 140,
 "book": "Hard Rock"
 }
 ],
-"p": 0.22492,
+"p": 0.22302,
 "d": 5.328,
 "first": "2026-12-03T01:00:00+00:00",
 "pick": "core",
@@ -212,7 +212,7 @@
 "line": 3.5,
 "name": "anthony black",
 "lab": "Anthony Black over 3.5 rebounds",
-"p": 0.5,
+"p": 0.5093,
 "price": 105,
 "book": "Hard Rock",
 "f": [
@@ -230,7 +230,7 @@
 "pinnacle up"
 ],
 "sport": "nba",
-"edge": 0.0184
+"edge": 0.0365
 },
 {
 "gid": "401910076",
@@ -286,7 +286,7 @@
 "edge": 0.064
 }
 ],
-"p": 0.11702,
+"p": 0.1192,
 "d": 9.406,
 "first": "2026-12-03T00:00:00+00:00",
 "res": null
@@ -303,12 +303,12 @@
 "line": 6.5,
 "name": "scottie barnes",
 "lab": "Scottie Barnes over 6.5 assists",
-"p": 0.3326,
-"fair": 0.3217,
+"p": 0.3292,
+"fair": 0.3181,
 "price": 250,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.1642,
+"edge": 0.1523,
 "v": [
 "Pinnacle line up",
 "consensus line up",
@@ -338,47 +338,15 @@
 ]
 }
 ],
-"p": 0.0976,
+"p": 0.09651,
 "d": 12.6,
 "first": "2026-12-03T00:00:00+00:00",
 "res": null
 },
 {
 "card": "Sweet-spot edge parlays (experimental)",
-"tier": "3 legs",
+"tier": "2 legs",
 "legs": [
-{
-"gid": "401910076",
-"start": "2026-12-03T00:00:00+00:00",
-"kind": "ast",
-"side": "o",
-"line": 6.5,
-"name": "daniss jenkins",
-"lab": "Daniss Jenkins over 6.5 assists",
-"p": 0.3981,
-"price": 250,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.3932,
-"fair": 0.407,
-"main": false
-},
-{
-"gid": "401910077",
-"start": "2026-12-03T00:00:00+00:00",
-"kind": "reb",
-"side": "o",
-"line": 3.5,
-"name": "kentavious caldwellpope",
-"lab": "Kentavious Caldwell-Pope over 3.5 rebounds",
-"p": 0.4212,
-"price": 200,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.2637,
-"fair": 0.419,
-"main": true
-},
 {
 "gid": "401910088",
 "start": "2026-12-03T01:00:00+00:00",
@@ -387,18 +355,34 @@
 "line": 5.5,
 "name": "scottie barnes",
 "lab": "Scottie Barnes over 5.5 assists",
-"p": 0.4809,
+"p": 0.4772,
 "price": 140,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.1542,
-"fair": 0.4591,
+"edge": 0.1453,
+"fair": 0.455,
 "main": true
+},
+{
+"gid": "401910085",
+"start": "2026-12-03T01:00:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 7.5,
+"name": "jalen johnson",
+"lab": "Jalen Johnson over 7.5 assists",
+"p": 0.3745,
+"price": 200,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.1236,
+"fair": 0.3808,
+"main": false
 }
 ],
-"p": 0.08064,
-"d": 25.2,
-"first": "2026-12-03T00:00:00+00:00",
+"p": 0.17871,
+"d": 7.2,
+"first": "2026-12-03T01:00:00+00:00",
 "res": null
 },
 {
@@ -432,8 +416,8 @@
 "line": 16.5,
 "name": "trey murphy",
 "lab": "Trey Murphy over 16.5 points",
-"p": 0.5318,
-"fair": 0.5318,
+"p": 0.5292,
+"fair": 0.5292,
 "price": -115,
 "book": "Novig",
 "sport": "nba",
@@ -444,7 +428,7 @@
 ]
 }
 ],
-"p": 0.26058,
+"p": 0.25931,
 "d": 3.667,
 "first": "2026-12-03T00:00:00+00:00",
 "res": null
