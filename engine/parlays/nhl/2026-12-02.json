@@ -2,7 +2,7 @@
 "sport": "nhl",
 "date": "2026-12-02",
 "lock": "2026-12-03T00:30:00+00:00",
-"frozen_at": "2026-12-02T19:55:13.141Z",
+"frozen_at": "2026-12-02T20:12:38.464Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -63,10 +63,10 @@
 "kind": "goal",
 "side": "o",
 "line": 0.5,
-"name": "rickard rakell",
-"lab": "Rickard Rakell to score",
-"p": 0.3018,
-"price": 216,
+"name": "jimmy snuggerud",
+"lab": "Jimmy Snuggerud to score",
+"p": 0.3366,
+"price": 184,
 "book": "Novig"
 },
 {
@@ -82,8 +82,8 @@
 "book": "Novig"
 }
 ],
-"p": 0.13149,
-"d": 7.142,
+"p": 0.14667,
+"d": 6.418,
 "first": "2026-12-03T01:00:00+00:00",
 "res": null
 },
@@ -109,15 +109,15 @@
 "kind": "goal",
 "side": "o",
 "line": 0.5,
-"name": "rickard rakell",
-"lab": "Rickard Rakell to score",
-"p": 0.3018,
-"price": 216,
+"name": "jimmy snuggerud",
+"lab": "Jimmy Snuggerud to score",
+"p": 0.3366,
+"price": 184,
 "book": "Novig"
 }
 ],
-"p": 0.11644,
-"d": 8.153,
+"p": 0.12989,
+"d": 7.327,
 "first": "2026-12-03T00:30:00+00:00",
 "res": null
 },
@@ -145,13 +145,13 @@
 "line": 2.5,
 "name": "cole caufield",
 "lab": "Cole Caufield 3+ shots",
-"p": 0.5099,
-"price": -126,
+"p": 0.5088,
+"price": -121,
 "book": "Novig"
 }
 ],
-"p": 0.28078,
-"d": 3.562,
+"p": 0.28017,
+"d": 3.569,
 "first": "2026-12-03T00:30:00+00:00",
 "res": null
 },
@@ -202,7 +202,7 @@
 "name": "jake guentzel",
 "lab": "Jake Guentzel to score",
 "p": 0.3829,
-"price": 151,
+"price": 148,
 "book": "Novig"
 },
 {
@@ -213,13 +213,13 @@
 "line": 2.5,
 "name": "jake guentzel",
 "lab": "Jake Guentzel 3+ shots",
-"p": 0.4652,
+"p": 0.4617,
 "price": 103,
 "book": "Novig"
 }
 ],
-"p": 0.26597,
-"d": 3.76,
+"p": 0.26397,
+"d": 3.788,
 "first": "2026-12-03T00:30:00+00:00",
 "res": null
 },
@@ -259,6 +259,74 @@
 },
 {
 "card": "Same-game combos (experimental)",
+"tier": "Goal + win",
+"legs": [
+{
+"gid": "2026020446",
+"start": "2026-12-03T01:00:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "jimmy snuggerud",
+"lab": "Jimmy Snuggerud to score",
+"p": 0.3366,
+"price": 184,
+"book": "Novig"
+},
+{
+"gid": "2026020446",
+"start": "2026-12-03T01:00:00Z",
+"kind": "ml",
+"side": "home",
+"line": null,
+"name": null,
+"lab": "STL moneyline",
+"p": 0.5765,
+"price": -129,
+"book": "Novig"
+}
+],
+"p": 0.23772,
+"d": 4.207,
+"first": "2026-12-03T01:00:00+00:00",
+"res": null
+},
+{
+"card": "Same-game combos (experimental)",
+"tier": "3+ shots + goal",
+"legs": [
+{
+"gid": "2026020446",
+"start": "2026-12-03T01:00:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "jimmy snuggerud",
+"lab": "Jimmy Snuggerud to score",
+"p": 0.3366,
+"price": 184,
+"book": "Novig"
+},
+{
+"gid": "2026020446",
+"start": "2026-12-03T01:00:00Z",
+"kind": "sog",
+"side": "o",
+"line": 2.5,
+"name": "jimmy snuggerud",
+"lab": "Jimmy Snuggerud 3+ shots",
+"p": 0.4466,
+"price": 121,
+"book": "Novig"
+}
+],
+"p": 0.22476,
+"d": 4.449,
+"first": "2026-12-03T01:00:00+00:00",
+"res": null
+},
+{
+"card": "Same-game combos (experimental)",
 "tier": "3+ shots + goal",
 "legs": [
 {
@@ -281,13 +349,13 @@
 "line": 2.5,
 "name": "rickard rakell",
 "lab": "Rickard Rakell 3+ shots",
-"p": 0.4781,
-"price": 105,
+"p": 0.4793,
+"price": 103,
 "book": "Novig"
 }
 ],
-"p": 0.21121,
-"d": 4.735,
+"p": 0.21174,
+"d": 4.723,
 "first": "2026-12-03T01:00:00+00:00",
 "res": null
 },
@@ -327,40 +395,6 @@
 },
 {
 "card": "Same-game combos (experimental)",
-"tier": "Goal + win",
-"legs": [
-{
-"gid": "2026020446",
-"start": "2026-12-03T01:00:00Z",
-"kind": "goal",
-"side": "o",
-"line": 0.5,
-"name": "rickard rakell",
-"lab": "Rickard Rakell to score",
-"p": 0.3018,
-"price": 216,
-"book": "Novig"
-},
-{
-"gid": "2026020446",
-"start": "2026-12-03T01:00:00Z",
-"kind": "ml",
-"side": "away",
-"line": null,
-"name": null,
-"lab": "PIT moneyline",
-"p": 0.4235,
-"price": 118,
-"book": "Novig"
-}
-],
-"p": 0.17686,
-"d": 5.654,
-"first": "2026-12-03T01:00:00+00:00",
-"res": null
-},
-{
-"card": "Same-game combos (experimental)",
 "tier": "3+ shots + goal",
 "legs": [
 {
@@ -372,7 +406,7 @@
 "name": "dylan guenther",
 "lab": "Dylan Guenther to score",
 "p": 0.3696,
-"price": 168,
+"price": 165,
 "book": "Novig"
 },
 {
@@ -383,13 +417,13 @@
 "line": 2.5,
 "name": "dylan guenther",
 "lab": "Dylan Guenther 3+ shots",
-"p": 0.5394,
+"p": 0.5392,
 "price": -143,
 "book": "Novig"
 }
 ],
-"p": 0.28309,
-"d": 3.532,
+"p": 0.28296,
+"d": 3.534,
 "first": "2026-12-03T02:30:00+00:00",
 "res": null
 },
@@ -440,7 +474,7 @@
 "name": "dylan guenther",
 "lab": "Dylan Guenther to score",
 "p": 0.3696,
-"price": 168,
+"price": 165,
 "book": "Novig"
 },
 {
@@ -459,6 +493,86 @@
 "p": 0.25084,
 "d": 3.987,
 "first": "2026-12-03T02:30:00+00:00",
+"res": null
+},
+{
+"card": "Same-game combos (experimental)",
+"tier": "Goal + win",
+"legs": [
+{
+"gid": "2026020447",
+"start": "2026-12-03T02:30:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "logan cooley",
+"lab": "Logan Cooley to score",
+"p": 0.344,
+"price": 180,
+"book": "Novig"
+},
+{
+"gid": "2026020447",
+"start": "2026-12-03T02:30:00Z",
+"kind": "ml",
+"side": "home",
+"line": null,
+"name": null,
+"lab": "UTA moneyline",
+"p": 0.5478,
+"price": -124,
+"book": "Novig"
+}
+],
+"p": 0.23425,
+"d": 4.269,
+"first": "2026-12-03T02:30:00+00:00",
+"res": null
+},
+{
+"card": "Parlays by payout (your books)",
+"tier": "+600 to +1500",
+"legs": [
+{
+"gid": "2026020445",
+"start": "2026-12-03T00:30:00Z",
+"kind": "sog",
+"side": "u",
+"line": 1.5,
+"name": "anthony cirelli",
+"lab": "Anthony Cirelli under 1.5 shots",
+"p": 0.5554,
+"price": -114,
+"book": "Novig"
+},
+{
+"gid": "2026020446",
+"start": "2026-12-03T01:00:00Z",
+"kind": "sog",
+"side": "u",
+"line": 1.5,
+"name": "kris letang",
+"lab": "Kris Letang under 1.5 shots",
+"p": 0.5216,
+"price": 101,
+"book": "Novig"
+},
+{
+"gid": "2026020447",
+"start": "2026-12-03T02:30:00Z",
+"kind": "sog",
+"side": "u",
+"line": 1.5,
+"name": "zac jones",
+"lab": "Zac Jones under 1.5 shots",
+"p": 0.5806,
+"price": -114,
+"book": "Novig"
+}
+],
+"p": 0.16818,
+"d": 7.083,
+"first": "2026-12-03T00:30:00+00:00",
 "res": null
 },
 {
@@ -481,12 +595,12 @@
 "gid": "2026020446",
 "start": "2026-12-03T01:00:00Z",
 "kind": "sog",
-"side": "o",
-"line": 2.5,
-"name": "dylan holloway",
-"lab": "Dylan Holloway over 2.5 shots",
-"p": 0.4782,
-"price": 123,
+"side": "u",
+"line": 1.5,
+"name": "kris letang",
+"lab": "Kris Letang under 1.5 shots",
+"p": 0.5216,
+"price": 101,
 "book": "Novig"
 },
 {
@@ -497,59 +611,13 @@
 "line": 1.5,
 "name": "zac jones",
 "lab": "Zac Jones under 1.5 shots",
-"p": 0.583,
+"p": 0.5806,
 "price": -114,
 "book": "Novig"
 }
 ],
-"p": 0.14592,
-"d": 8.665,
-"first": "2026-12-03T00:30:00+00:00",
-"res": null
-},
-{
-"card": "Parlays by payout (your books)",
-"tier": "+600 to +1500",
-"legs": [
-{
-"gid": "2026020445",
-"start": "2026-12-03T00:30:00Z",
-"kind": "sog",
-"side": "u",
-"line": 1.5,
-"name": "anthony cirelli",
-"lab": "Anthony Cirelli under 1.5 shots",
-"p": 0.5616,
-"price": -114,
-"book": "Novig"
-},
-{
-"gid": "2026020446",
-"start": "2026-12-03T01:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 2.5,
-"name": "evgeni malkin",
-"lab": "Evgeni Malkin over 2.5 shots",
-"p": 0.43,
-"price": 145,
-"book": "Novig"
-},
-{
-"gid": "2026020447",
-"start": "2026-12-03T02:30:00Z",
-"kind": "sog",
-"side": "u",
-"line": 1.5,
-"name": "zac jones",
-"lab": "Zac Jones under 1.5 shots",
-"p": 0.583,
-"price": -114,
-"book": "Novig"
-}
-],
-"p": 0.14079,
-"d": 8.633,
+"p": 0.15851,
+"d": 7.81,
 "first": "2026-12-03T00:30:00+00:00",
 "res": null
 }
