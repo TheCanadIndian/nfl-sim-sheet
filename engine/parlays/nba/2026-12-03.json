@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-03",
 "lock": "2026-12-04T00:30:00+00:00",
-"frozen_at": "2026-12-03T23:27:10.655Z",
+"frozen_at": "2026-12-03T23:39:50.439Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -10,6 +10,50 @@
 ],
 "final_at": "2026-12-03T23:30:00+00:00",
 "parlays": [
+{
+"card": "Path longshots",
+"tier": "2-leg",
+"legs": [
+{
+"gid": "401910087",
+"start": "2026-12-04T01:00Z",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "jalen smith",
+"lab": "Jalen Smith 3+ ast",
+"p": 0.3869,
+"price": 160,
+"book": "Novig",
+"f": [
+"usage",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910089",
+"start": "2026-12-04T03:00Z",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "donovan clingan",
+"lab": "Donovan Clingan 3+ ast",
+"p": 0.4026,
+"price": 147,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation"
+]
+}
+],
+"p": 0.15576,
+"d": 6.422,
+"first": "2026-12-04T01:00:00+00:00",
+"res": null
+},
 {
 "card": "Confluence parlays (experimental)",
 "tier": "2 legs",
@@ -39,35 +83,34 @@
 "edge": 0.014
 },
 {
-"gid": "401910087",
-"start": "2026-12-04T01:00Z",
-"kind": "fg3m",
+"gid": "401910086",
+"start": "2026-12-04T00:30Z",
+"kind": "ast",
 "side": "o",
-"line": 2.5,
-"name": "james harden",
-"lab": "James Harden over 2.5 threes",
-"p": 0.4589,
-"price": 120,
+"line": 5.5,
+"name": "giannis antetokounmpo",
+"lab": "Giannis Antetokounmpo over 5.5 assists",
+"p": 0.4996,
+"price": 100,
 "book": "Novig",
 "f": [
 "usage",
 "matchup",
-"rotation",
 "game"
 ],
 "v": [
 "usage",
 "matchup",
-"rotation",
-"game"
+"game",
+"our model above fair"
 ],
 "sport": "nba",
-"edge": 0.0054
+"edge": 0.0012
 }
 ],
-"p": 0.2021,
-"d": 5.06,
-"first": "2026-12-04T01:00:00+00:00",
+"p": 0.22002,
+"d": 4.6,
+"first": "2026-12-04T00:30:00+00:00",
 "res": null
 },
 {
@@ -103,12 +146,12 @@
 "line": 6.5,
 "name": "tre jones",
 "lab": "Tre Jones over 6.5 assists",
-"p": 0.3222,
-"fair": 0.3274,
+"p": 0.319,
+"fair": 0.324,
 "price": 185,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": -0.0816,
+"edge": -0.0907,
 "v": [
 "Pinnacle line up + odds drop",
 "consensus line up",
@@ -117,7 +160,7 @@
 ]
 }
 ],
-"p": 0.09409,
+"p": 0.09312,
 "d": 9.405,
 "first": "2026-12-04T00:30:00+00:00",
 "res": null
@@ -155,12 +198,12 @@
 "line": 6.5,
 "name": "tre jones",
 "lab": "Tre Jones over 6.5 assists",
-"p": 0.3222,
-"fair": 0.3274,
+"p": 0.319,
+"fair": 0.324,
 "price": 185,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": -0.0816,
+"edge": -0.0907,
 "v": [
 "Pinnacle line up + odds drop",
 "consensus line up",
@@ -188,8 +231,116 @@
 ]
 }
 ],
-"p": 0.03245,
+"p": 0.03212,
 "d": 27.274,
+"first": "2026-12-04T00:30:00+00:00",
+"res": null
+},
+{
+"card": "Study-pick parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910086",
+"start": "2026-12-04T00:30:00+00:00",
+"kind": "reb",
+"side": "o",
+"line": 5.5,
+"name": "klay thompson",
+"lab": "Klay Thompson over 5.5 rebounds",
+"p": 0.04,
+"fair": 0.04,
+"ours": 0.0742,
+"price": 1775,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.3915,
+"grp": "k15n",
+"v": [
+"Kalshi 6+ rebounds: our chance 7% vs 5% with the fee (+39%)",
+"game total 231.5",
+"projected 26 min"
+]
+},
+{
+"gid": "401910087",
+"start": "2026-12-04T01:00:00+00:00",
+"kind": "fg3m",
+"side": "o",
+"line": 3.5,
+"name": "josh giddey",
+"lab": "Josh Giddey over 3.5 threes",
+"p": 0.065,
+"fair": 0.065,
+"ours": 0.0891,
+"price": 1241,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.1951,
+"grp": "k15n",
+"v": [
+"Kalshi 4+ threes: our chance 9% vs 7% with the fee (+20%)",
+"game total 235.5",
+"projected 31 min"
+]
+}
+],
+"p": 0.0026,
+"d": 251.438,
+"first": "2026-12-04T00:30:00+00:00",
+"res": null
+},
+{
+"card": "Study-pick parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910086",
+"start": "2026-12-04T00:30:00+00:00",
+"kind": "reb",
+"side": "o",
+"line": 7.5,
+"name": "pelle larsson",
+"lab": "Pelle Larsson over 7.5 rebounds",
+"p": 0.035,
+"fair": 0.035,
+"ours": 0.065,
+"price": 1775,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.2189,
+"grp": "k15n",
+"v": [
+"Kalshi 8+ rebounds: our chance 6% vs 5% with the fee (+22%)",
+"game total 231.5",
+"projected 28 min"
+]
+},
+{
+"gid": "401910087",
+"start": "2026-12-04T01:00:00+00:00",
+"kind": "fg3m",
+"side": "o",
+"line": 3.5,
+"name": "josh giddey",
+"lab": "Josh Giddey over 3.5 threes",
+"p": 0.065,
+"fair": 0.065,
+"ours": 0.0891,
+"price": 1241,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.1951,
+"grp": "k15n",
+"v": [
+"Kalshi 4+ threes: our chance 9% vs 7% with the fee (+20%)",
+"game total 235.5",
+"projected 31 min"
+]
+}
+],
+"p": 0.00228,
+"d": 251.438,
 "first": "2026-12-04T00:30:00+00:00",
 "res": null
 }
