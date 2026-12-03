@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-02",
 "lock": "2026-12-03T00:00:00+00:00",
-"frozen_at": "2026-12-03T00:28:36.907Z",
+"frozen_at": "2026-12-03T00:34:54.142Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -12,68 +12,19 @@
 "parlays": [
 {
 "card": "Path longshots",
-"tier": "2-leg",
-"legs": [
-{
-"gid": "401910076",
-"start": "2026-12-03T00:00Z",
-"kind": "reb",
-"side": "o",
-"line": 3.5,
-"name": "jaylen wells",
-"lab": "Jaylen Wells 4+ reb",
-"p": 0.3862,
-"price": 156,
-"book": "Novig",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-]
-},
-{
-"gid": "401910084",
-"start": "2026-12-03T03:30Z",
-"kind": "reb",
-"side": "o",
-"line": 5.5,
-"name": "brook lopez",
-"lab": "Brook Lopez 6+ reb",
-"p": 0.4275,
-"price": 150,
-"book": "Hard Rock",
-"f": [
-"usage",
-"rotation",
-"game",
-"price"
-]
-}
-],
-"p": 0.16511,
-"d": 6.4,
-"first": "2026-12-03T00:00:00+00:00",
-"pick": "core",
-"res": null,
-"locked": true,
-"final": true
-},
-{
-"card": "Path longshots",
 "tier": "3-leg",
 "legs": [
 {
 "gid": "401910076",
 "start": "2026-12-03T00:00Z",
-"kind": "reb",
+"kind": "fg3m",
 "side": "o",
-"line": 3.5,
-"name": "jaylen wells",
-"lab": "Jaylen Wells 4+ reb",
-"p": 0.3862,
-"price": 156,
-"book": "Novig",
+"line": 2.5,
+"name": "daniss jenkins",
+"lab": "Daniss Jenkins 3+ threes",
+"p": 0.2908,
+"price": 229,
+"book": "Kalshi",
 "f": [
 "usage",
 "matchup",
@@ -89,7 +40,7 @@
 "line": 2.5,
 "name": "pj washington",
 "lab": "P.J. Washington 3+ threes",
-"p": 0.2703,
+"p": 0.2698,
 "price": 252,
 "book": "Kalshi",
 "f": [
@@ -107,7 +58,7 @@
 "line": 4.5,
 "name": "derrick jones",
 "lab": "Derrick Jones Jr. 5+ reb",
-"p": 0.3904,
+"p": 0.4027,
 "price": 180,
 "book": "Hard Rock",
 "f": [
@@ -117,8 +68,8 @@
 ]
 }
 ],
-"p": 0.04076,
-"d": 25.231,
+"p": 0.0316,
+"d": 32.426,
 "first": "2026-12-03T00:00:00+00:00",
 "res": null,
 "locked": true
@@ -135,7 +86,7 @@
 "line": 2.5,
 "name": "duncan robinson",
 "lab": "Duncan Robinson 3+ ast",
-"p": 0.3573,
+"p": 0.3547,
 "price": 190,
 "book": "Hard Rock",
 "f": [
@@ -145,19 +96,18 @@
 ]
 },
 {
-"gid": "401910079",
-"start": "2026-12-03T01:00Z",
-"kind": "fg3m",
+"gid": "401910077",
+"start": "2026-12-03T00:00Z",
+"kind": "ast",
 "side": "o",
-"line": 2.5,
-"name": "pj washington",
-"lab": "P.J. Washington 3+ threes",
-"p": 0.2703,
+"line": 3.5,
+"name": "kentavious caldwellpope",
+"lab": "Kentavious Caldwell-Pope 4+ ast",
+"p": 0.2915,
 "price": 252,
 "book": "Kalshi",
 "f": [
 "usage",
-"matchup",
 "rotation",
 "game"
 ]
@@ -170,7 +120,7 @@
 "line": 4.5,
 "name": "derrick jones",
 "lab": "Derrick Jones Jr. 5+ reb",
-"p": 0.3904,
+"p": 0.4027,
 "price": 180,
 "book": "Hard Rock",
 "f": [
@@ -180,7 +130,7 @@
 ]
 }
 ],
-"p": 0.0377,
+"p": 0.04164,
 "d": 28.582,
 "first": "2026-12-03T00:00:00+00:00",
 "pick": "longshot",
@@ -217,104 +167,19 @@
 "pinnacle up"
 ],
 "sport": "nba",
-"edge": 0.016
+"edge": 0.0154
 },
 {
 "gid": "401910084",
 "start": "2026-12-03T03:30Z",
 "kind": "reb",
 "side": "o",
-"line": 3.5,
-"name": "derrick jones",
-"lab": "Derrick Jones Jr. over 3.5 rebounds",
-"p": 0.5526,
-"price": -115,
+"line": 6.5,
+"name": "jonathan kuminga",
+"lab": "Jonathan Kuminga over 6.5 rebounds",
+"p": 0.4302,
+"price": 140,
 "book": "Hard Rock",
-"f": [
-"rotation",
-"game"
-],
-"v": [
-"rotation",
-"game",
-"our model above fair",
-"consensus up",
-"lc"
-],
-"sport": "nba",
-"edge": 0.0415
-}
-],
-"p": 0.26039,
-"d": 3.982,
-"first": "2026-12-03T00:00:00+00:00",
-"res": null,
-"locked": true
-},
-{
-"card": "Confluence parlays (experimental)",
-"tier": "3 legs",
-"legs": [
-{
-"gid": "401910088",
-"start": "2026-12-03T01:00Z",
-"kind": "reb",
-"side": "o",
-"line": 4.5,
-"name": "jakobe walter",
-"lab": "Ja'Kobe Walter over 4.5 rebounds",
-"p": 0.432,
-"price": 133,
-"book": "Novig",
-"f": [
-"usage",
-"rotation"
-],
-"v": [
-"usage",
-"rotation",
-"our model above fair",
-"consensus up",
-"pinnacle up"
-],
-"sport": "nba",
-"edge": 0.0076
-},
-{
-"gid": "401910083",
-"start": "2026-12-03T02:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 1.5,
-"name": "miles bridges",
-"lab": "Miles Bridges over 1.5 threes",
-"p": 0.5531,
-"price": -120,
-"book": "Hard Rock",
-"f": [
-"usage",
-"rotation"
-],
-"v": [
-"usage",
-"rotation",
-"consensus up",
-"pinnacle up"
-],
-"sport": "nba",
-"edge": 0.0056
-},
-{
-"gid": "401910076",
-"start": "2026-12-03T00:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "ty jerome",
-"lab": "Ty Jerome over 2.5 threes",
-"p": 0.4255,
-"price": 135,
-"book": "Novig",
 "f": [
 "usage",
 "rotation",
@@ -324,21 +189,22 @@
 "usage",
 "rotation",
 "game",
-"our model above fair"
+"consensus up",
+"pinnacle up"
 ],
 "sport": "nba",
-"edge": 0.0021
+"edge": 0.028
 }
 ],
-"p": 0.10167,
-"d": 10.038,
+"p": 0.20271,
+"d": 5.112,
 "first": "2026-12-03T00:00:00+00:00",
 "res": null,
 "locked": true
 },
 {
 "card": "Confluence parlays (experimental)",
-"tier": "5-leg longshot",
+"tier": "4-leg longshot",
 "legs": [
 {
 "gid": "401910077",
@@ -365,32 +231,33 @@
 "pinnacle up"
 ],
 "sport": "nba",
-"edge": 0.016
+"edge": 0.0154
 },
 {
 "gid": "401910084",
 "start": "2026-12-03T03:30Z",
 "kind": "reb",
 "side": "o",
-"line": 3.5,
-"name": "derrick jones",
-"lab": "Derrick Jones Jr. over 3.5 rebounds",
-"p": 0.5526,
-"price": -115,
+"line": 6.5,
+"name": "jonathan kuminga",
+"lab": "Jonathan Kuminga over 6.5 rebounds",
+"p": 0.4302,
+"price": 140,
 "book": "Hard Rock",
 "f": [
+"usage",
 "rotation",
 "game"
 ],
 "v": [
+"usage",
 "rotation",
 "game",
-"our model above fair",
 "consensus up",
-"lc"
+"pinnacle up"
 ],
 "sport": "nba",
-"edge": 0.0415
+"edge": 0.028
 },
 {
 "gid": "401910088",
@@ -415,7 +282,7 @@
 "pinnacle up"
 ],
 "sport": "nba",
-"edge": 0.0076
+"edge": 0.0083
 },
 {
 "gid": "401910083",
@@ -439,36 +306,11 @@
 "pinnacle up"
 ],
 "sport": "nba",
-"edge": 0.0056
-},
-{
-"gid": "401910076",
-"start": "2026-12-03T00:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "ty jerome",
-"lab": "Ty Jerome over 2.5 threes",
-"p": 0.4255,
-"price": 135,
-"book": "Novig",
-"f": [
-"usage",
-"rotation",
-"game"
-],
-"v": [
-"usage",
-"rotation",
-"game",
-"our model above fair"
-],
-"sport": "nba",
-"edge": 0.0021
+"edge": 0.0061
 }
 ],
-"p": 0.02647,
-"d": 39.975,
+"p": 0.04844,
+"d": 21.837,
 "first": "2026-12-03T00:00:00+00:00",
 "res": null,
 "locked": true
@@ -485,12 +327,12 @@
 "line": 5.5,
 "name": "brook lopez",
 "lab": "Brook Lopez over 5.5 rebounds",
-"p": 0.4275,
+"p": 0.4274,
 "fair": 0.4266,
 "price": 150,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0688,
+"edge": 0.0684,
 "v": [
 "Pinnacle odds drop",
 "consensus odds drop",
@@ -505,12 +347,12 @@
 "line": 7.5,
 "name": "vj edgecombe",
 "lab": "VJ Edgecombe over 7.5 rebounds",
-"p": 0.349,
+"p": 0.3491,
 "fair": 0.3432,
 "price": 190,
 "book": "Novig",
 "sport": "nba",
-"edge": 0.0122,
+"edge": 0.0124,
 "v": [
 "Pinnacle odds drop",
 "consensus odds drop",
@@ -520,6 +362,77 @@
 ],
 "p": 0.14641,
 "d": 7.25,
+"first": "2026-12-03T00:00:00+00:00",
+"res": null,
+"locked": true
+},
+{
+"card": "Sharp move parlays (experimental)",
+"tier": "3 legs",
+"legs": [
+{
+"gid": "401910084",
+"start": "2026-12-03T03:30Z",
+"kind": "reb",
+"side": "o",
+"line": 5.5,
+"name": "brook lopez",
+"lab": "Brook Lopez over 5.5 rebounds",
+"p": 0.4274,
+"fair": 0.4266,
+"price": 150,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.0684,
+"v": [
+"Pinnacle odds drop",
+"consensus odds drop",
+"one rung above the main line (4.5)"
+]
+},
+{
+"gid": "401910077",
+"start": "2026-12-03T00:00Z",
+"kind": "reb",
+"side": "o",
+"line": 7.5,
+"name": "vj edgecombe",
+"lab": "VJ Edgecombe over 7.5 rebounds",
+"p": 0.3491,
+"fair": 0.3432,
+"price": 190,
+"book": "Novig",
+"sport": "nba",
+"edge": 0.0124,
+"v": [
+"Pinnacle odds drop",
+"consensus odds drop",
+"one rung above the main line (6.5)"
+]
+},
+{
+"gid": "401910076",
+"start": "2026-12-03T00:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 3.5,
+"name": "duncan robinson",
+"lab": "Duncan Robinson over 3.5 threes",
+"p": 0.3233,
+"fair": 0.3233,
+"price": 208,
+"book": "Novig",
+"sport": "nba",
+"edge": -0.0041,
+"v": [
+"Pinnacle odds drop",
+"consensus odds drop",
+"one rung above the main line (2.5)"
+]
+}
+],
+"p": 0.04733,
+"d": 22.33,
 "first": "2026-12-03T00:00:00+00:00",
 "res": null,
 "locked": true
@@ -536,12 +449,12 @@
 "line": 3.5,
 "name": "duncan robinson",
 "lab": "Duncan Robinson over 3.5 threes",
-"p": 0.3232,
+"p": 0.3233,
 "fair": 0.3233,
 "price": 208,
 "book": "Novig",
 "sport": "nba",
-"edge": -0.0045,
+"edge": -0.0041,
 "v": [
 "Pinnacle odds drop",
 "consensus odds drop",
@@ -551,26 +464,26 @@
 {
 "gid": "401910088",
 "start": "2026-12-03T01:00Z",
-"kind": "fg3m",
+"kind": "ast",
 "side": "o",
-"line": 3.5,
-"name": "jakobe walter",
-"lab": "Ja'Kobe Walter over 3.5 threes",
-"p": 0.2916,
-"fair": 0.2891,
-"price": 239,
-"book": "Novig",
+"line": 6.5,
+"name": "scottie barnes",
+"lab": "Scottie Barnes over 6.5 assists",
+"p": 0.3197,
+"fair": 0.3076,
+"price": 210,
+"book": "Hard Rock",
 "sport": "nba",
-"edge": -0.0114,
+"edge": -0.0088,
 "v": [
-"Pinnacle odds drop",
-"consensus odds drop",
-"one rung above the main line (2.5)"
+"Pinnacle line up",
+"consensus line up",
+"one rung above the main line (5.5)"
 ]
 }
 ],
-"p": 0.09347,
-"d": 10.441,
+"p": 0.09945,
+"d": 9.548,
 "first": "2026-12-03T00:00:00+00:00",
 "res": null,
 "locked": true
@@ -625,23 +538,83 @@
 "locked": true
 },
 {
+"card": "Sweet-spot edge parlays (experimental)",
+"tier": "3 legs",
+"legs": [
+{
+"gid": "401910080",
+"start": "2026-12-03T01:00:00+00:00",
+"kind": "reb",
+"side": "o",
+"line": 4.5,
+"name": "tyler herro",
+"lab": "Tyler Herro over 4.5 rebounds",
+"p": 0.4464,
+"price": 145,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.0938,
+"fair": 0.4554,
+"main": false
+},
+{
+"gid": "401910084",
+"start": "2026-12-03T03:30:00+00:00",
+"kind": "reb",
+"side": "o",
+"line": 5.5,
+"name": "trey lyles",
+"lab": "Trey Lyles over 5.5 rebounds",
+"p": 0.4502,
+"price": 140,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.0805,
+"fair": 0.4596,
+"main": false
+},
+{
+"gid": "401910078",
+"start": "2026-12-03T00:30:00+00:00",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "derrick white",
+"lab": "Derrick White over 2.5 threes",
+"p": 0.3622,
+"price": 194,
+"book": "Novig",
+"sport": "nba",
+"edge": 0.0648,
+"fair": 0.3648,
+"main": false
+}
+],
+"p": 0.07279,
+"d": 17.287,
+"first": "2026-12-03T00:30:00+00:00",
+"res": null,
+"locked": true
+},
+{
 "card": "Path longshots",
 "tier": "2-leg",
 "legs": [
 {
-"gid": "401910088",
+"gid": "401910079",
 "start": "2026-12-03T01:00Z",
-"kind": "ast",
+"kind": "reb",
 "side": "o",
-"line": 2.5,
-"name": "julian champagnie",
-"lab": "Julian Champagnie 3+ ast",
-"p": 0.2981,
-"price": 260,
+"line": 6.5,
+"name": "pj washington",
+"lab": "P.J. Washington 7+ reb",
+"p": 0.3367,
+"price": 220,
 "book": "Hard Rock",
 "f": [
 "usage",
 "rotation",
+"game",
 "price"
 ]
 },
@@ -653,7 +626,7 @@
 "line": 5.5,
 "name": "brook lopez",
 "lab": "Brook Lopez 6+ reb",
-"p": 0.4249,
+"p": 0.4251,
 "price": 150,
 "book": "Hard Rock",
 "f": [
@@ -664,8 +637,54 @@
 ]
 }
 ],
-"p": 0.12666,
-"d": 9,
+"p": 0.14313,
+"d": 8,
+"first": "2026-12-03T01:00:00+00:00",
+"pick": "core",
+"res": null
+},
+{
+"card": "Path longshots",
+"tier": "2-leg",
+"legs": [
+{
+"gid": "401910079",
+"start": "2026-12-03T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 6.5,
+"name": "pj washington",
+"lab": "P.J. Washington 7+ reb",
+"p": 0.3367,
+"price": 220,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game",
+"price"
+]
+},
+{
+"gid": "401910084",
+"start": "2026-12-03T03:30Z",
+"kind": "reb",
+"side": "o",
+"line": 4.5,
+"name": "derrick jones",
+"lab": "Derrick Jones Jr. 5+ reb",
+"p": 0.3988,
+"price": 180,
+"book": "Hard Rock",
+"f": [
+"rotation",
+"game",
+"price"
+]
+}
+],
+"p": 0.13427,
+"d": 8.96,
 "first": "2026-12-03T01:00:00+00:00",
 "pick": "core",
 "res": null
@@ -675,20 +694,20 @@
 "tier": "3-leg",
 "legs": [
 {
-"gid": "401910080",
+"gid": "401910081",
 "start": "2026-12-03T01:00Z",
-"kind": "reb",
+"kind": "ast",
 "side": "o",
-"line": 11.5,
-"name": "josh hart",
-"lab": "Josh Hart 12+ reb",
-"p": 0.2628,
-"price": 300,
-"book": "Hard Rock",
+"line": 3.5,
+"name": "trey murphy",
+"lab": "Trey Murphy III 4+ ast",
+"p": 0.3203,
+"price": 213,
+"book": "Novig",
 "f": [
 "usage",
 "rotation",
-"price"
+"game"
 ]
 },
 {
@@ -699,8 +718,8 @@
 "line": 4.5,
 "name": "ajay mitchell",
 "lab": "Ajay Mitchell 5+ ast",
-"p": 0.3769,
-"price": 167,
+"p": 0.3691,
+"price": 178,
 "book": "Novig",
 "f": [
 "usage",
@@ -713,222 +732,24 @@
 "start": "2026-12-03T03:30Z",
 "kind": "reb",
 "side": "o",
-"line": 4.5,
-"name": "derrick jones",
-"lab": "Derrick Jones Jr. 5+ reb",
-"p": 0.4077,
-"price": 180,
+"line": 5.5,
+"name": "brook lopez",
+"lab": "Brook Lopez 6+ reb",
+"p": 0.4251,
+"price": 150,
 "book": "Hard Rock",
 "f": [
+"usage",
 "rotation",
 "game",
 "price"
 ]
 }
 ],
-"p": 0.04039,
-"d": 29.904,
+"p": 0.05025,
+"d": 21.754,
 "first": "2026-12-03T01:00:00+00:00",
 "pick": "longshot",
-"res": null
-},
-{
-"card": "Learning parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401910084",
-"start": "2026-12-03T03:30Z",
-"kind": "ast",
-"side": "o",
-"line": 2.5,
-"name": "jonathan kuminga",
-"lab": "Jonathan Kuminga over 2.5 assists",
-"p": 0.5528,
-"price": 110,
-"book": "Hard Rock",
-"f": [
-"usage",
-"rotation",
-"game"
-],
-"sport": "nba",
-"edge": 0.161
-},
-{
-"gid": "401910088",
-"start": "2026-12-03T01:00Z",
-"kind": "ast",
-"side": "o",
-"line": 2.5,
-"name": "jakobe walter",
-"lab": "Ja'Kobe Walter over 2.5 assists",
-"p": 0.5638,
-"price": -110,
-"book": "Hard Rock",
-"f": [
-"usage",
-"rotation"
-],
-"sport": "nba",
-"edge": 0.0763
-}
-],
-"p": 0.31167,
-"d": 4.009,
-"first": "2026-12-03T01:00:00+00:00",
-"res": null
-},
-{
-"card": "Sharp move parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401910078",
-"start": "2026-12-03T00:30Z",
-"kind": "fg3m",
-"side": "o",
-"line": 3.5,
-"name": "jayson tatum",
-"lab": "Jayson Tatum over 3.5 threes",
-"p": 0.3416,
-"fair": 0.3429,
-"price": 189,
-"book": "Kalshi",
-"sport": "nba",
-"edge": -0.0126,
-"v": [
-"Pinnacle odds drop",
-"consensus odds drop",
-"one rung above the main line (2.5)",
-"soft matchup"
-]
-},
-{
-"gid": "401910083",
-"start": "2026-12-03T02:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 3.5,
-"name": "collin gillespie",
-"lab": "Collin Gillespie over 3.5 threes",
-"p": 0.2647,
-"fair": 0.2706,
-"price": 260,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": -0.0471,
-"v": [
-"Pinnacle odds drop",
-"consensus odds drop",
-"one rung above the main line (2.5)",
-"soft matchup"
-]
-}
-],
-"p": 0.09279,
-"d": 10.404,
-"first": "2026-12-03T00:30:00+00:00",
-"res": null
-},
-{
-"card": "Sweet-spot edge parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401910080",
-"start": "2026-12-03T01:00:00+00:00",
-"kind": "reb",
-"side": "o",
-"line": 4.5,
-"name": "tyler herro",
-"lab": "Tyler Herro over 4.5 rebounds",
-"p": 0.447,
-"price": 145,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.0952,
-"fair": 0.4554,
-"main": false
-},
-{
-"gid": "401910084",
-"start": "2026-12-03T03:30:00+00:00",
-"kind": "reb",
-"side": "o",
-"line": 5.5,
-"name": "trey lyles",
-"lab": "Trey Lyles over 5.5 rebounds",
-"p": 0.4515,
-"price": 140,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.0836,
-"fair": 0.4596,
-"main": false
-}
-],
-"p": 0.20182,
-"d": 5.88,
-"first": "2026-12-03T01:00:00+00:00",
-"res": null
-},
-{
-"card": "Sweet-spot edge parlays (experimental)",
-"tier": "3 legs",
-"legs": [
-{
-"gid": "401910080",
-"start": "2026-12-03T01:00:00+00:00",
-"kind": "reb",
-"side": "o",
-"line": 4.5,
-"name": "tyler herro",
-"lab": "Tyler Herro over 4.5 rebounds",
-"p": 0.447,
-"price": 145,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.0952,
-"fair": 0.4554,
-"main": false
-},
-{
-"gid": "401910084",
-"start": "2026-12-03T03:30:00+00:00",
-"kind": "reb",
-"side": "o",
-"line": 5.5,
-"name": "trey lyles",
-"lab": "Trey Lyles over 5.5 rebounds",
-"p": 0.4515,
-"price": 140,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.0836,
-"fair": 0.4596,
-"main": false
-},
-{
-"gid": "401910078",
-"start": "2026-12-03T00:30:00+00:00",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "derrick white",
-"lab": "Derrick White over 2.5 threes",
-"p": 0.3625,
-"price": 194,
-"book": "Novig",
-"sport": "nba",
-"edge": 0.0657,
-"fair": 0.3648,
-"main": false
-}
-],
-"p": 0.07316,
-"d": 17.287,
-"first": "2026-12-03T00:30:00+00:00",
 "res": null
 }
 ],
