@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-03",
 "lock": "2026-12-04T00:30:00+00:00",
-"frozen_at": "2026-12-03T19:46:13.560Z",
+"frozen_at": "2026-12-03T20:03:25.828Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -168,8 +168,8 @@
 "line": 3.5,
 "name": "alex sarr",
 "lab": "Alex Sarr over 3.5 assists",
-"p": 0.07,
-"fair": 0.07,
+"p": 0.075,
+"fair": 0.075,
 "ours": 0.1156,
 "price": 1074,
 "book": "Kalshi",
@@ -190,8 +190,8 @@
 "line": 3.5,
 "name": "matas buzelis",
 "lab": "Matas Buzelis over 3.5 assists",
-"p": 0.145,
-"fair": 0.145,
+"p": 0.14,
+"fair": 0.14,
 "ours": 0.1975,
 "price": 529,
 "book": "Kalshi",
@@ -205,7 +205,7 @@
 ]
 }
 ],
-"p": 0.01015,
+"p": 0.0105,
 "d": 73.845,
 "first": "2026-12-04T00:30:00+00:00",
 "res": null
@@ -217,23 +217,23 @@
 {
 "gid": "401910086",
 "start": "2026-12-04T00:30:00+00:00",
-"kind": "reb",
+"kind": "ast",
 "side": "o",
 "line": 5.5,
-"name": "klay thompson",
-"lab": "Klay Thompson over 5.5 rebounds",
-"p": 0.04,
-"fair": 0.04,
-"ours": 0.0677,
-"price": 1775,
+"name": "pelle larsson",
+"lab": "Pelle Larsson over 5.5 assists",
+"p": 0.135,
+"fair": 0.135,
+"ours": 0.1882,
+"price": 574,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.2696,
+"edge": 0.268,
 "grp": "k15n",
 "v": [
-"Kalshi 6+ rebounds: our chance 7% vs 5% with the fee (+27%)",
+"Kalshi 6+ assists: our chance 19% vs 15% with the fee (+27%)",
 "game total 231.5",
-"projected 26 min"
+"projected 28 min"
 ]
 },
 {
@@ -244,8 +244,8 @@
 "line": 3.5,
 "name": "matas buzelis",
 "lab": "Matas Buzelis over 3.5 assists",
-"p": 0.145,
-"fair": 0.145,
+"p": 0.14,
+"fair": 0.14,
 "ours": 0.1975,
 "price": 529,
 "book": "Kalshi",
@@ -259,8 +259,170 @@
 ]
 }
 ],
-"p": 0.0058,
-"d": 117.938,
+"p": 0.0189,
+"d": 42.395,
+"first": "2026-12-04T00:30:00+00:00",
+"res": null
+},
+{
+"card": "Study-pick parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910086",
+"start": "2026-12-04T00:30:00+00:00",
+"kind": "fg3m",
+"side": "o",
+"line": 3.5,
+"name": "bam adebayo",
+"lab": "Bam Adebayo over 3.5 threes",
+"p": 0.035,
+"fair": 0.035,
+"ours": 0.0528,
+"price": 2243,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.2369,
+"grp": "k15n",
+"v": [
+"Kalshi 4+ threes: our chance 5% vs 4% with the fee (+24%)",
+"game total 231.5",
+"projected 31 min"
+]
+},
+{
+"gid": "401910087",
+"start": "2026-12-04T01:00:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "jalen smith",
+"lab": "Jalen Smith over 5.5 assists",
+"p": 0.03,
+"fair": 0.03,
+"ours": 0.0516,
+"price": 2243,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.2088,
+"grp": "k15n",
+"v": [
+"Kalshi 6+ assists: our chance 5% vs 4% with the fee (+21%)",
+"game total 237.5",
+"projected 29 min"
+]
+}
+],
+"p": 0.00105,
+"d": 548.965,
+"first": "2026-12-04T00:30:00+00:00",
+"res": null
+},
+{
+"card": "Study-pick parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910087",
+"start": "2026-12-04T01:00:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "jalen smith",
+"lab": "Jalen Smith over 5.5 assists",
+"p": 0.03,
+"fair": 0.03,
+"ours": 0.0516,
+"price": 2243,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.2088,
+"grp": "k15n",
+"v": [
+"Kalshi 6+ assists: our chance 5% vs 4% with the fee (+21%)",
+"game total 237.5",
+"projected 29 min"
+]
+},
+{
+"gid": "401910086",
+"start": "2026-12-04T00:30:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "alex sarr",
+"lab": "Alex Sarr over 3.5 assists",
+"p": 0.075,
+"fair": 0.075,
+"ours": 0.1156,
+"price": 1074,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.3576,
+"grp": "k15n",
+"v": [
+"Kalshi 4+ assists: our chance 12% vs 9% with the fee (+36%)",
+"game total 231.5",
+"projected 26 min"
+]
+}
+],
+"p": 0.00225,
+"d": 275.068,
+"first": "2026-12-04T00:30:00+00:00",
+"res": null
+},
+{
+"card": "Study-pick parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910087",
+"start": "2026-12-04T01:00:00+00:00",
+"kind": "reb",
+"side": "o",
+"line": 5.5,
+"name": "isaac okoro",
+"lab": "Isaac Okoro over 5.5 rebounds",
+"p": 0.085,
+"fair": 0.085,
+"ours": 0.1263,
+"price": 841,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.1881,
+"grp": "k15n",
+"v": [
+"Kalshi 6+ rebounds: our chance 13% vs 11% with the fee (+19%)",
+"game total 237.5",
+"projected 29 min"
+]
+},
+{
+"gid": "401910086",
+"start": "2026-12-04T00:30:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "pelle larsson",
+"lab": "Pelle Larsson over 5.5 assists",
+"p": 0.135,
+"fair": 0.135,
+"ours": 0.1882,
+"price": 574,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.268,
+"grp": "k15n",
+"v": [
+"Kalshi 6+ assists: our chance 19% vs 15% with the fee (+27%)",
+"game total 231.5",
+"projected 28 min"
+]
+}
+],
+"p": 0.01148,
+"d": 63.423,
 "first": "2026-12-04T00:30:00+00:00",
 "res": null
 }
