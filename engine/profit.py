@@ -2356,7 +2356,8 @@ def feed_data():
             if r:
                 L["pt"] = r
     cs = {c: [tix(t) for t in tag_short(c)] for c in {x["cat"] for x in items if x["t"] == "bet"}}
-    return dict(items=items, tagl=tagl, pt=pt, cs=cs, you=you, types=types, legs=legt, odds=odds, odds_arch=odds_arch, odds_role=odds_role, days=FEED_DAYS, stake=dict(straight=STRAIGHT, parlay=PARLAY))
+    return dict(items=items, tagl=tagl, pt=pt, cs=cs, you=you, types=types, legs=legt, odds=odds, odds_arch=odds_arch, odds_role=odds_role, days=FEED_DAYS, stake=dict(straight=STRAIGHT, parlay=PARLAY),
+                since30=since30, built=dt.datetime.now(ET).strftime("%Y-%m-%d %I:%M %p ET"), bands=[b[2] for b in ODDS_BANDS])
 
 
 PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -2382,6 +2383,10 @@ PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=
 .lt table{width:100%;border-collapse:collapse;font-size:13px}.lt td,.lt th{padding:4px 6px;border-top:1px solid var(--faint);text-align:right}.lt td:first-child,.lt th:first-child{text-align:left}
 .rp{color:var(--good)}.rn{color:var(--bad)}
 .arq .fgrp{padding-left:0}.arq .aqin{padding-left:12px}.arq .ast>summary{font-size:13px}.arq table{width:100%;border-collapse:collapse;margin:4px 0 8px;font-size:12.5px}.arq td,.arq th{text-align:right;padding:3px 6px 3px 0;border-top:1px solid var(--faint);white-space:nowrap}.arq td:first-child,.arq th:first-child{text-align:left}.aqs{margin:6px 0 4px}.aqs button{padding:2px 9px;font-size:12px}.aqs small{opacity:.7;font-weight:400}.arq .tb{min-width:0}.aqw{overflow-x:auto;max-width:100%}.arq td{white-space:nowrap}.arq table{font-size:12.5px}.arq th,.arq td{padding-right:6px}.arq .apx{display:block;font-size:11.5px;color:var(--muted);white-space:normal}.arq th.apc{border-left:1px solid var(--faint);padding-left:6px}.arq td.apc{background:color-mix(in srgb,var(--faint) 35%,transparent)}
+.win h3{margin:14px 0 4px;font-size:15px}.win h3 small{font-weight:400;font-size:12px}.win .wt td,.win .wt th{white-space:nowrap}.win .wt td.l{white-space:normal}.win .wt td.l small{display:block;color:var(--muted);font-size:11px}
+.win tr.wg td{padding-top:10px;font-size:13.5px;border-top:1px solid color-mix(in srgb,var(--ink) 45%,transparent)}.win th.apc,.win td.apc{border-left:1px solid var(--faint)}.wctl{align-items:center}.wctl .small{margin:0 2px 0 6px}
+.wpdf{margin-left:auto;border:1px solid var(--ink)!important;background:var(--ink)!important;color:var(--bg)!important;font-weight:700!important}.wpdf:disabled{opacity:.6}.wpdf-open{align-self:center;font-weight:700;font-size:13px;margin-left:8px}
+@media (max-width:560px){.win .wn,.win .apc{display:none}.wpdf{margin-left:0}}@media (max-width:480px){.win .wp{display:none}}
 .vd{display:inline-block;border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:700;white-space:nowrap}
 .vd.proven{background:color-mix(in srgb,var(--good) 20%,transparent);color:var(--good)}.vd.promising{background:color-mix(in srgb,#6CB4FF 22%,transparent);color:#6CB4FF}
 .vd.unproven,.vd.too{background:var(--sunk);color:var(--muted)}.vd.nb{background:transparent;color:var(--muted);border:1px dashed var(--faint)}.vd.losing{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
@@ -2512,7 +2517,7 @@ function archOdds(R0, nfl){
   const arch = t => { const S = R.filter(b => b.arch === t.arch && b.lab === 'all' && b.st !== 'all').sort((x, y) => SO.indexOf(x.st) - SO.indexOf(y.st));
     return `<details class="fgrp" data-ak="${esc(PF + t.arch)}"${AOPEN.has(PF + t.arch) ? ' open' : ''}><summary><span class="gl"><b>${esc(t.arch)}</b> ${rec(t)}</span>${net(t)}</summary><div class="aqin">${S.map(x => stat(t.arch, x)).join('')}</div></details>`; };
   const tot = R.filter(b => b.lab === 'all' && b.st === 'all').sort((a, b) => (b.arch === ALL) - (a.arch === ALL) || b.n - a.n || (b.an || 0) - (a.an || 0));
-  const apn = `<p class="note" style="margin:0 0 8px"><b>Every prop</b> = every over posted at Hard Rock, Novig and Kalshi at its last price before the start, graded (not just ours). <b>vs mates</b> compares a group with every other type of player at the same stat and odds range, so the longshot margin that sinks everyone’s long prices is taken out: +10% = won 10% more than its price-mates. In the first study (Oct 20 – Nov 8 books, Kalshi since January) these mostly flipped from one half to the other; only a few leaned the same way twice (rim protector threes overs overpriced, pass-first guard assists a little underpriced). Under 100 props is noise.</p>`;
+  const apn = `<p class="note" style="margin:0 0 8px"><b>Every prop</b> = every over posted at Hard Rock, Novig and Kalshi at its last price before the start, graded (not just ours). <b>vs mates</b> compares a group with every other type of player at the same stat and odds range, so the longshot margin that sinks everyone’s long prices is taken out: +10% = won 10% more than its price-mates. In the first study (Oct 20 – Nov 8 books, Kalshi since January) these mostly flipped from one half to the other; only a few leaned the same way twice (rim protector threes overs overpriced, pass-first guard assists a little underpriced). Under 100 props is noise.</p><p class="note" style="margin:0 0 8px"><a href="#b-win" data-bj="b-win">Every range that’s up, NBA and NFL in one list, with a PDF ↓</a></p>`;
   if (nfl) return `<section class="panel lt arq"><div class="phead"><h2>NFL straights by role</h2><span class="small muted">role → bet type → odds · last 30 days · $${FE.stake.straight} a bet</span></div>
     <p class="note" style="margin:0 0 8px">Every NFL straight in Your bets, grouped by the player’s role this season (backs by how much of their work is catches, pass-catching vs blocking tight ends, dual-threat vs pocket QBs, slot vs outside receivers from the depth chart), then the stat, then the odds it was taken at (the book’s price, Kalshi with its fee). Game lines have their own row. Tap a row to open it. One prop can count under several tracked rules, and fewer than 30 bets is noise.</p>
     ${apn}${tot.map(arch).join('')}</section>`;
@@ -2520,6 +2525,110 @@ function archOdds(R0, nfl){
     <p class="note" style="margin:0 0 8px">Every NBA straight in Your bets, grouped by the player’s playstyle (the same 8 types as the NBA page chip), then the stat, then the odds it was taken at (the book’s price, Kalshi with its fee). Tap a row to open it. One prop can count under several tracked rules, and fewer than 30 bets is noise.</p>
     ${apn}${tot.map(arch).join('')}</section>`;
 }
+// ---- Winning odds ranges (owner 2026-12-03, a Discord request passed on: 'put all positive odds ranges by archetype for NBA and by
+// role for nfl into a downloadable pdf' + 'make it visible on the site too'): every archetype / role x stat x odds cell of the two
+// sections above that won more than priced and made money, with N+ bets (20+ = the cut behind the ladder stars); PDF via jsPDF
+const ST_ORD = ['Points', 'Rebounds', 'Assists', 'Threes', 'Double-double', 'Triple-double', 'First basket', 'Receiving yds', 'Catches', 'Rushing yds', 'Passing yds', 'Anytime TD', 'Game lines', 'Other'];
+const WSK = {nba: ['All archetypes', 'unknown', 'no player'], nfl: ['All roles', 'unknown', 'Game lines']};
+const WSPN = {nba: ['NBA by archetype', 'Archetype'], nfl: ['NFL by role', 'Role']};
+let WF = {s: 'both', m: 20, o: 'type'};
+try { Object.assign(WF, JSON.parse(localStorage.getItem('profit-win') || '{}')); } catch (e) {}
+const wSel = () => WF.s === 'both' ? ['nba', 'nfl'] : [WF.s];
+const wMate = b => b.an && b.ax ? b.aw / b.ax - 1 : null;
+const wPc = v => (v >= 0 ? '+' : '−') + Math.abs(Math.round(v * 100)) + '%';
+function winRows(sp){
+  const R = (sp === 'nfl' ? FE.odds_role : FE.odds_arch) || [], OB = FE.bands || [];
+  const X = R.filter(b => !WSK[sp].includes(b.arch) && b.st !== 'all' && b.lab !== 'all' && b.n >= WF.m && b.w > b.exp && b.roi > 0);
+  return X.sort(WF.o === 'ret' ? (a, c) => c.roi - a.roi || c.n - a.n
+    : (a, c) => a.arch.localeCompare(c.arch) || ST_ORD.indexOf(a.st) - ST_ORD.indexOf(c.st) || OB.indexOf(a.lab) - OB.indexOf(c.lab));
+}
+const wGroups = X => { const G = new Map(); X.forEach(b => { if (!G.has(b.arch)) G.set(b.arch, []); G.get(b.arch).push(b); }); return [...G]; };
+function winTable(sp){
+  const X = winRows(sp), [T, L] = WSPN[sp], ty = WF.o === 'type';
+  if (!X.length) return `<h3>${T}</h3><p class="note">No range with ${WF.m}+ bets is up in the last 30 days.</p>`;
+  const mc = b => { const v = wMate(b); return v == null ? '<span class="muted">–</span>' : `<span class="${v >= 0 ? 'rp' : 'rn'}">${wPc(v)}</span>${b.an < 100 ? ' <small class="muted">few</small>' : ''}`; };
+  const row = b => `<tr><td class="l">${ty ? esc(b.st) : `<b>${esc(b.st)}</b><small>${esc(b.arch)}</small>`}</td><td>${esc(b.lab)}</td><td>${b.n}</td><td class="rp" title="won ${b.w} vs ${b.exp.toFixed(1)} priced"><b>${wPc(b.roi)}</b>${b.n < 30 ? ' <small class="muted">few</small>' : ''}</td><td class="wp">${b.w} <span class="muted">vs ${b.exp.toFixed(1)}</span></td><td class="wn">${usd(b.net)}</td><td class="apc">${mc(b)}</td></tr>`;
+  const usd0 = v => `<span class="${v >= 0 ? 'rp' : 'rn'}">${v >= 0 ? '+' : '−'}$${Math.round(Math.abs(v)).toLocaleString()}</span>`;
+  const body = ty ? wGroups(X).map(([a, B]) => { const net = B.reduce((s, b) => s + b.net, 0);
+      return `<tr class="wg"><td colspan="7"><b>${esc(a)}</b> <span class="small muted">${B.length} range${B.length === 1 ? '' : 's'} · ${usd0(net)}</span></td></tr>${B.map(row).join('')}`; }).join('')
+    : X.map(row).join('');
+  return `<h3>${T} <small class="muted">${X.length} range${X.length === 1 ? '' : 's'}</small></h3><div class="aqw"><table class="wt"><thead><tr><th>${ty ? 'Stat' : `Stat · ${L.toLowerCase()}`}</th><th>Odds</th><th>Bets</th><th>Return</th><th class="wp">Won vs priced</th><th class="wn">Net</th><th class="apc" title="Every over posted at Hard Rock / Novig / Kalshi for this ${L.toLowerCase()}, at this stat and odds range, vs what every other type’s props there won per unit priced (+ = beat them). Under 100 props is noise.">vs mates</th></tr></thead><tbody>${body}</tbody></table></div>`;
+}
+function winSec(){
+  if (!(FE.odds_arch || []).length && !(FE.odds_role || []).length) return '';
+  const btn = (k, v, lab) => `<button type="button" data-wf="${k}" data-wv="${v}" aria-pressed="${String(WF[k]) === String(v)}">${lab}</button>`;
+  const ctl = `<div class="fsw">${btn('s', 'both', 'NBA + NFL')}${btn('s', 'nba', 'NBA archetypes')}${btn('s', 'nfl', 'NFL roles')}</div>
+    <div class="fsw wctl"><span class="small muted">At least</span>${[10, 20, 30].map(m => btn('m', m, m + '+ bets')).join('')}<span class="small muted">Sort</span>${btn('o', 'type', 'By type')}${btn('o', 'ret', 'Best return')}<button type="button" class="wpdf" data-wpdf>⤓ Download PDF</button></div>`;
+  return `<section class="panel lt win" id="winsec"><div class="phead"><h2>Winning odds ranges</h2><span class="small muted">NBA archetype / NFL role → stat → odds · last 30 days · $${FE.stake.straight} a bet</span></div>
+    <p class="note" style="margin:0 0 8px">Every player type, stat and odds range from the two sections above where our straight bets won more than the odds priced and made money, with at least the bets picked below (20+ is the cut behind the ★ on NBA and NFL ladder rungs). Won vs priced = wins against what the odds imply. Picked after the fact from a window that moves every day: in the Nov 8 forward test, starred NBA straights still lost (−15% vs −18% unstarred) while starred NFL ones were up (+12% on 501). Use it as a list of where to look, not a bet rule. Under 30 bets is thin.</p>
+    ${ctl}${wSel().map(winTable).join('')}</section>`;
+}
+const wAsc = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’‘]/g, "'").replace(/[−–—]/g, '-').replace(/[→]/g, '>').replace(/[^ -~]/g, '');
+const wReady = () => !!(window.jspdf && window.jspdf.jsPDF && window.jspdf.jsPDF.API.autoTable);
+let W_LOADING = null, WIO = null;
+function winLoad(){
+  if (wReady()) return Promise.resolve();
+  if (W_LOADING) return W_LOADING;
+  const add = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  W_LOADING = add('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js').then(() => add('https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js'))
+    .catch(e => { W_LOADING = null; throw e; });
+  return W_LOADING;
+}
+// the libraries load as the section comes near the screen, so a phone tap builds the PDF at once (a download started after an async
+// load loses the tap); phones get the share sheet, else an 'Open the PDF' link (the NBA Matchups tab does the same)
+function winWatch(){
+  if (WIO) WIO.disconnect();
+  const el = document.getElementById('winsec'); if (!el || wReady() || !('IntersectionObserver' in window)) return;
+  WIO = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)){ WIO.disconnect(); winLoad().catch(() => {}); } }, {rootMargin: '800px'}); WIO.observe(el);
+}
+const wTouch = () => { try { return matchMedia('(pointer: coarse)').matches; } catch (e) { return false; } };
+async function winOut(doc, name, btn){
+  if (!wTouch()){ doc.save(name); return; }
+  const blob = doc.output('blob');
+  try { const f = new File([blob], name, {type: 'application/pdf'});
+    if (navigator.canShare && navigator.canShare({files: [f]})){ await navigator.share({files: [f], title: name}); return; } }
+  catch (e) { if (e && e.name === 'AbortError') return; }
+  const url = URL.createObjectURL(blob), old = document.getElementById('winpdf-open'); if (old) old.remove();
+  btn.insertAdjacentHTML('afterend', `<a id="winpdf-open" class="wpdf-open" href="${url}" target="_blank" rel="noopener" download="${name}">Open the PDF</a>`);
+}
+async function winPdf(btn){
+  const t0 = btn.textContent; btn.disabled = true; btn.textContent = 'Building PDF…';
+  try {
+    if (!wReady()) await winLoad();
+    const doc = new window.jspdf.jsPDF({unit: 'pt', format: 'letter'}), W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight();
+    const day = String(FE.built || new Date().toISOString()).slice(0, 10), ty = WF.o === 'type';
+    doc.setFont('helvetica', 'bold'); doc.setFontSize(16); doc.text('Winning Odds Ranges - NBA by Archetype, NFL by Role', W / 2, 46, {align: 'center'});
+    doc.setFont('helvetica', 'normal'); doc.setFontSize(8.5); doc.setTextColor(90);
+    const sub = `Straight bets the Sim Sheet tracked over the last 30 days (since ${FE.since30 || '-'}), $${FE.stake.straight} each, grouped by the player's type (NBA playstyle archetype / NFL role this season), the stat and the odds taken (the book's price; Kalshi with its fee). Listed: every range with ${WF.m}+ bets that won more than the odds priced and made money. Won vs Priced = wins against what the odds imply. vs mates = every over posted at Hard Rock / Novig / Kalshi for that type, stat and odds vs what every other type's props there won per unit priced (+ = beat them; under 100 props is noise). Picked after the fact from a window that moves daily; one prop can count under several tracked rules; under 30 bets is thin. A list of where to look, not a bet rule. Built ${FE.built || day}.`;
+    const SL = doc.splitTextToSize(wAsc(sub), W - 80); doc.text(SL, 40, 64); doc.setTextColor(0);
+    let y = 64 + SL.length * 10 + 8;
+    const sty = {theme: 'grid', styles: {fontSize: 8, cellPadding: 3, textColor: [20, 20, 20], lineColor: [200, 204, 210], lineWidth: .5, valign: 'middle'},
+      headStyles: {fillColor: [31, 41, 55], textColor: 255, fontStyle: 'bold'}, margin: {left: 40, right: 40, top: 40}};
+    const usd0 = v => (v >= 0 ? '+$' : '-$') + Math.round(Math.abs(v)).toLocaleString('en-US');
+    const ret = b => ({content: (b.roi >= 0 ? '+' : '-') + Math.abs(Math.round(b.roi * 100)) + '%' + (b.n < 30 ? ' (few)' : ''), styles: {fillColor: b.roi >= .5 ? [143, 213, 166] : [214, 240, 221], fontStyle: 'bold'}});
+    const mate = b => { const v = wMate(b); return v == null ? '-' : (v >= 0 ? '+' : '-') + Math.abs(Math.round(v * 100)) + '%' + (b.an < 100 ? ' (few)' : ''); };
+    for (const sp of wSel()){
+      const X = winRows(sp), [T, L] = WSPN[sp];
+      if (y > H - 110){ doc.addPage(); y = 50; }
+      doc.setFont('helvetica', 'bolditalic'); doc.setFontSize(12); doc.text(`${T} - ${X.length} range${X.length === 1 ? '' : 's'}`, 40, y + 8); y += 14;
+      if (!X.length){ doc.setFont('helvetica', 'normal'); doc.setFontSize(10); doc.text(`No range with ${WF.m}+ bets is up in the last 30 days.`, 40, y + 10); y += 30; continue; }
+      const line = b => [...(ty ? [] : [wAsc(b.arch)]), wAsc(b.st), wAsc(b.lab), b.n, b.w, b.exp.toFixed(1), usd0(b.net), ret(b), mate(b)];
+      const body = ty ? wGroups(X).flatMap(([a, B]) => [[{content: `${wAsc(a)} - ${B.length} range${B.length === 1 ? '' : 's'}, ${usd0(B.reduce((s, b) => s + b.net, 0))}`, colSpan: 8, styles: {fillColor: [229, 231, 235], fontStyle: 'bold'}}], ...B.map(line)]) : X.map(line);
+      doc.autoTable({...sty, startY: y, head: [[...(ty ? [] : [L]), 'Stat', 'Odds', 'Bets', 'Won', 'Priced', 'Net', 'Return', 'vs mates']], body});
+      y = doc.lastAutoTable.finalY + 22;
+    }
+    const n = doc.internal.getNumberOfPages();
+    for (let i = 1; i <= n; i++){ doc.setPage(i); doc.setFontSize(7.5); doc.setTextColor(130); doc.text(`Sim Sheet - winning odds ranges - ${day} - ${WF.m}+ bets - page ${i} of ${n} - picked after the fact, not a bet rule`, W / 2, H - 22, {align: 'center'}); }
+    await winOut(doc, `winning_odds_ranges_${day}.pdf`, btn);
+  } catch (e) { console.error(e); window.print(); }
+  finally { btn.disabled = false; btn.textContent = t0; }
+}
+document.addEventListener('click', e => {
+  const p = e.target.closest('[data-wpdf]'); if (p){ winPdf(p); return; }
+  const b = e.target.closest('button[data-wf]'); if (!b) return;
+  WF[b.dataset.wf] = b.dataset.wf === 'm' ? +b.dataset.wv : b.dataset.wv;
+  try { localStorage.setItem('profit-win', JSON.stringify(WF)); } catch (x) {}
+  const el = document.getElementById('winsec'); if (el){ el.outerHTML = winSec(); winWatch(); } });
 function legTable(){
   const L = FE.legs || []; if (!L.length) return '';
   const KL = {rec_yds: 'receiving yds', rush_yds: 'rushing yds', pass_yds: 'passing yds', rec: 'catches', td: 'anytime TD', goal: 'anytime goal', sog: 'shots on goal', pts: 'points', reb: 'rebounds', ast: 'assists', fg3m: 'threes', ml: 'moneyline', spread: 'spread', total: 'total'};
@@ -2676,6 +2785,7 @@ const BSEC = [
   ['b-odds', 'Results by odds', 'Which odds ranges have made money?', () => oddsTable()],
   ['b-arch', 'NBA by archetype', 'Which NBA player types, stats and odds win?', () => archOdds()],
   ['b-role', 'NFL by role', 'Which NFL roles, stats and odds win?', () => archOdds(FE.odds_role, true)],
+  ['b-win', 'Winning odds ranges', 'Which NBA archetype and NFL role odds ranges are up? (PDF download)', () => winSec()],
   ['b-crit', 'NBA over criteria', 'Which criteria or mixes beat the price, at the books and at Kalshi?', () => critSec()],
   ['b-edge', 'By claimed edge', 'Do bigger claimed edges hit more often?', () => edgeTable()],
   ['b-legs', 'Parlay legs', 'Which kinds of parlay legs hit more than expected?', () => legTable()],
@@ -2690,7 +2800,7 @@ function breakdowns(){
   return nav + S.map(([id, lab, q, html]) => `<div class="bsec" id="${id}"><span class="bq">${esc(q)}</span>${html}</div>`).join('');
 }
 function bnote(){
-  return `<section class="panel"><p class="note" style="margin:0">Results sliced by odds, NBA archetype, NFL role, NBA criteria (books and Kalshi), claimed edge, parlay legs, every NHL first-goal / 2+ goal version side by side (which are up now) and every NBA threes rule are on the <a href="#breakdowns" data-ptab-go="breakdowns">Breakdowns</a> tab.</p></section>`;
+  return `<section class="panel"><p class="note" style="margin:0">Results sliced by odds, NBA archetype, NFL role (and every archetype / role odds range that’s up, with a PDF), NBA criteria (books and Kalshi), claimed edge, parlay legs, every NHL first-goal / 2+ goal version side by side (which are up now) and every NBA threes rule are on the <a href="#breakdowns" data-ptab-go="breakdowns">Breakdowns</a> tab.</p></section>`;
 }
 function render(){
   const O = D.overall;
@@ -2713,6 +2823,7 @@ function render(){
     <section class="panel"><div class="phead"><h2>Overall</h2></div>${tiles}</section>${track}${D.sports.map(sp).join('')}</details>`;
   document.getElementById('main').innerHTML = you() + working() + bnote() + feed() + all;
   document.getElementById('btab').innerHTML = breakdowns();
+  winWatch();
 }
 render();
 // tabs (owner 2026-11-09: 'make this a tab under profits'; 2026-11-11: Breakdowns): Profit | Breakdowns | What winners share.
