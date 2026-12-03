@@ -43,3 +43,4 @@
 - **2026-12-02:** Wednesday 11:30 run: no games before 6 PM ET (NBA from 7, NHL from 7:30), so no bets. Record unchanged, 2 of 23 parlays.
 - **2026-12-02 evening:** skipped Wednesday. Hard Rock alt "edges" of 30-45% follow Pinnacle moves with ours = fair. Novig main legs with ours above fair have 15-25 pt gaps (model noise). Record unchanged, 2 of 23 parlays.
 - **2026-12-03:** Thursday 11:30 run: no games before 6 PM ET, so no bets. Record unchanged, 2 of 23 parlays. Thursday is the only day with KC @ LA catches gaps to pair with another game (evening run).
+- **2026-12-03 evening:** skipped Thursday. KC @ LA is the only NFL game, so the 8+ pt catches / rec yds legs (Higbee rec yds +13 pts at Novig) have no cross-game partner with ours above fair. Record unchanged, 2 of 23 parlays.
