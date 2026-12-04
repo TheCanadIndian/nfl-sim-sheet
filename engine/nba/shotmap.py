@@ -12,10 +12,11 @@ markets/shotmap_nba.json, read by the NBA page's game view 'Shot map'.
            each cell over the league's FG% there, x100, pulled toward it with 20 pseudo-attempts a cell (makes vs misses);
            cells where the league hardly shoots are blank. Plus each zone's share of attempts and FG% (offense, and what the
            defense allows) and volume chips with ranks.
-  arch     for the slate's teams, what the defense allows to each shooter archetype (markets/arch_nba.json, the player's
+  arch     for every team (all 30 since 2026-12-04, so past days' pages work too), what the defense allows to each shooter archetype (markets/arch_nba.json, the player's
            latest): attempt shares (a) and FG% (g) per cell against how the whole league's shots by that archetype go (150
            pseudo-shots; 20 pseudo-attempts a cell), and zones (z); archetypes with 1,000+ shots league-wide.
-  players  every listed player's attempts this season (any team): zone mix, FG% by zone, archetype and his last 300 attempts
+  players  every player with an attempt this season (any team; was only the slate's listed players until 2026-12-04, owner: 'I
+           need previous days shot maps visible' -- a dated page loads this same file, so its teams had no shooters): zone mix, FG% by zone, archetype and his last 300 attempts
            packed two characters each (base64 of ((y + 4) x 51 + x) x 2 + made; y over 35 left out, over 31 not plotted).
 Zones (ESPN coordinates, threes from ESPN's points attempted): rim = within 4 ft of the basket; paint = the rest of the 16-ft lane
 up to the free-throw line; mid = other twos; corner 3 = threes below the arc's break (10 ft above the rim); above-break 3 = the
@@ -101,8 +102,8 @@ def _frel(df, fg, msk):
     return [[None if msk[i, j] else int(round(g[i, j] * 100)) for j in range(COLS)] for i in range(ROWS)]
 
 
-def build(db, season, pids=(), arch=None, slate=()):
-    """arch: {player_id: archetype}; slate: the teams that get the archetype grids."""
+def build(db, season, pids=None, arch=None, slate=None):
+    """arch: {player_id: archetype}; pids / slate: the players / the teams with archetype grids (None = everyone)."""
     con = sqlite3.connect(db)
     s = pd.read_sql(f"""SELECT s.*, g.date, g.home, g.away FROM shots s JOIN games g USING(game_id)
                         WHERE g.season = {int(season)} AND g.game_type IN (2, 3) AND s.y <= 40""", con)
@@ -132,12 +133,12 @@ def build(db, season, pids=(), arch=None, slate=()):
             continue
         d, fg, msk = _base(x)
         lga[ar] = dict(n=int(len(x)), z=_zones(x))
-        for t in [t for t in teams if t in set(slate)]:
+        for t in [t for t in teams if slate is None or t in set(slate)]:
             a = x[x.opp == t]
             archs.setdefault(t, {})[ar] = dict(n=int(len(a)), a=_enc(_rel(a, d, msk, A_ARCH)), g=_enc(_frel(a, fg, msk)), z=_zones(a))
     players = {}
     s = s.sort_values(["date", "game_id"], kind="stable")
-    for pid, x in s[s.player_id.isin({int(p) for p in pids})].groupby("player_id", sort=False):
+    for pid, x in (s if pids is None else s[s.player_id.isin({int(p) for p in pids})]).groupby("player_id", sort=False):
         ar = x.arch.iloc[-1]
         players[str(int(pid))] = dict(n=int(len(x)), gp=int(x.game_id.nunique()), fg=round(float(x.made.mean()), 3), z=_zones(x),
                                       s=_pack(x.tail(N_DOTS)), **({"ar": ar} if isinstance(ar, str) else {}))
@@ -162,12 +163,12 @@ def arch_ids(db, site):
 def write(payload, db, season):
     try:
         import parlays as PL
-        slate = {t for g in payload.get("games", []) for t in (g.get("home"), g.get("away"))}
-        out = build(db, season, [p["id"] for p in payload.get("players", []) if p.get("id") is not None], arch_ids(db, PL.SITE), slate)
+        # every player and every team: past days' pages (nba/<date>.html) read this same file (owner 2026-12-04)
+        out = build(db, season, None, arch_ids(db, PL.SITE), None)
         if not out:
             print("shot maps: no shots stored yet")
             return
-        # no timestamp: the file changes only when the shots or the listed players do (a live-branch file, publish.LIVE_JSON)
+        # no timestamp: the file changes only when the shots (or archetypes) do (a live-branch file, publish.LIVE_JSON)
         json.dump(out, open(os.path.join(PL.SITE, "markets", "shotmap_nba.json"), "w"), separators=(",", ":"))
         print(f"shot maps: {out['games']} games, {out['shots']:,} shots, {len(out['teams'])} teams, {len(out['players'])} players, "
               f"archetype grids for {len(out['arch'])} teams ({len(out['lg']['arch'])} archetypes)")
