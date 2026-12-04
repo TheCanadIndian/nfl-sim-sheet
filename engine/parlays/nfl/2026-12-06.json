@@ -2,7 +2,7 @@
 "sport": "nfl",
 "date": "2026-12-06",
 "lock": "2026-12-06T18:00:00+00:00",
-"frozen_at": "2026-12-04T14:52:55.474Z",
+"frozen_at": "2026-12-04T15:10:36.142Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -126,20 +126,20 @@
 "book": "Novig"
 },
 {
-"gid": "2026_13_PHI_ARI",
+"gid": "2026_13_MIA_DEN",
 "start": "2026-12-06T16:05:00",
 "kind": "rec",
 "side": "o",
-"line": 6.5,
-"name": "trey mcbride",
-"lab": "Trey Mcbride over 6.5 receptions",
-"p": 0.5186,
-"price": 105,
+"line": 2.5,
+"name": "jonah coleman",
+"lab": "Jonah Coleman over 2.5 receptions",
+"p": 0.5565,
+"price": -110,
 "book": "Novig"
 }
 ],
-"p": 0.17451,
-"d": 6.478,
+"p": 0.18727,
+"d": 6.033,
 "first": "2026-12-06T18:00:00+00:00",
 "pick": "core"
 },
@@ -160,18 +160,6 @@
 "book": "Novig"
 },
 {
-"gid": "2026_13_PHI_ARI",
-"start": "2026-12-06T16:05:00",
-"kind": "rec",
-"side": "o",
-"line": 6.5,
-"name": "trey mcbride",
-"lab": "Trey Mcbride over 6.5 receptions",
-"p": 0.5186,
-"price": 105,
-"book": "Novig"
-},
-{
 "gid": "2026_13_MIA_DEN",
 "start": "2026-12-06T16:05:00",
 "kind": "rec",
@@ -182,10 +170,22 @@
 "p": 0.5565,
 "price": -110,
 "book": "Novig"
+},
+{
+"gid": "2026_13_WAS_TEN",
+"start": "2026-12-06T13:00:00",
+"kind": "rec",
+"side": "o",
+"line": 4.5,
+"name": "stefon diggs",
+"lab": "Stefon Diggs over 4.5 receptions",
+"p": 0.4714,
+"price": 123,
+"book": "Novig"
 }
 ],
-"p": 0.09712,
-"d": 12.367,
+"p": 0.08827,
+"d": 13.453,
 "first": "2026-12-06T18:00:00+00:00",
 "pick": "core"
 },
@@ -28822,63 +28822,6 @@
 "first": "2026-12-06T18:00:00+00:00"
 },
 {
-"card": "Confluence parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "2026_13_LAC_TB",
-"start": "2026-12-06T13:00:00",
-"kind": "rec_yds",
-"side": "o",
-"line": 18.5,
-"name": "bucky irving",
-"lab": "Bucky Irving over 18.5 rec yds",
-"p": 0.4682,
-"price": 109,
-"book": "Novig",
-"f": [
-"usage",
-"matchup"
-],
-"v": [
-"usage",
-"matchup",
-"our model above fair",
-"consensus up"
-],
-"sport": "nfl",
-"edge": 0.0422
-},
-{
-"gid": "2026_13_PHI_ARI",
-"start": "2026-12-06T16:05:00",
-"kind": "rec",
-"side": "o",
-"line": 2.5,
-"name": "harrison wallace",
-"lab": "Harrison Wallace III over 2.5 receptions",
-"p": 0.532,
-"price": -119,
-"book": "Novig",
-"f": [
-"usage",
-"matchup"
-],
-"v": [
-"usage",
-"matchup",
-"our model above fair",
-"consensus up"
-],
-"sport": "nfl",
-"edge": 0.0013
-}
-],
-"p": 0.24908,
-"d": 3.846,
-"first": "2026-12-06T18:00:00+00:00"
-},
-{
 "card": "NFL edge straights (experimental)",
 "tier": "straight",
 "legs": [
@@ -28890,17 +28833,43 @@
 "line": 2.5,
 "name": "bucky irving",
 "lab": "Bucky Irving over 2.5 receptions",
-"p": 0.5927,
+"p": 0.5958,
 "price": -115,
 "book": "Hard Rock",
 "sport": "nfl",
-"edge": 0.1081,
-"fair": 0.5782,
+"edge": 0.1138,
+"fair": 0.5823,
 "main": true
 }
 ],
-"p": 0.5927,
+"p": 0.5958,
 "d": 1.87,
+"first": "2026-12-06T18:00:00+00:00",
+"pick": "straight"
+},
+{
+"card": "NFL edge straights (experimental)",
+"tier": "straight",
+"legs": [
+{
+"gid": "2026_13_WAS_TEN",
+"start": "2026-12-06T18:00:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 4.5,
+"name": "stefon diggs",
+"lab": "Stefon Diggs over 4.5 receptions",
+"p": 0.4714,
+"price": 123,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.0512,
+"fair": 0.4392,
+"main": true
+}
+],
+"p": 0.4714,
+"d": 2.23,
 "first": "2026-12-06T18:00:00+00:00",
 "pick": "straight"
 },
@@ -28916,16 +28885,16 @@
 "line": 54.5,
 "name": "trey mcbride",
 "lab": "Trey McBride over 54.5 rec yds",
-"p": 0.5514,
+"p": 0.5489,
 "price": -102,
-"book": "Kalshi",
+"book": "Novig",
 "sport": "nfl",
-"edge": 0.092,
-"fair": 0.4952,
+"edge": 0.0869,
+"fair": 0.4918,
 "main": true
 }
 ],
-"p": 0.5514,
+"p": 0.5489,
 "d": 1.98,
 "first": "2026-12-06T21:05:00+00:00",
 "pick": "straight"
