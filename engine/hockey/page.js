@@ -745,18 +745,23 @@ state.bcrit = new Set(UI.bcrit || []);
 const critOf = x => CRIT.filter(c => c[3](x)).map(c => c[0]);
 const CTX = new Set(['top3', 'pp1']);   // context filters, not tracked signals: 'Any tracked' skips them
 const anyT = x => x.crit.some(k => !CTX.has(k));
+// '2+ signals' (owner 2026-12-04: 'make a filter for players that have 2+ signals'): distinct tracked signals, Usage top 3 / PP1
+// left out like 'Any tracked'; a rule's own variant counts once with it (Due + Due, no drought; four-book + the old exchanges fair).
+const SIG_SAME = {duend: 'due', npx: 'np4'};
+const sigN = x => new Set(x.crit.filter(k => !CTX.has(k)).map(k => SIG_SAME[k] || k)).size;
+const multiOk = (k, x) => k === 'any' ? anyT(x) : k === 'two' ? sigN(x) >= 2 : x.crit.includes(k);
 function board(){
   const all = D.games.flatMap(g => [[g.away, g.home], [g.home, g.away]].flatMap(([s, o]) => { const vd = vsDout(s, o);
     return s.players.map(p => ({...p, orig: p, team: s.team, opp: o.team, gid: g.id, vd: vd.has(p.id), tg: tripleGreen(p, o)})); }));
   all.forEach(x => { x.np = window.MKT && MKT.noPinGoal ? MKT.noPinGoal(x.gid, x.name) : null; x.fg = fgOf(x.gid, x.name); x.fgn = fgNarrow(x.gid, x.name, x.fg); x.g2 = g2Of(x.gid, x.name); x.crit = critOf(x); });
-  const want = [...state.bcrit].filter(k => k === 'any' || CRIT.some(c => c[0] === k));
-  const rows = all.filter(p => (!state.bval || isValue(p)) && want.every(k => k === 'any' ? anyT(p) : p.crit.includes(k)))
-    .sort((a,b) => (want.includes('any') ? b.crit.filter(k => !CTX.has(k)).length - a.crit.filter(k => !CTX.has(k)).length : 0) || (state.bsort === 'pf' ? (b.pf ?? 0) - (a.pf ?? 0) : state.bsort === 'u' ? ulam(b) - ulam(a) : state.bsort === 'g2' ? ((b.g2 ? 10 + b.g2.e : 0) - (a.g2 ? 10 + a.g2.e : 0)) || two(b.p) - two(a.p) : b.p - a.p));
+  const want = [...state.bcrit].filter(k => k === 'any' || k === 'two' || CRIT.some(c => c[0] === k));
+  const rows = all.filter(p => (!state.bval || isValue(p)) && want.every(k => multiOk(k, p)))
+    .sort((a,b) => (want.includes('any') || want.includes('two') ? sigN(b) - sigN(a) : 0) || (state.bsort === 'pf' ? (b.pf ?? 0) - (a.pf ?? 0) : state.bsort === 'u' ? ulam(b) - ulam(a) : state.bsort === 'g2' ? ((b.g2 ? 10 + b.g2.e : 0) - (a.g2 ? 10 + a.g2.e : 0)) || two(b.p) - two(a.p) : b.p - a.p));
   if (BGAME){ const ord = new Map((D.games || []).map((g, i) => [String(g.id), [g.start_utc ? Date.parse(g.start_utc) : i, i]]));
     rows.sort((a, b) => { const A = ord.get(String(a.gid)) || [9e15, 0], B = ord.get(String(b.gid)) || [9e15, 0]; return A[0] - B[0] || A[1] - B[1]; }); }
-  const cnt = k => all.filter(x => k === 'any' ? anyT(x) : x.crit.includes(k)).length;
-  const crit = `<div class="crit" role="group" aria-label="Tracked criteria"><span class="small muted">Tracked:</span><button data-bcrit="any" aria-pressed="${want.includes('any')}" title="Players with at least one tracked signal (not counting Usage top 3 / PP1), most signals first">Any tracked <small>${cnt('any')}</small></button>${CRIT.map(c => `<button data-bcrit="${c[0]}" aria-pressed="${want.includes(c[0])}" title="${esc(c[2])}">${esc(c[1])} <small>${cnt(c[0])}</small></button>`).join('')}${want.length ? '<button data-bcrit="clear" class="clr">Clear</button>' : ''}</div>
-    ${want.length ? `<p class="small muted" style="margin:0 0 8px">${rows.length} player${rows.length === 1 ? '' : 's'} ${want.includes('any') ? 'meeting at least one' : 'meeting all picked'} · each is tracked, none proven</p>` : ''}`;
+  const cnt = k => all.filter(x => multiOk(k, x)).length;
+  const crit = `<div class="crit" role="group" aria-label="Tracked criteria"><span class="small muted">Tracked:</span><button data-bcrit="any" aria-pressed="${want.includes('any')}" title="Players with at least one tracked signal (not counting Usage top 3 / PP1), most signals first">Any tracked <small>${cnt('any')}</small></button><button data-bcrit="two" aria-pressed="${want.includes('two')}" title="Players with 2 or more different tracked signals (not counting Usage top 3 / PP1; Due and ‘Due, no drought’ count once, as do the two No-Pin edges), most signals first. Pick other chips too to narrow it. Each signal is tracked on its own; none is proven, and stacking them has not been tested.">2+ signals <small>${cnt('two')}</small></button>${CRIT.map(c => `<button data-bcrit="${c[0]}" aria-pressed="${want.includes(c[0])}" title="${esc(c[2])}">${esc(c[1])} <small>${cnt(c[0])}</small></button>`).join('')}${want.length ? '<button data-bcrit="clear" class="clr">Clear</button>' : ''}</div>
+    ${want.length ? `<p class="small muted" style="margin:0 0 8px">${rows.length} player${rows.length === 1 ? '' : 's'} ${want.includes('two') ? `with 2+ tracked signals${want.length > 1 ? ' and every other chip picked' : ''}` : want.includes('any') ? 'meeting at least one' : 'meeting all picked'} · each is tracked, none proven${want.includes('two') ? '; stacking signals is untested' : ''}</p>` : ''}`;
   const critTags = x => !want.length ? '' : x.crit.filter(k => !['pp1', 'due', 'dry', 'val', 'lc', 'g2e'].includes(k)).map(k => { const c = CRIT.find(c => c[0] === k);
     const np = (k === 'np4' || k === 'npx') && x.np && x.np[k === 'np4' ? 'f4' : 'fx'];
     const fg = (k === 'fgbv' || k === 'fgbvm') && x.fg, so = v => (v > 0 ? '+' : '') + v;
