@@ -2,7 +2,7 @@
 "sport": "nfl",
 "date": "2026-12-06",
 "lock": "2026-12-06T18:00:00+00:00",
-"frozen_at": "2026-12-05T01:40:40.946Z",
+"frozen_at": "2026-12-05T01:47:19.651Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -156,7 +156,7 @@
 },
 {
 "card": "Parlays by payout (your books)",
-"tier": "+600 to +1500",
+"tier": "+250 to +600",
 "legs": [
 {
 "gid": "2026_13_PHI_ARI",
@@ -166,8 +166,8 @@
 "line": 24.5,
 "name": "harrison wallace",
 "lab": "Harrison Wallace over 24.5 rec yds",
-"p": 0.5898,
-"price": -120,
+"p": 0.5847,
+"price": -115,
 "book": "Kalshi"
 },
 {
@@ -178,25 +178,13 @@
 "line": 4.5,
 "name": "stefon diggs",
 "lab": "Stefon Diggs over 4.5 receptions",
-"p": 0.4796,
+"p": 0.4798,
 "price": 123,
-"book": "Novig"
-},
-{
-"gid": "2026_13_MIA_DEN",
-"start": "2026-12-06T16:05:00",
-"kind": "rec",
-"side": "o",
-"line": 2.5,
-"name": "jonah coleman",
-"lab": "Jonah Coleman over 2.5 receptions",
-"p": 0.554,
-"price": -110,
 "book": "Novig"
 }
 ],
-"p": 0.15671,
-"d": 7.805,
+"p": 0.28052,
+"d": 4.169,
 "first": "2026-12-06T18:00:00+00:00",
 "pick": "core"
 },
@@ -207,14 +195,14 @@
 {
 "gid": "2026_13_PHI_ARI",
 "start": "2026-12-06T16:05:00",
-"kind": "rec",
+"kind": "rec_yds",
 "side": "o",
-"line": 1.5,
-"name": "zach ertz",
-"lab": "Zach Ertz over 1.5 receptions",
-"p": 0.4694,
-"price": 131,
-"book": "Novig"
+"line": 24.5,
+"name": "harrison wallace",
+"lab": "Harrison Wallace over 24.5 rec yds",
+"p": 0.5847,
+"price": -115,
+"book": "Kalshi"
 },
 {
 "gid": "2026_13_WAS_TEN",
@@ -224,7 +212,7 @@
 "line": 4.5,
 "name": "stefon diggs",
 "lab": "Stefon Diggs over 4.5 receptions",
-"p": 0.4796,
+"p": 0.4798,
 "price": 123,
 "book": "Novig"
 },
@@ -241,8 +229,8 @@
 "book": "Novig"
 }
 ],
-"p": 0.12472,
-"d": 9.834,
+"p": 0.15541,
+"d": 7.959,
 "first": "2026-12-06T18:00:00+00:00",
 "pick": "core"
 },
@@ -258,40 +246,7 @@
 "line": 6.5,
 "name": "justin jefferson",
 "lab": "Justin Jefferson under 6.5 receptions",
-"p": 0.4807,
-"price": 126,
-"book": "Novig"
-},
-{
-"gid": "2026_13_JAX_CHI",
-"start": "2026-12-06T13:00:00",
-"kind": "rec",
-"side": "u",
-"line": 4.5,
-"name": "luther burden",
-"lab": "Luther Burden under 4.5 receptions",
-"p": 0.599,
-"price": 106,
-"book": "Kalshi"
-}
-],
-"p": 0.28798,
-"d": 4.656,
-"first": "2026-12-06T18:00:00+00:00"
-},
-{
-"card": "Value-tag parlays (higher odds)",
-"tier": "+300 to +1000",
-"legs": [
-{
-"gid": "2026_13_CAR_MIN",
-"start": "2026-12-06T16:25:00",
-"kind": "rec",
-"side": "u",
-"line": 6.5,
-"name": "justin jefferson",
-"lab": "Justin Jefferson under 6.5 receptions",
-"p": 0.4807,
+"p": 0.4813,
 "price": 126,
 "book": "Novig"
 },
@@ -303,13 +258,13 @@
 "line": 19.5,
 "name": "sam roush",
 "lab": "Sam Roush under 19.5 rec yds",
-"p": 0.52,
-"price": 106,
+"p": 0.5211,
+"price": 102,
 "book": "Kalshi"
 }
 ],
-"p": 0.24998,
-"d": 4.656,
+"p": 0.25079,
+"d": 4.565,
 "first": "2026-12-06T18:00:00+00:00"
 },
 {
@@ -28800,16 +28755,16 @@
 "line": 2.5,
 "name": "bucky irving",
 "lab": "Bucky Irving over 2.5 receptions",
-"p": 0.5903,
+"p": 0.5888,
 "price": -115,
 "book": "Hard Rock",
 "sport": "nfl",
-"edge": 0.1036,
-"fair": 0.575,
+"edge": 0.1008,
+"fair": 0.573,
 "main": true
 }
 ],
-"p": 0.5903,
+"p": 0.5888,
 "d": 1.87,
 "first": "2026-12-06T18:00:00+00:00",
 "pick": "straight"
@@ -28864,32 +28819,6 @@
 "p": 0.48,
 "d": 2.23,
 "first": "2026-12-06T18:00:00+00:00",
-"pick": "straight"
-},
-{
-"card": "NFL edge straights (experimental)",
-"tier": "straight",
-"legs": [
-{
-"gid": "2026_13_PHI_ARI",
-"start": "2026-12-06T21:05:00+00:00",
-"kind": "rec",
-"side": "o",
-"line": 1.5,
-"name": "zach ertz",
-"lab": "Zach Ertz over 1.5 receptions",
-"p": 0.4607,
-"price": 131,
-"book": "Novig",
-"sport": "nfl",
-"edge": 0.0642,
-"fair": 0.4217,
-"main": true
-}
-],
-"p": 0.4607,
-"d": 2.31,
-"first": "2026-12-06T21:05:00+00:00",
 "pick": "straight"
 },
 {
