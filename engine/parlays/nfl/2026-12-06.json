@@ -2,7 +2,7 @@
 "sport": "nfl",
 "date": "2026-12-06",
 "lock": "2026-12-06T18:00:00+00:00",
-"frozen_at": "2026-12-05T08:55:00.521Z",
+"frozen_at": "2026-12-05T09:07:51.768Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -156,7 +156,7 @@
 },
 {
 "card": "Parlays by payout (your books)",
-"tier": "+250 to +600",
+"tier": "+600 to +1500",
 "legs": [
 {
 "gid": "2026_13_PHI_ARI",
@@ -173,18 +173,30 @@
 {
 "gid": "2026_13_WAS_TEN",
 "start": "2026-12-06T13:00:00",
-"kind": "rec",
+"kind": "rec_yds",
 "side": "o",
-"line": 4.5,
-"name": "stefon diggs",
-"lab": "Stefon Diggs over 4.5 receptions",
-"p": 0.4797,
-"price": 123,
+"line": 24.5,
+"name": "treylon burks",
+"lab": "Treylon Burks over 24.5 rec yds",
+"p": 0.5798,
+"price": -120,
+"book": "Kalshi"
+},
+{
+"gid": "2026_13_LAC_TB",
+"start": "2026-12-06T13:00:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 18.5,
+"name": "bucky irving",
+"lab": "Bucky Irving over 18.5 rec yds",
+"p": 0.5029,
+"price": 109,
 "book": "Novig"
 }
 ],
-"p": 0.28046,
-"d": 4.169,
+"p": 0.17048,
+"d": 7.164,
 "first": "2026-12-06T18:00:00+00:00",
 "pick": "core"
 },
@@ -205,18 +217,6 @@
 "book": "Kalshi"
 },
 {
-"gid": "2026_13_WAS_TEN",
-"start": "2026-12-06T13:00:00",
-"kind": "rec",
-"side": "o",
-"line": 4.5,
-"name": "stefon diggs",
-"lab": "Stefon Diggs over 4.5 receptions",
-"p": 0.4797,
-"price": 123,
-"book": "Novig"
-},
-{
 "gid": "2026_13_MIA_DEN",
 "start": "2026-12-06T16:05:00",
 "kind": "rec",
@@ -227,10 +227,22 @@
 "p": 0.5531,
 "price": -110,
 "book": "Novig"
+},
+{
+"gid": "2026_13_LAC_TB",
+"start": "2026-12-06T13:00:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 18.5,
+"name": "bucky irving",
+"lab": "Bucky Irving over 18.5 rec yds",
+"p": 0.5029,
+"price": 109,
+"book": "Novig"
 }
 ],
-"p": 0.15511,
-"d": 7.959,
+"p": 0.16262,
+"d": 7.46,
 "first": "2026-12-06T18:00:00+00:00",
 "pick": "core"
 },
@@ -29038,6 +29050,47 @@
 ],
 "p": 0.0513,
 "d": 135.135,
+"first": "2026-12-06T18:00:00+00:00"
+},
+{
+"card": "Sweet-spot edge parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "2026_13_CIN_CLE",
+"start": "2026-12-06T18:00:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "dohnte meyers",
+"lab": "Dohnte Meyers over 1.5 receptions",
+"p": 0.2993,
+"price": 261,
+"book": "Kalshi",
+"sport": "nfl",
+"edge": 0.0803,
+"fair": 0.2555,
+"main": false
+},
+{
+"gid": "2026_13_WAS_TEN",
+"start": "2026-12-06T18:00:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 4.5,
+"name": "stefon diggs",
+"lab": "Stefon Diggs over 4.5 receptions",
+"p": 0.4783,
+"price": 123,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.0667,
+"fair": 0.4365,
+"main": true
+}
+],
+"p": 0.14316,
+"d": 8.05,
 "first": "2026-12-06T18:00:00+00:00"
 },
 {
