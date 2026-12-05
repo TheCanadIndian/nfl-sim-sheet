@@ -46,3 +46,4 @@
 - **2026-12-03 evening:** skipped Thursday. KC @ LA is the only NFL game, so the 8+ pt catches / rec yds legs (Higbee rec yds +13 pts at Novig) have no cross-game partner with ours above fair. Record unchanged, 2 of 23 parlays.
 - **2026-12-04:** Friday 11:30 run: no games before 6 PM ET, so no bets. Record unchanged, 2 of 23 parlays.
 - **2026-12-04 evening:** skipped Friday. Same picture as the last two weeks: ours = fair on every Novig/Kalshi leg, and the big edges are Hard Rock alts after a consensus move. Record unchanged, 2 of 23 parlays.
+- **2026-12-05:** Saturday 11:30 run: skipped. Early NHL legs have ours within 3 pts of fair (SOG paused, goals ours = fair). Record unchanged, 2 of 23 parlays.
