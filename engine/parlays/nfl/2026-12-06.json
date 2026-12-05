@@ -2,7 +2,7 @@
 "sport": "nfl",
 "date": "2026-12-06",
 "lock": "2026-12-06T18:00:00+00:00",
-"frozen_at": "2026-12-05T02:37:09.124Z",
+"frozen_at": "2026-12-05T02:49:49.466Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -10,6 +10,53 @@
 ],
 "final_at": "2026-12-06T16:00:00+00:00",
 "parlays": [
+{
+"card": "Path longshots",
+"tier": "2-leg",
+"legs": [
+{
+"gid": "2026_13_LAC_TB",
+"start": "2026-12-06T13:00:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 59.5,
+"name": "emeka egbuka",
+"lab": "Emeka Egbuka 60+ rec yds",
+"p": 0.3206,
+"price": 229,
+"book": "Kalshi",
+"sc": "Shootout",
+"f": [
+"usage",
+"script",
+"price"
+]
+},
+{
+"gid": "2026_13_DAL_SEA",
+"start": "2026-12-07T20:15:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 149.5,
+"name": "jaxon smithnjigba",
+"lab": "Jaxon Smith-Njigba 150+ rec yds",
+"p": 0.2828,
+"price": 280,
+"book": "Kalshi",
+"sc": "Shootout",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"script",
+"price"
+]
+}
+],
+"p": 0.09067,
+"d": 12.502,
+"first": "2026-12-06T18:00:00+00:00"
+},
 {
 "card": "Ladder longshots (experimental)",
 "tier": "2-leg",
@@ -178,12 +225,12 @@
 "line": 4.5,
 "name": "stefon diggs",
 "lab": "Stefon Diggs over 4.5 receptions",
-"p": 0.4802,
+"p": 0.4798,
 "price": 123,
 "book": "Novig"
 }
 ],
-"p": 0.28074,
+"p": 0.28052,
 "d": 4.169,
 "first": "2026-12-06T18:00:00+00:00",
 "pick": "core"
@@ -212,7 +259,7 @@
 "line": 4.5,
 "name": "stefon diggs",
 "lab": "Stefon Diggs over 4.5 receptions",
-"p": 0.4802,
+"p": 0.4798,
 "price": 123,
 "book": "Novig"
 },
@@ -229,7 +276,7 @@
 "book": "Novig"
 }
 ],
-"p": 0.15573,
+"p": 0.15561,
 "d": 7.959,
 "first": "2026-12-06T18:00:00+00:00",
 "pick": "core"
@@ -246,73 +293,7 @@
 "line": 7.5,
 "name": "jaxon smithnjigba",
 "lab": "Jaxon Smithnjigba under 7.5 receptions",
-"p": 0.4945,
-"price": 113,
-"book": "Novig"
-},
-{
-"gid": "2026_13_JAX_CHI",
-"start": "2026-12-06T13:00:00",
-"kind": "rec",
-"side": "u",
-"line": 4.5,
-"name": "luther burden",
-"lab": "Luther Burden under 4.5 receptions",
-"p": 0.5991,
-"price": 106,
-"book": "Kalshi"
-}
-],
-"p": 0.29629,
-"d": 4.388,
-"first": "2026-12-06T18:00:00+00:00"
-},
-{
-"card": "Value-tag parlays (higher odds)",
-"tier": "+300 to +1000",
-"legs": [
-{
-"gid": "2026_13_CAR_MIN",
-"start": "2026-12-06T16:25:00",
-"kind": "rec",
-"side": "u",
-"line": 6.5,
-"name": "justin jefferson",
-"lab": "Justin Jefferson under 6.5 receptions",
-"p": 0.481,
-"price": 126,
-"book": "Novig"
-},
-{
-"gid": "2026_13_JAX_CHI",
-"start": "2026-12-06T13:00:00",
-"kind": "rec",
-"side": "u",
-"line": 4.5,
-"name": "luther burden",
-"lab": "Luther Burden under 4.5 receptions",
-"p": 0.5991,
-"price": 106,
-"book": "Kalshi"
-}
-],
-"p": 0.28822,
-"d": 4.656,
-"first": "2026-12-06T18:00:00+00:00"
-},
-{
-"card": "Value-tag parlays (higher odds)",
-"tier": "+300 to +1000",
-"legs": [
-{
-"gid": "2026_13_DAL_SEA",
-"start": "2026-12-07T20:15:00",
-"kind": "rec",
-"side": "u",
-"line": 7.5,
-"name": "jaxon smithnjigba",
-"lab": "Jaxon Smithnjigba under 7.5 receptions",
-"p": 0.4945,
+"p": 0.4937,
 "price": 113,
 "book": "Novig"
 },
@@ -324,12 +305,12 @@
 "line": 6.5,
 "name": "justin jefferson",
 "lab": "Justin Jefferson under 6.5 receptions",
-"p": 0.481,
+"p": 0.4805,
 "price": 126,
 "book": "Novig"
 }
 ],
-"p": 0.23789,
+"p": 0.23724,
 "d": 4.814,
 "first": "2026-12-06T21:25:00+00:00"
 },
@@ -29314,6 +29295,32 @@
 "p": 0.4806,
 "d": 2.23,
 "first": "2026-12-06T18:00:00+00:00",
+"pick": "straight"
+},
+{
+"card": "NFL edge straights (experimental)",
+"tier": "straight",
+"legs": [
+{
+"gid": "2026_13_PHI_ARI",
+"start": "2026-12-06T21:05:00+00:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 54.5,
+"name": "trey mcbride",
+"lab": "Trey McBride over 54.5 rec yds",
+"p": 0.5517,
+"price": -108,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.0625,
+"fair": 0.4989,
+"main": true
+}
+],
+"p": 0.5517,
+"d": 1.926,
+"first": "2026-12-06T21:05:00+00:00",
 "pick": "straight"
 },
 {
