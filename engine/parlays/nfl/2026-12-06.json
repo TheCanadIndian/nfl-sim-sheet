@@ -2,7 +2,7 @@
 "sport": "nfl",
 "date": "2026-12-06",
 "lock": "2026-12-06T18:00:00+00:00",
-"frozen_at": "2026-12-06T16:56:21.914Z",
+"frozen_at": "2026-12-06T17:10:33.389Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -11,37 +11,385 @@
 "final_at": "2026-12-06T16:00:00+00:00",
 "parlays": [
 {
+"card": "Parlays by payout (your books)",
+"tier": "+250 to +600",
+"legs": [
+{
+"gid": "2026_13_LAC_TB",
+"start": "2026-12-06T13:00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "oronde gadsden",
+"lab": "Oronde Gadsden over 1.5 receptions",
+"p": 0.4268,
+"price": 151,
+"book": "Novig"
+},
+{
+"gid": "2026_13_PHI_ARI",
+"start": "2026-12-06T16:05:00",
+"kind": "rec",
+"side": "o",
+"line": 6.5,
+"name": "trey mcbride",
+"lab": "Trey Mcbride over 6.5 receptions",
+"p": 0.5085,
+"price": 107,
+"book": "Novig"
+}
+],
+"p": 0.21705,
+"d": 5.196,
+"first": "2026-12-06T18:00:00+00:00",
+"pick": "core",
+"res": null,
+"locked": true,
+"final": true
+},
+{
+"card": "Parlays by payout (your books)",
+"tier": "+250 to +600",
+"legs": [
+{
+"gid": "2026_13_LAC_TB",
+"start": "2026-12-06T13:00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "oronde gadsden",
+"lab": "Oronde Gadsden over 1.5 receptions",
+"p": 0.4268,
+"price": 151,
+"book": "Novig"
+},
+{
+"gid": "2026_13_PHI_ARI",
+"start": "2026-12-06T16:05:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "zach ertz",
+"lab": "Zach Ertz over 1.5 receptions",
+"p": 0.4956,
+"price": 115,
+"book": "Hard Rock"
+}
+],
+"p": 0.21152,
+"d": 5.396,
+"first": "2026-12-06T18:00:00+00:00",
+"pick": "core",
+"res": null,
+"locked": true,
+"final": true
+},
+{
+"card": "Confluence parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "2026_13_WAS_TEN",
+"start": "2026-12-06T13:00:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 46.5,
+"name": "stefon diggs",
+"lab": "Stefon Diggs over 46.5 rec yds",
+"p": 0.5077,
+"price": -110,
+"book": "Novig",
+"f": [
+"matchup",
+"rotation"
+],
+"v": [
+"matchup",
+"rotation",
+"our model above fair",
+"consensus up",
+"pinnacle up"
+],
+"sport": "nfl",
+"edge": 0.0228
+},
+{
+"gid": "2026_13_PHI_ARI",
+"start": "2026-12-06T16:05:00",
+"kind": "rec",
+"side": "o",
+"line": 2.5,
+"name": "harrison wallace",
+"lab": "Harrison Wallace III over 2.5 receptions",
+"p": 0.5043,
+"price": -106,
+"book": "Novig",
+"f": [
+"usage",
+"matchup"
+],
+"v": [
+"usage",
+"matchup",
+"our model above fair",
+"consensus up"
+],
+"sport": "nfl",
+"edge": 0.0182
+}
+],
+"p": 0.25603,
+"d": 3.71,
+"first": "2026-12-06T18:00:00+00:00",
+"res": null,
+"locked": true
+},
+{
+"card": "Sweet-spot edge parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "2026_13_HOU_PIT",
+"start": "2026-12-07T01:20:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "roman wilson",
+"lab": "Roman Wilson over 1.5 receptions",
+"p": 0.3108,
+"price": 275,
+"book": "Hard Rock",
+"sport": "nfl",
+"edge": 0.1655,
+"fair": 0.2524,
+"main": false
+},
+{
+"gid": "2026_13_WAS_TEN",
+"start": "2026-12-06T18:00:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 5.5,
+"name": "carnell tate",
+"lab": "Carnell Tate over 5.5 receptions",
+"p": 0.4106,
+"price": 175,
+"book": "Hard Rock",
+"sport": "nfl",
+"edge": 0.1291,
+"fair": 0.3563,
+"main": false
+}
+],
+"p": 0.12761,
+"d": 10.312,
+"first": "2026-12-06T18:00:00+00:00",
+"res": null,
+"locked": true
+},
+{
+"card": "Sweet-spot edge parlays (experimental)",
+"tier": "3 legs",
+"legs": [
+{
+"gid": "2026_13_HOU_PIT",
+"start": "2026-12-07T01:20:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "roman wilson",
+"lab": "Roman Wilson over 1.5 receptions",
+"p": 0.3108,
+"price": 275,
+"book": "Hard Rock",
+"sport": "nfl",
+"edge": 0.1655,
+"fair": 0.2524,
+"main": false
+},
+{
+"gid": "2026_13_WAS_TEN",
+"start": "2026-12-06T18:00:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 5.5,
+"name": "carnell tate",
+"lab": "Carnell Tate over 5.5 receptions",
+"p": 0.4106,
+"price": 175,
+"book": "Hard Rock",
+"sport": "nfl",
+"edge": 0.1291,
+"fair": 0.3563,
+"main": false
+},
+{
+"gid": "2026_13_PHI_ARI",
+"start": "2026-12-06T21:05:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 2.5,
+"name": "zach ertz",
+"lab": "Zach Ertz over 2.5 receptions",
+"p": 0.2794,
+"price": 300,
+"book": "Hard Rock",
+"sport": "nfl",
+"edge": 0.1178,
+"fair": 0.2614,
+"main": false
+}
+],
+"p": 0.03566,
+"d": 41.25,
+"first": "2026-12-06T18:00:00+00:00",
+"res": null,
+"locked": true
+},
+{
+"card": "Sweet-spot edge parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "2026_13_PHI_ARI",
+"start": "2026-12-06T21:05:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 2.5,
+"name": "zach ertz",
+"lab": "Zach Ertz over 2.5 receptions",
+"p": 0.2794,
+"price": 300,
+"book": "Hard Rock",
+"sport": "nfl",
+"edge": 0.1178,
+"fair": 0.2614,
+"main": false
+},
+{
+"gid": "2026_13_CIN_CLE",
+"start": "2026-12-06T18:00:00+00:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 6.5,
+"name": "dohnte meyers",
+"lab": "Dohnte Meyers over 6.5 rec yds",
+"p": 0.4702,
+"price": 131,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.0863,
+"fair": 0.427,
+"main": false
+}
+],
+"p": 0.13137,
+"d": 9.24,
+"first": "2026-12-06T18:00:00+00:00",
+"res": null,
+"locked": true
+},
+{
+"card": "NFL edge straights (experimental)",
+"tier": "straight",
+"legs": [
+{
+"gid": "2026_13_CIN_CLE",
+"start": "2026-12-06T18:00:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 0.5,
+"name": "dohnte meyers",
+"lab": "Dohnte Meyers over 0.5 receptions",
+"p": 0.5479,
+"price": 107,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.1342,
+"fair": 0.4811,
+"main": true
+}
+],
+"p": 0.5479,
+"d": 2.07,
+"first": "2026-12-06T18:00:00+00:00",
+"pick": "straight",
+"res": null,
+"locked": true,
+"final": true
+},
+{
+"card": "NFL edge straights (experimental)",
+"tier": "straight",
+"legs": [
+{
+"gid": "2026_13_WAS_TEN",
+"start": "2026-12-06T18:00:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 4.5,
+"name": "carnell tate",
+"lab": "Carnell Tate over 4.5 receptions",
+"p": 0.5433,
+"price": 105,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.1139,
+"fair": 0.4846,
+"main": true
+}
+],
+"p": 0.5433,
+"d": 2.05,
+"first": "2026-12-06T18:00:00+00:00",
+"pick": "straight",
+"res": null,
+"locked": true,
+"final": true
+},
+{
+"card": "NFL edge straights (experimental)",
+"tier": "straight",
+"legs": [
+{
+"gid": "2026_13_LAC_TB",
+"start": "2026-12-06T18:00:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "oronde gadsden",
+"lab": "Oronde Gadsden over 1.5 receptions",
+"p": 0.4226,
+"price": 151,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.0607,
+"fair": 0.3921,
+"main": true
+}
+],
+"p": 0.4226,
+"d": 2.51,
+"first": "2026-12-06T18:00:00+00:00",
+"pick": "straight",
+"res": null,
+"locked": true,
+"final": true
+},
+{
 "card": "Path longshots",
 "tier": "2-leg",
 "legs": [
 {
-"gid": "2026_13_PHI_ARI",
-"start": "2026-12-06T16:05:00",
-"kind": "rec_yds",
-"side": "o",
-"line": 99.5,
-"name": "devonta smith",
-"lab": "DeVonta Smith 100+ rec yds",
-"p": 0.3001,
-"price": 230,
-"book": "Hard Rock",
-"sc": "Shootout",
-"f": [
-"usage",
-"rotation",
-"script"
-]
-},
-{
-"gid": "2026_13_DAL_SEA",
-"start": "2026-12-07T20:15:00",
+"gid": "2026_13_GB_NO",
+"start": "2026-12-06T13:00:00",
 "kind": "rec_yds",
 "side": "o",
 "line": 89.5,
-"name": "george pickens",
-"lab": "George Pickens 90+ rec yds",
-"p": 0.2964,
-"price": 266,
+"name": "chris olave",
+"lab": "Chris Olave 90+ rec yds",
+"p": 0.2903,
+"price": 280,
 "book": "Kalshi",
 "sc": "Shootout",
 "f": [
@@ -49,17 +397,7 @@
 "script",
 "price"
 ]
-}
-],
-"p": 0.08895,
-"d": 12.078,
-"first": "2026-12-06T21:05:00+00:00",
-"res": null
 },
-{
-"card": "Path longshots",
-"tier": "2-leg",
-"legs": [
 {
 "gid": "2026_13_PHI_ARI",
 "start": "2026-12-06T16:05:00",
@@ -68,7 +406,7 @@
 "line": 99.5,
 "name": "devonta smith",
 "lab": "DeVonta Smith 100+ rec yds",
-"p": 0.3001,
+"p": 0.2927,
 "price": 230,
 "book": "Hard Rock",
 "sc": "Shootout",
@@ -77,29 +415,11 @@
 "rotation",
 "script"
 ]
-},
-{
-"gid": "2026_13_DAL_SEA",
-"start": "2026-12-07T20:15:00",
-"kind": "rec_yds",
-"side": "o",
-"line": 109.5,
-"name": "ceedee lamb",
-"lab": "CeeDee Lamb 110+ rec yds",
-"p": 0.3093,
-"price": 240,
-"book": "Kalshi",
-"sc": "Shootout",
-"f": [
-"usage",
-"script",
-"price"
-]
 }
 ],
-"p": 0.09285,
-"d": 11.22,
-"first": "2026-12-06T21:05:00+00:00",
+"p": 0.08498,
+"d": 12.54,
+"first": "2026-12-06T18:00:00+00:00",
 "res": null
 },
 {
@@ -126,13 +446,13 @@
 "line": 29.5,
 "name": "bucky irving",
 "lab": "Bucky Irving 30+ rec yds",
-"p": 0.3,
-"price": 208,
+"p": 0.295,
+"price": 218,
 "book": "Kalshi"
 }
 ],
-"p": 0.0915,
-"d": 9.469,
+"p": 0.08997,
+"d": 9.778,
 "first": "2026-12-06T18:00:00+00:00",
 "res": null
 },
@@ -182,8 +502,8 @@
 "line": 29.5,
 "name": "bucky irving",
 "lab": "Bucky Irving 30+ rec yds",
-"p": 0.3,
-"price": 208,
+"p": 0.295,
+"price": 218,
 "book": "Kalshi"
 },
 {
@@ -199,8 +519,8 @@
 "book": "Kalshi"
 }
 ],
-"p": 0.0885,
-"d": 9.778,
+"p": 0.08702,
+"d": 10.097,
 "first": "2026-12-06T18:00:00+00:00",
 "res": null
 },
@@ -298,67 +618,8 @@
 },
 {
 "card": "Parlays by payout (your books)",
-"tier": "+250 to +600",
-"legs": [
-{
-"gid": "2026_13_JAX_CHI",
-"start": "2026-12-06T13:00:00",
-"kind": "rec",
-"side": "o",
-"line": 1.5,
-"name": "brian thomas",
-"lab": "Brian Thomas over 1.5 receptions",
-"p": 0.5703,
-"price": -110,
-"book": "Novig"
-},
-{
-"gid": "2026_13_WAS_TEN",
-"start": "2026-12-06T13:00:00",
-"kind": "rec_yds",
-"side": "o",
-"line": 4.5,
-"name": "rachaad white",
-"lab": "Rachaad White over 4.5 rec yds",
-"p": 0.5251,
-"price": 103,
-"book": "Novig"
-}
-],
-"p": 0.29948,
-"d": 3.875,
-"first": "2026-12-06T18:00:00+00:00",
-"pick": "core",
-"res": null
-},
-{
-"card": "Parlays by payout (your books)",
 "tier": "+600 to +1500",
 "legs": [
-{
-"gid": "2026_13_JAX_CHI",
-"start": "2026-12-06T13:00:00",
-"kind": "rec",
-"side": "o",
-"line": 1.5,
-"name": "brian thomas",
-"lab": "Brian Thomas over 1.5 receptions",
-"p": 0.5703,
-"price": -110,
-"book": "Novig"
-},
-{
-"gid": "2026_13_WAS_TEN",
-"start": "2026-12-06T13:00:00",
-"kind": "rec_yds",
-"side": "o",
-"line": 4.5,
-"name": "rachaad white",
-"lab": "Rachaad White over 4.5 rec yds",
-"p": 0.5251,
-"price": 103,
-"book": "Novig"
-},
 {
 "gid": "2026_13_PHI_ARI",
 "start": "2026-12-06T16:05:00",
@@ -367,15 +628,60 @@
 "line": 6.5,
 "name": "trey mcbride",
 "lab": "Trey Mcbride over 6.5 receptions",
-"p": 0.5079,
-"price": 109,
+"p": 0.5085,
+"price": 107,
+"book": "Novig"
+},
+{
+"gid": "2026_13_DET_ATL",
+"start": "2026-12-06T13:00:00",
+"kind": "ml",
+"side": "home",
+"line": null,
+"name": null,
+"lab": "ATL moneyline",
+"p": 0.2859,
+"price": 269,
 "book": "Novig"
 }
 ],
-"p": 0.15211,
-"d": 8.1,
+"p": 0.14538,
+"d": 7.638,
 "first": "2026-12-06T18:00:00+00:00",
-"pick": "core",
+"res": null
+},
+{
+"card": "Value-tag parlays (higher odds)",
+"tier": "+300 to +1000",
+"legs": [
+{
+"gid": "2026_13_DET_ATL",
+"start": "2026-12-06T13:00:00",
+"kind": "rec_yds",
+"side": "u",
+"line": 29.5,
+"name": "bijan robinson",
+"lab": "Bijan Robinson under 29.5 rec yds",
+"p": 0.5466,
+"price": 106,
+"book": "Kalshi"
+},
+{
+"gid": "2026_13_CIN_CLE",
+"start": "2026-12-06T13:00:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 6.5,
+"name": "dohnte meyers",
+"lab": "Dohnte Meyers over 6.5 rec yds",
+"p": 0.5135,
+"price": 131,
+"book": "Novig"
+}
+],
+"p": 0.28071,
+"d": 4.759,
+"first": "2026-12-06T18:00:00+00:00",
 "res": null
 },
 {
@@ -28691,341 +28997,6 @@
 "res": null
 },
 {
-"card": "Confluence parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "2026_13_PHI_ARI",
-"start": "2026-12-06T16:05:00",
-"kind": "rec_yds",
-"side": "o",
-"line": 54.5,
-"name": "trey mcbride",
-"lab": "Trey McBride over 54.5 rec yds",
-"p": 0.5018,
-"price": -106,
-"book": "Novig",
-"f": [
-"usage"
-],
-"v": [
-"usage",
-"our model above fair",
-"consensus up",
-"lc"
-],
-"sport": "nfl",
-"edge": 0.0812
-},
-{
-"gid": "2026_13_WAS_TEN",
-"start": "2026-12-06T13:00:00",
-"kind": "rec_yds",
-"side": "o",
-"line": 46.5,
-"name": "stefon diggs",
-"lab": "Stefon Diggs over 46.5 rec yds",
-"p": 0.497,
-"price": -104,
-"book": "Novig",
-"f": [
-"matchup",
-"rotation"
-],
-"v": [
-"matchup",
-"rotation",
-"our model above fair",
-"consensus up",
-"pinnacle up"
-],
-"sport": "nfl",
-"edge": 0.0303
-}
-],
-"p": 0.24939,
-"d": 3.812,
-"first": "2026-12-06T18:00:00+00:00",
-"res": null
-},
-{
-"card": "Sweet-spot edge parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "2026_13_CIN_CLE",
-"start": "2026-12-06T18:00:00+00:00",
-"kind": "rec",
-"side": "o",
-"line": 1.5,
-"name": "andrei iosivas",
-"lab": "Andrei Iosivas over 1.5 receptions",
-"p": 0.5684,
-"price": 130,
-"book": "Hard Rock",
-"sport": "nfl",
-"edge": 0.3074,
-"fair": 0.5956,
-"main": false
-},
-{
-"gid": "2026_13_HOU_PIT",
-"start": "2026-12-07T01:20:00+00:00",
-"kind": "rec",
-"side": "o",
-"line": 1.5,
-"name": "roman wilson",
-"lab": "Roman Wilson over 1.5 receptions",
-"p": 0.312,
-"price": 275,
-"book": "Hard Rock",
-"sport": "nfl",
-"edge": 0.1699,
-"fair": 0.2524,
-"main": false
-}
-],
-"p": 0.17734,
-"d": 8.625,
-"first": "2026-12-06T18:00:00+00:00",
-"res": null
-},
-{
-"card": "Sweet-spot edge parlays (experimental)",
-"tier": "3 legs",
-"legs": [
-{
-"gid": "2026_13_CIN_CLE",
-"start": "2026-12-06T18:00:00+00:00",
-"kind": "rec",
-"side": "o",
-"line": 1.5,
-"name": "andrei iosivas",
-"lab": "Andrei Iosivas over 1.5 receptions",
-"p": 0.5684,
-"price": 130,
-"book": "Hard Rock",
-"sport": "nfl",
-"edge": 0.3074,
-"fair": 0.5956,
-"main": false
-},
-{
-"gid": "2026_13_HOU_PIT",
-"start": "2026-12-07T01:20:00+00:00",
-"kind": "rec",
-"side": "o",
-"line": 1.5,
-"name": "roman wilson",
-"lab": "Roman Wilson over 1.5 receptions",
-"p": 0.312,
-"price": 275,
-"book": "Hard Rock",
-"sport": "nfl",
-"edge": 0.1699,
-"fair": 0.2524,
-"main": false
-},
-{
-"gid": "2026_13_WAS_TEN",
-"start": "2026-12-06T18:00:00+00:00",
-"kind": "rec",
-"side": "o",
-"line": 5.5,
-"name": "carnell tate",
-"lab": "Carnell Tate over 5.5 receptions",
-"p": 0.4059,
-"price": 175,
-"book": "Hard Rock",
-"sport": "nfl",
-"edge": 0.1163,
-"fair": 0.3539,
-"main": false
-}
-],
-"p": 0.07198,
-"d": 23.719,
-"first": "2026-12-06T18:00:00+00:00",
-"res": null
-},
-{
-"card": "Sweet-spot edge parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "2026_13_WAS_TEN",
-"start": "2026-12-06T18:00:00+00:00",
-"kind": "rec",
-"side": "o",
-"line": 5.5,
-"name": "carnell tate",
-"lab": "Carnell Tate over 5.5 receptions",
-"p": 0.4059,
-"price": 175,
-"book": "Hard Rock",
-"sport": "nfl",
-"edge": 0.1163,
-"fair": 0.3539,
-"main": false
-},
-{
-"gid": "2026_13_PHI_ARI",
-"start": "2026-12-06T21:05:00+00:00",
-"kind": "rec_yds",
-"side": "o",
-"line": 26.5,
-"name": "harrison wallace",
-"lab": "Harrison Wallace III over 26.5 rec yds",
-"p": 0.4967,
-"price": 123,
-"book": "Novig",
-"sport": "nfl",
-"edge": 0.1076,
-"fair": 0.4556,
-"main": false
-}
-],
-"p": 0.20161,
-"d": 6.133,
-"first": "2026-12-06T18:00:00+00:00",
-"res": null
-},
-{
-"card": "NFL edge straights (experimental)",
-"tier": "straight",
-"legs": [
-{
-"gid": "2026_13_CIN_CLE",
-"start": "2026-12-06T18:00:00+00:00",
-"kind": "rec",
-"side": "o",
-"line": 2.5,
-"name": "mike gesicki",
-"lab": "Mike Gesicki over 2.5 receptions",
-"p": 0.4842,
-"price": 150,
-"book": "Hard Rock",
-"sport": "nfl",
-"edge": 0.2106,
-"fair": 0.5407,
-"main": true
-}
-],
-"p": 0.4842,
-"d": 2.5,
-"first": "2026-12-06T18:00:00+00:00",
-"pick": "straight",
-"res": null
-},
-{
-"card": "NFL edge straights (experimental)",
-"tier": "straight",
-"legs": [
-{
-"gid": "2026_13_WAS_TEN",
-"start": "2026-12-06T18:00:00+00:00",
-"kind": "rec",
-"side": "o",
-"line": 4.5,
-"name": "carnell tate",
-"lab": "Carnell Tate over 4.5 receptions",
-"p": 0.5446,
-"price": 103,
-"book": "Novig",
-"sport": "nfl",
-"edge": 0.1055,
-"fair": 0.4894,
-"main": true
-}
-],
-"p": 0.5446,
-"d": 2.03,
-"first": "2026-12-06T18:00:00+00:00",
-"pick": "straight",
-"res": null
-},
-{
-"card": "NFL edge straights (experimental)",
-"tier": "straight",
-"legs": [
-{
-"gid": "2026_13_JAX_CHI",
-"start": "2026-12-06T18:00:00+00:00",
-"kind": "rec",
-"side": "o",
-"line": 1.5,
-"name": "brian thomas",
-"lab": "Brian Thomas Jr. over 1.5 receptions",
-"p": 0.565,
-"price": -110,
-"book": "Novig",
-"sport": "nfl",
-"edge": 0.0786,
-"fair": 0.5235,
-"main": true
-}
-],
-"p": 0.565,
-"d": 1.909,
-"first": "2026-12-06T18:00:00+00:00",
-"pick": "straight",
-"res": null
-},
-{
-"card": "NFL edge straights (experimental)",
-"tier": "straight",
-"legs": [
-{
-"gid": "2026_13_LAC_TB",
-"start": "2026-12-06T18:00:00+00:00",
-"kind": "rec",
-"side": "o",
-"line": 1.5,
-"name": "oronde gadsden",
-"lab": "Oronde Gadsden over 1.5 receptions",
-"p": 0.4219,
-"price": 151,
-"book": "Novig",
-"sport": "nfl",
-"edge": 0.0589,
-"fair": 0.3929,
-"main": true
-}
-],
-"p": 0.4219,
-"d": 2.51,
-"first": "2026-12-06T18:00:00+00:00",
-"pick": "straight",
-"res": null
-},
-{
-"card": "NFL edge straights (experimental)",
-"tier": "straight",
-"legs": [
-{
-"gid": "2026_13_WAS_TEN",
-"start": "2026-12-06T18:00:00+00:00",
-"kind": "rec_yds",
-"side": "o",
-"line": 4.5,
-"name": "rachaad white",
-"lab": "Rachaad White over 4.5 rec yds",
-"p": 0.5215,
-"price": 103,
-"book": "Novig",
-"sport": "nfl",
-"edge": 0.0586,
-"fair": 0.492,
-"main": true
-}
-],
-"p": 0.5215,
-"d": 2.03,
-"first": "2026-12-06T18:00:00+00:00",
-"pick": "straight",
-"res": null
-},
-{
 "card": "NFL edge straights (experimental)",
 "tier": "straight",
 "legs": [
@@ -29037,16 +29008,16 @@
 "line": 54.5,
 "name": "trey mcbride",
 "lab": "Trey McBride over 54.5 rec yds",
-"p": 0.5564,
+"p": 0.5539,
 "price": -106,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0812,
-"fair": 0.5018,
+"edge": 0.0764,
+"fair": 0.4985,
 "main": true
 }
 ],
-"p": 0.5564,
+"p": 0.5539,
 "d": 1.943,
 "first": "2026-12-06T21:05:00+00:00",
 "pick": "straight",
@@ -29064,18 +29035,19 @@
 "line": 1.5,
 "name": "zach ertz",
 "lab": "Zach Ertz over 1.5 receptions",
-"p": 0.4917,
+"p": 0.4956,
 "price": 115,
 "book": "Hard Rock",
 "sport": "nfl",
-"edge": 0.057,
-"fair": 0.464,
+"edge": 0.0655,
+"fair": 0.4656,
 "main": true
 }
 ],
-"p": 0.4917,
+"p": 0.4956,
 "d": 2.15,
 "first": "2026-12-06T21:05:00+00:00",
+"pick": "straight",
 "res": null
 },
 {
@@ -29090,18 +29062,19 @@
 "line": 1.5,
 "name": "john metchie",
 "lab": "John Metchie over 1.5 receptions",
-"p": 0.3595,
-"price": 197,
+"p": 0.3665,
+"price": 188,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0678,
-"fair": 0.3295,
+"edge": 0.0555,
+"fair": 0.3377,
 "main": true
 }
 ],
-"p": 0.3595,
-"d": 2.97,
+"p": 0.3665,
+"d": 2.88,
 "first": "2026-12-06T21:25:00+00:00",
+"pick": "straight",
 "res": null
 }
 ],
