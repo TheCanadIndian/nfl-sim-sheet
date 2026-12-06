@@ -1,7 +1,7 @@
 {
-"updated": "2026-12-06T21:06:16+00:00",
-"rows": 1613,
-"live_rows": 1307,
+"updated": "2026-12-06T21:17:57+00:00",
+"rows": 1615,
+"live_rows": 1309,
 "segments": [
 {
 "seg": "NHL",
@@ -113,20 +113,20 @@
 },
 {
 "seg": "NFL",
-"n": 227,
-"ret": 0.0624,
+"n": 229,
+"ret": 0.0531,
 "h1": 0.068,
-"h2": 0.0555,
-"z": 0.56,
+"h2": 0.0352,
+"z": 0.48,
 "status": "Watching"
 },
 {
 "seg": "NFL \u00b7 Novig",
-"n": 200,
-"ret": 0.0883,
+"n": 202,
+"ret": 0.0776,
 "h1": 0.0933,
-"h2": 0.0827,
-"z": 0.71,
+"h2": 0.0599,
+"z": 0.63,
 "status": "Watching"
 },
 {
@@ -140,20 +140,20 @@
 },
 {
 "seg": "NFL \u00b7 usage",
-"n": 124,
-"ret": 0.0549,
+"n": 125,
+"ret": 0.0464,
 "h1": -0.0596,
-"h2": 0.3241,
-"z": 0.41,
+"h2": 0.2893,
+"z": 0.35,
 "status": "Watching"
 },
 {
 "seg": "NFL \u00b7 no path",
-"n": 115,
-"ret": 0.0424,
+"n": 116,
+"ret": 0.0334,
 "h1": 0.0941,
-"h2": -0.0351,
-"z": 0.25,
+"h2": -0.0556,
+"z": 0.2,
 "status": "Watching"
 },
 {
@@ -194,11 +194,20 @@
 },
 {
 "seg": "NFL \u00b7 fits a path",
-"n": 89,
-"ret": -0.038,
+"n": 90,
+"ret": -0.0486,
 "h1": -0.0796,
-"h2": 0.0205,
-"z": -0.25,
+"h2": -0.0063,
+"z": -0.32,
+"status": "Watching"
+},
+{
+"seg": "NFL \u00b7 1 reason",
+"n": 86,
+"ret": -0.0823,
+"h1": -0.062,
+"h2": -0.1118,
+"z": -0.47,
 "status": "Watching"
 },
 {
@@ -208,15 +217,6 @@
 "h1": -0.2375,
 "h2": 0.3033,
 "z": 0.62,
-"status": "Watching"
-},
-{
-"seg": "NFL \u00b7 1 reason",
-"n": 85,
-"ret": -0.0715,
-"h1": -0.062,
-"h2": -0.0857,
-"z": -0.4,
 "status": "Watching"
 },
 {
@@ -239,11 +239,11 @@
 },
 {
 "seg": "NFL \u00b7 2 reasons",
-"n": 71,
-"ret": -0.1363,
+"n": 72,
+"ret": -0.1483,
 "h1": -0.1562,
-"h2": -0.1057,
-"z": -1.04,
+"h2": -0.1366,
+"z": -1.14,
 "status": "Dropped"
 },
 {
@@ -283,6 +283,15 @@
 "status": "Watching"
 },
 {
+"seg": "NFL \u00b7 receptions",
+"n": 62,
+"ret": 0.2917,
+"h1": 0.5281,
+"h2": -0.2433,
+"z": 2.07,
+"status": "Watching"
+},
+{
 "seg": "NFL \u00b7 anytime TD \u00b7 plus money",
 "n": 62,
 "ret": -0.0677,
@@ -292,30 +301,21 @@
 "status": "Watching"
 },
 {
-"seg": "NFL \u00b7 receptions",
-"n": 61,
-"ret": 0.3128,
-"h1": 0.5281,
-"h2": -0.2013,
-"z": 2.22,
-"status": "Watching"
-},
-{
 "seg": "NFL \u00b7 matchup",
-"n": 60,
-"ret": -0.1191,
+"n": 61,
+"ret": -0.1335,
 "h1": -0.0944,
-"h2": -0.1587,
-"z": -0.66,
+"h2": -0.1938,
+"z": -0.75,
 "status": "Watching"
 },
 {
 "seg": "NFL \u00b7 rotation",
-"n": 55,
-"ret": -0.3645,
+"n": 56,
+"ret": -0.3759,
 "h1": -0.2791,
-"h2": -0.5728,
-"z": -2.14,
+"h2": -0.598,
+"z": -2.25,
 "status": "Dropped"
 },
 {
@@ -329,11 +329,11 @@
 },
 {
 "seg": "NFL \u00b7 receptions \u00b7 coin flip",
-"n": 50,
-"ret": 0.1996,
+"n": 51,
+"ret": 0.1761,
 "h1": 0.4202,
-"h2": -0.3152,
-"z": 1.4,
+"h2": -0.358,
+"z": 1.24,
 "status": "Watching"
 },
 {
@@ -346,6 +346,15 @@
 "status": "Watching"
 },
 {
+"seg": "NFL \u00b7 receptions \u00b7 edge 5-10%",
+"n": 46,
+"ret": 0.1483,
+"h1": 0.4387,
+"h2": -0.6746,
+"z": 0.92,
+"status": "Watching"
+},
+{
 "seg": "NHL \u00b7 3 reasons",
 "n": 46,
 "ret": -0.3454,
@@ -353,15 +362,6 @@
 "h2": -0.5616,
 "z": -1.89,
 "status": "Dropped"
-},
-{
-"seg": "NFL \u00b7 receptions \u00b7 edge 5-10%",
-"n": 45,
-"ret": 0.1738,
-"h1": 0.3845,
-"h2": -0.1145,
-"z": 1.07,
-"status": "Watching"
 },
 {
 "seg": "NFL \u00b7 anytime TD \u00b7 longshot",
@@ -374,20 +374,20 @@
 },
 {
 "seg": "NFL \u00b7 rec yds",
-"n": 36,
-"ret": 0.1451,
+"n": 37,
+"ret": 0.1142,
 "h1": 0.1911,
-"h2": 0.0639,
-"z": 0.83,
+"h2": -0.0121,
+"z": 0.66,
 "status": "Watching"
 },
 {
 "seg": "NFL \u00b7 rec yds \u00b7 coin flip",
-"n": 36,
-"ret": 0.1451,
+"n": 37,
+"ret": 0.1142,
 "h1": 0.1911,
-"h2": 0.0639,
-"z": 0.83,
+"h2": -0.0121,
+"z": 0.66,
 "status": "Watching"
 },
 {
@@ -446,11 +446,11 @@
 },
 {
 "seg": "NFL \u00b7 rec yds \u00b7 edge 5-10%",
-"n": 28,
-"ret": -0.0285,
+"n": 29,
+"ret": -0.062,
 "h1": 0.0214,
-"h2": -0.1055,
-"z": -0.15,
+"h2": -0.18,
+"z": -0.33,
 "status": "Learning"
 },
 {
@@ -526,21 +526,21 @@
 "status": "Learning"
 },
 {
-"seg": "NHL \u00b7 2+ shots \u00b7 edge 5-10%",
-"n": 21,
-"ret": -0.0436,
-"h1": -0.194,
-"h2": 0.0693,
-"z": -0.22,
-"status": "Learning"
-},
-{
 "seg": "NFL \u00b7 rush yds",
 "n": 21,
 "ret": -0.4314,
 "h1": -0.1484,
 "h2": -0.5729,
 "z": -1.95,
+"status": "Learning"
+},
+{
+"seg": "NHL \u00b7 2+ shots \u00b7 edge 5-10%",
+"n": 21,
+"ret": -0.0436,
+"h1": -0.194,
+"h2": 0.0693,
+"z": -0.22,
 "status": "Learning"
 },
 {
@@ -580,21 +580,21 @@
 "status": "Learning"
 },
 {
-"seg": "NBA \u00b7 assists \u00b7 edge 5-10%",
-"n": 18,
-"ret": 0.1933,
-"h1": 0.235,
-"h2": 0.1725,
-"z": 0.64,
-"status": "Learning"
-},
-{
 "seg": "NBA \u00b7 matchup",
 "n": 18,
 "ret": 0.081,
 "h1": -0.7125,
 "h2": 0.7158,
 "z": 0.32,
+"status": "Learning"
+},
+{
+"seg": "NBA \u00b7 assists \u00b7 edge 5-10%",
+"n": 18,
+"ret": 0.1933,
+"h1": 0.235,
+"h2": 0.1725,
+"z": 0.64,
 "status": "Learning"
 },
 {
@@ -787,15 +787,6 @@
 "status": "Learning"
 },
 {
-"seg": "NBA \u00b7 rebounds \u00b7 plus money",
-"n": 5,
-"ret": 0.03,
-"h1": 0.325,
-"h2": -0.1667,
-"z": 0.05,
-"status": "Learning"
-},
-{
 "seg": "NBA \u00b7 threes \u00b7 plus money",
 "n": 5,
 "ret": 0.09,
@@ -805,12 +796,12 @@
 "status": "Learning"
 },
 {
-"seg": "NBA \u00b7 assists \u00b7 edge 20-40%",
+"seg": "NBA \u00b7 rebounds \u00b7 plus money",
 "n": 5,
-"ret": -0.42,
-"h1": -1.0,
-"h2": -0.0333,
-"z": -0.72,
+"ret": 0.03,
+"h1": 0.325,
+"h2": -0.1667,
+"z": 0.05,
 "status": "Learning"
 },
 {
@@ -820,6 +811,15 @@
 "h1": 0.02,
 "h2": 0.3667,
 "z": 0.45,
+"status": "Learning"
+},
+{
+"seg": "NBA \u00b7 assists \u00b7 edge 20-40%",
+"n": 5,
+"ret": -0.42,
+"h1": -1.0,
+"h2": -0.0333,
+"z": -0.72,
 "status": "Learning"
 },
 {
@@ -859,15 +859,6 @@
 "status": "Learning"
 },
 {
-"seg": "NHL \u00b7 2+ shots \u00b7 edge 10-20%",
-"n": 4,
-"ret": 0.0375,
-"h1": 0.075,
-"h2": 0.0,
-"z": 0.06,
-"status": "Learning"
-},
-{
 "seg": "NFL \u00b7 anytime TD \u00b7 edge 20-40%",
 "n": 4,
 "ret": 0.785,
@@ -877,12 +868,30 @@
 "status": "Learning"
 },
 {
+"seg": "NHL \u00b7 2+ shots \u00b7 edge 10-20%",
+"n": 4,
+"ret": 0.0375,
+"h1": 0.075,
+"h2": 0.0,
+"z": 0.06,
+"status": "Learning"
+},
+{
 "seg": "NBA \u00b7 points \u00b7 edge 10-20%",
 "n": 3,
 "ret": 1.033,
 "h1": 0.9091,
 "h2": 1.095,
 "z": 14.84,
+"status": "Learning"
+},
+{
+"seg": "NFL \u00b7 anytime TD \u00b7 coin flip",
+"n": 2,
+"ret": -1.0,
+"h1": -1.0,
+"h2": -1.0,
+"z": 0.0,
 "status": "Learning"
 },
 {
@@ -904,25 +913,7 @@
 "status": "Learning"
 },
 {
-"seg": "NFL \u00b7 anytime TD \u00b7 coin flip",
-"n": 2,
-"ret": -1.0,
-"h1": -1.0,
-"h2": -1.0,
-"z": 0.0,
-"status": "Learning"
-},
-{
 "seg": "NBA \u00b7 assists \u00b7 favorite",
-"n": 1,
-"ret": -1.0,
-"h1": -1.0,
-"h2": null,
-"z": 0.0,
-"status": "Learning"
-},
-{
-"seg": "NFL \u00b7 rush yds \u00b7 longshot",
 "n": 1,
 "ret": -1.0,
 "h1": -1.0,
@@ -944,6 +935,15 @@
 "n": 1,
 "ret": 0.5747,
 "h1": 0.5747,
+"h2": null,
+"z": 0.0,
+"status": "Learning"
+},
+{
+"seg": "NFL \u00b7 rush yds \u00b7 longshot",
+"n": 1,
+"ret": -1.0,
+"h1": -1.0,
 "h2": null,
 "z": 0.0,
 "status": "Learning"
@@ -1427,8 +1427,8 @@
 "seg": "NFL \u00b7 receptions",
 "was": "Proven",
 "now": "Watching",
-"n": 61,
-"ret": 0.3128
+"n": 62,
+"ret": 0.2917
 }
 ],
 "builder": {
