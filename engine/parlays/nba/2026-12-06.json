@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-06",
 "lock": "2026-12-06T20:30:00+00:00",
-"frozen_at": "2026-12-06T23:50:12.560Z",
+"frozen_at": "2026-12-06T23:55:35.893Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -384,129 +384,62 @@
 "locked": true
 },
 {
-"card": "Path longshots",
-"tier": "2-leg",
-"legs": [
-{
-"gid": "401937101",
-"start": "2026-12-07T00:00Z",
-"kind": "reb",
-"side": "o",
-"line": 13.5,
-"name": "walker kessler",
-"lab": "Walker Kessler 14+ reb",
-"p": 0.2957,
-"price": 266,
-"book": "Kalshi",
-"f": [
-"usage",
-"game",
-"price"
-]
-},
-{
-"gid": "401937102",
-"start": "2026-12-07T02:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "deandre hunter",
-"lab": "De'Andre Hunter 3+ threes",
-"p": 0.3205,
-"price": 203,
-"book": "Novig",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-]
-}
-],
-"p": 0.09476,
-"d": 11.09,
-"first": "2026-12-07T00:00:00+00:00",
-"pick": "core",
-"res": null
-},
-{
-"card": "Path longshots",
-"tier": "2-leg",
-"legs": [
-{
-"gid": "401937101",
-"start": "2026-12-07T00:00Z",
-"kind": "reb",
-"side": "o",
-"line": 13.5,
-"name": "walker kessler",
-"lab": "Walker Kessler 14+ reb",
-"p": 0.2957,
-"price": 266,
-"book": "Kalshi",
-"f": [
-"usage",
-"game",
-"price"
-]
-},
-{
-"gid": "401937102",
-"start": "2026-12-07T02:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 1.5,
-"name": "christian braun",
-"lab": "Christian Braun 2+ threes",
-"p": 0.4141,
-"price": 138,
-"book": "Novig",
-"f": [
-"usage",
-"matchup",
-"game"
-]
-}
-],
-"p": 0.12243,
-"d": 8.711,
-"first": "2026-12-07T00:00:00+00:00",
-"pick": "core",
-"res": null
-},
-{
-"card": "Parlays by payout (your books)",
-"tier": "+250 to +600",
+"card": "Confluence parlays (experimental)",
+"tier": "2 legs",
 "legs": [
 {
 "gid": "401937100",
 "start": "2026-12-07T00:00Z",
-"kind": "reb",
+"kind": "fg3m",
 "side": "o",
-"line": 5.5,
-"name": "joan beringer",
-"lab": "Joan Beringer 6+ rebounds",
-"p": 0.5829,
-"price": -121,
-"book": "Kalshi"
+"line": 2.5,
+"name": "ayo dosunmu",
+"lab": "Ayo Dosunmu over 2.5 threes",
+"p": 0.4087,
+"price": 144,
+"book": "Novig",
+"f": [
+"usage",
+"rotation"
+],
+"v": [
+"usage",
+"rotation",
+"our model above fair",
+"consensus up",
+"pinnacle up"
+],
+"sport": "nba",
+"edge": 0.0057
 },
 {
 "gid": "401937101",
 "start": "2026-12-07T00:00Z",
-"kind": "fg3m",
+"kind": "reb",
 "side": "o",
-"line": 1.5,
-"name": "bennett stirtz",
-"lab": "Bennett Stirtz 2+ threes",
-"p": 0.496,
-"price": 114,
-"book": "Kalshi"
+"line": 3.5,
+"name": "alex caruso",
+"lab": "Alex Caruso over 3.5 rebounds",
+"p": 0.454,
+"price": 120,
+"book": "Hard Rock",
+"f": [
+"rotation",
+"game"
+],
+"v": [
+"rotation",
+"game",
+"our model above fair",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.002
 }
 ],
-"p": 0.28914,
-"d": 3.909,
+"p": 0.18555,
+"d": 5.368,
 "first": "2026-12-07T00:00:00+00:00",
-"pick": "core",
 "res": null
 }
 ],
