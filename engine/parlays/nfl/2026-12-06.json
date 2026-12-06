@@ -2,7 +2,7 @@
 "sport": "nfl",
 "date": "2026-12-06",
 "lock": "2026-12-06T18:00:00+00:00",
-"frozen_at": "2026-12-06T19:08:11.438Z",
+"frozen_at": "2026-12-06T19:22:53.382Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -17360,6 +17360,86 @@
 "res": null
 },
 {
+"card": "Parlays by payout (your books)",
+"tier": "+250 to +600",
+"legs": [
+{
+"gid": "2026_13_PHI_ARI",
+"start": "2026-12-06T16:05:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "zach ertz",
+"lab": "Zach Ertz over 1.5 receptions",
+"p": 0.4937,
+"price": 113,
+"book": "Novig"
+},
+{
+"gid": "2026_13_DAL_SEA",
+"start": "2026-12-07T20:15:00",
+"kind": "rec",
+"side": "o",
+"line": 0.5,
+"name": "tory horton",
+"lab": "Tory Horton over 0.5 receptions",
+"p": 0.5782,
+"price": -121,
+"book": "Novig"
+}
+],
+"p": 0.28544,
+"d": 3.89,
+"first": "2026-12-06T21:05:00+00:00",
+"res": null
+},
+{
+"card": "Parlays by payout (your books)",
+"tier": "+600 to +1500",
+"legs": [
+{
+"gid": "2026_13_CAR_MIN",
+"start": "2026-12-06T16:25:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 8.5,
+"name": "john metchie",
+"lab": "John Metchie over 8.5 rec yds",
+"p": 0.4738,
+"price": 128,
+"book": "Novig"
+},
+{
+"gid": "2026_13_PHI_ARI",
+"start": "2026-12-06T16:05:00",
+"kind": "rec",
+"side": "o",
+"line": 6.5,
+"name": "trey mcbride",
+"lab": "Trey Mcbride over 6.5 receptions",
+"p": 0.5107,
+"price": 107,
+"book": "Novig"
+},
+{
+"gid": "2026_13_DAL_SEA",
+"start": "2026-12-07T20:15:00",
+"kind": "rec",
+"side": "o",
+"line": 0.5,
+"name": "tory horton",
+"lab": "Tory Horton over 0.5 receptions",
+"p": 0.5782,
+"price": -121,
+"book": "Novig"
+}
+],
+"p": 0.13988,
+"d": 8.62,
+"first": "2026-12-06T21:05:00+00:00",
+"res": null
+},
+{
 "card": "Same-game parlays",
 "tier": "Most likely \u00b7 5 legs",
 "legs": [
@@ -30519,17 +30599,17 @@
 "line": 54.5,
 "name": "trey mcbride",
 "lab": "Trey McBride over 54.5 rec yds",
-"p": 0.557,
-"price": -108,
+"p": 0.555,
+"price": -104,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0726,
-"fair": 0.5026,
+"edge": 0.0887,
+"fair": 0.5,
 "main": true
 }
 ],
-"p": 0.557,
-"d": 1.926,
+"p": 0.555,
+"d": 1.962,
 "first": "2026-12-06T21:05:00+00:00",
 "pick": "straight",
 "res": null
@@ -30541,23 +30621,49 @@
 {
 "gid": "2026_13_CAR_MIN",
 "start": "2026-12-06T21:25:00+00:00",
-"kind": "rec",
+"kind": "rec_yds",
 "side": "o",
-"line": 1.5,
+"line": 8.5,
 "name": "john metchie",
-"lab": "John Metchie over 1.5 receptions",
-"p": 0.3524,
-"price": 201,
+"lab": "John Metchie over 8.5 rec yds",
+"p": 0.466,
+"price": 128,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0606,
-"fair": 0.3195,
+"edge": 0.0624,
+"fair": 0.4313,
 "main": true
 }
 ],
-"p": 0.3524,
-"d": 3.01,
+"p": 0.466,
+"d": 2.28,
 "first": "2026-12-06T21:25:00+00:00",
+"res": null
+},
+{
+"card": "NFL edge straights (experimental)",
+"tier": "straight",
+"legs": [
+{
+"gid": "2026_13_HOU_PIT",
+"start": "2026-12-07T01:20:00+00:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 4.5,
+"name": "roman wilson",
+"lab": "Roman Wilson over 4.5 rec yds",
+"p": 0.5276,
+"price": 101,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.0605,
+"fair": 0.4668,
+"main": true
+}
+],
+"p": 0.5276,
+"d": 2.01,
+"first": "2026-12-07T01:20:00+00:00",
 "res": null
 }
 ],
