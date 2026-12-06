@@ -2,7 +2,7 @@
 "sport": "nfl",
 "date": "2026-12-06",
 "lock": "2026-12-06T18:00:00+00:00",
-"frozen_at": "2026-12-06T12:19:04.585Z",
+"frozen_at": "2026-12-06T12:32:18.670Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -160,36 +160,37 @@
 },
 {
 "card": "Parlays by payout (your books)",
-"tier": "+600 to +1500",
+"tier": "+250 to +600",
 "legs": [
 {
-"gid": "2026_13_DET_ATL",
+"gid": "2026_13_LAC_TB",
 "start": "2026-12-06T13:00:00",
-"kind": "ml",
-"side": "home",
-"line": null,
-"name": null,
-"lab": "ATL moneyline",
-"p": 0.2809,
-"price": 276,
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "oronde gadsden",
+"lab": "Oronde Gadsden over 1.5 receptions",
+"p": 0.4268,
+"price": 151,
 "book": "Novig"
 },
 {
-"gid": "2026_13_PHI_ARI",
-"start": "2026-12-06T16:05:00",
+"gid": "2026_13_JAX_CHI",
+"start": "2026-12-06T13:00:00",
 "kind": "rec",
 "side": "o",
-"line": 6.5,
-"name": "trey mcbride",
-"lab": "Trey Mcbride over 6.5 receptions",
-"p": 0.5084,
-"price": 107,
+"line": 1.5,
+"name": "brian thomas",
+"lab": "Brian Thomas over 1.5 receptions",
+"p": 0.5765,
+"price": -121,
 "book": "Novig"
 }
 ],
-"p": 0.14281,
-"d": 7.783,
+"p": 0.24603,
+"d": 4.584,
 "first": "2026-12-06T18:00:00+00:00",
+"pick": "core",
 "res": null
 },
 {
@@ -235,41 +236,6 @@
 ],
 "p": 0.12507,
 "d": 9.49,
-"first": "2026-12-06T18:00:00+00:00",
-"pick": "core",
-"res": null
-},
-{
-"card": "Parlays by payout (your books)",
-"tier": "+600 to +1500",
-"legs": [
-{
-"gid": "2026_13_LAC_TB",
-"start": "2026-12-06T13:00:00",
-"kind": "rec",
-"side": "o",
-"line": 1.5,
-"name": "oronde gadsden",
-"lab": "Oronde Gadsden over 1.5 receptions",
-"p": 0.4268,
-"price": 151,
-"book": "Novig"
-},
-{
-"gid": "2026_13_DET_ATL",
-"start": "2026-12-06T13:00:00",
-"kind": "ml",
-"side": "home",
-"line": null,
-"name": null,
-"lab": "ATL moneyline",
-"p": 0.2809,
-"price": 276,
-"book": "Novig"
-}
-],
-"p": 0.11989,
-"d": 9.438,
 "first": "2026-12-06T18:00:00+00:00",
 "pick": "core",
 "res": null
@@ -28906,6 +28872,22 @@
 "tier": "2 legs",
 "legs": [
 {
+"gid": "2026_13_CIN_CLE",
+"start": "2026-12-06T18:00:00+00:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 6.5,
+"name": "dohnte meyers",
+"lab": "Dohnte Meyers over 6.5 rec yds",
+"p": 0.4749,
+"price": 131,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.097,
+"fair": 0.4332,
+"main": false
+},
+{
 "gid": "2026_13_HOU_PIT",
 "start": "2026-12-07T01:20:00+00:00",
 "kind": "rec_yds",
@@ -28920,25 +28902,9 @@
 "edge": 0.0783,
 "fair": 0.3605,
 "main": false
-},
-{
-"gid": "2026_13_CIN_CLE",
-"start": "2026-12-06T18:00:00+00:00",
-"kind": "rec_yds",
-"side": "o",
-"line": 6.5,
-"name": "dohnte meyers",
-"lab": "Dohnte Meyers over 6.5 rec yds",
-"p": 0.46,
-"price": 131,
-"book": "Novig",
-"sport": "nfl",
-"edge": 0.0625,
-"fair": 0.4133,
-"main": false
 }
 ],
-"p": 0.19453,
+"p": 0.20084,
 "d": 5.89,
 "first": "2026-12-06T18:00:00+00:00",
 "res": null
