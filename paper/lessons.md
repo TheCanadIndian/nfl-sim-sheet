@@ -48,3 +48,4 @@
 - **2026-12-04 evening:** skipped Friday. Same picture as the last two weeks: ours = fair on every Novig/Kalshi leg, and the big edges are Hard Rock alts after a consensus move. Record unchanged, 2 of 23 parlays.
 - **2026-12-05:** Saturday 11:30 run: skipped. Early NHL legs have ours within 3 pts of fair (SOG paused, goals ours = fair). Record unchanged, 2 of 23 parlays.
 - **2026-12-05 evening:** skipped Saturday. Same as every slate since Nov 26: big edges are Hard Rock alts after consensus moves or SOG at a 4-pt gap (Raddysh +19.6%, paused). Record unchanged, 2 of 23 parlays.
+- **2026-12-06:** Sunday 11:30: two small Novig 2-legs of main-line catches (gaps 9-15 pts, skipped 20+ as noise). Catches theme now 12 legs live once these settle; judge on legs vs price.
