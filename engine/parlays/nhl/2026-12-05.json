@@ -2,7 +2,7 @@
 "sport": "nhl",
 "date": "2026-12-05",
 "lock": "2026-12-05T18:00:00+00:00",
-"frozen_at": "2026-12-06T01:21:13.304Z",
+"frozen_at": "2026-12-06T01:24:26.496Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -2290,13 +2290,13 @@
 "line": 2.5,
 "name": "artemi panarin",
 "lab": "Artemi Panarin 3+ shots",
-"p": 0.5051,
-"price": -117,
+"p": 0.5012,
+"price": -119,
 "book": "Novig"
 }
 ],
-"p": 0.24494,
-"d": 4.083,
+"p": 0.24308,
+"d": 4.114,
 "first": "2026-12-06T03:00:00+00:00",
 "res": null
 },
@@ -2324,13 +2324,13 @@
 "line": 2.5,
 "name": "adrian kempe",
 "lab": "Adrian Kempe 3+ shots",
-"p": 0.484,
-"price": -102,
+"p": 0.4829,
+"price": -104,
 "book": "Novig"
 }
 ],
-"p": 0.24011,
-"d": 4.165,
+"p": 0.23959,
+"d": 4.174,
 "first": "2026-12-06T03:00:00+00:00",
 "res": null
 },
@@ -2359,7 +2359,7 @@
 "name": null,
 "lab": "LAK moneyline",
 "p": 0.5124,
-"price": -106,
+"price": -108,
 "book": "Novig"
 }
 ],
@@ -2381,7 +2381,7 @@
 "name": "jason robertson",
 "lab": "Jason Robertson to score",
 "p": 0.4808,
-"price": 105,
+"price": 103,
 "book": "Novig"
 },
 {
@@ -2393,12 +2393,46 @@
 "name": null,
 "lab": "DAL moneyline",
 "p": 0.7571,
-"price": -366,
-"book": "Novig"
+"price": -375,
+"book": "Hard Rock"
 }
 ],
 "p": 0.40626,
 "d": 2.461,
+"first": "2026-12-06T03:00:00+00:00",
+"res": null
+},
+{
+"card": "Same-game combos (experimental)",
+"tier": "Goal + win",
+"legs": [
+{
+"gid": "2026020475",
+"start": "2026-12-06T03:00:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "wyatt johnston",
+"lab": "Wyatt Johnston to score",
+"p": 0.456,
+"price": 123,
+"book": "Novig"
+},
+{
+"gid": "2026020475",
+"start": "2026-12-06T03:00:00Z",
+"kind": "ml",
+"side": "away",
+"line": null,
+"name": null,
+"lab": "DAL moneyline",
+"p": 0.7571,
+"price": -375,
+"book": "Hard Rock"
+}
+],
+"p": 0.38392,
+"d": 2.605,
 "first": "2026-12-06T03:00:00+00:00",
 "res": null
 },
@@ -2415,7 +2449,7 @@
 "name": "jason robertson",
 "lab": "Jason Robertson to score",
 "p": 0.4808,
-"price": 105,
+"price": 103,
 "book": "Novig"
 },
 {
@@ -2438,7 +2472,7 @@
 },
 {
 "card": "Same-game combos (experimental)",
-"tier": "Goal + win",
+"tier": "3+ shots + goal",
 "legs": [
 {
 "gid": "2026020475",
@@ -2448,59 +2482,25 @@
 "line": 0.5,
 "name": "wyatt johnston",
 "lab": "Wyatt Johnston to score",
-"p": 0.4298,
+"p": 0.456,
 "price": 123,
 "book": "Novig"
 },
 {
 "gid": "2026020475",
 "start": "2026-12-06T03:00:00Z",
-"kind": "ml",
-"side": "away",
-"line": null,
-"name": null,
-"lab": "DAL moneyline",
-"p": 0.7571,
-"price": -366,
-"book": "Novig"
-}
-],
-"p": 0.3619,
-"d": 2.763,
-"first": "2026-12-06T03:00:00+00:00",
-"res": null
-},
-{
-"card": "Same-game combos (experimental)",
-"tier": "Goal + win",
-"legs": [
-{
-"gid": "2026020475",
-"start": "2026-12-06T03:00:00Z",
-"kind": "goal",
+"kind": "sog",
 "side": "o",
-"line": 0.5,
-"name": "mikko rantanen",
-"lab": "Mikko Rantanen to score",
-"p": 0.3709,
-"price": 155,
-"book": "Novig"
-},
-{
-"gid": "2026020475",
-"start": "2026-12-06T03:00:00Z",
-"kind": "ml",
-"side": "away",
-"line": null,
-"name": null,
-"lab": "DAL moneyline",
-"p": 0.7571,
-"price": -366,
+"line": 2.5,
+"name": "wyatt johnston",
+"lab": "Wyatt Johnston 3+ shots",
+"p": 0.4935,
+"price": -112,
 "book": "Novig"
 }
 ],
-"p": 0.3117,
-"d": 3.208,
+"p": 0.31843,
+"d": 3.14,
 "first": "2026-12-06T03:00:00+00:00",
 "res": null
 },
@@ -2513,28 +2513,28 @@
 "start": "2026-12-06T03:00:00Z",
 "kind": "sog",
 "side": "u",
-"line": 1.5,
-"name": "dmitri simashev",
-"lab": "Dmitri Simashev under 1.5 shots",
-"p": 0.5509,
-"price": -104,
+"line": 2.5,
+"name": "artemi panarin",
+"lab": "Artemi Panarin under 2.5 shots",
+"p": 0.5012,
+"price": 107,
 "book": "Novig"
 },
 {
 "gid": "2026020475",
 "start": "2026-12-06T03:00:00Z",
 "kind": "sog",
-"side": "o",
+"side": "u",
 "line": 1.5,
-"name": "filip hronek",
-"lab": "Filip Hronek over 1.5 shots",
-"p": 0.5009,
-"price": 113,
+"name": "arttu hyry",
+"lab": "Arttu Hyry under 1.5 shots",
+"p": 0.5603,
+"price": -112,
 "book": "Novig"
 }
 ],
-"p": 0.27592,
-"d": 4.178,
+"p": 0.28085,
+"d": 3.918,
 "first": "2026-12-06T03:00:00+00:00",
 "res": null
 }
