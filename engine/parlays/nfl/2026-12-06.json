@@ -2,7 +2,7 @@
 "sport": "nfl",
 "date": "2026-12-06",
 "lock": "2026-12-06T18:00:00+00:00",
-"frozen_at": "2026-12-06T01:49:52.589Z",
+"frozen_at": "2026-12-06T02:07:05.557Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -159,18 +159,6 @@
 "tier": "+300 to +1000",
 "legs": [
 {
-"gid": "2026_13_DET_ATL",
-"start": "2026-12-06T13:00:00",
-"kind": "rec_yds",
-"side": "u",
-"line": 29.5,
-"name": "bijan robinson",
-"lab": "Bijan Robinson under 29.5 rec yds",
-"p": 0.5504,
-"price": 111,
-"book": "Kalshi"
-},
-{
 "gid": "2026_13_JAX_CHI",
 "start": "2026-12-06T13:00:00",
 "kind": "rec",
@@ -181,16 +169,7 @@
 "p": 0.5918,
 "price": 106,
 "book": "Kalshi"
-}
-],
-"p": 0.32578,
-"d": 4.347,
-"first": "2026-12-06T18:00:00+00:00"
 },
-{
-"card": "Value-tag parlays (higher odds)",
-"tier": "+300 to +1000",
-"legs": [
 {
 "gid": "2026_13_PHI_ARI",
 "start": "2026-12-06T16:05:00",
@@ -202,18 +181,6 @@
 "p": 0.5316,
 "price": 111,
 "book": "Novig"
-},
-{
-"gid": "2026_13_JAX_CHI",
-"start": "2026-12-06T13:00:00",
-"kind": "rec",
-"side": "u",
-"line": 4.5,
-"name": "luther burden",
-"lab": "Luther Burden under 4.5 receptions",
-"p": 0.5918,
-"price": 106,
-"book": "Kalshi"
 }
 ],
 "p": 0.31461,
@@ -225,6 +192,18 @@
 "tier": "+300 to +1000",
 "legs": [
 {
+"gid": "2026_13_JAX_CHI",
+"start": "2026-12-06T13:00:00",
+"kind": "rec",
+"side": "u",
+"line": 4.5,
+"name": "luther burden",
+"lab": "Luther Burden under 4.5 receptions",
+"p": 0.5918,
+"price": 106,
+"book": "Kalshi"
+},
+{
 "gid": "2026_13_DET_ATL",
 "start": "2026-12-06T13:00:00",
 "kind": "rec_yds",
@@ -232,7 +211,28 @@
 "line": 29.5,
 "name": "bijan robinson",
 "lab": "Bijan Robinson under 29.5 rec yds",
-"p": 0.5504,
+"p": 0.5019,
+"price": 111,
+"book": "Kalshi"
+}
+],
+"p": 0.29702,
+"d": 4.347,
+"first": "2026-12-06T18:00:00+00:00"
+},
+{
+"card": "Value-tag parlays (higher odds)",
+"tier": "+300 to +1000",
+"legs": [
+{
+"gid": "2026_13_DET_ATL",
+"start": "2026-12-06T13:00:00",
+"kind": "rec_yds",
+"side": "u",
+"line": 29.5,
+"name": "bijan robinson",
+"lab": "Bijan Robinson under 29.5 rec yds",
+"p": 0.5019,
 "price": 111,
 "book": "Kalshi"
 },
@@ -249,7 +249,7 @@
 "book": "Novig"
 }
 ],
-"p": 0.29261,
+"p": 0.26677,
 "d": 4.452,
 "first": "2026-12-06T18:00:00+00:00"
 },
@@ -28269,6 +28269,30 @@
 "tier": "2 legs",
 "legs": [
 {
+"gid": "2026_13_LAC_TB",
+"start": "2026-12-06T13:00:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 18.5,
+"name": "bucky irving",
+"lab": "Bucky Irving over 18.5 rec yds",
+"p": 0.4923,
+"price": 101,
+"book": "Novig",
+"f": [
+"usage",
+"matchup"
+],
+"v": [
+"usage",
+"matchup",
+"our model above fair",
+"consensus up"
+],
+"sport": "nfl",
+"edge": 0.0235
+},
+{
 "gid": "2026_13_PHI_ARI",
 "start": "2026-12-06T16:05:00",
 "kind": "rec",
@@ -28291,34 +28315,10 @@
 ],
 "sport": "nfl",
 "edge": 0.007
-},
-{
-"gid": "2026_13_LAC_TB",
-"start": "2026-12-06T13:00:00",
-"kind": "rec_yds",
-"side": "o",
-"line": 18.5,
-"name": "bucky irving",
-"lab": "Bucky Irving over 18.5 rec yds",
-"p": 0.4937,
-"price": -104,
-"book": "Novig",
-"f": [
-"usage",
-"matchup"
-],
-"v": [
-"usage",
-"matchup",
-"our model above fair",
-"consensus up"
-],
-"sport": "nfl",
-"edge": 0.0009
 }
 ],
-"p": 0.24947,
-"d": 3.778,
+"p": 0.24876,
+"d": 3.871,
 "first": "2026-12-06T18:00:00+00:00"
 },
 {
@@ -28349,16 +28349,16 @@
 "line": 1.5,
 "name": "dohnte meyers",
 "lab": "Dohnte Meyers over 1.5 receptions",
-"p": 0.2903,
+"p": 0.2897,
 "price": 276,
 "book": "Kalshi",
 "sport": "nfl",
-"edge": 0.0913,
-"fair": 0.2433,
+"edge": 0.0894,
+"fair": 0.2426,
 "main": false
 }
 ],
-"p": 0.09272,
+"p": 0.09253,
 "d": 13.574,
 "first": "2026-12-06T18:00:00+00:00"
 },
@@ -28390,12 +28390,12 @@
 "line": 1.5,
 "name": "dohnte meyers",
 "lab": "Dohnte Meyers over 1.5 receptions",
-"p": 0.2903,
+"p": 0.2897,
 "price": 276,
 "book": "Kalshi",
 "sport": "nfl",
-"edge": 0.0913,
-"fair": 0.2433,
+"edge": 0.0894,
+"fair": 0.2426,
 "main": false
 },
 {
@@ -28415,7 +28415,7 @@
 "main": true
 }
 ],
-"p": 0.03565,
+"p": 0.03558,
 "d": 37.463,
 "first": "2026-12-06T18:00:00+00:00"
 },
@@ -28457,16 +28457,16 @@
 "line": 0.5,
 "name": "dohnte meyers",
 "lab": "Dohnte Meyers over 0.5 receptions",
-"p": 0.583,
+"p": 0.5821,
 "price": -114,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0944,
-"fair": 0.5266,
+"edge": 0.0928,
+"fair": 0.5255,
 "main": true
 }
 ],
-"p": 0.583,
+"p": 0.5821,
 "d": 1.877,
 "first": "2026-12-06T18:00:00+00:00",
 "pick": "straight"
@@ -28509,16 +28509,16 @@
 "line": 1.5,
 "name": "oronde gadsden",
 "lab": "Oronde Gadsden over 1.5 receptions",
-"p": 0.4248,
+"p": 0.424,
 "price": 148,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0535,
-"fair": 0.3954,
+"edge": 0.0515,
+"fair": 0.3943,
 "main": true
 }
 ],
-"p": 0.4248,
+"p": 0.424,
 "d": 2.48,
 "first": "2026-12-06T18:00:00+00:00",
 "pick": "straight"
