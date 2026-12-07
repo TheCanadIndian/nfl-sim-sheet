@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-07",
 "lock": "2026-12-08T00:00:00+00:00",
-"frozen_at": "2026-12-07T21:39:01.057Z",
+"frozen_at": "2026-12-07T21:43:50.070Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -22,8 +22,8 @@
 "line": 2.5,
 "name": "tyrese haliburton",
 "lab": "Tyrese Haliburton 3+ threes",
-"p": 0.3607,
-"price": 178,
+"p": 0.3415,
+"price": 190,
 "book": "Novig",
 "f": [
 "usage",
@@ -50,8 +50,8 @@
 ]
 }
 ],
-"p": 0.15657,
-"d": 6.867,
+"p": 0.14824,
+"d": 7.163,
 "first": "2026-12-08T00:00:00+00:00",
 "pick": "core",
 "res": null
@@ -107,6 +107,31 @@
 "tier": "2 legs",
 "legs": [
 {
+"gid": "401937103",
+"start": "2026-12-08T00:00Z",
+"kind": "reb",
+"side": "o",
+"line": 2.5,
+"name": "tyrese haliburton",
+"lab": "Tyrese Haliburton over 2.5 rebounds",
+"p": 0.5177,
+"price": -108,
+"book": "Novig",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"our model above fair"
+],
+"sport": "nba",
+"edge": 0.0067
+},
+{
 "gid": "401937106",
 "start": "2026-12-08T01:00Z",
 "kind": "fg3m",
@@ -130,36 +155,11 @@
 ],
 "sport": "nba",
 "edge": 0.0045
-},
-{
-"gid": "401937105",
-"start": "2026-12-08T01:00Z",
-"kind": "reb",
-"side": "o",
-"line": 5.5,
-"name": "matas buzelis",
-"lab": "Matas Buzelis over 5.5 rebounds",
-"p": 0.4552,
-"price": 120,
-"book": "Novig",
-"f": [
-"usage",
-"rotation",
-"game"
-],
-"v": [
-"usage",
-"rotation",
-"game",
-"our model above fair"
-],
-"sport": "nba",
-"edge": 0.002
 }
 ],
-"p": 0.23639,
-"d": 4.237,
-"first": "2026-12-08T01:00:00+00:00",
+"p": 0.26884,
+"d": 3.709,
+"first": "2026-12-08T00:00:00+00:00",
 "res": null
 },
 {
@@ -266,12 +266,12 @@
 "line": 6.5,
 "name": "giannis antetokounmpo",
 "lab": "Giannis Antetokounmpo over 6.5 assists",
-"p": 0.3424,
-"fair": 0.344,
-"price": 156,
+"p": 0.342,
+"fair": 0.3436,
+"price": 160,
 "book": "Novig",
 "sport": "nba",
-"edge": -0.1235,
+"edge": -0.1108,
 "v": [
 "Pinnacle odds drop",
 "consensus odds drop",
@@ -279,9 +279,51 @@
 ]
 }
 ],
-"p": 0.03775,
-"d": 20.787,
+"p": 0.03771,
+"d": 21.112,
 "first": "2026-12-08T00:00:00+00:00",
+"res": null
+},
+{
+"card": "Sweet-spot edge parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401937104",
+"start": "2026-12-08T00:30:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "rj barrett",
+"lab": "Rj Barrett over 3.5 assists",
+"p": 0.3939,
+"price": 175,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.0832,
+"fair": 0.3939,
+"main": false
+},
+{
+"gid": "401937105",
+"start": "2026-12-08T01:00:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 4.5,
+"name": "dayron sharpe",
+"lab": "Day'Ron Sharpe over 4.5 assists",
+"p": 0.4271,
+"price": 153,
+"book": "Novig",
+"sport": "nba",
+"edge": 0.0806,
+"fair": 0.4323,
+"main": false
+}
+],
+"p": 0.16823,
+"d": 6.958,
+"first": "2026-12-08T00:30:00+00:00",
 "res": null
 },
 {
@@ -318,23 +360,23 @@
 "line": 3.5,
 "name": "tyrese haliburton",
 "lab": "Tyrese Haliburton over 3.5 rebounds",
-"p": 0.345,
-"fair": 0.345,
+"p": 0.335,
+"fair": 0.335,
 "ours": 0.4379,
-"price": 173,
+"price": 181,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.1967,
+"edge": 0.2311,
 "grp": "k15n",
 "v": [
-"Kalshi 4+ rebounds: our chance 44% vs 37% with the fee (+20%)",
+"Kalshi 4+ rebounds: our chance 44% vs 36% with the fee (+23%)",
 "game total 235.5",
 "projected 27 min"
 ]
 }
 ],
-"p": 0.03622,
-"d": 23.369,
+"p": 0.03517,
+"d": 24.054,
 "first": "2026-12-08T00:00:00+00:00",
 "res": null
 },
@@ -372,23 +414,23 @@
 "line": 3.5,
 "name": "tyrese haliburton",
 "lab": "Tyrese Haliburton over 3.5 rebounds",
-"p": 0.345,
-"fair": 0.345,
+"p": 0.335,
+"fair": 0.335,
 "ours": 0.4379,
-"price": 173,
+"price": 181,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.1967,
+"edge": 0.2311,
 "grp": "k15n",
 "v": [
-"Kalshi 4+ rebounds: our chance 44% vs 37% with the fee (+20%)",
+"Kalshi 4+ rebounds: our chance 44% vs 36% with the fee (+23%)",
 "game total 235.5",
 "projected 27 min"
 ]
 }
 ],
-"p": 0.01725,
-"d": 42.697,
+"p": 0.01675,
+"d": 43.948,
 "first": "2026-12-08T00:00:00+00:00",
 "res": null
 }
