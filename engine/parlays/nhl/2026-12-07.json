@@ -2,7 +2,7 @@
 "sport": "nhl",
 "date": "2026-12-07",
 "lock": "2026-12-07T18:00:00+00:00",
-"frozen_at": "2026-12-07T18:55:29.613Z",
+"frozen_at": "2026-12-07T19:08:59.304Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -428,6 +428,40 @@
 },
 {
 "card": "Same-game combos (experimental)",
+"tier": "3+ shots + goal",
+"legs": [
+{
+"gid": "2026020484",
+"start": "2026-12-08T00:00:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "timo meier",
+"lab": "Timo Meier to score",
+"p": 0.33,
+"price": 211,
+"book": "Novig"
+},
+{
+"gid": "2026020484",
+"start": "2026-12-08T00:00:00Z",
+"kind": "sog",
+"side": "o",
+"line": 2.5,
+"name": "timo meier",
+"lab": "Timo Meier 3+ shots",
+"p": 0.5984,
+"price": -155,
+"book": "Hard Rock"
+}
+],
+"p": 0.25497,
+"d": 3.922,
+"first": "2026-12-08T00:00:00+00:00",
+"res": null
+},
+{
+"card": "Same-game combos (experimental)",
 "tier": "Goal + over 5.5",
 "legs": [
 {
@@ -462,7 +496,7 @@
 },
 {
 "card": "Same-game combos (experimental)",
-"tier": "3+ shots + goal",
+"tier": "Goal + win",
 "legs": [
 {
 "gid": "2026020484",
@@ -472,41 +506,7 @@
 "line": 0.5,
 "name": "timo meier",
 "lab": "Timo Meier to score",
-"p": 0.3115,
-"price": 211,
-"book": "Novig"
-},
-{
-"gid": "2026020484",
-"start": "2026-12-08T00:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 2.5,
-"name": "timo meier",
-"lab": "Timo Meier 3+ shots",
-"p": 0.5984,
-"price": -155,
-"book": "Hard Rock"
-}
-],
-"p": 0.24063,
-"d": 4.156,
-"first": "2026-12-08T00:00:00+00:00",
-"res": null
-},
-{
-"card": "Same-game combos (experimental)",
-"tier": "Goal + win",
-"legs": [
-{
-"gid": "2026020484",
-"start": "2026-12-08T00:00:00Z",
-"kind": "goal",
-"side": "o",
-"line": 0.5,
-"name": "nico hischier",
-"lab": "Nico Hischier to score",
-"p": 0.3184,
+"p": 0.33,
 "price": 211,
 "book": "Novig"
 },
@@ -523,8 +523,8 @@
 "book": "Novig"
 }
 ],
-"p": 0.22917,
-"d": 4.364,
+"p": 0.23426,
+"d": 4.269,
 "first": "2026-12-08T00:00:00+00:00",
 "res": null
 },
@@ -681,40 +681,6 @@
 "book": "Hard Rock"
 },
 {
-"gid": "2026020485",
-"start": "2026-12-08T02:00:00Z",
-"kind": "sog",
-"side": "u",
-"line": 1.5,
-"name": "boone jenner",
-"lab": "Boone Jenner under 1.5 shots",
-"p": 0.4865,
-"price": 126,
-"book": "Novig"
-}
-],
-"p": 0.277,
-"d": 4.225,
-"first": "2026-12-08T00:00:00+00:00",
-"res": null
-},
-{
-"card": "Parlays by payout (your books)",
-"tier": "+600 to +1500",
-"legs": [
-{
-"gid": "2026020483",
-"start": "2026-12-08T00:00:00Z",
-"kind": "total",
-"side": "under",
-"line": 5.5,
-"name": null,
-"lab": "CBJ-TBL under 5.5",
-"p": 0.5694,
-"price": -115,
-"book": "Hard Rock"
-},
-{
 "gid": "2026020484",
 "start": "2026-12-08T00:00:00Z",
 "kind": "sog",
@@ -722,31 +688,19 @@
 "line": 1.5,
 "name": "adam fox",
 "lab": "Adam Fox under 1.5 shots",
-"p": 0.5441,
+"p": 0.5405,
 "price": -108,
 "book": "Novig"
-},
-{
-"gid": "2026020485",
-"start": "2026-12-08T02:00:00Z",
-"kind": "sog",
-"side": "u",
-"line": 1.5,
-"name": "liam ohgren",
-"lab": "Liam Ohgren under 1.5 shots",
-"p": 0.4698,
-"price": 140,
-"book": "Hard Rock"
 }
 ],
-"p": 0.14556,
-"d": 8.642,
+"p": 0.30777,
+"d": 3.601,
 "first": "2026-12-08T00:00:00+00:00",
 "res": null
 },
 {
 "card": "Parlays by payout (your books)",
-"tier": "+600 to +1500",
+"tier": "+250 to +600",
 "legs": [
 {
 "gid": "2026020483",
@@ -768,8 +722,64 @@
 "line": 1.5,
 "name": "adam fox",
 "lab": "Adam Fox under 1.5 shots",
-"p": 0.5441,
+"p": 0.5405,
 "price": -108,
+"book": "Novig"
+}
+],
+"p": 0.29145,
+"d": 4.141,
+"first": "2026-12-08T00:00:00+00:00",
+"res": null
+},
+{
+"card": "Parlays by payout (your books)",
+"tier": "+250 to +600",
+"legs": [
+{
+"gid": "2026020483",
+"start": "2026-12-08T00:00:00Z",
+"kind": "total",
+"side": "under",
+"line": 5.5,
+"name": null,
+"lab": "CBJ-TBL under 5.5",
+"p": 0.5694,
+"price": -115,
+"book": "Hard Rock"
+},
+{
+"gid": "2026020484",
+"start": "2026-12-08T00:00:00Z",
+"kind": "total",
+"side": "under",
+"line": 5.5,
+"name": null,
+"lab": "NJD-NYR under 5.5",
+"p": 0.4806,
+"price": 121,
+"book": "Novig"
+}
+],
+"p": 0.27364,
+"d": 4.132,
+"first": "2026-12-08T00:00:00+00:00",
+"res": null
+},
+{
+"card": "Parlays by payout (your books)",
+"tier": "+600 to +1500",
+"legs": [
+{
+"gid": "2026020484",
+"start": "2026-12-08T00:00:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "timo meier",
+"lab": "Timo Meier to score",
+"p": 0.33,
+"price": 211,
 "book": "Novig"
 },
 {
@@ -778,15 +788,49 @@
 "kind": "sog",
 "side": "u",
 "line": 1.5,
-"name": "boone jenner",
-"lab": "Boone Jenner under 1.5 shots",
-"p": 0.4865,
-"price": 126,
-"book": "Novig"
+"name": "liam ohgren",
+"lab": "Liam Ohgren under 1.5 shots",
+"p": 0.4698,
+"price": 140,
+"book": "Hard Rock"
 }
 ],
-"p": 0.14273,
-"d": 9.358,
+"p": 0.15506,
+"d": 7.464,
+"first": "2026-12-08T00:00:00+00:00",
+"res": null
+},
+{
+"card": "Parlays by payout (your books)",
+"tier": "+600 to +1500",
+"legs": [
+{
+"gid": "2026020484",
+"start": "2026-12-08T00:00:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "timo meier",
+"lab": "Timo Meier to score",
+"p": 0.33,
+"price": 211,
+"book": "Novig"
+},
+{
+"gid": "2026020485",
+"start": "2026-12-08T02:00:00Z",
+"kind": "sog",
+"side": "u",
+"line": 1.5,
+"name": "aliaksei protas",
+"lab": "Aliaksei Protas under 1.5 shots",
+"p": 0.4604,
+"price": 140,
+"book": "Hard Rock"
+}
+],
+"p": 0.15195,
+"d": 7.464,
 "first": "2026-12-08T00:00:00+00:00",
 "res": null
 },
