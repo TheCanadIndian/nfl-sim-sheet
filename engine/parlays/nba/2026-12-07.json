@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-07",
 "lock": "2026-12-08T00:00:00+00:00",
-"frozen_at": "2026-12-07T17:00:37.117Z",
+"frozen_at": "2026-12-07T17:04:49.512Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -40,9 +40,9 @@
 "line": 2.5,
 "name": "jalen smith",
 "lab": "Jalen Smith 3+ ast",
-"p": 0.4251,
-"price": 133,
-"book": "Novig",
+"p": 0.4312,
+"price": 130,
+"book": "Hard Rock",
 "f": [
 "usage",
 "matchup",
@@ -51,8 +51,8 @@
 ]
 }
 ],
-"p": 0.16396,
-"d": 6.221,
+"p": 0.16631,
+"d": 6.141,
 "first": "2026-12-08T00:00:00+00:00",
 "res": null
 },
@@ -79,27 +79,27 @@
 ]
 },
 {
-"gid": "401937106",
+"gid": "401937105",
 "start": "2026-12-08T01:00Z",
 "kind": "ast",
 "side": "o",
-"line": 4.5,
-"name": "brandin podziemski",
-"lab": "Brandin Podziemski 5+ ast",
-"p": 0.3649,
-"price": 180,
+"line": 2.5,
+"name": "matas buzelis",
+"lab": "Matas Buzelis 3+ ast",
+"p": 0.3678,
+"price": 165,
 "book": "Hard Rock",
 "f": [
 "usage",
+"matchup",
 "rotation",
 "game"
 ]
 }
 ],
-"p": 0.14073,
-"d": 7.476,
+"p": 0.14186,
+"d": 7.075,
 "first": "2026-12-08T00:00:00+00:00",
-"pick": "core",
 "res": null
 },
 {
@@ -131,7 +131,7 @@
 "line": 10.5,
 "name": "josh giddey",
 "lab": "Josh Giddey 11+ ast",
-"p": 0.3591,
+"p": 0.3696,
 "price": 180,
 "book": "Hard Rock",
 "f": [
@@ -143,14 +143,14 @@
 {
 "gid": "401937106",
 "start": "2026-12-08T01:00Z",
-"kind": "fg3m",
+"kind": "ast",
 "side": "o",
-"line": 2.5,
-"name": "yaxel lendeborg",
-"lab": "Yaxel Lendeborg 3+ threes",
-"p": 0.2784,
-"price": 257,
-"book": "Novig",
+"line": 4.5,
+"name": "brandin podziemski",
+"lab": "Brandin Podziemski 5+ ast",
+"p": 0.3583,
+"price": 180,
+"book": "Hard Rock",
 "f": [
 "usage",
 "rotation",
@@ -158,9 +158,10 @@
 ]
 }
 ],
-"p": 0.04149,
-"d": 24.39,
+"p": 0.05495,
+"d": 19.13,
 "first": "2026-12-08T00:00:00+00:00",
+"pick": "longshot",
 "res": null
 },
 {
@@ -200,8 +201,8 @@
 "line": 2.5,
 "name": "matas buzelis",
 "lab": "Matas Buzelis over 2.5 threes",
-"p": 0.4047,
-"price": 147,
+"p": 0.4088,
+"price": 144,
 "book": "Novig",
 "f": [
 "usage",
@@ -215,57 +216,18 @@
 "our model above fair"
 ],
 "sport": "nba",
-"edge": 0.0051
+"edge": 0.0024
 }
 ],
-"p": 0.16674,
-"d": 6.027,
+"p": 0.16843,
+"d": 5.954,
 "first": "2026-12-08T00:00:00+00:00",
 "res": null
 },
 {
 "card": "Sharp move parlays (experimental)",
-"tier": "3 legs",
+"tier": "2 legs",
 "legs": [
-{
-"gid": "401937103",
-"start": "2026-12-08T00:00Z",
-"kind": "ast",
-"side": "o",
-"line": 6.5,
-"name": "giannis antetokounmpo",
-"lab": "Giannis Antetokounmpo over 6.5 assists",
-"p": 0.3398,
-"fair": 0.341,
-"price": 163,
-"book": "Novig",
-"sport": "nba",
-"edge": -0.1063,
-"v": [
-"Pinnacle odds drop",
-"consensus odds drop",
-"one rung above the main line (5.5)"
-]
-},
-{
-"gid": "401937106",
-"start": "2026-12-08T01:00Z",
-"kind": "ast",
-"side": "o",
-"line": 4.5,
-"name": "brandin podziemski",
-"lab": "Brandin Podziemski over 4.5 assists",
-"p": 0.3649,
-"fair": 0.3651,
-"price": 180,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.0216,
-"v": [
-"consensus odds drop",
-"one rung above the main line (3.5)"
-]
-},
 {
 "gid": "401937105",
 "start": "2026-12-08T01:00Z",
@@ -274,21 +236,43 @@
 "line": 10.5,
 "name": "josh giddey",
 "lab": "Josh Giddey over 10.5 assists",
-"p": 0.3591,
-"fair": 0.3594,
+"p": 0.3696,
+"fair": 0.3704,
 "price": 180,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0056,
+"edge": 0.0349,
 "v": [
+"Pinnacle line up",
 "consensus line up",
 "one rung above the main line (9.5)"
 ]
+},
+{
+"gid": "401937106",
+"start": "2026-12-08T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 8.5,
+"name": "yaxel lendeborg",
+"lab": "Yaxel Lendeborg over 8.5 rebounds",
+"p": 0.3285,
+"fair": 0.3296,
+"price": 190,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": -0.0473,
+"v": [
+"Pinnacle line up",
+"consensus line up",
+"one rung above the main line (7.5)",
+"soft matchup"
+]
 }
 ],
-"p": 0.04474,
-"d": 20.619,
-"first": "2026-12-08T00:00:00+00:00",
+"p": 0.12208,
+"d": 8.12,
+"first": "2026-12-08T01:00:00+00:00",
 "res": null
 },
 {
@@ -325,8 +309,8 @@
 "line": 5.5,
 "name": "tyrese haliburton",
 "lab": "Tyrese Haliburton over 5.5 rebounds",
-"p": 0.12,
-"fair": 0.12,
+"p": 0.125,
+"fair": 0.125,
 "ours": 0.1708,
 "price": 625,
 "book": "Kalshi",
@@ -340,7 +324,7 @@
 ]
 }
 ],
-"p": 0.0054,
+"p": 0.00562,
 "d": 113.39,
 "first": "2026-12-08T00:00:00+00:00",
 "res": null
@@ -379,8 +363,8 @@
 "line": 5.5,
 "name": "tyrese haliburton",
 "lab": "Tyrese Haliburton over 5.5 rebounds",
-"p": 0.12,
-"fair": 0.12,
+"p": 0.125,
+"fair": 0.125,
 "ours": 0.1708,
 "price": 625,
 "book": "Kalshi",
@@ -394,7 +378,7 @@
 ]
 }
 ],
-"p": 0.0354,
+"p": 0.03687,
 "d": 23.055,
 "first": "2026-12-08T00:00:00+00:00",
 "res": null
