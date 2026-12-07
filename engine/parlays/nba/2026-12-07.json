@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-07",
 "lock": "2026-12-08T00:00:00+00:00",
-"frozen_at": "2026-12-07T19:53:58.368Z",
+"frozen_at": "2026-12-07T20:10:13.914Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -22,8 +22,8 @@
 "line": 6.5,
 "name": "andrew nembhard",
 "lab": "Andrew Nembhard 7+ ast",
-"p": 0.4122,
-"price": 147,
+"p": 0.4418,
+"price": 125,
 "book": "Novig",
 "f": [
 "usage",
@@ -49,8 +49,8 @@
 ]
 }
 ],
-"p": 0.14814,
-"d": 6.916,
+"p": 0.15876,
+"d": 6.3,
 "first": "2026-12-08T00:00:00+00:00",
 "res": null
 },
@@ -61,13 +61,13 @@
 {
 "gid": "401937103",
 "start": "2026-12-08T00:00Z",
-"kind": "ast",
+"kind": "reb",
 "side": "o",
-"line": 6.5,
-"name": "andrew nembhard",
-"lab": "Andrew Nembhard over 6.5 assists",
-"p": 0.4082,
-"price": 147,
+"line": 2.5,
+"name": "tyrese haliburton",
+"lab": "Tyrese Haliburton over 2.5 rebounds",
+"p": 0.5177,
+"price": -108,
 "book": "Novig",
 "f": [
 "usage",
@@ -81,7 +81,7 @@
 "our model above fair"
 ],
 "sport": "nba",
-"edge": 0.0182
+"edge": 0.0071
 },
 {
 "gid": "401937106",
@@ -109,8 +109,8 @@
 "edge": 0.0044
 }
 ],
-"p": 0.21198,
-"d": 4.757,
+"p": 0.26884,
+"d": 3.709,
 "first": "2026-12-08T00:00:00+00:00",
 "res": null
 },
@@ -218,12 +218,12 @@
 "line": 6.5,
 "name": "giannis antetokounmpo",
 "lab": "Giannis Antetokounmpo over 6.5 assists",
-"p": 0.3399,
-"fair": 0.341,
-"price": 163,
+"p": 0.3563,
+"fair": 0.3583,
+"price": 156,
 "book": "Novig",
 "sport": "nba",
-"edge": -0.1062,
+"edge": -0.0879,
 "v": [
 "Pinnacle odds drop",
 "consensus odds drop",
@@ -231,8 +231,8 @@
 ]
 }
 ],
-"p": 0.03968,
-"d": 21.356,
+"p": 0.04169,
+"d": 20.787,
 "first": "2026-12-08T00:00:00+00:00",
 "res": null
 },
@@ -367,80 +367,26 @@
 "start": "2026-12-08T00:00:00+00:00",
 "kind": "reb",
 "side": "o",
-"line": 5.5,
+"line": 3.5,
 "name": "tyrese haliburton",
-"lab": "Tyrese Haliburton over 5.5 rebounds",
-"p": 0.12,
-"fair": 0.12,
-"ours": 0.1794,
-"price": 625,
+"lab": "Tyrese Haliburton over 3.5 rebounds",
+"p": 0.355,
+"fair": 0.355,
+"ours": 0.4441,
+"price": 166,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.3008,
+"edge": 0.1807,
 "grp": "k15n",
 "v": [
-"Kalshi 6+ rebounds: our chance 18% vs 14% with the fee (+30%)",
+"Kalshi 4+ rebounds: our chance 44% vs 38% with the fee (+18%)",
 "game total 235.5",
 "projected 27 min"
 ]
 }
 ],
-"p": 0.0066,
-"d": 113.39,
-"first": "2026-12-08T00:00:00+00:00",
-"res": null
-},
-{
-"card": "Study-pick parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401937103",
-"start": "2026-12-08T00:00:00+00:00",
-"kind": "reb",
-"side": "o",
-"line": 5.5,
-"name": "tyrese haliburton",
-"lab": "Tyrese Haliburton over 5.5 rebounds",
-"p": 0.12,
-"fair": 0.12,
-"ours": 0.1794,
-"price": 625,
-"book": "Kalshi",
-"sport": "nba",
-"edge": 0.3008,
-"grp": "k15n",
-"v": [
-"Kalshi 6+ rebounds: our chance 18% vs 14% with the fee (+30%)",
-"game total 235.5",
-"projected 27 min"
-]
-},
-{
-"gid": "401937106",
-"start": "2026-12-08T01:00:00+00:00",
-"kind": "reb",
-"side": "o",
-"line": 7.5,
-"name": "draymond green",
-"lab": "Draymond Green over 7.5 rebounds",
-"p": 0.135,
-"fair": 0.135,
-"ours": 0.1899,
-"price": 574,
-"book": "Kalshi",
-"sport": "nba",
-"edge": 0.2794,
-"grp": "k15n",
-"v": [
-"Kalshi 8+ rebounds: our chance 19% vs 15% with the fee (+28%)",
-"game total 232.5",
-"projected 27 min"
-]
-}
-],
-"p": 0.0162,
-"d": 48.865,
+"p": 0.01953,
+"d": 41.602,
 "first": "2026-12-08T00:00:00+00:00",
 "res": null
 },
@@ -473,82 +419,28 @@
 {
 "gid": "401937103",
 "start": "2026-12-08T00:00:00+00:00",
-"kind": "ast",
-"side": "o",
-"line": 9.5,
-"name": "andrew nembhard",
-"lab": "Andrew Nembhard over 9.5 assists",
-"p": 0.125,
-"fair": 0.125,
-"ours": 0.1627,
-"price": 625,
-"book": "Kalshi",
-"sport": "nba",
-"edge": 0.1797,
-"grp": "k15n",
-"v": [
-"Kalshi 10+ assists: our chance 16% vs 14% with the fee (+18%)",
-"game total 235.5",
-"projected 30 min"
-]
-}
-],
-"p": 0.01688,
-"d": 48.865,
-"first": "2026-12-08T00:00:00+00:00",
-"res": null
-},
-{
-"card": "Study-pick parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401937106",
-"start": "2026-12-08T01:00:00+00:00",
 "kind": "reb",
 "side": "o",
-"line": 5.5,
-"name": "herbert jones",
-"lab": "Herbert Jones over 5.5 rebounds",
-"p": 0.08,
-"fair": 0.08,
-"ours": 0.1192,
-"price": 945,
+"line": 3.5,
+"name": "tyrese haliburton",
+"lab": "Tyrese Haliburton over 3.5 rebounds",
+"p": 0.355,
+"fair": 0.355,
+"ours": 0.4441,
+"price": 166,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.2451,
+"edge": 0.1807,
 "grp": "k15n",
 "v": [
-"Kalshi 6+ rebounds: our chance 12% vs 10% with the fee (+25%)",
-"game total 232.5",
-"projected 25 min"
-]
-},
-{
-"gid": "401937103",
-"start": "2026-12-08T00:00:00+00:00",
-"kind": "ast",
-"side": "o",
-"line": 9.5,
-"name": "andrew nembhard",
-"lab": "Andrew Nembhard over 9.5 assists",
-"p": 0.125,
-"fair": 0.125,
-"ours": 0.1627,
-"price": 625,
-"book": "Kalshi",
-"sport": "nba",
-"edge": 0.1797,
-"grp": "k15n",
-"v": [
-"Kalshi 10+ assists: our chance 16% vs 14% with the fee (+18%)",
+"Kalshi 4+ rebounds: our chance 44% vs 38% with the fee (+18%)",
 "game total 235.5",
-"projected 30 min"
+"projected 27 min"
 ]
 }
 ],
-"p": 0.01,
-"d": 75.762,
+"p": 0.04793,
+"d": 17.928,
 "first": "2026-12-08T00:00:00+00:00",
 "res": null
 }
