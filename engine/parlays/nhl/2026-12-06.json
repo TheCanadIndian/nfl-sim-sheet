@@ -2,7 +2,7 @@
 "sport": "nhl",
 "date": "2026-12-06",
 "lock": "2026-12-06T20:00:00+00:00",
-"frozen_at": "2026-12-07T00:57:20.932Z",
+"frozen_at": "2026-12-07T01:01:04.266Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -1123,40 +1123,6 @@
 "kind": "goal",
 "side": "o",
 "line": 0.5,
-"name": "cutter gauthier",
-"lab": "Cutter Gauthier to score",
-"p": 0.4724,
-"price": 101,
-"book": "Novig"
-},
-{
-"gid": "2026020480",
-"start": "2026-12-07T01:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 2.5,
-"name": "cutter gauthier",
-"lab": "Cutter Gauthier 3+ shots",
-"p": 0.7476,
-"price": -551,
-"book": "ProphetX"
-}
-],
-"p": 0.41644,
-"d": 2.401,
-"first": "2026-12-07T01:00:00+00:00",
-"res": null
-},
-{
-"card": "Same-game combos (experimental)",
-"tier": "3+ shots + goal",
-"legs": [
-{
-"gid": "2026020480",
-"start": "2026-12-07T01:00:00Z",
-"kind": "goal",
-"side": "o",
-"line": 0.5,
 "name": "kyle connor",
 "lab": "Kyle Connor to score",
 "p": 0.4536,
@@ -1179,7 +1145,8 @@
 "p": 0.35429,
 "d": 2.823,
 "first": "2026-12-07T01:00:00+00:00",
-"res": null
+"res": null,
+"locked": true
 },
 {
 "card": "Same-game combos (experimental)",
@@ -1213,7 +1180,8 @@
 "p": 0.32925,
 "d": 3.037,
 "first": "2026-12-07T01:00:00+00:00",
-"res": null
+"res": null,
+"locked": true
 },
 {
 "card": "Same-game combos (experimental)",
@@ -1239,49 +1207,51 @@
 "line": 2.5,
 "name": "beckett sennecke",
 "lab": "Beckett Sennecke 3+ shots",
-"p": 0.5269,
-"price": -112,
+"p": 0.5245,
+"price": -110,
 "book": "Novig"
 }
 ],
-"p": 0.26781,
-"d": 3.734,
+"p": 0.26659,
+"d": 3.751,
 "first": "2026-12-07T01:00:00+00:00",
-"res": null
+"res": null,
+"locked": true
 },
 {
 "card": "Same-game combos (experimental)",
-"tier": "3+ shots + goal",
+"tier": "Goal + win",
 "legs": [
 {
-"gid": "2026020481",
+"gid": "2026020480",
 "start": "2026-12-07T01:00:00Z",
 "kind": "goal",
 "side": "o",
 "line": 0.5,
-"name": "tage thompson",
-"lab": "Tage Thompson to score",
-"p": 0.4051,
-"price": 148,
+"name": "beckett sennecke",
+"lab": "Beckett Sennecke to score",
+"p": 0.3686,
+"price": 168,
 "book": "Novig"
 },
 {
-"gid": "2026020481",
+"gid": "2026020480",
 "start": "2026-12-07T01:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 2.5,
-"name": "tage thompson",
-"lab": "Tage Thompson 3+ shots",
-"p": 0.5872,
-"price": -200,
-"book": "ProphetX"
+"kind": "ml",
+"side": "home",
+"line": null,
+"name": null,
+"lab": "ANA moneyline",
+"p": 0.5906,
+"price": -145,
+"book": "Hard Rock"
 }
 ],
-"p": 0.31664,
-"d": 3.158,
+"p": 0.25948,
+"d": 3.854,
 "first": "2026-12-07T01:00:00+00:00",
-"res": null
+"res": null,
+"locked": true
 },
 {
 "card": "Same-game combos (experimental)",
@@ -1315,7 +1285,8 @@
 "p": 0.29291,
 "d": 3.414,
 "first": "2026-12-07T01:00:00+00:00",
-"res": null
+"res": null,
+"locked": true
 },
 {
 "card": "Same-game combos (experimental)",
@@ -1349,7 +1320,8 @@
 "p": 0.23588,
 "d": 4.24,
 "first": "2026-12-07T01:00:00+00:00",
-"res": null
+"res": null,
+"locked": true
 },
 {
 "card": "Same-game combos (experimental)",
@@ -1383,7 +1355,43 @@
 "p": 0.23582,
 "d": 4.241,
 "first": "2026-12-07T01:00:00+00:00",
-"res": null
+"res": null,
+"locked": true
+},
+{
+"card": "Same-game combos (experimental)",
+"tier": "Goal + win",
+"legs": [
+{
+"gid": "2026020481",
+"start": "2026-12-07T01:00:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "zach benson",
+"lab": "Zach Benson to score",
+"p": 0.3204,
+"price": 211,
+"book": "Novig"
+},
+{
+"gid": "2026020481",
+"start": "2026-12-07T01:00:00Z",
+"kind": "ml",
+"side": "away",
+"line": null,
+"name": null,
+"lab": "BUF moneyline",
+"p": 0.601,
+"price": -158,
+"book": "Novig"
+}
+],
+"p": 0.23205,
+"d": 4.309,
+"first": "2026-12-07T01:00:00+00:00",
+"res": null,
+"locked": true
 },
 {
 "card": "Parlays by payout (your books)",
@@ -1397,27 +1405,28 @@
 "line": 1.5,
 "name": "gabriel vilardi",
 "lab": "Gabriel Vilardi under 1.5 shots",
-"p": 0.5006,
+"p": 0.4988,
 "price": 115,
 "book": "Hard Rock"
 },
 {
 "gid": "2026020481",
 "start": "2026-12-07T01:00:00Z",
-"kind": "sog",
-"side": "u",
-"line": 1.5,
-"name": "mackie samoskevich",
-"lab": "Mackie Samoskevich under 1.5 shots",
-"p": 0.4372,
-"price": 145,
+"kind": "total",
+"side": "under",
+"line": 6.5,
+"name": null,
+"lab": "BUF-SEA under 6.5",
+"p": 0.5348,
+"price": -105,
 "book": "Hard Rock"
 }
 ],
-"p": 0.21887,
-"d": 5.268,
+"p": 0.26674,
+"d": 4.198,
 "first": "2026-12-07T01:00:00+00:00",
-"res": null
+"res": null,
+"locked": true
 },
 {
 "card": "Parlays by payout (your books)",
@@ -1431,7 +1440,7 @@
 "line": 1.5,
 "name": "gabriel vilardi",
 "lab": "Gabriel Vilardi under 1.5 shots",
-"p": 0.5006,
+"p": 0.4988,
 "price": 115,
 "book": "Hard Rock"
 },
@@ -1443,15 +1452,16 @@
 "line": 0.5,
 "name": "owen power",
 "lab": "Owen Power under 0.5 shots",
-"p": 0.3077,
+"p": 0.309,
 "price": 243,
 "book": "Novig"
 }
 ],
-"p": 0.15405,
+"p": 0.15415,
 "d": 7.375,
 "first": "2026-12-07T01:00:00+00:00",
-"res": null
+"res": null,
+"locked": true
 },
 {
 "card": "Parlays by payout (your books)",
@@ -1460,12 +1470,12 @@
 {
 "gid": "2026020480",
 "start": "2026-12-07T01:00:00Z",
-"kind": "spread",
-"side": "home",
-"line": -1.5,
-"name": null,
-"lab": "ANA \u22121.5",
-"p": 0.3916,
+"kind": "sog",
+"side": "o",
+"line": 4.5,
+"name": "cutter gauthier",
+"lab": "Cutter Gauthier over 4.5 shots",
+"p": 0.4069,
 "price": 165,
 "book": "Novig"
 },
@@ -1477,15 +1487,16 @@
 "line": 0.5,
 "name": "owen power",
 "lab": "Owen Power under 0.5 shots",
-"p": 0.3077,
+"p": 0.309,
 "price": 243,
 "book": "Novig"
 }
 ],
-"p": 0.12051,
+"p": 0.12576,
 "d": 9.089,
 "first": "2026-12-07T01:00:00+00:00",
-"res": null
+"res": null,
+"locked": true
 }
 ],
 "graded": false
