@@ -2,7 +2,7 @@
 "sport": "nhl",
 "date": "2026-12-07",
 "lock": "2026-12-07T18:00:00+00:00",
-"frozen_at": "2026-12-07T07:39:47.949Z",
+"frozen_at": "2026-12-07T07:51:43.946Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -170,13 +170,13 @@
 "line": null,
 "name": null,
 "lab": "COL moneyline",
-"p": 0.5863,
+"p": 0.5883,
 "price": -145,
 "book": "Hard Rock"
 }
 ],
-"p": 0.2294,
-"d": 4.359,
+"p": 0.23019,
+"d": 4.344,
 "first": "2026-12-07T18:00:00+00:00",
 "res": null
 },
@@ -204,13 +204,13 @@
 "line": null,
 "name": null,
 "lab": "COL moneyline",
-"p": 0.5863,
+"p": 0.5883,
 "price": -145,
 "book": "Hard Rock"
 }
 ],
-"p": 0.21835,
-"d": 4.58,
+"p": 0.21911,
+"d": 4.564,
 "first": "2026-12-07T18:00:00+00:00",
 "res": null
 },
@@ -340,13 +340,13 @@
 "line": 5.5,
 "name": null,
 "lab": "CBJ-TBL over 5.5",
-"p": 0.465,
+"p": 0.4672,
 "price": -130,
 "book": "Hard Rock"
 }
 ],
-"p": 0.25568,
-"d": 3.911,
+"p": 0.25687,
+"d": 3.893,
 "first": "2026-12-08T00:00:00+00:00",
 "res": null
 },
@@ -408,13 +408,13 @@
 "line": null,
 "name": null,
 "lab": "NJD moneyline",
-"p": 0.5734,
-"price": -145,
-"book": "Hard Rock"
+"p": 0.5784,
+"price": -146,
+"book": "Novig"
 }
 ],
-"p": 0.27716,
-"d": 3.608,
+"p": 0.27957,
+"d": 3.577,
 "first": "2026-12-08T00:00:00+00:00",
 "res": null
 },
@@ -510,13 +510,13 @@
 "line": null,
 "name": null,
 "lab": "NJD moneyline",
-"p": 0.5734,
-"price": -145,
-"book": "Hard Rock"
+"p": 0.5784,
+"price": -146,
+"book": "Novig"
 }
 ],
-"p": 0.21491,
-"d": 4.653,
+"p": 0.21679,
+"d": 4.613,
 "first": "2026-12-08T00:00:00+00:00",
 "res": null
 },
@@ -544,13 +544,13 @@
 "line": null,
 "name": null,
 "lab": "WSH moneyline",
-"p": 0.7185,
+"p": 0.7236,
 "price": -266,
 "book": "Novig"
 }
 ],
-"p": 0.32893,
-"d": 3.04,
+"p": 0.3313,
+"d": 3.018,
 "first": "2026-12-08T02:00:00+00:00",
 "res": null
 },
@@ -590,6 +590,40 @@
 },
 {
 "card": "Same-game combos (experimental)",
+"tier": "Goal + win",
+"legs": [
+{
+"gid": "2026020485",
+"start": "2026-12-08T02:00:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "ryan leonard",
+"lab": "Ryan Leonard to score",
+"p": 0.3222,
+"price": 192,
+"book": "Novig"
+},
+{
+"gid": "2026020485",
+"start": "2026-12-08T02:00:00Z",
+"kind": "ml",
+"side": "away",
+"line": null,
+"name": null,
+"lab": "WSH moneyline",
+"p": 0.7236,
+"price": -266,
+"book": "Novig"
+}
+],
+"p": 0.2658,
+"d": 3.762,
+"first": "2026-12-08T02:00:00+00:00",
+"res": null
+},
+{
+"card": "Same-game combos (experimental)",
 "tier": "3+ shots + goal",
 "legs": [
 {
@@ -623,40 +657,6 @@
 "res": null
 },
 {
-"card": "Same-game combos (experimental)",
-"tier": "Goal + win",
-"legs": [
-{
-"gid": "2026020485",
-"start": "2026-12-08T02:00:00Z",
-"kind": "goal",
-"side": "o",
-"line": 0.5,
-"name": "ryan leonard",
-"lab": "Ryan Leonard to score",
-"p": 0.3222,
-"price": 192,
-"book": "Novig"
-},
-{
-"gid": "2026020485",
-"start": "2026-12-08T02:00:00Z",
-"kind": "ml",
-"side": "away",
-"line": null,
-"name": null,
-"lab": "WSH moneyline",
-"p": 0.7185,
-"price": -266,
-"book": "Novig"
-}
-],
-"p": 0.2639,
-"d": 3.789,
-"first": "2026-12-08T02:00:00+00:00",
-"res": null
-},
-{
 "card": "Parlays by payout (your books)",
 "tier": "+600 to +1500",
 "legs": [
@@ -680,7 +680,7 @@
 "line": 5.5,
 "name": null,
 "lab": "CBJ-TBL under 5.5",
-"p": 0.535,
+"p": 0.5328,
 "price": 105,
 "book": "Hard Rock"
 },
@@ -697,9 +697,44 @@
 "book": "Hard Rock"
 }
 ],
-"p": 0.16048,
+"p": 0.15983,
 "d": 7.705,
 "first": "2026-12-07T18:00:00+00:00",
+"res": null
+},
+{
+"card": "Parlays by payout (your books)",
+"tier": "+600 to +1500",
+"legs": [
+{
+"gid": "2026020482",
+"start": "2026-12-07T18:00:00Z",
+"kind": "spread",
+"side": "away",
+"line": -1.5,
+"name": null,
+"lab": "COL \u22121.5",
+"p": 0.3859,
+"price": 172,
+"book": "Novig"
+},
+{
+"gid": "2026020485",
+"start": "2026-12-08T02:00:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "alex tuch",
+"lab": "Alex Tuch to score",
+"p": 0.4106,
+"price": 168,
+"book": "Novig"
+}
+],
+"p": 0.15844,
+"d": 7.29,
+"first": "2026-12-07T18:00:00+00:00",
+"pick": "core",
 "res": null
 },
 {
@@ -726,7 +761,7 @@
 "line": 5.5,
 "name": null,
 "lab": "CBJ-TBL under 5.5",
-"p": 0.535,
+"p": 0.5328,
 "price": 105,
 "book": "Hard Rock"
 },
@@ -743,77 +778,9 @@
 "book": "Hard Rock"
 }
 ],
-"p": 0.15729,
+"p": 0.15665,
 "d": 8.08,
 "first": "2026-12-07T18:00:00+00:00",
-"res": null
-},
-{
-"card": "Shots + moneyline parlays",
-"tier": "+250 to +600",
-"legs": [
-{
-"gid": "2026020484",
-"start": "2026-12-08T00:00:00Z",
-"kind": "ml",
-"side": "home",
-"line": null,
-"name": null,
-"lab": "NYR moneyline",
-"p": 0.4266,
-"price": 135,
-"book": "ProphetX"
-},
-{
-"gid": "2026020485",
-"start": "2026-12-08T02:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 1.5,
-"name": "filip hronek",
-"lab": "Filip Hronek over 1.5 shots",
-"p": 0.524,
-"price": 105,
-"book": "Hard Rock"
-}
-],
-"p": 0.22355,
-"d": 4.817,
-"first": "2026-12-08T00:00:00+00:00",
-"res": null
-},
-{
-"card": "Shots + moneyline parlays",
-"tier": "+250 to +600",
-"legs": [
-{
-"gid": "2026020484",
-"start": "2026-12-08T00:00:00Z",
-"kind": "ml",
-"side": "home",
-"line": null,
-"name": null,
-"lab": "NYR moneyline",
-"p": 0.4266,
-"price": 135,
-"book": "ProphetX"
-},
-{
-"gid": "2026020485",
-"start": "2026-12-08T02:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 2.5,
-"name": "alex tuch",
-"lab": "Alex Tuch over 2.5 shots",
-"p": 0.4643,
-"price": 121,
-"book": "Novig"
-}
-],
-"p": 0.19808,
-"d": 5.194,
-"first": "2026-12-08T00:00:00+00:00",
 "res": null
 }
 ],
