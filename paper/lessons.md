@@ -52,3 +52,4 @@
 - **2026-12-06 evening:** skipped Sunday night. Five NBA and four NHL games; ours = fair on every Novig/Kalshi main leg, and the big edges are Hard Rock alts or sub-25% goal longshots. Record 2 of 25 parlays, legs 10 of 34 vs 15.2 priced; the 12 catches legs from today and Nov 29 are the only live test.
 - **2026-12-07:** Monday 11:30 run: skipped. One game before 6 PM ET (COL @ NYI), so no cross-game parlay. Record 2 of 25 parlays, legs 10 of 34 vs 15.2 priced; the 4 Dec 6 catches legs are pending.
 - **2026-12-07 evening:** skipped Monday. Both Dec 6 catches parlays lost; catches legs now 4 of 11 vs 4.8 priced (near price), parlays 0 for 8. Ours = fair again on every Novig/Kalshi main leg. Record 2 of 25 parlays, legs 10 of 34 vs 15.2 priced.
+- **2026-12-08:** Tuesday 11:30 run: no games before 6 PM ET (NBA and NHL start 7 PM or later), so no bets. Record unchanged, 2 of 25 parlays.
