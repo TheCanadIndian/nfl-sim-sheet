@@ -152,6 +152,8 @@ def main():
     # Lineup sources: official NHL roster > Daily Faceoff lines > ice-time estimate.
     slugs = L.team_slugs()
     tl = {t: (L.team_lines(t, slugs[t], skaters, goalies) if t in slugs else None) for t in teams}
+    print(f"line reports: {sum(1 for d in tl.values() if d and d['fresh'])} of {len(teams)} teams fresh"
+          + ("" if slugs else " (Daily Faceoff team list unavailable)"))
     # Players on a line report but not on the roster page (fresh call-ups): look them up and re-read the lines.
     found = []
     for t, d in tl.items():

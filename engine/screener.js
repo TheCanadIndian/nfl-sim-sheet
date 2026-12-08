@@ -338,7 +338,7 @@ function scStar(r, b){
               const q = fair != null ? (x.p != null ? w * x.p + (1 - w) * fair : fair) : null;
               return {b, o: v[0], u: link(v, P.partner), fair, q, w, src, est, edge: q != null ? q * dec(v[0]) - 1 : null};
             });
-            out.push({sport, gid, nm, name: disp, team, game: g.lab || gid, start, k, statKey, l: x.l, main: x.main, ml: e.l ?? null, bet, p: x.p,
+            out.push({sport, gid, nm, name: disp, team, pos: who[3] || '', ln: who[4] || '', game: g.lab || gid, start, k, statKey, l: x.l, main: x.main, ml: e.l ?? null, bet, p: x.p,
                       prices, due: k === 'goal' && !!(DU && DU.has(`${gid}|${nm}`)), value: tg.v === tagBet, lc: tg.lc === tagBet, pin: pinm[`${gid}|${nm}|${k}`] || null, cons: consm[`${gid}|${nm}|${k}`] || null,
                       cx: cx ? [...(cx.c || []), ...((cx.s || {})[k] || [])] : [], ar: cx && cx.ar || null, soft: !!(cx && (((cx.s || {})[k] || []).some(x => x[1] === 'g') || (sport === 'nba' && (cx.m6 || []).includes(k)))), off: off.has(`${gid}|${nm}|${k}|${x.l}`) || off.has(`${gid}|${nm}|${k}|${x.l ?? .5}`), knee: knee[`${gid}|${nm}|${k}|${x.l}`] || null,
                       open: opn[`${gid}|${nm}|${k}|${x.l}`] || null, gone: !!x.gone, path: pth[`${gid}|${nm}|${k}|${x.l}`] || null, lad: lad[`${gid}|${nm}|${k}|${x.l}`] || null});
@@ -401,7 +401,7 @@ function scStar(r, b){
       if (start && start <= now) continue;
       const who = (g.pl || {})[x.n] || [], k = x.k, cx = who[2] || null;
       const bet = k === 'td' ? 'anytime TD' : k === 'goal' ? 'to score' : YES.has(k) ? LAB[k] || k : x.b;
-      out.push({sport, gid: x.g, nm: x.n, name: who[1] || x.n.replace(/\b\w/g, c => c.toUpperCase()), team: who[0] || '', game: g.lab || x.g, start, k, statKey: k.startsWith('sog') ? 'sog' : k,
+      out.push({sport, gid: x.g, nm: x.n, name: who[1] || x.n.replace(/\b\w/g, c => c.toUpperCase()), team: who[0] || '', pos: who[3] || '', ln: who[4] || '', game: g.lab || x.g, start, k, statKey: k.startsWith('sog') ? 'sog' : k,
                 l: x.l, main: !!x.main, ml: null, bet, p: null, offOnly: x, pin: pinm[`${x.g}|${x.n}|${k}`] || null, cons: consm[`${x.g}|${x.n}|${k}`] || null, cx: cx ? [...(cx.c || []), ...((cx.s || {})[k] || [])] : [], ar: cx && cx.ar || null, soft: !!(cx && ((cx.s || {})[k] || []).some(y => y[1] === 'g')),
                 prices: [{b: x.bk, o: x.o, u: link([x.o, x.u], P.partner), fair: x.fair, q: x.fair, w: 0, src: x.carried ? '≈ main line’s fair carried by our projection' : x.main ? 'sharp consensus' : 'books’ two-way fair at this line',
                           edge: x.fair * dec(x.o) - 1}]});
@@ -593,7 +593,7 @@ function scStar(r, b){
       const leg = {id: `scr|${r.sport}|${r.gid}|${r.nm}|${r.k}|${r.l}`, sport: r.sport, g: r.gid, glab: r.game, lab: `${r.name} ${r.bet}`, p: b.q, side: 'over', stat: r.k === 'td' ? 'tds' : r.k, line: r.l ?? .5,
                    pk: hasSim ? `${r.gid}|${r.team}|${r.name}` : null, model: 'vegas', draws: hasSim ? `${r.sport}/draws/${r.gid}.json` : null, book: b.b, o: b.o, px: Object.fromEntries(r.prices.map(x => [x.b, x.o]))};
       const sl = window.SLIP && b.q != null && !r.gone ? SLIP.btn(leg) : '';
-      return `<div class="sc-row"><div class="sc-who"><b>${esc(r.name)}</b>${scStar(r, b)}${wb} <span class="sc-m">${esc(SP[r.sport])} · ${esc(r.team ? r.team + ' · ' : '')}${esc(r.game)} · ${esc(tm(r.start))}</span>
+      return `<div class="sc-row"><div class="sc-who"><b>${esc(r.name)}</b>${scStar(r, b)}${wb} <span class="sc-m">${esc(SP[r.sport])} · ${esc(r.team ? r.team + ' · ' : '')}${r.pos ? `<span class="sc-pos" title="Position">${esc(r.pos)}</span> · ` : ''}${r.ln ? `<span class="sc-pos" title="${esc(r.ln[1])}">${esc(r.ln[0])}</span> · ` : ''}${esc(r.game)} · ${esc(tm(r.start))}</span>
           <div class="sc-bet">${esc(r.bet[0].toUpperCase() + r.bet.slice(1))} ${tags}</div>${cmp}${kl}${xo}${pl}${ol}${r.cx.length ? `<div class="sc-cx">${r.cx.map(x => `<span class="${x[1] === 'g' ? 'g' : x[1] === 'b' ? 'b' : ''}">${esc(x[0])}</span>`).join('')}</div>` : ''}</div>
         <div class="sc-num" title="${esc(tip)}"><span class="sc-e ${ev == null || (lch == null && b.est) ? '' : ev >= .05 ? 'good' : ev < 0 ? 'bad' : ''}">${ev == null ? 'no fair' : (lch == null && b.est ? '≈' : '') + (ev >= 0 ? '+' : '−') + Math.abs(Math.round(ev * 100)) + '%'}</span>
           <span class="sc-s">chance ${lch != null ? pc(lch) : b.q != null ? pc(b.q) : '—'} · fair ${b.est ? '≈' : ''}${b.fair != null ? pc(b.fair) : '—'}</span></div>

@@ -489,7 +489,7 @@ SCREEN_CSS = """
 .sc-tag.lad{color:var(--accent);border-color:var(--accent)}.sc-tag.rh{color:var(--muted);border-color:var(--faint)}.sc-tag.rh b{color:var(--ink);font-weight:800}.sc-tag.rh1{background:color-mix(in srgb,var(--ink) 7%,transparent)}.sc-tag.rh2{background:color-mix(in srgb,var(--ink) 14%,transparent)}.sc-tag.rh3{background:color-mix(in srgb,var(--ink) 22%,transparent);color:var(--ink)}.sc-tag.rh4{background:color-mix(in srgb,var(--ink) 32%,transparent);color:var(--ink);border-color:color-mix(in srgb,var(--ink) 40%,transparent)}.sc-cmp{display:flex;flex-wrap:wrap;gap:3px 6px;margin-top:4px;font-size:12px}.sc-cmp span{border:1px solid var(--faint);border-radius:5px;padding:1px 6px;color:var(--muted);white-space:nowrap}.sc-cmp span.my{color:var(--ink)}.sc-cmp span.me{border-color:var(--accent);color:var(--ink);font-weight:700}.sc-cmp i{font-style:normal;font-weight:600}.sc-cmp i.g{color:var(--good)}.sc-cmp i.b{color:var(--bad)}
 .sc-act{display:flex;align-items:center;gap:6px;justify-self:end}.sc-act .slipadd{margin:0;min-width:36px;min-height:36px;font-size:16px;line-height:1}
 .sc-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 14px;align-items:center;padding:9px 4px;border-top:1px solid var(--faint)}
-.sc-who b{font-size:14.5px}.sc-who b.sc-star{color:#F2C14E;font-size:14px;cursor:help}.sc-m{font-size:12px;color:var(--muted)}.sc-bet{font-size:13.5px;margin-top:2px}
+.sc-who b{font-size:14.5px}.sc-who b.sc-star{color:#F2C14E;font-size:14px;cursor:help}.sc-m{font-size:12px;color:var(--muted)}.sc-m .sc-pos{color:var(--ink);font-weight:600}.sc-bet{font-size:13.5px;margin-top:2px}
 .sc-num{text-align:right;cursor:help}.sc-e{display:block;font-family:var(--display);font-size:19px;font-weight:700}.sc-e.good{color:var(--good)}.sc-e.bad{color:var(--bad)}
 .sc-s{font-size:11.5px;color:var(--muted);white-space:nowrap}
 .sc-px{white-space:nowrap;border:1px solid var(--faint);border-radius:8px;padding:6px 10px;font-size:13px;color:var(--ink);text-decoration:none;min-width:118px;text-align:center}
@@ -624,12 +624,23 @@ def ctx_nhl(g, side, opp):
             c.append([f"usage #{q['ur']} in the game", "g"])
         if q.get("pp") == "PP1":
             c.append(["PP1", "g"])
-        if q.get("line"):
-            c.append([q["line"], ""])
         if weak_g:
             c.append([f"vs {opp.get('goalie', 'goalie')} (GSAA {x['gsaa']:+.1f})", "g"])
         out[q["name"]] = dict(c=c, s={})
     return out
+
+
+NHL_POS = {"C": "C", "L": "LW", "R": "RW", "D": "D"}
+
+
+def nhl_line(q, side):
+    """Screener: his even-strength line as the page has it (Daily Faceoff report / official roster; owner passed on a Discord
+    ask 2026-12-08: 'the players positions and line on the screener'). None without a report (an ice-time guess matched the
+    reported line only half the time)."""
+    ln = q.get("line") or ""
+    if len(ln) < 2 or ln[0] not in "FD" or not ln[1:].isdigit():
+        return None
+    return [("Line " if ln[0] == "F" else "D pair ") + ln[1:], f"Even-strength {'line' if ln[0] == 'F' else 'pair'} · {side.get('lineup') or 'line report'}"]
 
 
 def write_screener():
@@ -651,18 +662,19 @@ def write_screener():
     if nfl:
         pl, CX = {}, ctx_nfl(nfl)
         for q in nfl.get("players", []):
-            pl.setdefault(q["g"], {})[PLS.jsnorm(q["n"])] = [q["t"], q["n"], CX.get((str(q["g"]), q["n"]))]
+            pl.setdefault(q["g"], {})[PLS.jsnorm(q["n"])] = [q["t"], q["n"], CX.get((str(q["g"]), q["n"])), q.get("pos") or ""]
         G["nfl"] = {g["id"]: dict(lab=f"{g['away']} @ {g['home']}", start=iso(g.get("sort")), pl=pl.get(g["id"], {})) for g in nfl.get("games", [])}
     nhl = page_data(os.path.join(HERE, "hockey", "projections", "index.html"))
     if nhl:
         G["nhl"] = {str(g["id"]): dict(lab=f"{g['away']['team']} @ {g['home']['team']}", start=iso(g.get("start_utc")),
-                                       pl={PLS.jsnorm(q["name"]): [s["team"], q["name"], ctx_nhl(g, s, o).get(q["name"])]
+                                       pl={PLS.jsnorm(q["name"]): [s["team"], q["name"], ctx_nhl(g, s, o).get(q["name"]), NHL_POS.get(q.get("pos"), q.get("pos") or ""),
+                                                                   nhl_line(q, s)]
                                            for s, o in ((g["away"], g["home"]), (g["home"], g["away"])) for q in s["players"]}) for g in nhl.get("games", [])}
     nba = page_data(os.path.join(HERE, "nba", "projections", "index.html"))
     if nba:
         pl, CX = {}, ctx_nba(nba)
         for q in nba.get("players", []):
-            pl.setdefault(str(q["g"]), {})[PLS.jsnorm(q["n"])] = [q["t"], q["n"], CX.get((str(q["g"]), q["n"]))]
+            pl.setdefault(str(q["g"]), {})[PLS.jsnorm(q["n"])] = [q["t"], q["n"], CX.get((str(q["g"]), q["n"])), q.get("pos") or ""]
         G["nba"] = {str(g["id"]): dict(lab=f"{g['away']} @ {g['home']}", start=iso(g.get("start_utc")), pl=pl.get(str(g["id"]), {})) for g in nba.get("games", [])}
     body = (f"<style>{SCREEN_CSS}</style><header><div><div class=\"eyebrow\">NFL · NBA · NHL · overs</div><h1>Odds screener</h1></div></header>"
             "<p class=\"lead\" style=\"margin:0 0 6px\">Every over price on today’s slates against the fair price: tap the chips to narrow it down, tap a price to open the bet. "
