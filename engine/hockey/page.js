@@ -526,10 +526,30 @@ function smRegion(r, c){
   if (d <= 40 && l <= 32) return 'the circles';
   return 'sharp angles';
 }
-function smFill(v, w){
-  if (v == null) return 'none';
-  return v >= 1 ? `rgba(255,99,71,${(Math.min(1, (v - 1) / .3) * .95 * w).toFixed(3)})` : `rgba(70,150,255,${(Math.min(1, (1 - v) / .25) * .85 * w).toFixed(3)})`;
+// colours by intensity (owner 2026-12-09: 'on all the field maps and heat maps across all sports can we do the colors by intensity'):
+// each side of average steps from a dim shade through a strong one to a bright one as the gap grows (on the dark page the brightest
+// spot is the strongest: red -> orange -> amber, blue -> azure -> cyan, green -> lime, crimson -> hot pink), in place of one colour fading in; t = |log ratio| / cap, the cap near the 90-95th percentile of the map's
+// values. Same block in hockey/page.js, nba/page.js and nfl_page.js (each page's script stands alone).
+const HEAT = {hot: [[112, 28, 34], [204, 42, 38], [255, 112, 32], [255, 190, 46]], cold: [[28, 52, 124], [40, 100, 222], [36, 168, 255], [84, 228, 255]],
+  good: [[20, 86, 52], [30, 158, 84], [58, 220, 108], [178, 238, 62]], bad: [[106, 22, 40], [196, 36, 60], [255, 64, 92], [255, 112, 156]]};
+const HEAT_OV = 1.4;                                             // overlays multiply two maps: a wider scale (~sqrt 2)
+function heatRGBA(side, t){                                      // t 0..1 -> [r, g, b, alpha]; 0 = clear (average)
+  const S = HEAT[side]; t = Math.max(0, Math.min(1, t || 0));
+  if (t < .15) return [...S[0], .7 * t / .15];
+  const x = (t - .15) / .85 * 3, i = Math.min(2, Math.floor(x)), f = x - i, A = S[i], B = S[i + 1];
+  return [A[0] + (B[0] - A[0]) * f, A[1] + (B[1] - A[1]) * f, A[2] + (B[2] - A[2]) * f, .7 + .25 * x / 3];
 }
+// w < 1 = an area with few shots / plays: it drops down the scale (and a little see-through) rather than fading a bright colour to mud
+const heatFade = (side, t, w = 1) => { const c = heatRGBA(side, t * (.35 + .65 * w)); c[3] *= .75 + .25 * w; return c; };
+const heatCss = (side, t, w = 1) => { const c = heatFade(side, t, w); return `rgba(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])},${c[3].toFixed(3)})`; };
+const heatOf = (v, cap, up, dn) => v == null || !(v > 0) ? null : [v >= 1 ? up : dn, Math.abs(Math.log(v)) / cap];   // ratio -> [side, t]
+const heatPct = cap => ['−' + Math.round((1 - Math.exp(-cap)) * 100) + '%', '+' + Math.round((Math.exp(cap) - 1) * 100) + '%'];
+const heatInk = (side, t) => { const c = heatRGBA(side, t), m = k => { const x = (c[k] * c[3] + [17, 26, 31][k] * (1 - c[3])) / 255; return x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; };
+  return .2126 * m(0) + .7152 * m(1) + .0722 * m(2) > .18 ? '#0A0F12' : ''; };            // dark text on the bright end of a table cell
+const heatKey = (dn, up, lo, hi) => `<span style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-variant-numeric:tabular-nums"><small>${lo}</small><b aria-hidden="true" style="display:inline-block;flex:none;width:128px;height:10px;border-radius:5px;background:linear-gradient(90deg,${[1, .7, .4, .15].map(t => heatCss(dn, t)).join(',')},transparent 50%,${[.15, .4, .7, 1].map(t => heatCss(up, t)).join(',')});box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)"></b><small>${hi}</small></span>`;
+const SM_CAP = .30;                                              // |log ratio| at the top of the scale (~95th pct of the team maps)
+const smCap = () => SM_CAP * (state.smode === 'off' || state.smode === 'def' ? 1 : HEAT_OV);
+function smFill(v, w){ const h = heatOf(v, smCap(), 'hot', 'cold'); return h ? heatCss(h[0], h[1], w) : 'none'; }
 function smSvg(vals, tipf, dots){
   const DN = D.shotmap.lg_density, dmax = Math.max(...DN.flat().filter(x => x != null));
   const P = (l, d) => `${(127.5 + l * 3).toFixed(1)},${((d + 10) * 3).toFixed(1)}`;
@@ -609,7 +629,7 @@ function shotMapPanel(g){
     `<button data-smode="${k}" aria-pressed="${state.smode === k}">${l}</button>`).join('')}</div>`;
   const n = (D.shotmap.teams[g.home.team] || {}).n || 30;
   return `<section class="panel"><div class="phead"><h2>${esc(g.away.team)} at ${esc(g.home.team)}: shot map</h2>${seg}</div>
-    <div class="smkey"><span><i style="background:rgba(255,99,71,.8)"></i>more than average</span><span><i style="background:rgba(70,150,255,.6)"></i>less</span><span class="muted">net at the top · last ${n} games · faded where few shots happen · tap a square</span></div>
+    <div class="smkey">${heatKey('cold', 'hot', heatPct(smCap())[0], heatPct(smCap())[1])}<span>blue fewer · red more shots than average · brighter = bigger gap</span><span class="muted">net at the top · last ${n} games · faded where few shots happen · tap a square</span></div>
     <div class="smw">${smBlock(g.away, g.home)}${smBlock(g.home, g.away)}</div>
     <p class="note">Overlay = where this team shoots more than average times where the other team allows more than average (unblocked shots, empty nets left out). Goalie save % by zone is from the last two seasons. Display only: in our 2024-26 tests neither the overlay nor zone save % predicted goals beyond what the model already uses (it rates every shot by location through expected goals, and goalies by goals saved above expected), so the maps don’t change any number on the page.</p></section>`;
 }

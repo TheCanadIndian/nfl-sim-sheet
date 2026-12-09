@@ -317,11 +317,31 @@ function nsZoneAt(r, c){                                       // the zone a cel
   if (d >= 23.75) return 'ab3';
   return d <= 4 ? 'rim' : Math.abs(dx) <= 8 && y <= 15 ? 'paint' : 'mid';
 }
-function nsFill(v, w){
-  if (v == null) return 'none';
-  if (NSMET === 'fg') return v >= 1 ? `rgba(52,210,122,${(Math.min(1, (v - 1) / .25) * .95 * w).toFixed(3)})` : `rgba(240,72,72,${(Math.min(1, (1 - v) / .25) * .9 * w).toFixed(3)})`;
-  return v >= 1 ? `rgba(255,99,71,${(Math.min(1, (v - 1) / .4) * .95 * w).toFixed(3)})` : `rgba(70,150,255,${(Math.min(1, (1 - v) / .3) * .85 * w).toFixed(3)})`;
+// colours by intensity (owner 2026-12-09: 'on all the field maps and heat maps across all sports can we do the colors by intensity'):
+// each side of average steps from a dim shade through a strong one to a bright one as the gap grows (on the dark page the brightest
+// spot is the strongest: red -> orange -> amber, blue -> azure -> cyan, green -> lime, crimson -> hot pink), in place of one colour fading in; t = |log ratio| / cap, the cap near the 90-95th percentile of the map's
+// values. Same block in hockey/page.js, nba/page.js and nfl_page.js (each page's script stands alone).
+const HEAT = {hot: [[112, 28, 34], [204, 42, 38], [255, 112, 32], [255, 190, 46]], cold: [[28, 52, 124], [40, 100, 222], [36, 168, 255], [84, 228, 255]],
+  good: [[20, 86, 52], [30, 158, 84], [58, 220, 108], [178, 238, 62]], bad: [[106, 22, 40], [196, 36, 60], [255, 64, 92], [255, 112, 156]]};
+const HEAT_OV = 1.4;                                             // overlays multiply two maps: a wider scale (~sqrt 2)
+function heatRGBA(side, t){                                      // t 0..1 -> [r, g, b, alpha]; 0 = clear (average)
+  const S = HEAT[side]; t = Math.max(0, Math.min(1, t || 0));
+  if (t < .15) return [...S[0], .7 * t / .15];
+  const x = (t - .15) / .85 * 3, i = Math.min(2, Math.floor(x)), f = x - i, A = S[i], B = S[i + 1];
+  return [A[0] + (B[0] - A[0]) * f, A[1] + (B[1] - A[1]) * f, A[2] + (B[2] - A[2]) * f, .7 + .25 * x / 3];
 }
+// w < 1 = an area with few shots / plays: it drops down the scale (and a little see-through) rather than fading a bright colour to mud
+const heatFade = (side, t, w = 1) => { const c = heatRGBA(side, t * (.35 + .65 * w)); c[3] *= .75 + .25 * w; return c; };
+const heatCss = (side, t, w = 1) => { const c = heatFade(side, t, w); return `rgba(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])},${c[3].toFixed(3)})`; };
+const heatOf = (v, cap, up, dn) => v == null || !(v > 0) ? null : [v >= 1 ? up : dn, Math.abs(Math.log(v)) / cap];   // ratio -> [side, t]
+const heatPct = cap => ['−' + Math.round((1 - Math.exp(-cap)) * 100) + '%', '+' + Math.round((Math.exp(cap) - 1) * 100) + '%'];
+const heatInk = (side, t) => { const c = heatRGBA(side, t), m = k => { const x = (c[k] * c[3] + [17, 26, 31][k] * (1 - c[3])) / 255; return x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; };
+  return .2126 * m(0) + .7152 * m(1) + .0722 * m(2) > .18 ? '#0A0F12' : ''; };            // dark text on the bright end of a table cell
+const heatKey = (dn, up, lo, hi) => `<span style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-variant-numeric:tabular-nums"><small>${lo}</small><b aria-hidden="true" style="display:inline-block;flex:none;width:128px;height:10px;border-radius:5px;background:linear-gradient(90deg,${[1, .7, .4, .15].map(t => heatCss(dn, t)).join(',')},transparent 50%,${[.15, .4, .7, 1].map(t => heatCss(up, t)).join(',')});box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)"></b><small>${hi}</small></span>`;
+const NS_CAP = {att: .45, fg: .10};                              // |log ratio| at the top of the scale (~95th pct: attempts / FG%)
+const nsCap = () => (NSMET === 'fg' ? NS_CAP.fg : NS_CAP.att) * (NSMODE === 'ov' ? HEAT_OV : 1);
+const nsHeat = v => NSMET === 'fg' ? heatOf(v, nsCap(), 'good', 'bad') : heatOf(v, nsCap(), 'hot', 'cold');
+function nsFill(v, w){ const h = nsHeat(v); return h ? heatCss(h[0], h[1], w) : 'none'; }
 function nsDots(s){
   let out = '';
   for (let i = 0; i + 1 < s.length; i += 2){
@@ -336,8 +356,8 @@ function nsDots(s){
 // tell if the player shoots in a good location'): his last 300 attempts grouped by square, one circle each, sized by how often he shoots
 // there and FILLED with the map's colour at that square (strong colour = the map rates his spot strongly; a pale circle = about average),
 // the map faded behind; `fit` = the map's value averaged over his attempts (how favourable his spots are on the map shown)
-const nsSpFill = v => { if (v == null) return 'rgba(255,255,255,.10)'; const fg = NSMET === 'fg', d = v - 1, a = Math.min(1, Math.abs(d) / (fg ? .15 : .25));
-  return `rgba(${d >= 0 ? (fg ? '52,210,122' : '255,99,71') : (fg ? '240,72,72' : '70,150,255')},${(.1 + .9 * a).toFixed(2)})`; };
+const nsSpFill = v => { const h = nsHeat(v); if (!h) return 'rgba(255,255,255,.10)'; const c = heatRGBA(h[0], h[1]);
+  return `rgba(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])},${Math.max(.3, c[3]).toFixed(2)})`; };
 function nsSpots(s, vals){
   const cell = {};
   for (let i = 0; i + 1 < s.length; i += 2){
@@ -474,8 +494,9 @@ function nsmPanel(g, pv){
   const ars = Object.entries(NSM.lg.arch || {}).sort((a, b) => b[1].n - a[1].n).map(([a]) => a);
   const arRow = NSMODE === 'def' && ars.length ? `<div class="nsm-arr"><span class="small muted">Shooter type:</span><button type="button" data-nsar="" aria-pressed="${!NSAR}">All</button>${ars.map(a =>
     `<button type="button" data-nsar="${esc(a)}" aria-pressed="${NSAR === a}">${esc(a)}</button>`).join('')}</div>` : '';
-  const key = NSMET === 'fg' ? `<span><i style="background:rgba(52,210,122,.85)"></i>makes more than average</span><span><i style="background:rgba(240,72,72,.8)"></i>misses more</span>`
-    : `<span><i style="background:rgba(255,99,71,.85)"></i>more attempts than average</span><span><i style="background:rgba(70,150,255,.7)"></i>fewer</span>`;
+  const kp = heatPct(nsCap());
+  const key = NSMET === 'fg' ? `${heatKey('bad', 'good', kp[0], kp[1])}<span>red misses more · green makes more than average · brighter = bigger gap</span>`
+    : `${heatKey('cold', 'hot', kp[0], kp[1])}<span>blue fewer · red more attempts than average · brighter = bigger gap</span>`;
   return `<section class="panel"><div class="phead"><h2>Shot map</h2>${pv}<span class="muted small">this season · ${NSM.games} games through ${esc(NSM.through)}</span></div>
     <div class="nsm-top">${seg}${met}<div class="nsm-key">${key}<span class="muted">basket at the top · faded where few shots happen</span></div></div>${arRow}
     ${nsBlock(g.away, g.home, g)}${nsBlock(g.home, g.away, g)}
@@ -1099,8 +1120,8 @@ function muDisGame(R){
 // shaded on a continuous scale by the same matchup number (full colour at +/-15%), the team's best for that stat ringed, a cell the D
 // rating disagrees with marked; players by projected minutes. Display only.
 function muHeat(R){
-  const shade = v => { const a = Math.min(1, Math.abs(v) / 15), w = Math.round(8 + a * 62);
-    return Math.abs(v) < .5 ? '' : `background:color-mix(in srgb,var(${v > 0 ? '--good' : '--bad'}) ${w}%,transparent)${a >= .75 ? ';color:#fff' : ''}`; };
+  const shade = v => { if (Math.abs(v) < .5) return ''; const sd = v > 0 ? 'good' : 'bad', t = Math.abs(v) / 15, ink = heatInk(sd, t);   // by intensity (2026-12-09)
+    return `background:${heatCss(sd, t)}${ink ? `;color:${ink};--ink:${ink}` : ''}`; };
   const team = (g, t) => {
     const by = new Map(); for (const r of R) if (r.g.id === g.id && r.p.t === t){ if (!by.has(r.p.k)) by.set(r.p.k, {r, c: {}}); by.get(r.p.k).c[r.st] = r; }
     const rows = [...by.values()].sort((a, b) => b.r.m - a.r.m);
@@ -1110,7 +1131,7 @@ function muHeat(R){
         const bst = x.best && x.lv >= 1, n = Math.round(x.v);
         return `<td class="${bst ? 'best' : ''}${x.dis ? ' dis' : ''}" style="${shade(x.v)}" title="${esc(muWhy(x))}${bst ? ' · his team’s best for this stat' : ''}${x.dis ? ' · the D rating disagrees' : ''}">${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n)}<i>%</i></td>`; }).join('')}</tr>`).join('')}</tbody></table></div>`;
   };
-  return `<div class="muhk"><span class="muhg" aria-hidden="true"></span><span class="small muted">tough −15% … neutral … +15% soft · <span class="muhk-b">ringed</span> = team’s best (light green or better) · <span class="muhk-d">dot</span> = D rating disagrees · m = projected minutes</span></div>
+  return `<div class="muhk">${heatKey('bad', 'good', 'tough −15%', '+15% soft')}<span class="small muted">brighter = bigger gap · <span class="muhk-b">ringed</span> = team’s best (light green or better) · <span class="muhk-d">dot</span> = D rating disagrees · m = projected minutes</span></div>
     <div class="muhm">${muGames().map(g => `<div class="muhm-g"><div class="muhm-gh">${esc(g.away)} @ ${esc(g.home)} <small>${esc(g.start || '')}</small></div><div class="muhm-t">${team(g, g.away)}${team(g, g.home)}</div></div>`).join('')}</div>`;
 }
 function muView(){

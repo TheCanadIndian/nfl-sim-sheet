@@ -851,11 +851,31 @@ const nfGrade = v => v >= 1.12 ? ['Hole', 'h2'] : v >= 1.05 ? ['Soft spot', 'h1'
 // smoothly; the areas are still there to tap
 const NF_XC = [53.33 / 6, 53.33 / 2, 53.33 * 5 / 6], NF_YC = [-3, 2.5, 7.5, 12.5, 17.5, 25, 36];
 const nfSeg = (C, v) => { if (v <= C[0]) return [0, 0, 0]; for (let j = 0; j < C.length - 1; j++) if (v < C[j + 1]){ const t = (v - C[j]) / (C[j + 1] - C[j]); return [j, j + 1, t * t * (3 - 2 * t)]; } const k = C.length - 1; return [k, k, 0]; };
-function nfRGBA(v, w){
-  if (NFMET === 'vol') return v >= 1 ? [255, 99, 71, Math.min(1, (v - 1) / .4) * .95 * w] : [70, 150, 255, Math.min(1, (1 - v) / .3) * .85 * w];
-  const s = NFMET === 'yds' ? .25 : .15;
-  return v >= 1 ? [52, 210, 122, Math.min(1, (v - 1) / s) * .95 * w] : [240, 72, 72, Math.min(1, (1 - v) / s) * .9 * w];
+// colours by intensity (owner 2026-12-09: 'on all the field maps and heat maps across all sports can we do the colors by intensity'):
+// each side of average steps from a dim shade through a strong one to a bright one as the gap grows (on the dark page the brightest
+// spot is the strongest: red -> orange -> amber, blue -> azure -> cyan, green -> lime, crimson -> hot pink), in place of one colour fading in; t = |log ratio| / cap, the cap near the 90-95th percentile of the map's
+// values. Same block in hockey/page.js, nba/page.js and nfl_page.js (each page's script stands alone).
+const HEAT = {hot: [[112, 28, 34], [204, 42, 38], [255, 112, 32], [255, 190, 46]], cold: [[28, 52, 124], [40, 100, 222], [36, 168, 255], [84, 228, 255]],
+  good: [[20, 86, 52], [30, 158, 84], [58, 220, 108], [178, 238, 62]], bad: [[106, 22, 40], [196, 36, 60], [255, 64, 92], [255, 112, 156]]};
+const HEAT_OV = 1.4;                                             // overlays multiply two maps: a wider scale (~sqrt 2)
+function heatRGBA(side, t){                                      // t 0..1 -> [r, g, b, alpha]; 0 = clear (average)
+  const S = HEAT[side]; t = Math.max(0, Math.min(1, t || 0));
+  if (t < .15) return [...S[0], .7 * t / .15];
+  const x = (t - .15) / .85 * 3, i = Math.min(2, Math.floor(x)), f = x - i, A = S[i], B = S[i + 1];
+  return [A[0] + (B[0] - A[0]) * f, A[1] + (B[1] - A[1]) * f, A[2] + (B[2] - A[2]) * f, .7 + .25 * x / 3];
 }
+// w < 1 = an area with few shots / plays: it drops down the scale (and a little see-through) rather than fading a bright colour to mud
+const heatFade = (side, t, w = 1) => { const c = heatRGBA(side, t * (.35 + .65 * w)); c[3] *= .75 + .25 * w; return c; };
+const heatCss = (side, t, w = 1) => { const c = heatFade(side, t, w); return `rgba(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])},${c[3].toFixed(3)})`; };
+const heatOf = (v, cap, up, dn) => v == null || !(v > 0) ? null : [v >= 1 ? up : dn, Math.abs(Math.log(v)) / cap];   // ratio -> [side, t]
+const heatPct = cap => ['−' + Math.round((1 - Math.exp(-cap)) * 100) + '%', '+' + Math.round((Math.exp(cap) - 1) * 100) + '%'];
+const heatInk = (side, t) => { const c = heatRGBA(side, t), m = k => { const x = (c[k] * c[3] + [17, 26, 31][k] * (1 - c[3])) / 255; return x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; };
+  return .2126 * m(0) + .7152 * m(1) + .0722 * m(2) > .18 ? '#0A0F12' : ''; };            // dark text on the bright end of a table cell
+const heatKey = (dn, up, lo, hi) => `<span style="display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-variant-numeric:tabular-nums"><small>${lo}</small><b aria-hidden="true" style="display:inline-block;flex:none;width:128px;height:10px;border-radius:5px;background:linear-gradient(90deg,${[1, .7, .4, .15].map(t => heatCss(dn, t)).join(',')},transparent 50%,${[.15, .4, .7, 1].map(t => heatCss(up, t)).join(',')});box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)"></b><small>${hi}</small></span>`;
+const NF_CAP = {vol: .50, yds: .30, suc: .27};                    // |log ratio| at the top of the scale (~90-95th pct of the team maps)
+const nfCap = () => NF_CAP[NFMET] * (NFMODE === 'ov' ? HEAT_OV : 1);
+const nfHeat = v => NFMET === 'vol' ? heatOf(v, nfCap(), 'hot', 'cold') : heatOf(v, nfCap(), 'good', 'bad');
+function nfRGBA(v, w){ const h = nfHeat(v); return h ? heatFade(h[0], h[1], w) : [0, 0, 0, 0]; }
 // a gentle Gaussian blur of the value grid (edges held), so neighbouring areas melt into each other instead of banding
 function nfBlur(A, w, h, sx, sy){
   const ker = sg => { if (!sg) return [1]; const r = Math.ceil(sg * 2.5), a = []; let t = 0; for (let i = -r; i <= r; i++){ const v = Math.exp(-i * i / (2 * sg * sg)); a.push(v); t += v; } return a.map(v => v / t); };
@@ -866,7 +886,7 @@ function nfBlur(A, w, h, sx, sy){
 }
 const NFIMG = new Map();
 function nfImg(V, W, run){                                       // values (+ fade weights) -> a data URL, cached
-  const key = (run ? 'r' : 'p') + NFMET + V.map((v, i) => (v == null ? 'n' : v.toFixed(3)) + ':' + W[i].toFixed(2)).join(',');
+  const key = (run ? 'r' : 'p') + NFMET + NFMODE + V.map((v, i) => (v == null ? 'n' : v.toFixed(3)) + ':' + W[i].toFixed(2)).join(',');
   if (NFIMG.has(key)) return NFIMG.get(key);
   if (NFIMG.size > 300) NFIMG.clear();
   let url = '';
@@ -922,8 +942,8 @@ function nfGrids(O, F, met, G){                                 // {P, R} for th
   const P = NFMODE === 'off' ? oP : NFMODE === 'def' ? dP : nfMul(oP, dP), R = NFMODE === 'off' ? oR : NFMODE === 'def' ? dR : nfMul(oR, dR);
   return {P, R, oP, oR, dP, dR};
 }
-const nfSpFill = v => { if (v == null) return 'rgba(255,255,255,.10)'; const vol = NFMET === 'vol', d = v - 1, a = Math.min(1, Math.abs(d) / (vol ? .25 : NFMET === 'yds' ? .15 : .1));
-  return `rgba(${d >= 0 ? (vol ? '255,99,71' : '52,210,122') : (vol ? '70,150,255' : '240,72,72')},${(.1 + .9 * a).toFixed(2)})`; };
+const nfSpFill = v => { const h = nfHeat(v); if (!h) return 'rgba(255,255,255,.10)'; const c = heatRGBA(h[0], h[1]);
+  return `rgba(${Math.round(c[0])},${Math.round(c[1])},${Math.round(c[2])},${Math.max(.3, c[3]).toFixed(2)})`; };
 const nfRow = a => a <= 0 ? 0 : a <= 4 ? 1 : a <= 9 ? 2 : a <= 14 ? 3 : a <= 19 ? 4 : a <= 29 ? 5 : 6;
 const NFTC = new Map();
 function nfTg(s){                                               // packed targets -> [{a: air yards, c: direction, k: caught, cell}]
@@ -1109,8 +1129,9 @@ function nfmPanel(g){
     `<button data-nfmet="${k}" aria-pressed="${NFMET === k}">${l}</button>`).join('')}</div>`;
   const grp = NFMODE === 'def' ? `<div class="nfm-arr"><span class="small muted">Targets to:</span><button type="button" data-nfgrp="" aria-pressed="${!NFGRP}">All</button>${Object.entries(NF_GRP).map(([k, l]) =>
     `<button type="button" data-nfgrp="${k}" aria-pressed="${NFGRP === k}">${l[0].toUpperCase() + l.slice(1)}</button>`).join('')}</div>` : '';
-  const key = NFMET === 'vol' ? `<span><i style="background:rgba(255,99,71,.85)"></i>more of the plays than average</span><span><i style="background:rgba(70,150,255,.7)"></i>fewer</span>`
-    : `<span><i style="background:rgba(52,210,122,.85)"></i>${NFMET === 'yds' ? 'more yards a play' : 'more successful plays'} than average</span><span><i style="background:rgba(240,72,72,.8)"></i>${NFMET === 'yds' ? 'fewer yards' : 'less success'}</span>`;
+  const kp = heatPct(nfCap());
+  const key = NFMET === 'vol' ? `${heatKey('cold', 'hot', kp[0], kp[1])}<span>blue fewer · red more of the plays than average · brighter = bigger gap</span>`
+    : `${heatKey('bad', 'good', kp[0], kp[1])}<span>red ${NFMET === 'yds' ? 'fewer yards' : 'less success'} · green ${NFMET === 'yds' ? 'more yards a play' : 'more successful plays'} than average · brighter = bigger gap</span>`;
   return `<section class="panel"><div class="phead"><h2>${esc(g.away)} at ${esc(g.home)}: field map</h2><span class="muted small">this season · ${NFM.games} games through ${esc(NFM.through)}</span></div>
     <div class="nfm-top">${seg}${met}<div class="nfm-key">${key}<span class="muted">offense going up · faded where few passes go</span></div></div>${grp}
     ${nfBlock(g.away, g.home, g)}${nfBlock(g.home, g.away, g)}
@@ -1932,8 +1953,8 @@ function nfhVal(key, team, col){                               // [allowed a gam
 }
 // TDs are a handful a season per defense: pulled toward the league with 6 pseudo-games (yards / catches stay raw, like the matchup line)
 const nfhV = (x, col) => /TD$/.test(col) ? (x[0] * x[2] + x[1] * 6) / (x[2] + 6) / x[1] : x[0] / x[1];
-const nfhShade = v => { const d = v - 1, a = Math.min(1, Math.abs(d) / .3), w = Math.round(8 + a * 62);
-  return Math.abs(d) < .03 ? '' : `background:color-mix(in srgb,var(${d > 0 ? '--good' : '--bad'}) ${w}%,transparent)${a >= .75 ? ';color:#fff' : ''}`; };
+const nfhShade = v => { if (v == null) return ''; const d = v - 1; if (Math.abs(d) < .03) return '';   // by intensity (2026-12-09)
+  const sd = d > 0 ? 'good' : 'bad', t = Math.abs(d) / .3, ink = heatInk(sd, t); return `background:${heatCss(sd, t)}${ink ? `;color:${ink};--ink:${ink}` : ''}`; };
 const nfhPct = v => { const n = Math.round((v - 1) * 100); return `${n > 0 ? '+' : n < 0 ? '−' : ''}${Math.abs(n)}<i>%</i>`; };
 function nfhTeam(g, team, opp){
   const PO = {QB: 0, RB: 1, WR: 2, TE: 3}, use = p => p.pos === 'QB' ? (p.s.att || [0])[MEAN] : (p.s.tgt || [0])[MEAN] + (p.s.car || [0])[MEAN];
@@ -1966,7 +1987,7 @@ function renderMatchups(){
   const games = [...D.games].sort((a, b) => String(a.sort || '').localeCompare(String(b.sort || '')));
   const slate = new Set(games.flatMap(g => [g.home, g.away]));
   const all = [...new Set(Object.values(D.dvp).flatMap(T => T.rows.map(r => r.team)))].sort();
-  const key = `<div class="nfh-k"><span class="nfh-g" aria-hidden="true"></span><span class="small muted">tough −30% … league average … +30% soft · <span class="nfh-kb">ringed</span> = his team’s best for that stat</span></div>`;
+  const key = `<div class="nfh-k">${heatKey('bad', 'good', 'tough −30%', '+30% soft')}<span class="small muted">brighter = bigger gap · <span class="nfh-kb">ringed</span> = his team’s best for that stat</span></div>`;
   const head = `<thead><tr><th class="l">Defense</th>${NFH_DEF.map(([, , gl, sl]) => `<th>${gl}<small>${sl}</small></th>`).join('')}</tr></thead>`;
   const rest = all.filter(t => !slate.has(t));
   return `<section class="panel"><div class="phead"><h2>Matchup heatmap, every player</h2><span class="small muted">week ${esc(D.week)} · ${games.length} game${games.length === 1 ? '' : 's'} on this page</span></div>${key}

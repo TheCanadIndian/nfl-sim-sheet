@@ -158,7 +158,7 @@ tr.xrow td{background:color-mix(in srgb,var(--sel) 5%,transparent);padding:12px 
 table.muht{width:100%;border-collapse:separate;border-spacing:3px}table.muht th{font-size:11px;color:var(--muted);font-weight:600;text-align:center;padding:0 2px}table.muht th.l{text-align:left}
 table.muht td{text-align:center;font-weight:700;font-size:12.5px;border-radius:5px;padding:5px 2px;min-width:44px;position:relative;background:var(--sunk);font-variant-numeric:tabular-nums}table.muht td i{font-style:normal;font-weight:500;font-size:10px;opacity:.75}
 table.muht td.l{text-align:left;background:none;font-weight:400;padding-left:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}table.muht td.l small{color:var(--muted);margin-left:5px;font-size:11px}
-table.muht td.na{color:var(--muted);font-weight:400;background:none}table.muht td.best{box-shadow:inset 0 0 0 2px var(--ink)}table.muht td.dis::after{content:'';position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:#F2C14E}
+table.muht td.na{color:var(--muted);font-weight:400;background:none}table.muht td.best{box-shadow:inset 0 0 0 2px var(--ink)}table.muht td.dis::after{content:'';position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;background:#F2C14E;box-shadow:0 0 0 1.5px rgba(10,15,18,.6)}
 .mupdf{border:1px solid var(--faint);background:var(--surface);color:var(--ink);border-radius:7px;padding:6px 12px;font-weight:600;font-size:13px;cursor:pointer;margin-left:auto}a.mupdf{text-decoration:none;display:inline-block;margin-left:6px}
 .mupdf:disabled{opacity:.6;cursor:wait}
 .mukey{display:flex;flex-wrap:wrap;gap:4px;font-size:11.5px}.mukey span{border-radius:4px;padding:1px 7px;color:var(--ink)}
