@@ -2,7 +2,7 @@
 "sport": "nhl",
 "date": "2026-12-09",
 "lock": "2026-12-10T00:00:00+00:00",
-"frozen_at": "2026-12-09T18:08:31.864Z",
+"frozen_at": "2026-12-09T18:22:34.797Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -204,13 +204,13 @@
 "line": null,
 "name": null,
 "lab": "NJD moneyline",
-"p": 0.6474,
+"p": 0.6349,
 "price": -184,
 "book": "Novig"
 }
 ],
-"p": 0.32492,
-"d": 3.078,
+"p": 0.3186,
+"d": 3.139,
 "first": "2026-12-10T00:00:00+00:00",
 "res": null
 },
@@ -250,7 +250,7 @@
 },
 {
 "card": "Same-game combos (experimental)",
-"tier": "Goal + win",
+"tier": "Goal + over 5.5",
 "legs": [
 {
 "gid": "2026020496",
@@ -258,27 +258,27 @@
 "kind": "goal",
 "side": "o",
 "line": 0.5,
-"name": "timo meier",
-"lab": "Timo Meier to score",
-"p": 0.3464,
-"price": 192,
+"name": "jack hughes",
+"lab": "Jack Hughes to score",
+"p": 0.4186,
+"price": 136,
 "book": "Novig"
 },
 {
 "gid": "2026020496",
 "start": "2026-12-10T00:00:00Z",
-"kind": "ml",
-"side": "home",
-"line": null,
+"kind": "total",
+"side": "over",
+"line": 5.5,
 "name": null,
-"lab": "NJD moneyline",
-"p": 0.6474,
-"price": -184,
+"lab": "DET-NJD over 5.5",
+"p": 0.5126,
+"price": -126,
 "book": "Novig"
 }
 ],
-"p": 0.2689,
-"d": 3.719,
+"p": 0.26626,
+"d": 3.756,
 "first": "2026-12-10T00:00:00+00:00",
 "res": null
 },
@@ -306,13 +306,13 @@
 "line": null,
 "name": null,
 "lab": "DAL moneyline",
-"p": 0.6465,
-"price": -180,
-"book": "Hard Rock"
+"p": 0.6461,
+"price": -184,
+"book": "Novig"
 }
 ],
-"p": 0.31266,
-"d": 3.198,
+"p": 0.31245,
+"d": 3.201,
 "first": "2026-12-10T00:30:00+00:00",
 "res": null
 },
@@ -340,13 +340,13 @@
 "line": null,
 "name": null,
 "lab": "DAL moneyline",
-"p": 0.6465,
-"price": -180,
-"book": "Hard Rock"
+"p": 0.6461,
+"price": -184,
+"book": "Novig"
 }
 ],
-"p": 0.29586,
-"d": 3.38,
+"p": 0.29566,
+"d": 3.382,
 "first": "2026-12-10T00:30:00+00:00",
 "res": null
 },
@@ -374,13 +374,13 @@
 "line": null,
 "name": null,
 "lab": "DAL moneyline",
-"p": 0.6465,
-"price": -180,
-"book": "Hard Rock"
+"p": 0.6461,
+"price": -184,
+"book": "Novig"
 }
 ],
-"p": 0.28661,
-"d": 3.489,
+"p": 0.28641,
+"d": 3.491,
 "first": "2026-12-10T00:30:00+00:00",
 "res": null
 },
@@ -476,13 +476,13 @@
 "line": null,
 "name": null,
 "lab": "LAK moneyline",
-"p": 0.6414,
+"p": 0.6409,
 "price": -205,
 "book": "Novig"
 }
 ],
-"p": 0.28119,
-"d": 3.556,
+"p": 0.28094,
+"d": 3.559,
 "first": "2026-12-10T02:30:00+00:00",
 "res": null
 },
@@ -692,82 +692,14 @@
 "line": null,
 "name": null,
 "lab": "SJS moneyline",
-"p": 0.3586,
+"p": 0.3591,
 "price": 190,
 "book": "ProphetX"
 }
 ],
-"p": 0.16518,
+"p": 0.16544,
 "d": 6.96,
 "first": "2026-12-10T00:30:00+00:00",
-"res": null
-},
-{
-"card": "Shots + moneyline parlays",
-"tier": "+250 to +600",
-"legs": [
-{
-"gid": "2026020496",
-"start": "2026-12-10T00:00:00Z",
-"kind": "ml",
-"side": "away",
-"line": null,
-"name": null,
-"lab": "DET moneyline",
-"p": 0.3526,
-"price": 185,
-"book": "betPARX"
-},
-{
-"gid": "2026020498",
-"start": "2026-12-10T02:30:00Z",
-"kind": "sog",
-"side": "o",
-"line": 2.5,
-"name": "quinton byfield",
-"lab": "Quinton Byfield over 2.5 shots",
-"p": 0.448,
-"price": 128,
-"book": "FD"
-}
-],
-"p": 0.15793,
-"d": 6.498,
-"first": "2026-12-10T00:00:00+00:00",
-"res": null
-},
-{
-"card": "Shots + moneyline parlays",
-"tier": "+600 to +1500",
-"legs": [
-{
-"gid": "2026020496",
-"start": "2026-12-10T00:00:00Z",
-"kind": "ml",
-"side": "away",
-"line": null,
-"name": null,
-"lab": "DET moneyline",
-"p": 0.3526,
-"price": 185,
-"book": "betPARX"
-},
-{
-"gid": "2026020498",
-"start": "2026-12-10T02:30:00Z",
-"kind": "sog",
-"side": "o",
-"line": 1.5,
-"name": "alexander wennberg",
-"lab": "Alexander Wennberg over 1.5 shots",
-"p": 0.4045,
-"price": 155,
-"book": "Novig"
-}
-],
-"p": 0.14261,
-"d": 7.268,
-"first": "2026-12-10T00:00:00+00:00",
 "res": null
 },
 {
@@ -794,12 +726,12 @@
 "line": null,
 "name": null,
 "lab": "SJS moneyline",
-"p": 0.3586,
+"p": 0.3591,
 "price": 190,
 "book": "ProphetX"
 }
 ],
-"p": 0.16518,
+"p": 0.16544,
 "d": 6.96,
 "first": "2026-12-10T00:30:00+00:00",
 "res": null
