@@ -54,3 +54,4 @@
 - **2026-12-07 evening:** skipped Monday. Both Dec 6 catches parlays lost; catches legs now 4 of 11 vs 4.8 priced (near price), parlays 0 for 8. Ours = fair again on every Novig/Kalshi main leg. Record 2 of 25 parlays, legs 10 of 34 vs 15.2 priced.
 - **2026-12-08:** Tuesday 11:30 run: no games before 6 PM ET (NBA and NHL start 7 PM or later), so no bets. Record unchanged, 2 of 25 parlays.
 - **2026-12-08 evening:** skipped Tuesday. Same picture: Hard Rock alt edges after Pinnacle moves, and sub-25% NHL goal longshots with ours <= fair. Record unchanged, 2 of 25 parlays.
+- **2026-12-09:** Wednesday 11:30 run: no games before 6 PM ET (3 NHL games, 7 PM or later), so no bets. Record unchanged, 2 of 25 parlays.
