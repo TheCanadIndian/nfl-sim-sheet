@@ -2,7 +2,7 @@
 "sport": "nhl",
 "date": "2026-12-08",
 "lock": "2026-12-09T00:00:00+00:00",
-"frozen_at": "2026-12-09T00:28:05.432Z",
+"frozen_at": "2026-12-09T00:33:53.408Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -1231,7 +1231,8 @@
 "p": 0.27554,
 "d": 3.629,
 "first": "2026-12-09T00:30:00+00:00",
-"res": null
+"res": null,
+"locked": true
 },
 {
 "card": "Same-game combos (experimental)",
@@ -1265,7 +1266,8 @@
 "p": 0.26213,
 "d": 3.815,
 "first": "2026-12-09T00:30:00+00:00",
-"res": null
+"res": null,
+"locked": true
 },
 {
 "card": "Same-game combos (experimental)",
@@ -1299,7 +1301,8 @@
 "p": 0.25287,
 "d": 3.955,
 "first": "2026-12-09T00:30:00+00:00",
-"res": null
+"res": null,
+"locked": true
 },
 {
 "card": "Same-game combos (experimental)",
@@ -1333,7 +1336,148 @@
 "p": 0.20959,
 "d": 4.771,
 "first": "2026-12-09T00:30:00+00:00",
-"res": null
+"res": null,
+"locked": true
+},
+{
+"card": "Parlays by payout (your books)",
+"tier": "+600 to +1500",
+"legs": [
+{
+"gid": "2026020489",
+"start": "2026-12-09T00:30:00Z",
+"kind": "sog",
+"side": "u",
+"line": 1.5,
+"name": "anton frondell",
+"lab": "Anton Frondell under 1.5 shots",
+"p": 0.4213,
+"price": 168,
+"book": "Novig"
+},
+{
+"gid": "2026020495",
+"start": "2026-12-09T03:00:00Z",
+"kind": "sog",
+"side": "u",
+"line": 1.5,
+"name": "tyler toffoli",
+"lab": "Tyler Toffoli under 1.5 shots",
+"p": 0.3969,
+"price": 168,
+"book": "Novig"
+}
+],
+"p": 0.16722,
+"d": 7.182,
+"first": "2026-12-09T00:30:00+00:00",
+"res": null,
+"locked": true
+},
+{
+"card": "Shots + moneyline parlays",
+"tier": "+250 to +600",
+"legs": [
+{
+"gid": "2026020489",
+"start": "2026-12-09T00:30:00Z",
+"kind": "sog",
+"side": "o",
+"line": 1.5,
+"name": "rutger mcgroarty",
+"lab": "Rutger Mcgroarty over 1.5 shots",
+"p": 0.5718,
+"price": 150,
+"book": "MGM"
+},
+{
+"gid": "2026020495",
+"start": "2026-12-09T03:00:00Z",
+"kind": "ml",
+"side": "away",
+"line": null,
+"name": null,
+"lab": "SEA moneyline",
+"p": 0.45,
+"price": 129,
+"book": "ProphetX"
+}
+],
+"p": 0.25734,
+"d": 5.725,
+"first": "2026-12-09T00:30:00+00:00",
+"res": null,
+"locked": true
+},
+{
+"card": "Shots + moneyline parlays",
+"tier": "+600 to +1500",
+"legs": [
+{
+"gid": "2026020489",
+"start": "2026-12-09T00:30:00Z",
+"kind": "ml",
+"side": "away",
+"line": null,
+"name": null,
+"lab": "CHI moneyline",
+"p": 0.3583,
+"price": 221,
+"book": "Novig"
+},
+{
+"gid": "2026020493",
+"start": "2026-12-09T01:00:00Z",
+"kind": "sog",
+"side": "o",
+"line": 1.5,
+"name": "adam edstrom",
+"lab": "Adam Edstrom over 1.5 shots",
+"p": 0.5571,
+"price": 145,
+"book": "MGM"
+}
+],
+"p": 0.19961,
+"d": 7.865,
+"first": "2026-12-09T00:30:00+00:00",
+"res": null,
+"locked": true
+},
+{
+"card": "Shots + moneyline parlays",
+"tier": "+600 to +1500",
+"legs": [
+{
+"gid": "2026020489",
+"start": "2026-12-09T00:30:00Z",
+"kind": "ml",
+"side": "away",
+"line": null,
+"name": null,
+"lab": "CHI moneyline",
+"p": 0.3583,
+"price": 221,
+"book": "Novig"
+},
+{
+"gid": "2026020491",
+"start": "2026-12-09T01:00:00Z",
+"kind": "sog",
+"side": "o",
+"line": 1.5,
+"name": "jonatan berggren",
+"lab": "Jonatan Berggren over 1.5 shots",
+"p": 0.5251,
+"price": 140,
+"book": "MGM"
+}
+],
+"p": 0.18814,
+"d": 7.704,
+"first": "2026-12-09T00:30:00+00:00",
+"res": null,
+"locked": true
 },
 {
 "card": "Same-game combos (experimental)",
@@ -1847,7 +1991,7 @@
 },
 {
 "card": "Parlays by payout (your books)",
-"tier": "+250 to +600",
+"tier": "+600 to +1500",
 "legs": [
 {
 "gid": "2026020491",
@@ -1862,6 +2006,18 @@
 "book": "Hard Rock"
 },
 {
+"gid": "2026020493",
+"start": "2026-12-09T01:00:00Z",
+"kind": "total",
+"side": "under",
+"line": 5.5,
+"name": null,
+"lab": "NSH-CGY under 5.5",
+"p": 0.476,
+"price": 126,
+"book": "Novig"
+},
+{
 "gid": "2026020495",
 "start": "2026-12-09T03:00:00Z",
 "kind": "total",
@@ -1874,49 +2030,27 @@
 "book": "Novig"
 }
 ],
-"p": 0.29678,
-"d": 3.685,
+"p": 0.14128,
+"d": 8.328,
 "first": "2026-12-09T01:00:00+00:00",
 "res": null
 },
 {
-"card": "Parlays by payout (your books)",
+"card": "Shots + moneyline parlays",
 "tier": "+600 to +1500",
 "legs": [
 {
-"gid": "2026020489",
-"start": "2026-12-09T00:30:00Z",
+"gid": "2026020493",
+"start": "2026-12-09T01:00:00Z",
 "kind": "sog",
-"side": "u",
+"side": "o",
 "line": 1.5,
-"name": "anton frondell",
-"lab": "Anton Frondell under 1.5 shots",
-"p": 0.4213,
-"price": 168,
-"book": "Novig"
+"name": "adam edstrom",
+"lab": "Adam Edstrom over 1.5 shots",
+"p": 0.5571,
+"price": 145,
+"book": "MGM"
 },
-{
-"gid": "2026020495",
-"start": "2026-12-09T03:00:00Z",
-"kind": "sog",
-"side": "u",
-"line": 1.5,
-"name": "tyler toffoli",
-"lab": "Tyler Toffoli under 1.5 shots",
-"p": 0.3969,
-"price": 168,
-"book": "Novig"
-}
-],
-"p": 0.16722,
-"d": 7.182,
-"first": "2026-12-09T00:30:00+00:00",
-"res": null
-},
-{
-"card": "Shots + moneyline parlays",
-"tier": "+250 to +600",
-"legs": [
 {
 "gid": "2026020494",
 "start": "2026-12-09T01:00:00Z",
@@ -1942,111 +2076,9 @@
 "book": "ProphetX"
 }
 ],
-"p": 0.26358,
-"d": 4.471,
+"p": 0.14685,
+"d": 10.954,
 "first": "2026-12-09T01:00:00+00:00",
-"res": null
-},
-{
-"card": "Shots + moneyline parlays",
-"tier": "+250 to +600",
-"legs": [
-{
-"gid": "2026020489",
-"start": "2026-12-09T00:30:00Z",
-"kind": "sog",
-"side": "o",
-"line": 1.5,
-"name": "rutger mcgroarty",
-"lab": "Rutger Mcgroarty over 1.5 shots",
-"p": 0.5718,
-"price": 150,
-"book": "MGM"
-},
-{
-"gid": "2026020495",
-"start": "2026-12-09T03:00:00Z",
-"kind": "ml",
-"side": "away",
-"line": null,
-"name": null,
-"lab": "SEA moneyline",
-"p": 0.45,
-"price": 129,
-"book": "ProphetX"
-}
-],
-"p": 0.25734,
-"d": 5.725,
-"first": "2026-12-09T00:30:00+00:00",
-"res": null
-},
-{
-"card": "Shots + moneyline parlays",
-"tier": "+600 to +1500",
-"legs": [
-{
-"gid": "2026020489",
-"start": "2026-12-09T00:30:00Z",
-"kind": "ml",
-"side": "away",
-"line": null,
-"name": null,
-"lab": "CHI moneyline",
-"p": 0.3583,
-"price": 221,
-"book": "Novig"
-},
-{
-"gid": "2026020493",
-"start": "2026-12-09T01:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 1.5,
-"name": "adam edstrom",
-"lab": "Adam Edstrom over 1.5 shots",
-"p": 0.5571,
-"price": 145,
-"book": "MGM"
-}
-],
-"p": 0.19961,
-"d": 7.865,
-"first": "2026-12-09T00:30:00+00:00",
-"res": null
-},
-{
-"card": "Shots + moneyline parlays",
-"tier": "+600 to +1500",
-"legs": [
-{
-"gid": "2026020489",
-"start": "2026-12-09T00:30:00Z",
-"kind": "ml",
-"side": "away",
-"line": null,
-"name": null,
-"lab": "CHI moneyline",
-"p": 0.3583,
-"price": 221,
-"book": "Novig"
-},
-{
-"gid": "2026020491",
-"start": "2026-12-09T01:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 1.5,
-"name": "jonatan berggren",
-"lab": "Jonatan Berggren over 1.5 shots",
-"p": 0.5251,
-"price": 140,
-"book": "MGM"
-}
-],
-"p": 0.18814,
-"d": 7.704,
-"first": "2026-12-09T00:30:00+00:00",
 "res": null
 }
 ],
