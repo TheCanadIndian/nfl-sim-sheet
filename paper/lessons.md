@@ -57,3 +57,4 @@
 - **2026-12-09:** Wednesday 11:30 run: no games before 6 PM ET (3 NHL games, 7 PM or later), so no bets. Record unchanged, 2 of 25 parlays.
 - **2026-12-09 evening:** skipped. 3 NHL games tonight; edges are sub-25% goal longshots or ours = fair. Record unchanged, 2 of 25 parlays.
 - **2026-12-10:** Thursday 11:30 run: no games before 6 PM ET (NBA and NHL both start 7 PM or later), so no bets. Record unchanged, 2 of 25 parlays.
+- **2026-12-10 evening:** skipped Thursday. NBA big edges are stale Kalshi off-market claims or Hard Rock alts after moves; NHL SOG gaps are 4 pts (paused). Record unchanged, 2 of 25 parlays.
