@@ -159,6 +159,54 @@ def poly_book(token):
                           [(float(x["price"]), float(x["size"])) for x in d.get("asks") or []])
 
 
+def _kal_sum(ob):
+    ob = ob or {}
+    return summarize_book([(float(p), float(q)) for p, q in ob.get("yes_dollars") or []],
+                          [(round(1 - float(p), 4), float(q)) for p, q in ob.get("no_dollars") or []])
+
+
+def _poly_sum(d):
+    return summarize_book([(float(x["price"]), float(x["size"])) for x in d.get("bids") or []],
+                          [(float(x["price"]), float(x["size"])) for x in d.get("asks") or []])
+
+
+def books_batch(kal, poly, chunk=100):
+    """Order books for many markets at once (2026-12-10: one request per market was ~10,000 requests on a 13-game NBA
+    night + the whole NFL week, 13 min, and the markets job hit its 20-min limit). Kalshi GET /markets/orderbooks takes up
+    to 100 tickers; Polymarket POST /books takes a list of token ids. Same books as kalshi_book / poly_book (checked on
+    live tickers); a chunk that fails falls back to one request per market. Returns {ticker or token: summary}."""
+    out = {}
+
+    def kal_chunk(tk):
+        for i in range(4):
+            try:
+                r = requests.get(f"{KAL}/markets/orderbooks", params=[("tickers", t) for t in tk], headers=H, timeout=25)
+                if r.status_code == 200:
+                    return {o["ticker"]: _kal_sum(o.get("orderbook_fp")) for o in r.json().get("orderbooks", []) if o.get("ticker")}
+            except (requests.RequestException, ValueError, KeyError):
+                pass
+            time.sleep(0.6 * (i + 1))
+        return {t: kalshi_book(t) for t in tk}
+
+    def poly_chunk(tk):
+        for i in range(4):
+            try:
+                r = requests.post(f"{CLOB}/books", json=[{"token_id": t} for t in tk], headers=H, timeout=25)
+                if r.status_code == 200:
+                    return {b["asset_id"]: _poly_sum(b) for b in r.json() if b.get("asset_id")}
+            except (requests.RequestException, ValueError, KeyError):
+                pass
+            time.sleep(0.6 * (i + 1))
+        return {t: poly_book(t) for t in tk}
+    kal, poly = list(dict.fromkeys(kal)), list(dict.fromkeys(poly))
+    jobs = [(kal_chunk, kal[i:i + chunk]) for i in range(0, len(kal), chunk)] + \
+           [(poly_chunk, poly[i:i + chunk]) for i in range(0, len(poly), chunk)]
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        for res in ex.map(lambda j: j[0](j[1]), jobs):
+            out.update(res)
+    return out
+
+
 # ------------------------------------------------------------------ our numbers per sport
 
 def p_over(d, line):
@@ -515,10 +563,9 @@ def run(sport):
     prows, pn = poly_rows(sport, O, upcoming)
     rows = krows + prows
     flag = rows                                             # every market: the pages show both sides' liquidity
-    with ThreadPoolExecutor(max_workers=4) as ex:
-        books = ex.map(lambda r: kalshi_book(r["ticker"]) if r["source"] == "kalshi" else poly_book(r["ticker"]), flag)
-        for r, b in zip(flag, books):
-            r["book"] = b
+    bk = books_batch([r["ticker"] for r in flag if r["source"] == "kalshi"], [r["ticker"] for r in flag if r["source"] != "kalshi"])
+    for r in flag:
+        r["book"] = bk.get(r["ticker"])
     for g in upcoming:
         for r in rows:
             if r["game"] == g["id"]:
