@@ -654,6 +654,9 @@ def _starts():
 
 def _tag_leg(sport, b):
     if sport == "nhl":
+        m = _re.match(r"^over ([\d.]+) shots$", str(b or ""))
+        if m:                                           # the shots rule (src 'sogr'), graded at its own line
+            return dict(kind="sog", side="o", line=float(m.group(1)))
         return dict(kind="goal", side="o", line=.5) if b == "goal" else dict(kind="fg", side="o", line=.5) if b == "first goal" else dict(kind="goal", side="o", line=1.5) if b == "2+ goals" else None
     if b == "first basket":                            # NBA first field goal of the game (parlays.nba_game marks it as fg)
         return dict(kind="fg", side="o", line=.5)
@@ -851,6 +854,9 @@ def tag_label(e):
                 else "Threes: spot-up shooters, every main-line over at your books (experimental)")
     if e.get("src") == "g2":
         return "2+ goals: every price at your books (baseline)" if e.get("grp") == "all" else "2+ goals: edge 5%+ at your books (experimental)"
+    if e.get("src") == "sogr":
+        return ("Shots on goal: price only, your book over the other books’ fair, one line per player, 5%+ edge (twin without our model; experimental)" if e.get("grp") == "price"
+                else "Shots on goal: one line per player, 5%+ edge (experimental)")
     if e.get("src") == "tl":
         return ("Teammate link: key teammate out, assists over, under 15% of his assists went to him (experimental)" if e.get("grp") == "afree"
                 else "Teammate link: key teammate out who fed 25%+ of his baskets, points / threes over (expected to lose; experimental)")
@@ -880,6 +886,7 @@ def tag_label(e):
 # Short chips for every tag a bet had (owner 2026-11-25: 'show all the tags for the people on the profit page'); first match wins,
 # a ladder rule's '+ consensus ...' twin adds the move chip too
 TAG_SHORT = [
+    ("shots on goal: price only", "SOG price twin"), ("shots on goal: one line per player", "SOG rule"),
     ("study pick + neutral matchup", "15%+ K + neutral"), ("study pick + best matchup", "15%+ K + best matchup"), ("study pick (narrowed)", "15%+ K · 230+"), ("study pick: kalshi rung", "15%+ K pick"),
     ("study pick: consensus line up + odds drop, soft", "Study: CONS + soft"), ("study pick: consensus line up + odds drop, pinnacle", "Study: CONS + PIN rung"),
     ("ladder candidates", "Ladder candidate"), ("ladder edge", "Ladder edge"), ("threes: one rung per player", "Threes rule"), ("rebounds: one rung per player", "Reb rule"),
@@ -1553,6 +1560,79 @@ def tags():
                 json.dump(dict(t=now.isoformat(timespec="seconds"), games=G2NOW), open(os.path.join(site, "markets", "g2now_nhl.json"), "w"), separators=(",", ":"))
             except OSError:
                 pass
+        # NHL shots on goal: the NBA threes rule's recipe on the sportsbooks' shot lines (owner 2026-12-09: 'I want to build a sog
+        # model in addition to the goals model' -> 'Lets try to form a system like we have for threes'; research/nhl_sog_rule.py +
+        # .txt, ledger 126). Every shots line a player has at Hard Rock / Novig: fair = the median two-way no-vig of the OTHER books
+        # at that line (2+), recalibrated (logit -.0180 + 1.0386 logit fair), moved .288 toward ours (the props 'p' at that line,
+        # hockey/sog.py) in log-odds; edge = chance x price - 1; per player-game his best edge over lines and the two books, 5-60%.
+        # Fit on Oct 13 - Nov 15, judged once on Nov 16 - Dec 8: +35% on 55 (halves +34 / +37, won 30 vs 22.7 priced; outcomes drawn
+        # from the fair beat it 3.8% of the time) -- but the search stretch was flat (+0.7% on 75) and the twin without ours (grp
+        # 'price': w 0, logit -.0348 + 1.0532 logit fair) did as well (+37% on 64): a lead. Judged at the LAST pregame price like the
+        # study: each row follows his current best pick while one qualifies and is dropped if none does before the start. Every
+        # line's numbers -> markets/sogrule_nhl.json (a live-branch file: NHL Shots tab board, screener tag).
+        if sport == "nhl":
+            lgc = lambda q: math.log(min(max(q, .01), .99) / (1 - min(max(q, .01), .99)))
+            sgz = lambda z: 1 / (1 + math.exp(-z))
+            P0 = lambda v: v[0] if isinstance(v, list) and v else (v if isinstance(v, (int, float)) else None)
+            SOGNOW = {}
+            for gid, G_ in (PR.get("props") or {}).items():
+                st = starts.get(str(gid))
+                if not st or PL.when(st) <= now:
+                    continue
+                for nm, ks in G_.items():
+                    lines = {}                                   # line -> {'o': {book: odds}, 'u': {...}, 'p': ours}
+                    for k, e_ in ks.items():
+                        if not str(k).startswith("sog") or not isinstance(e_, dict) or e_.get("l") is None:
+                            continue
+                        sp = [(float(e_["l"]), e_)]
+                        for la, a in (e_.get("a") or {}).items():
+                            try:
+                                sp.append((float(la), a))
+                            except ValueError:
+                                pass
+                        for l_, a in sp:
+                            x = lines.setdefault(l_, {"o": {}, "u": {}, "p": None})
+                            for sd in ("o", "u"):
+                                for b, v in (a.get(sd) or {}).items():
+                                    if P0(v) is not None:
+                                        x[sd].setdefault(b, P0(v))
+                            if x["p"] is None and a.get("p") is not None:
+                                x["p"] = a["p"]
+                    out_, best, best0 = {}, None, None
+                    for l_, x in sorted(lines.items()):
+                        nv = {b: (1 / dec(x["o"][b])) / ((1 / dec(x["o"][b])) + (1 / dec(x["u"][b]))) for b in set(x["o"]) & set(x["u"]) if b != "Kalshi"}
+                        med = lambda v: (v[len(v) // 2] if len(v) % 2 else (v[len(v) // 2 - 1] + v[len(v) // 2]) / 2)
+                        rec = {"p": x["p"], "f": round(med(sorted(nv.values())), 4) if len(nv) >= 2 else None, "b": {}}
+                        for bk in ("Hard Rock", "Novig"):
+                            if bk not in x["o"] or x["p"] is None:
+                                continue
+                            oth = sorted(v for b, v in nv.items() if b != bk)
+                            if len(oth) < 2:
+                                continue
+                            fo = med(oth); d_ = dec(x["o"][bk])
+                            mk = -.0180 + 1.0386 * lgc(fo)
+                            q = sgz(mk + .288 * (lgc(x["p"]) - mk)); q0 = sgz(-.0348 + 1.0532 * lgc(fo))
+                            rec["b"][bk] = [x["o"][bk], round(q, 4), round(q * d_ - 1, 4), round(fo, 4)]
+                            if .05 <= q * d_ - 1 <= .60 and (best is None or q * d_ > best[0]):
+                                best = (q * d_, l_, bk, x["o"][bk], q, fo)
+                            if .05 <= q0 * d_ - 1 <= .60 and (best0 is None or q0 * d_ > best0[0]):
+                                best0 = (q0 * d_, l_, bk, x["o"][bk], q0, fo)
+                        if rec["b"] or rec["f"] is not None:
+                            out_[f"{l_:g}"] = rec
+                    if out_:
+                        SOGNOW.setdefault(str(gid), {})[nm] = dict(L=out_, pk=[f"{best[1]:g}", best[2]] if best else None)
+                    for grp, bb in (("rule", best), ("price", best0)):
+                        kk = f"sogr|{grp}|{gid}|{nm}"
+                        if bb:
+                            e = log.setdefault(kk, dict(sport=sport, src="sogr", grp=grp, gid=gid, name=nm, first=now.isoformat(), start=st))
+                            e.update(bet=f"over {bb[1]:g} shots", book=bb[2], o=bb[3], p=round(bb[4], 4),
+                                     m=round(sgz(-.0348 + 1.0532 * lgc(bb[5])), 4), ours=lines[bb[1]]["p"])
+                        elif kk in log and log[kk].get("res") is None:
+                            del log[kk]
+            try:
+                json.dump(dict(t=now.isoformat(timespec="seconds"), games=SOGNOW), open(os.path.join(site, "markets", "sogrule_nhl.json"), "w"), separators=(",", ":"))
+            except OSError:
+                pass
         # NBA double / triple-doubles (owner 2026-10-27: 'yes' to grading them; sharp.oa_nba_ddtd -> markets/ddtd_nba.json):
         # every Yes at the owner's best book, its last pregame price (baseline, kept off the bets feed), and each first
         # sighting with an edge 5-40% (chance = 5% ours + 95% the books' fair, the screener's NBA weight)
@@ -2200,7 +2280,7 @@ def feed_data():
         ptag(_et_day(e.get("start") or e["first"]), e["sport"], e.get("name"), *_tag_prop(e.get("bet")), f"{e['sport'].upper()} {tag_label(e)}")
     for e in TG:
         d0 = _et_day(e.get("start") or e["first"])
-        if e.get("res") not in ("W", "L") or d0 < since30 or str(e.get("bet", "")).lower().startswith("under") or e.get("grp") == "all" or e.get("src") in ("fg", "fb", "pp1t3", "arch3", "sit") or (e.get("src") == "tl" and e.get("grp") == "fed"):
+        if e.get("res") not in ("W", "L") or d0 < since30 or str(e.get("bet", "")).lower().startswith("under") or e.get("grp") == "all" or e.get("src") in ("fg", "fb", "pp1t3", "arch3", "sit") or (e.get("src") == "tl" and e.get("grp") == "fed") or (e.get("src") == "sogr" and e.get("grp") == "price"):
             continue
         dd = dec(e["o"])
         tk = (e["sport"], str(e.get("gid")), e.get("name"), e.get("bet"), e.get("book"))

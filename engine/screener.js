@@ -116,7 +116,7 @@ function scStar(r, b){
   // ---------------------------------------------------------------- state (remembered per device)
   // alt lines on (owner 2026-10-25: "I feel like we are missing prices"): every rung shows; their fair is carried from
   // the main line (shown with ≈ where only our distribution carries it). Devices that had saved 'off' are switched on once.
-  const DEF = {sport: 'all', books: 'mine', edge: 5, price: 'all', stat: 'all', q: '', tagged: false, pinmv: false, consmv: false, knee: false, open: false, path: false, lad: false, ladc: 'all', consk: 'all', due: false, offm: false, softm: false, mub: false, soon: false, alts: true, promo: false, promok: 'all', pink: 'all', gap8: false, thr: false, ls: 0, lsk: 'e5', sl: false, ddt: '', ddb: 'all', ddh: false, slg: 'list', sort: 'edge'};
+  const DEF = {sport: 'all', books: 'mine', edge: 5, price: 'all', stat: 'all', q: '', tagged: false, pinmv: false, consmv: false, knee: false, open: false, path: false, lad: false, ladc: 'all', consk: 'all', due: false, offm: false, softm: false, mub: false, soon: false, alts: true, promo: false, promok: 'all', pink: 'all', gap8: false, thr: false, sogr: false, ls: 0, lsk: 'e5', sl: false, ddt: '', ddb: 'all', ddh: false, slg: 'list', sort: 'edge'};
   let S = {...DEF};
   try { Object.assign(S, JSON.parse(localStorage.getItem('simscreen-v2') || '{}')); } catch (e) {}
   if (!S.v3){ S.alts = true; S.v3 = 1; }
@@ -176,6 +176,10 @@ function scStar(r, b){
     return hist + `<span class="sc-tag ${bad ? 'warn' : 'ddok'}" title="${esc(`${L} Yes priced ${DDB[b].t}: ${ddRec(r.k, b)}. ${bad ? 'This price range has lost well beyond the vig.' : 'About even: the closest any double / triple-double range gets.'} research/nba_ddtd_filter.txt`)}">${L} ${DDB[b].t} ${x[0] != null ? sgn(x[0]) : sgn(x[2])}</span>`;
   }
   const sgn = v => (v >= 0 ? '+' : '−') + Math.abs(Math.round(v * 100)) + '%';
+  function sogTag(r){                                                        // the NHL shots rule's pick on this line
+    const t = r.sogr, oth = Object.entries(t.all || {}).map(([b, v]) => `${FULL[b] || b} ${am(v[0])} → ${sgn(v[2])}`).join(' · ');
+    return `<span class="sc-tag thr" title="${esc(`NHL shots rule pick: his best edge over every shots line at Hard Rock / Novig, 5–60%, the line the Profit page’s ‘NHL Shots on goal: one line per player, 5%+ edge’ grades (the pick on the NHL page’s Shots tab too). Chance ${pc(t.q)} = the other books’ no-vig ${pc(t.f)} (recalibrated) moved 29% toward our shots model (${t.p != null ? pc(t.p) : '–'}) · ${oth}. Unseen test Nov 16 – Dec 8: +35% on 55, but the same picks without our model did as well. Experimental, not proven.`)}">SOG rule · ${t.b === 'Novig' ? 'NV' : 'HR'} ${sgn(t.e)}</span>`;
+  }
   function thrTag(r){                                                        // the threes rule's pick on this line (build: THR)
     const t = r.thr, ob = r.prices.filter(x => x.b !== 'Kalshi' && MY.includes(x.b)).map(x => ` · ${FULL[x.b] || x.b} ${am(x.o)} → ${sgn(t.q * dec(x.o) - 1)} on the same chance`).join('');
     return `<span class="sc-tag thr" title="${esc(`Threes rule pick: his Kalshi threes rung with the best edge, the one the Profit page’s ‘NBA threes: one rung per player, 5%+ edge’ grades (the pick on the NBA Ladders tab’s Threes board too). Chance ${pc(t.q)} = Kalshi’s mid ${pc(t.m)} moved three-quarters of the way to our threes model (${pc(t.p)}) · Kalshi ${pc(t.c)} with the fee → ${sgn(t.ek)}${ob}. Experimental, not proven; its record is on the Profit page (Breakdowns › NBA threes).`)}">3PM rule · K ${sgn(t.ek)}</span>`;
@@ -194,6 +198,7 @@ function scStar(r, b){
     {n: 'NHL due', f: {sport: 'nhl', due: true, stat: 'goal', sort: 'start'}, t: 'Anytime goal for players creating 0.25+ xG a game and 0.10+ a game under it. Up at your best price Oct 12-29, stronger with no goal in 3+ games. Not proven.'},
     {n: 'Best edges', f: {edge: 5, price: 'plus'}, t: 'Edge 5%+ at +150 to +400 at your books. Close to the one slice that held up in both halves of the Oct 12-26 study; the price band was picked after the fact.'},
     {n: 'Top gaps, main lines', f: {edge: 5, alts: false, sort: 'gap'}, t: 'Main lines with a 5%+ edge, biggest gap first. Stop after the top 10 a day: the whole list lost. Mostly NHL; a few wins carry it. Not proven.'},
+    {n: 'NHL shots rule', f: {sport: 'nhl', sogr: true, sort: 'edge'}, t: 'The shots rule’s pick for each player: his shots line at Hard Rock or Novig where the other books’ no-vig price, moved 29% toward our shots model, beats the price by 5–60%. The line the Profit page’s ‘NHL Shots on goal: one line per player’ grades (also on the NHL page’s Shots tab). Experimental: +35% on 55 in its unseen test, but the same picks without our model did as well. Not proven.'},
     {n: 'NBA threes rule', f: {sport: 'nba', thr: true, sort: 'edge'}, t: 'The threes rule’s pick for each player: his Kalshi threes rung where Kalshi’s price moved three-quarters of the way to our threes model beats the ask with the fee by 5–60%. The rung the Profit page’s ‘NBA threes: one rung per player’ grades (also on the NBA Ladders tab’s Threes board). Experimental, not proven.'},
     {n: 'NFL ladder candidates', f:{sport: 'nfl', lad: true, ladc: 'Ladder candidate'}, t: 'Soft-matchup players’ higher rungs. Up in both halves through week 8. Rungs of one ladder win or lose together.'},
     {n: 'NFL catches 0%+, main', f: {sport: 'nfl', stat: 'rec', edge: 0, alts: false}, t: 'NFL receptions overs with any positive edge, main lines. Small sample, picked after the fact.'},
@@ -211,7 +216,7 @@ function scStar(r, b){
   const same = f => FKEYS.every(k => (f[k] ?? DEF[k]) === S[k]);
   if (location.hash === '#nba-shortlist') S = {...S, ...pick(QP[0].f)};      // the NBA Matchups tab links here
   function suggest(){                                                         // a default name from what's switched on
-    const on = {ddt: S.ddt ? (S.ddt === 'dd' ? 'Double-doubles' : 'Triple-doubles') + (S.ddb !== 'all' ? ' ' + DDB[S.ddb].t : '') : '', ls: S.ls ? `NBA +${S.ls} ${LSK[S.lsk] ? LSK[S.lsk].t : ''}` : '', gap8: 'NFL gap 8+', thr: 'Threes rule', promo: 'Study picks', tagged: 'Tagged', pinmv: 'PIN moved', consmv: 'CONS moved', due: 'Due', knee: 'Knees', path: 'Path legs', lad: 'Ladders', offm: 'Off market', open: 'Openers', softm: 'Soft', mub: 'Best matchups', soon: 'Next 6h', sl: 'NBA shortlist'};
+    const on = {ddt: S.ddt ? (S.ddt === 'dd' ? 'Double-doubles' : 'Triple-doubles') + (S.ddb !== 'all' ? ' ' + DDB[S.ddb].t : '') : '', ls: S.ls ? `NBA +${S.ls} ${LSK[S.lsk] ? LSK[S.lsk].t : ''}` : '', gap8: 'NFL gap 8+', thr: 'Threes rule', sogr: 'Shots rule', promo: 'Study picks', tagged: 'Tagged', pinmv: 'PIN moved', consmv: 'CONS moved', due: 'Due', knee: 'Knees', path: 'Path legs', lad: 'Ladders', offm: 'Off market', open: 'Openers', softm: 'Soft', mub: 'Best matchups', soon: 'Next 6h', sl: 'NBA shortlist'};
     const sub = {promo: S.promok !== 'all' && PROMO[S.promok] ? PROMO[S.promok].t : '', consmv: S.consk !== 'all' ? S.consk : '', pinmv: S.pink !== 'all' ? S.pink : ''};
     const bits = [S.sport === 'all' ? '' : SP[S.sport], ...Object.keys(on).filter(k => S[k]).map(k => sub[k] ? `${on[k]} (${sub[k]})` : on[k]), S.edge > -99 ? S.edge + '%+' : '', S.stat !== 'all' ? (STAT[S.stat] || S.stat) : '', S.price !== 'all' ? PRICE[S.price][2] : ''].filter(Boolean);
     return bits.join(' · ').slice(0, 40) || 'My filters'; }
@@ -354,6 +359,11 @@ function scStar(r, b){
             if (sport === 'nba' && ['pts', 'reb', 'ast', 'fg3m'].includes(k) && kp && x.p != null){ const ek = x.p * dec(kp.o) - 1; if (ek >= .15 && ek <= .4) R_.k15 = ek; }
             R_.promo = pm;
             if (sport === 'nba' && k === 'fg3m' && x.l != null){ const t = THR[`${gid}|${nm}`]; if (t && Math.abs(+x.l - t.l) < 1e-9) R_.thr = t; }
+            // NHL shots rule (owner 2026-12-09: 'a system like we have for threes'): the pick profit.py logs as 'NHL Shots on goal: one line
+            // per player, 5%+ edge' -- other books' no-vig at the line, recalibrated, moved .288 to ours; best edge 5-60% at Hard Rock / Novig
+            if (sport === 'nhl' && statKey === 'sog' && x.l != null){ const z = (SOGR[gid] || {})[nm];
+              if (z && z.pk && Math.abs(+z.pk[0] - +x.l) < 1e-9){ const L = (z.L || {})[z.pk[0]] || {}, v = (L.b || {})[z.pk[1]];
+                if (v) R_.sogr = {b: z.pk[1], o: v[0], q: v[1], e: v[2], f: v[3], p: L.p, all: L.b}; } }
             // NBA longshots (research/nba_longshot_tags.py): Novig / Kalshi prices +350 and longer, the study's edge and context
             if (sport === 'nba' && ['pts', 'reb', 'ast', 'fg3m'].includes(k) && !x.gone){
               const fl = x.main ? (x.pin && x.pin.o != null ? x.pin.o : null) : (typeof x.apin === 'number' ? x.apin : null);
@@ -408,6 +418,7 @@ function scStar(r, b){
     }
     return out;
   }
+  let SOGR = {};                                                           // NHL shots rule (profit.py tags src 'sogr' -> sogrule_nhl.json)
   async function load(){
     const res = await Promise.all(SPORTS.map(async sp => {
       try {
@@ -419,6 +430,7 @@ function scStar(r, b){
         }
         const DU = new Set();                                                  // 'due' goal luck (hockey/project.py -> dry_nhl.json)
         if (sp === 'nhl'){ const X = await fetch(`${root}markets/dry_nhl.json?t=${Date.now()}`, {cache: 'no-store'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+          SOGR = (await fetch(`${root}markets/sogrule_nhl.json?t=${Date.now()}`, {cache: 'no-store'}).then(r => r.ok ? r.json() : {}).catch(() => ({}))).games || {};
           for (const [g, v] of Object.entries(X.games || {})){ for (const n of v.due || []) DU.add(`${g}|${n}`); }
           // first goal scorer (sharp.fg_nhl -> fg_nhl.json, owner 2026-11-06): kind 'fg', Yes only. Fair: each book's prices divided by
           // its own total over the game's field (books listing 80%+ of the field), x .985 (no goal through OT ~1.5%), then the median
@@ -513,7 +525,7 @@ function scStar(r, b){
       if (S.sport !== 'all' && r.sport !== S.sport) continue;
       if (S.ddt && r.k !== S.ddt) continue;                                  // NBA double / triple-doubles (owner 2026-11-30)
       if (S.stat !== 'all' && r.statKey !== S.stat) continue;
-      if (!S.alts && !r.main && !(S.knee && r.knee) && !(S.path && r.path) && !(S.lad && r.lad) && !(S.ls && r.ls) && !(S.thr && r.thr) && !S.offm) continue;
+      if (!S.alts && !r.main && !(S.knee && r.knee) && !(S.path && r.path) && !(S.lad && r.lad) && !(S.ls && r.ls) && !(S.thr && r.thr) && !(S.sogr && r.sogr) && !S.offm) continue;
       // NBA longshots: the Novig / Kalshi price at that level that meets the picked combination (the bigger study edge wins)
       let lsp = null;
       if (S.ls){ if (!r.ls || !LSK[S.lsk]) continue; const qmax = 100 / (100 + S.ls) + 1e-9;
@@ -536,6 +548,7 @@ function scStar(r, b){
       if (S.promo && !(r.promo && r.promo.length && (S.promok === 'all' || r.promo.includes(S.promok)))) continue;
       if (S.gap8 && !r.gap8) continue;
       if (S.thr && !r.thr) continue;
+      if (S.sogr && !r.sogr) continue;
       if (q &&!(norm(r.name).includes(q) || norm(r.team).includes(q) || norm(r.game).includes(q))) continue;
       const ps = r.prices.filter(x => S.books === 'all' || mine.has(x.b)).sort((a, b) => dec(b.o) - dec(a.o));
       if (!ps.length) continue;
@@ -545,7 +558,7 @@ function scStar(r, b){
         : S.promo && r.promo && (S.promok === 'k15' || S.promok === 'k15n' || S.promok === 'k15z' || (S.promok === 'all' && r.promo.length && r.promo.every(t => t === 'k15' || t === 'k15n' || t === 'k15z'))) ? r.prices.find(x => x.b === 'Kalshi')
         : S.promo && r.promo && (S.promok === 'cs' || S.promok === 'cr' || (S.promok === 'all' && r.promo.some(t => t === 'cs' || t === 'cr'))) ? (ps.find(x => x.b === 'Hard Rock' || x.b === 'Novig') || ps[0])
         : S.gap8 && r.gap8 ? (r.prices.find(x => x.b === r.gap8.b) || ps[0])
-        : S.thr && r.thr ? (r.prices.find(x => x.b === 'Kalshi') || ps[0]) : null;
+        : S.thr && r.thr ? (r.prices.find(x => x.b === 'Kalshi') || ps[0]) : S.sogr && r.sogr ? (r.prices.find(x => x.b === r.sogr.b) || ps[0]) : null;
       if ((S.knee || S.open || S.path || S.ls) && !kb) continue;
       const best = kb || ps[0], [lo, hi] = PRICE[S.price] || PRICE.all;
       if (S.ddt){ const q_ = 1 / dec(best.o), B_ = DDB[S.ddb];
@@ -553,11 +566,11 @@ function scStar(r, b){
         if (S.ddh && !(r.ddh && r.ddh[3] >= 5 && r.ddh[2] / r.ddh[3] - q_ >= .15)) continue;
         out.push({...r, best, n: ps.length, lsp}); continue; }                // its own price bands; no edge floor (none of these has an edge)
       if (!S.ls && (best.o < lo || best.o >= hi)) continue;                   // longshots: the level is the price filter
-      if (!S.ls && !S.knee && !S.open && !S.path && !S.lad && !S.offm && !S.due && !S.promo && !S.gap8 && !S.thr && !(S.consmv && S.consk !== 'all') && !(S.pinmv && S.pink !== 'all') && S.edge > -99 && !(best.edge != null && !best.est && best.edge * 100 >= S.edge)) continue;
-      if (!S.ls && !S.thr && !r.gone && !r.offOnly && !S.lad && best.edge != null && best.edge > .6) continue;            // 60%+ claimed edges are stale or broken quotes (longshots: checked on the study edge above)
+      if (!S.ls && !S.knee && !S.open && !S.path && !S.lad && !S.offm && !S.due && !S.promo && !S.gap8 && !S.thr && !S.sogr && !(S.consmv && S.consk !== 'all') && !(S.pinmv && S.pink !== 'all') && S.edge > -99 && !(best.edge != null && !best.est && best.edge * 100 >= S.edge)) continue;
+      if (!S.ls && !S.thr && !S.sogr && !r.gone && !r.offOnly && !S.lad && best.edge != null && best.edge > .6) continue;            // 60%+ claimed edges are stale or broken quotes (longshots: checked on the study edge above)
       out.push({...r, best, n: ps.length, lsp});
     }
-    const key = {edge: r => r.lsp ? -(r.lsp.e ?? -9) : S.thr && r.thr ? -r.thr.ek : -(r.best.est ? -9 : r.best.edge ?? -9), gap: r => -(r.best.est ? 0 : (r.best.q ?? 0) - 1 / dec(r.best.o)), start: r => r.start || 9e15, price: r => -r.best.o}[S.sort] || (r => 0);
+    const key = {edge: r => r.lsp ? -(r.lsp.e ?? -9) : S.thr && r.thr ? -r.thr.ek : S.sogr && r.sogr ? -r.sogr.e : -(r.best.est ? -9 : r.best.edge ?? -9), gap: r => -(r.best.est ? 0 : (r.best.q ?? 0) - 1 / dec(r.best.o)), start: r => r.start || 9e15, price: r => -r.best.o}[S.sort] || (r => 0);
     return out.sort((a, b) => key(a) - key(b));
   }
   const chip = (k, v, lab, on) => `<button class="sc-chip${on ? ' on' : ''}" data-k="${k}" data-v="${esc(v)}" aria-pressed="${on}">${lab}</button>`;
@@ -566,13 +579,13 @@ function scStar(r, b){
     const V = view(), stats = [...new Set(ROWS.filter(r => S.sport === 'all' || r.sport === S.sport).map(r => r.statKey))];
     const when = Object.entries(FETCHED).filter(([, t]) => t).map(([s, t]) => `${SP[s]} ${new Date(t).toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'})}`).join(' · ');
     const tm = t => t ? new Date(t).toLocaleString([], {weekday: 'short', hour: 'numeric', minute: '2-digit'}) : '';
-    const row = r => { const b = r.best, tq = !r.lsp && S.thr && r.thr ? r.thr.q : null, lch = r.lsp && r.lsp.ch != null ? r.lsp.ch : tq;
+    const row = r => { const b = r.best, tq = !r.lsp && S.thr && r.thr ? r.thr.q : !r.lsp && S.sogr && r.sogr ? r.sogr.q : null, lch = r.lsp && r.lsp.ch != null ? r.lsp.ch : tq;
       // book tint (owner 2026-12-08): a line Novig posts = light sky blue; Novig and Kalshi both = Kalshi's mint blending into it
       const hN = r.prices.some(x => x.b === 'Novig'), hK = r.prices.some(x => x.b === 'Kalshi'), bkc = hN ? (hK ? ' bk-kn' : ' bk-n') : '';
       const ev = lch != null ? lch * dec(b.o) - 1 : r.lsp ? null : b.edge;     // longshots: the study's chance against the price shown (Kalshi with the fee)
       const lsMet = r.lsp ? Object.keys(LSK).filter(t => LSK[t].f(r.ls, r.lsp)) : [];
       const lvl = S.sl ? 350 : S.ls;
-      const tags = [r.lsp ? `<span class="sc-tag promo" title="${esc(`NBA longshot +${lvl}: ${lsMet.map(t => LSK[t].t).join(', ')}. ${r.lsp.e != null ? `Chance = .1 ours + .9 the sharp fair at this line (the study’s); edge ${sgn(r.lsp.e)} at ${r.lsp.b === 'Kalshi' ? 'Kalshi’s ask before the fee (the big number has the fee in)' : 'the Novig price'}. ` : ''}${S.sl ? lsMet.map(t => `${LSK[t].t}: ${lsRec(350, t)}`).join('; ') : `${LSK[S.lsk].t}: ${lsRec(S.ls, S.lsk)}`}. Picked after looking; not proven.`)}">LS +${lvl}${S.sl ? ' · ' + esc(lsShort(lsMet)) : ''}</span>` : '', ...(r.promo || []).map(t => `<span class="sc-tag promo" title="${esc(PROMO[t].tip)}">★ ${esc(PROMO[t].t)}</span>`), r.gap8 ? `<span class="sc-tag promo" title="Our chance ${Math.round(r.p * 100)}% vs the other books’ no-vig fair ${Math.round(r.gap8.fair * 100)}% at ${esc(r.gap8.b)}. NFL gap 8+: 2026 search +18% on 319, unseen +40% on 164; tracked on the Profit page, not proven.">GAP · ours ${Math.round(r.p * 100)}% vs ${Math.round(r.gap8.fair * 100)}%</span>` : '', r.thr ? thrTag(r) : '',r.value ? (b.fair != null && b.fair - 1 / dec(b.o) >= .15 ? '<span class="sc-tag off" title="The Value tag on this line sits 15+ pts under the sharp fair: usually a stale or broken quote. Check the price is real before betting (edge audit, Nov 11).">Off · check price</span>' : '<span class="sc-tag v" title="Value tag on the sport page">Value</span>') : '', r.lc ? '<span class="sc-tag lc" title="LC tag: beats the liquidity-weighted consensus">LC</span>' : '',
+      const tags = [r.lsp ? `<span class="sc-tag promo" title="${esc(`NBA longshot +${lvl}: ${lsMet.map(t => LSK[t].t).join(', ')}. ${r.lsp.e != null ? `Chance = .1 ours + .9 the sharp fair at this line (the study’s); edge ${sgn(r.lsp.e)} at ${r.lsp.b === 'Kalshi' ? 'Kalshi’s ask before the fee (the big number has the fee in)' : 'the Novig price'}. ` : ''}${S.sl ? lsMet.map(t => `${LSK[t].t}: ${lsRec(350, t)}`).join('; ') : `${LSK[S.lsk].t}: ${lsRec(S.ls, S.lsk)}`}. Picked after looking; not proven.`)}">LS +${lvl}${S.sl ? ' · ' + esc(lsShort(lsMet)) : ''}</span>` : '', ...(r.promo || []).map(t => `<span class="sc-tag promo" title="${esc(PROMO[t].tip)}">★ ${esc(PROMO[t].t)}</span>`), r.gap8 ? `<span class="sc-tag promo" title="Our chance ${Math.round(r.p * 100)}% vs the other books’ no-vig fair ${Math.round(r.gap8.fair * 100)}% at ${esc(r.gap8.b)}. NFL gap 8+: 2026 search +18% on 319, unseen +40% on 164; tracked on the Profit page, not proven.">GAP · ours ${Math.round(r.p * 100)}% vs ${Math.round(r.gap8.fair * 100)}%</span>` : '', r.thr ? thrTag(r) : '', r.sogr ? sogTag(r) : '',r.value ? (b.fair != null && b.fair - 1 / dec(b.o) >= .15 ? '<span class="sc-tag off" title="The Value tag on this line sits 15+ pts under the sharp fair: usually a stale or broken quote. Check the price is real before betting (edge audit, Nov 11).">Off · check price</span>' : '<span class="sc-tag v" title="Value tag on the sport page">Value</span>') : '', r.lc ? '<span class="sc-tag lc" title="LC tag: beats the liquidity-weighted consensus">LC</span>' : '',
                     r.off || r.offOnly ? '<span class="sc-tag off" title="Off-market price: 8+ pts from the fair (often stale; check before betting)">Off</span>' : '',
                     r.pin ? `<span class="sc-tag pin" title="Pinnacle moved this prop${r.pin.line ? ': line up ' + r.pin.line : ''}${r.pin.price ? (r.pin.line ? ' and' : ':') + ' the over got shorter' : ''} (tracked, experimental)">PIN${r.pin.line ? ' ▲' : ''}${r.pin.price ? ' ▼odds' : ''}</span>` : '',
                     r.pinr ? '<span class="sc-tag pin" title="Pinnacle moved this stat and flagged a higher rung at your books priced 10-60% over its carried fair (tracked, experimental)">PIN rung</span>' : '',
@@ -610,7 +623,7 @@ function scStar(r, b){
         <div class="sc-grp">${chip('books', 'mine', 'My books', S.books === 'mine')}${chip('books', 'all', 'All books', S.books === 'all')}</div>
         <div class="sc-grp"><span class="sc-l">Edge</span>${[[-100, 'Any'], [0, '0%+'], [3, '3%+'], [5, '5%+'], [10, '10%+']].map(([v, l]) => chip('edge', v, l, +S.edge === v)).join('')}</div>
         <div class="sc-grp">${Object.entries(PRICE).map(([k, v]) => chip('price', k, v[2], S.price === k)).join('')}</div>
-        <div class="sc-grp">${chip('ddt', 'x', 'NBA double / triple-doubles', !!S.ddt)}${chip('ls', 'x', 'NBA longshots', !!S.ls)}${chip('promo', 'x', `★ Study picks · ${ROWS.filter(r => r.promo && r.promo.length && (S.sport === 'all' || r.sport === S.sport)).length}`, S.promo).replace('class="sc-chip', 'class="sc-chip promo')}${chip('gap8', 'x', `NFL gap 8+ · ${ROWS.filter(r => r.gap8).length}`, S.gap8)}${chip('thr', 'x', `NBA threes rule · ${ROWS.filter(r => r.thr).length}`, S.thr)}${chip('tagged', 'x', 'Tagged only', S.tagged)}${chip('pinmv', 'x', 'Pinnacle moved', S.pinmv)}${chip('consmv', 'x', 'Consensus moved', S.consmv)}${chip('due', 'x', 'NHL due', S.due)}${chip('offm', 'x', 'Off market', S.offm)}${chip('knee', 'x', 'Ladder knees', S.knee)}${chip('lad', 'x', 'Ladders', S.lad)}${chip('path', 'x', 'Path legs', S.path)}${chip('open', 'x', 'Early openers', S.open)}${chip('softm', 'x', 'Soft matchup', S.softm)}${chip('mub', 'x', 'Best matchups', S.mub).replace('class="sc-chip', 'title="NBA: his team’s greenest matchup for this stat tonight (the NBA page’s Matchups tab), light green or better. Display only, not a tested rule." class="sc-chip')}${chip('soon', 'x', 'Next 6 hours', S.soon)}${chip('alts', 'x', 'Alt lines', S.alts)}</div>
+        <div class="sc-grp">${chip('ddt', 'x', 'NBA double / triple-doubles', !!S.ddt)}${chip('ls', 'x', 'NBA longshots', !!S.ls)}${chip('promo', 'x', `★ Study picks · ${ROWS.filter(r => r.promo && r.promo.length && (S.sport === 'all' || r.sport === S.sport)).length}`, S.promo).replace('class="sc-chip', 'class="sc-chip promo')}${chip('gap8', 'x', `NFL gap 8+ · ${ROWS.filter(r => r.gap8).length}`, S.gap8)}${chip('thr', 'x', `NBA threes rule · ${ROWS.filter(r => r.thr).length}`, S.thr)}${chip('sogr', 'x', `NHL shots rule · ${ROWS.filter(r => r.sogr).length}`, S.sogr)}${chip('tagged', 'x', 'Tagged only', S.tagged)}${chip('pinmv', 'x', 'Pinnacle moved', S.pinmv)}${chip('consmv', 'x', 'Consensus moved', S.consmv)}${chip('due', 'x', 'NHL due', S.due)}${chip('offm', 'x', 'Off market', S.offm)}${chip('knee', 'x', 'Ladder knees', S.knee)}${chip('lad', 'x', 'Ladders', S.lad)}${chip('path', 'x', 'Path legs', S.path)}${chip('open', 'x', 'Early openers', S.open)}${chip('softm', 'x', 'Soft matchup', S.softm)}${chip('mub', 'x', 'Best matchups', S.mub).replace('class="sc-chip', 'title="NBA: his team’s greenest matchup for this stat tonight (the NBA page’s Matchups tab), light green or better. Display only, not a tested rule." class="sc-chip')}${chip('soon', 'x', 'Next 6 hours', S.soon)}${chip('alts', 'x', 'Alt lines', S.alts)}</div>
         ${S.ddt ? (() => { const n = {all: 0, long: 0, mid: 0, fav: 0}, my = new Set(MY);
           ROWS.forEach(r => { if (r.k !== S.ddt) return; const ps = r.prices.filter(x => S.books === 'all' || my.has(x.b)); if (!ps.length) return;
             const q = Math.min(...ps.map(x => 1 / dec(x.o))); n.all++; n[ddBand(q)]++; });
@@ -637,6 +650,7 @@ function scStar(r, b){
           <select id="sc-sort" aria-label="Sort"><option value="edge"${S.sort === 'edge' ? ' selected' : ''}>Best edge</option><option value="gap"${S.sort === 'gap' ? ' selected' : ''}>Biggest gap</option><option value="start"${S.sort === 'start' ? ' selected' : ''}>Starting soonest</option><option value="price"${S.sort === 'price' ? ' selected' : ''}>Biggest payout</option></select>
           <button class="sc-reset" id="sc-reset">Reset</button></div></div>
       ${S.promo ? `<p class="sc-promo"><b>★ Study picks</b>${S.promok !== 'all' && PROMO[S.promok] ? ` · <b>${esc(PROMO[S.promok].t)}</b>: ${esc(PROMO[S.promok].tip)}` : ': slices that held up in both halves of the Nov 11 studies, none proven. Pick one above; hover a ★ tag for its record.'} No edge floor. Your own mix: combine the chips, e.g. Consensus moved → Odds down + Soft matchup.</p>` : ''}
+      ${S.sogr ? `<p class="sc-promo"><b>NHL shots rule</b>: one shots line per player at Hard Rock / Novig, the one the Profit page grades. Chance = the other books’ no-vig price at that line (2+ books), recalibrated, moved 29% of the way to our shots model; edge at the book’s price, 5–60%. No edge floor or price filter here. Experimental, not proven: unseen test Nov 16 – Dec 8 +35% on 55 (both halves up), but the same picks without our model did as well, so the gain so far is the book’s price vs the other books.</p>` : ''}
       ${S.thr ? `<p class="sc-promo"><b>NBA threes rule</b>: one Kalshi threes rung per player, the one the Profit page grades. Chance = Kalshi’s mid moved three-quarters of the way to our threes model; edge at Kalshi’s ask with the fee, 5–60%. Hard Rock / Novig at the same number show their edge on the same chance in the tag’s tooltip. No edge floor or price filter here. Experimental, not proven: its record is on the Profit page (Breakdowns › NBA threes).</p>` : ''}
       ${S.ddt ? `<p class="sc-promo"><b>NBA ${S.ddt === 'dd' ? 'double' : 'triple'}-doubles</b>: every Yes at ${S.books === 'mine' ? 'your books' : 'every book'}, any edge. Each row shows his own record (last 10 · this season) and how that price range has done: ${Object.keys(DDB).filter(b => b !== 'all').map(b => `${DDB[b].t} ${ddRec(S.ddt, b)}`).join('; ')}. No range or form filter has beaten the price on both your books and Kalshi; the longshot ranges lose the most, so treat these as fun bets, not edges.</p>` : ''}
       ${S.ls && LSK[S.lsk] ? (() => { const a = LSALL[S.ls];
@@ -651,7 +665,7 @@ function scStar(r, b){
   document.addEventListener('click', e => {
     const c = e.target.closest('.sc-chip[data-k]');
     if (c){ const k = c.dataset.k, v = c.dataset.v;
-      if (k === 'ddt') S.ddt = v === 'x' ? (S.ddt ? '' : 'dd') : v; else if (k === 'ddh') S.ddh = !S.ddh; else if (k === 'ls') S.ls = v === 'x' ? (S.ls ? 0 : 350) : +v; else if (k === 'promo' || k === 'gap8' || k === 'thr' ||k === 'tagged' || k === 'pinmv' || k === 'consmv' || k === 'due' || k === 'knee' || k === 'offm' || k === 'open' || k === 'path' || k === 'lad' || k === 'softm' || k === 'mub' || k === 'soon' || k === 'alts') S[k] = !S[k]; else if (k === 'edge') S.edge = +v; else S[k] = v;
+      if (k === 'ddt') S.ddt = v === 'x' ? (S.ddt ? '' : 'dd') : v; else if (k === 'ddh') S.ddh = !S.ddh; else if (k === 'ls') S.ls = v === 'x' ? (S.ls ? 0 : 350) : +v; else if (k === 'promo' || k === 'gap8' || k === 'thr' || k === 'sogr' || k === 'tagged' || k === 'pinmv' || k === 'consmv' || k === 'due' || k === 'knee' || k === 'offm' || k === 'open' || k === 'path' || k === 'lad' || k === 'softm' || k === 'mub' || k === 'soon' || k === 'alts') S[k] = !S[k]; else if (k === 'edge') S.edge = +v; else S[k] = v;
       if (k === 'sport') S.stat = 'all';
       SHOW = 60; save(); render(); return; }
     if (e.target.id === 'sc-more'){ SHOW += 60; render(); return; }

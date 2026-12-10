@@ -878,6 +878,7 @@ tr.pick td:first-child,tr.best td:first-child{box-shadow:inset 3px 0 0 var(--acc
       <button role="tab" data-view="games">Games</button>
       <button role="tab" data-view="plays">Plays</button>
       <button role="tab" data-view="board">All players</button>
+      <button role="tab" data-view="shots">Shots</button>
       <button role="tab" data-view="posdef">Defense vs position</button>
       <button role="tab" data-view="goalies">Goalies</button>
     </div>

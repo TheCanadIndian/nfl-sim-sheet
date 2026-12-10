@@ -693,6 +693,57 @@ const FG_BANDS = [[-1e9, 999, 'under +1000', ''], [1000, 1600, '+1000–1600', '
 let FGREC = null, G2N = null;
 try { fetch('../markets/fgrec_nhl.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(d => { if (d){ FGREC = d; render(); } }).catch(() => {}); } catch (e) {}
 try { fetch('../markets/g2now_nhl.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(d => { if (d && d.games){ G2N = d.games; render(); } }).catch(() => {}); } catch (e) {}
+// Shots rule (owner 2026-12-09: 'Lets try to form a system like we have for threes'; research/nhl_sog_rule.py): every shots line
+// at Hard Rock / Novig with the rule's chance = the other books' no-vig at that line (2+), recalibrated, moved .288 toward ours;
+// pick = his best edge 5-60% (profit.py tags src 'sogr' writes markets/sogrule_nhl.json every markets run). Display + tracked row.
+let SOGR = null, SOGT = null;
+try { fetch('../markets/sogrule_nhl.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(d => { if (d && d.games){ SOGR = d.games; SOGT = d.t; render(); } }).catch(() => {}); } catch (e) {}
+const SGBK = {'Hard Rock': 'HR', Novig: 'NV'};
+// the same name key as mkt.js norm() / profit._norm (dated pages don't load mkt.js)
+const sgNorm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z ]/g, '').replace(/\b(jr|sr|ii|iii|iv)\b/g, '').replace(/\s+/g, ' ').trim();
+const sgOdds = o => o > 0 ? '+' + o : '−' + Math.abs(o);
+const sgPct = x => (x * 100).toFixed(0) + '%';
+const sgEdge = e => (e >= 0 ? '+' : '−') + Math.abs(Math.round(e * 100)) + '%';
+function sogBoard(){
+  if (!SOGR) return '';
+  const rows = [];
+  for (const g of D.games) for (const [me, op] of [[g.away, g.home], [g.home, g.away]]) for (const p of me.players){
+    const x = (SOGR[String(g.id)] || {})[sgNorm(p.name)];
+    if (!x || !x.L) continue;
+    const ls = [];
+    for (const [l, r] of Object.entries(x.L)){
+      const bs = Object.entries(r.b || {}).sort((a, b) => b[1][2] - a[1][2]);
+      if (!bs.length) continue;
+      ls.push({l: +l, r, bk: bs[0][0], v: bs[0][1], all: bs, pk: !!(x.pk && +x.pk[0] === +l)});
+    }
+    if (!ls.length) continue;
+    ls.sort((a, b) => a.l - b.l);
+    const top = Math.max(...ls.map(z => z.v[2]));
+    rows.push({g, p, team: me.team, opp: op.team, ls, pk: ls.find(z => z.pk), top});
+  }
+  if (!rows.length) return '';
+  rows.sort((a, b) => (!!b.pk - !!a.pk) || b.top - a.top);
+  const nPk = rows.filter(r => r.pk).length, near = rows.filter(r => !r.pk && r.top >= 0);
+  const shown = state.sogAll ? rows : rows.filter(r => r.pk || r.top >= 0).slice(0, Math.max(nPk + 12, 12));
+  const chip = (R, z) => {
+    const lab = `${z.l + .5}+`, tip = `${R.p.name} over ${z.l} shots. Chance ${sgPct(z.v[1])} = the other books’ no-vig ${sgPct(z.v[3])} (recalibrated) moved 29% toward ours ${z.r.p != null ? sgPct(z.r.p) : '–'}. `
+      + z.all.map(([b, v]) => `${b} ${sgOdds(v[0])}: edge ${sgEdge(v[2])}`).join(' · ') + (z.pk ? ' · THE PICK: his best edge, 5-60%' : '');
+    return `<span class="sogr${z.pk ? ' pk' : z.v[2] >= .05 ? ' ok' : z.v[2] < 0 ? ' neg' : ''}" title="${esc(tip)}">${z.pk ? '<i>PICK</i>' : ''}<b>${lab}</b> ${SGBK[z.bk] || esc(z.bk)} ${sgOdds(z.v[0])} · ${sgPct(z.v[1])} · <em>${sgEdge(z.v[2])}</em></span>`;
+  };
+  const slip = R => {
+    if (!window.SLIP || !R.pk) return '';
+    const z = R.pk, px = {}; for (const [b, v] of z.all) px[b] = v[0];
+    return SLIP.btn({id: `nhl|${R.g.id}|${R.p.id}|sog${Math.round(z.l * 10)}`, sport: 'nhl', g: R.g.id, glab: `${R.g.away.team} @ ${R.g.home.team}`,
+                     lab: `${R.p.name} ${z.l + .5}+ shots`, p: z.v[1], side: 'over', stat: 'shots', line: z.l, px}, '+');
+  };
+  const when = SOGT ? new Date(SOGT).toLocaleTimeString([], {hour: 'numeric', minute: '2-digit'}) : '';
+  return `<section class="panel"><div class="phead"><h2>Shots rule <span class="exp3">experimental</span></h2><span class="small muted">${nPk} pick${nPk === 1 ? '' : 's'} tonight · ${near.length} more at 0-5%${when ? ' · prices ' + when : ''}</span></div>
+    <details class="how"><summary>How this is picked</summary><p class="note">The NBA threes rule’s recipe on the shots lines. For every line a player has at Hard Rock or Novig: the other books’ two-way price at that line with the vig out (2+ books, median), recalibrated, then moved 29% of the way toward our shots model. Edge = that chance × the payout − 1. <b>The pick</b> = his best edge over every line and both books, 5-60%; one per player. Graded on the Profit page as ‘NHL Shots on goal: one line per player, 5%+ edge’, at the last price before the game (a pick that stops qualifying before puck drop is dropped).</p>
+    <p class="note">The test: fit Oct 13 - Nov 15 (where it made +1% on 75 bets), judged once on Nov 16 - Dec 8: +35% on 55 (won 30 vs 22.7 priced), both halves up; outcomes drawn from the fair price did that well 4% of the time. But the same picks without our model did as well (+37% on 64), so the gain so far is the book’s price vs the other books, not our number. A lead, not proven. Every over at Hard Rock / Novig lost 7% over the same weeks.</p></details>
+    <ul class="sogl">${shown.map(R => `<li${R.pk ? ' class="sogpk"' : ''}><div class="who"><b>${esc(R.p.name)}</b> <span class="small muted">${esc(R.team)} · ${esc(R.p.pos)} · vs ${esc(R.opp)} · ${esc(R.g.start)}${R.p.sog != null ? ` · expects ${R.p.sog.toFixed(1)} shots` : ''}</span></div>
+      <div class="sogc">${R.ls.map(z => chip(R, z)).join('')}${slip(R)}</div></li>`).join('')}</ul>
+    ${!state.sogAll && rows.length > shown.length ? `<p><button type="button" class="bkset" data-sogall="1">Every player with a price (${rows.length})</button></p>` : ''}</section>`;
+}
 const FGVL = {base: '1st goal', fdtop: 'FD+BV', narrow: 'FD+BV+edge'};
 const FGVN = {base: 'Every FanDuel price (baseline)', fdtop: 'FanDuel + Bovada longer than every other book', narrow: 'FanDuel + Bovada + our edge 15%+'};
 const fgR = (v, i) => FGREC && FGREC.fg && FGREC.fg[v] ? FGREC.fg[v][String(i)] || null : null;
@@ -817,8 +868,9 @@ function shotsView(){
     if (p.sog != null) rows.push({p, team: me.team, opp: op.team, gid: g.id, start: g.start});
   if (!rows.length) return '<section class="panel"><div class="empty">Shots on goal appear with tonight’s projections.</div></section>';
   rows.sort((a, b) => b.p.sog - a.p.sog);
+  const sb = sogBoard();
   const t = state.shotsAll ? rows : rows.slice(0, 60);
-  return `<section class="panel"><div class="phead"><h2>Shots on goal</h2><span class="small muted">expected shots and the chance of each line going over</span></div>
+  return sb + `<section class="panel"><div class="phead"><h2>Shots on goal</h2><span class="small muted">expected shots and the chance of each line going over</span></div>
     <details class="how"${innerWidth > 640 ? ' open' : ''}><summary>How these work</summary><p class="note">Each skater's shots per 60 minutes (recent form counts a little; few games are pulled toward his position's average) times tonight's expected ice time, adjusted for how many shots the opponent allows, power-play time, home ice and back-to-backs. Shot counts spread out more than a simple average suggests, so the chances use a wider (negative binomial) curve. Checked on games the model never saw (2024-25 and 2025-26): over 1.5 / 2.5 / 3.5 shots were predicted 42.2 / 21.5 / 10.1% and happened 42.7 / 21.9 / 10.2%.</p></details>
     <div class="tw"><table class="t pt"><thead><tr><th class="l">Player</th><th>Expected</th><th>2+ (over 1.5)</th><th>3+ (over 2.5)</th><th>4+ (over 3.5)</th><th class="l">Game</th></tr></thead><tbody>
     ${t.map(r => `<tr><td class="l name">${esc(r.p.name)} <span class="small muted">${esc(r.team)} · ${esc(r.p.pos)}${r.p.pp ? ' · ' + esc(r.p.pp) : ''}</span>
@@ -855,6 +907,7 @@ document.addEventListener('click', e => {
   const sm = e.target.closest('[data-smode]');
   if (sm){ state.smode = sm.dataset.smode; saveUI(); render(); return; }
   if (e.target.closest('[data-shotsall]')){ state.shotsAll = true; render(); return; }
+  if (e.target.closest('[data-sogall]')){ state.sogAll = true; render(); return; }
   if (e.target.closest('details.pfold > summary')){
     const d = e.target.closest('details.pfold');
     setTimeout(() => { FOLD[d.dataset.fold] = !d.open; try { localStorage.setItem('nhl-plays-fold', JSON.stringify(FOLD)); } catch (e2) {} }, 0);
