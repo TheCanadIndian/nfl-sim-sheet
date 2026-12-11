@@ -2400,7 +2400,10 @@ def feed_data():
     try:                                                     # Odds buckets tab: position -> stat -> odds range, the archetype file's twin
         json.dump(dict(fetched=dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"), since=since30,
                        cells=[dict(a=ps, s=st, b=ODDS_BANDS[i][2], n=b["n"], w=b["w"], e=round(b["exp"], 1), r=round(b["net"] / b["stake"], 4))
-                              for (ps, st, i), b in sorted(opz.items())]),
+                              for (ps, st, i), b in sorted(opz.items())],
+                       # the general odds buckets (owner 2026-12-10: 'green in their archetype bucket and in the general odds
+                       # bucket'): Results by odds, NBA straights, every stat
+                       gen=[dict(b=r["lab"], n=r["n"], w=r["w"], e=r["exp"], r=r["roi"]) for r in odds if r["sport"] == "nba" and r["t"] == "straight"]),
                   open(os.path.join(os.environ.get("SIM_SITE") or os.path.join(HERE, "site"), "markets", "pos_odds_nba.json"), "w"), separators=(",", ":"))
     except OSError:
         pass

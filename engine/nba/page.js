@@ -1295,12 +1295,14 @@ function laddersView(){ return `<div class="pstack">${ladderCard() + threesBoard
 // his position on that stat: the Profit page's NBA straights, last 30 days (markets/arch_odds_nba.json = Breakdowns 'NBA straights by
 // archetype' / 'Winning odds ranges'; markets/pos_odds_nba.json = the same by ESPN position G / F / C), a range counting with N+ bets,
 // won more than priced and a positive return. Picked after the fact; display only, nothing tracked.
-let PODDS = null, PODDS_SINCE = '';
-try { fetch('../markets/pos_odds_nba.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(d => { if (d && d.cells){ PODDS = d.cells; PODDS_SINCE = d.since || ''; if (state.view === 'buckets') render(); } }).catch(() => {}); } catch (e) {}
-const OBK = {m: 24, n: 20, v: 'game', s: ''};
+// Second bucket (owner same day: 'show only those that are green in their archetype bucket and in the general odds bucket'): the
+// general one = the Profit page's Results by odds, NBA straights of every stat (pos_odds_nba.json `gen`); position stays a switch.
+let PODDS = null, GODDS = null, PODDS_SINCE = '';
+try { fetch('../markets/pos_odds_nba.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(d => { if (d && d.cells){ PODDS = d.cells; GODDS = d.gen || []; PODDS_SINCE = d.since || ''; if (state.view === 'buckets') render(); } }).catch(() => {}); } catch (e) {}
+const OBK = {m: 24, n: 20, v: 'game', s: '', b: 'gen'};
 try { Object.assign(OBK, JSON.parse(localStorage.getItem('nba-obk') || '{}')); } catch (e) {}
 document.addEventListener('click', e => { const b = e.target.closest('[data-obk]'); if (!b) return;
-  const [k, v] = b.dataset.obk.split(':'); OBK[k] = k === 'v' || k === 's' ? v : +v; try { localStorage.setItem('nba-obk', JSON.stringify(OBK)); } catch (x) {} render(); });
+  const [k, v] = b.dataset.obk.split(':'); OBK[k] = k === 'v' || k === 's' || k === 'b' ? v : +v; try { localStorage.setItem('nba-obk', JSON.stringify(OBK)); } catch (x) {} render(); });
 const obPay = o => o > 0 ? 1 + o / 100 : 1 + 100 / -o;
 const obBand = pay => { const am = pay < 2 ? 0 : Math.round((pay - 1) * 100); return am === 0 ? 'minus money' : (OBANDS.find(([lo, hi]) => am >= lo && am <= hi) || [])[2]; };
 let OBKM = null;
@@ -1308,7 +1310,8 @@ function obkMaps(){
   if (!AODDS || !PODDS) return null;
   if (OBKM && OBKM.a === AODDS && OBKM.p === PODDS) return OBKM;
   const ix = L => { const m = {}; for (const c of L) m[`${c.a}|${c.s}|${c.b}`] = c; return m; };
-  return (OBKM = {a: AODDS, p: PODDS, A: ix(AODDS), P: ix(PODDS)});
+  const G = {}; for (const c of GODDS || []) G[c.b] = {...c, s: 'every stat', a: 'All NBA straights'};
+  return (OBKM = {a: AODDS, p: PODDS, A: ix(AODDS), P: ix(PODDS), G});
 }
 const obkOk = c => !!c && c.n >= OBK.n && c.w > c.e && c.r > 0;
 const obkPct = r => { const v = Math.round(r * 100); return `${v >= 0 ? '+' : '−'}${Math.abs(v)}%`; };
@@ -1333,14 +1336,14 @@ function obkRows(){
   let one = 0;
   for (const g of D.games){
     if (g.start_utc && new Date(g.start_utc) <= now) continue;
-    for (const p of D.players.filter(x => x.g === g.id && x.st !== 'Out' && x.ar && x.pos)){
+    for (const p of D.players.filter(x => x.g === g.id && x.st !== 'Out' && x.ar && (OBK.b !== 'pos' || x.pos))){
       const mins = p.s && p.s.vegas && p.s.vegas.min && p.s.vegas.min[MED];
       if (!(mins >= OBK.m)) continue;
       const L = [];
       for (const k of Object.keys(KLAB)){
         if (OBK.s && OBK.s !== k) continue;
         for (const u of obkLines(g, p, k)){
-          for (const o of u.opts){ const bd = obBand(o.pay); o.bd = bd; o.ca = M.A[`${p.ar}|${ST_NM[k]}|${bd}`]; o.cp = M.P[`${p.pos}|${ST_NM[k]}|${bd}`]; o.ok = obkOk(o.ca) && obkOk(o.cp); }
+          for (const o of u.opts){ const bd = obBand(o.pay); o.bd = bd; o.ca = M.A[`${p.ar}|${ST_NM[k]}|${bd}`]; o.cp = OBK.b === 'pos' ? M.P[`${p.pos}|${ST_NM[k]}|${bd}`] : M.G[bd]; o.ok = obkOk(o.ca) && obkOk(o.cp); }
           const ok = u.opts.filter(o => o.ok);
           if (!ok.length){ if (u.opts.some(o => obkOk(o.ca) || obkOk(o.cp))) one++; continue; }
           const pick = ok.reduce((a, c) => c.pay > a.pay ? c : a);
@@ -1353,6 +1356,7 @@ function obkRows(){
   }
   return {rows: out, one};
 }
+const obk2 = p => OBK.b === 'pos' ? p.pos : 'All NBA';
 const obkRec = (c, who) => `<span class="obr" title="${esc(`${who}, ${c.s.toLowerCase()}, ${c.b}: ${c.w} won vs ${c.e.toFixed(1)} priced on ${c.n} straights, ${obkPct(c.r)} (Profit page, our NBA straights, last 30 days)`)}"><b>${esc(who)}</b> ${obkPct(c.r)} <i>${c.n}</i></span>`;
 function obkPlayer(x){
   const g = x.g, p = x.p, n = l => Math.round(l + .5), byS = {};
@@ -1365,13 +1369,13 @@ function obkPlayer(x){
   const ord = (a, b) => ((b.fe != null) - (a.fe != null)) || ((b.fe ?? 0) - (a.fe ?? 0)) || a.u.l - b.u.l;
   const grp = Object.keys(KLAB).filter(k => byS[k]).map(k => `<div class="obg"><div class="obgs"><b>${esc(LAB[k])}</b>${muDot(p, k)}${ladAvg(p, k)}</div>${Object.values(byS[k]).map(G => {
     const a = G[0], L = [...G].sort(ord), more = L.slice(2);
-    return `<div class="obgb"><div class="obgh"><span class="obb">${esc(a.pick.bd)}</span>${obkRec(a.pick.ca, p.ar)}${obkRec(a.pick.cp, p.pos)}</div><div class="ladr">${L.slice(0, 2).map(chip).join('')}${more.length ? `<details class="obmore"><summary>+${more.length} more in this range</summary><div class="ladr">${more.map(chip).join('')}</div></details>` : ''}</div></div>`; }).join('')}</div>`).join('');
+    return `<div class="obgb"><div class="obgh"><span class="obb">${esc(a.pick.bd)}</span>${obkRec(a.pick.ca, p.ar)}${obkRec(a.pick.cp, obk2(p))}</div><div class="ladr">${L.slice(0, 2).map(chip).join('')}${more.length ? `<details class="obmore"><summary>+${more.length} more in this range</summary><div class="ladr">${more.map(chip).join('')}</div></details>` : ''}</div></div>`; }).join('')}</div>`).join('');
   return `<div class="lad obk"><div class="ladh"><b>${esc(p.n)}</b> <span class="small muted">${esc(p.t)} vs ${esc(p.o)} · ${esc(p.pos)} · ${esc(p.ar)} · ${f0(x.mins)} min</span></div>${grp}</div>`;
 }
 function obkText(R){
-  const n = l => Math.round(l + .5), L = [`NBA odds buckets ${D.date}: overs whose price is in a winning odds range for BOTH the player's archetype and his position (our NBA straights, last 30 days, ${OBK.n}+ bets each), ${OBK.m}+ projected minutes. Picked after the fact, not a tested rule.`];
+  const n = l => Math.round(l + .5), L = [`NBA odds buckets ${D.date}: overs whose price is in a winning odds range for BOTH the player's archetype on that stat and ${OBK.b === 'pos' ? 'his position on that stat' : 'all our NBA straights (Results by odds)'} (our NBA straights, last 30 days, ${OBK.n}+ bets each), ${OBK.m}+ projected minutes. Picked after the fact, not a tested rule.`];
   for (const x of R){ L.push('', `${x.p.n} (${x.p.t} vs ${x.p.o}, ${x.p.pos}, ${x.p.ar}, ${f0(x.mins)} min, ${x.g.away} @ ${x.g.home} ${x.g.start || ''})`);
-    for (const l of x.L) L.push(`  ${n(l.u.l)}+ ${KLAB[l.k]} at ${l.pick.b} ${l.pick.price} [${l.pick.bd}: ${x.p.ar} ${obkPct(l.pick.ca.r)} on ${l.pick.ca.n}, ${x.p.pos} ${obkPct(l.pick.cp.r)} on ${l.pick.cp.n}]${l.f != null ? ` fair ${Math.round(l.f * 100)}%, ${obkPct(l.fe)} at that price` : ''}`); }
+    for (const l of x.L) L.push(`  ${n(l.u.l)}+ ${KLAB[l.k]} at ${l.pick.b} ${l.pick.price} [${l.pick.bd}: ${x.p.ar} ${obkPct(l.pick.ca.r)} on ${l.pick.ca.n}, ${obk2(x.p)} ${obkPct(l.pick.cp.r)} on ${l.pick.cp.n}]${l.f != null ? ` fair ${Math.round(l.f * 100)}%, ${obkPct(l.fe)} at that price` : ''}`); }
   return L.join('\n').replace(/[–−]/g, '-');
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-obkcopy]'); if (!b) return;
@@ -1382,17 +1386,17 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-obkc
 const obkSort = R => OBK.v === 'best' ? [...R].sort((a, c) => c.sc - a.sc) : OBK.v === 'fair' ? [...R].sort((a, c) => c.fe - a.fe) : R;
 function bucketsView(){
   const seg = (k, opts) => `<div class="seg" role="group">${opts.map(([v, l]) => `<button type="button" data-obk="${k}:${v}" aria-pressed="${String(OBK[k]) === String(v)}">${l}</button>`).join('')}</div>`;
-  const bar = `<div class="mubar obkbar"><span class="small muted">Minutes</span>${seg('m', [[24, '24+'], [22, '22+']])}<span class="small muted">Each range</span>${seg('n', [[10, '10+ bets'], [20, '20+'], [30, '30+']])}${seg('s', [['', 'All stats'], ['pts', 'Pts'], ['reb', 'Reb'], ['ast', 'Ast'], ['fg3m', '3PM']])}<span class="small muted">Sort</span>${seg('v', [['game', 'By game'], ['best', 'Most extra wins'], ['fair', 'Best vs fair']])}<button type="button" class="mupdf" data-obkcopy="1">Copy list</button></div>`;
-  const how = `<details class="how"><summary>How this list is picked</summary><p class="note">Every over tonight at Hard Rock, Novig and Kalshi (main and alt lines; Kalshi rungs at the ask with the fee, spread 5¢ or less), for players projected <b>${OBK.m}+ minutes</b> (tonight’s median), whose price at that book falls in an odds range that made money for <b>both</b> his <b>archetype</b> and his <b>position</b> (ESPN’s G / F / C) on that stat. The ranges are our own NBA straights over the last 30 days (since ${esc(PODDS_SINCE || '30 days ago')}): the archetype ones are the Profit page’s Breakdowns ‘NBA straights by archetype’ / ‘Winning odds ranges’, the position ones the same count by position. A range counts with ${OBK.n}+ bets, more won than its prices implied, and a positive return. Each line lists the books at that number: <b>bold</b> = in a winning range for both, grey = that book’s price lands in another range. <b>fair</b> = the other books’ chance at that number (Kalshi’s mid, the books’ no-vig, the sharp line carried up), and the % after it is what that fair says the in-bucket price is worth: below 0 means the books think the price is short. In each range two lines show, best vs fair first; the rest fold under ‘more’. Sorts: <b>Most extra wins</b> = the weaker of the two ranges’ wins above what their prices implied (a big sample counts for more than a hot small one), <b>Best vs fair</b> = the player whose in-range price beats the other books’ chance by the most. Tap <b>+</b> to add a line to My parlay. <b>Read it as a lead, not a rule:</b> the ranges are picked after the fact and move day to day; when the archetype ranges alone were tried as a forward filter (Nov 8, the ladder ★), NBA starred straights still lost (−15% vs −18% unstarred). Nothing here is tracked.</p></details>`;
+  const bar = `<div class="mubar obkbar"><span class="small muted">Minutes</span>${seg('m', [[24, '24+'], [22, '22+']])}<span class="small muted">With</span>${seg('b', [['gen', 'General odds'], ['pos', 'Position']])}<span class="small muted">Each range</span>${seg('n', [[10, '10+ bets'], [20, '20+'], [30, '30+']])}${seg('s', [['', 'All stats'], ['pts', 'Pts'], ['reb', 'Reb'], ['ast', 'Ast'], ['fg3m', '3PM']])}<span class="small muted">Sort</span>${seg('v', [['game', 'By game'], ['best', 'Most extra wins'], ['fair', 'Best vs fair']])}<button type="button" class="mupdf" data-obkcopy="1">Copy list</button></div>`;
+  const how = `<details class="how"><summary>How this list is picked</summary><p class="note">Every over tonight at Hard Rock, Novig and Kalshi (main and alt lines; Kalshi rungs at the ask with the fee, spread 5¢ or less), for players projected <b>${OBK.m}+ minutes</b> (tonight’s median), whose price at that book falls in an odds range that is green for <b>both</b> his <b>archetype</b> on that stat and the <b>general odds range</b> (all our NBA straights at that price, every stat: the Profit page’s ‘Results by odds’; the <b>Position</b> switch uses his position, ESPN’s G / F / C, on that stat instead). The ranges are our own NBA straights over the last 30 days (since ${esc(PODDS_SINCE || '30 days ago')}): the archetype ones are the Profit page’s Breakdowns ‘NBA straights by archetype’ / ‘Winning odds ranges’. A range counts with ${OBK.n}+ bets, more won than its prices implied, and a positive return. Each line lists the books at that number: <b>bold</b> = in a winning range for both, grey = that book’s price lands in another range. <b>fair</b> = the other books’ chance at that number (Kalshi’s mid, the books’ no-vig, the sharp line carried up), and the % after it is what that fair says the in-bucket price is worth: below 0 means the books think the price is short. In each range two lines show, best vs fair first; the rest fold under ‘more’. Sorts: <b>Most extra wins</b> = the weaker of the two ranges’ wins above what their prices implied (a big sample counts for more than a hot small one), <b>Best vs fair</b> = the player whose in-range price beats the other books’ chance by the most. Tap <b>+</b> to add a line to My parlay. <b>Read it as a lead, not a rule:</b> the ranges are picked after the fact and move day to day; when the archetype ranges alone were tried as a forward filter (Nov 8, the ladder ★), NBA starred straights still lost (−15% vs −18% unstarred). Nothing here is tracked.</p></details>`;
   const head = (n) => `<div class="phead"><h2>Odds buckets <span class="exp3">experimental</span></h2><span class="small muted">${n}</span></div>`;
   if (!window.MKT || !MKT.ladderAll) return `<section class="panel">${head('')}<p class="note">Prices load on today’s NBA page only (dated pages don’t load them).</p>${how}</section>`;
   const X = obkRows();
   if (!X) return `<section class="panel">${head('')}${bar}<p class="note">Loading the odds-range records…</p>${how}</section>`;
   const R = obkSort(X.rows), nl = R.reduce((s, x) => s + x.L.length, 0);
-  const body = !R.length ? `<p class="note">No line tonight falls in a winning range for both his archetype and his position with ${OBK.m}+ projected minutes${OBK.n > 10 ? ' (try 10+ bets)' : ''}${OBK.m > 22 ? ' (or 22+ minutes)' : ''}. Started games are left out.</p>`
+  const body = !R.length ? `<p class="note">No line tonight falls in a winning range for both his archetype and ${OBK.b === 'pos' ? 'his position' : 'the general odds range'} with ${OBK.m}+ projected minutes${OBK.n > 10 ? ' (try 10+ bets)' : ''}${OBK.m > 22 ? ' (or 22+ minutes)' : ''}. Started games are left out.</p>`
     : (OBK.v !== 'game' ? R.map(obkPlayer).join('') : D.games.filter(g => R.some(x => x.g.id === g.id)).map(g => `<div class="obkgm">${esc(g.away)} @ ${esc(g.home)} <small>${esc(g.start || '')}</small></div>${R.filter(x => x.g.id === g.id).map(obkPlayer).join('')}`).join(''));
   return `<section class="panel">${head(`${R.length} player${R.length === 1 ? '' : 's'} · ${nl} line${nl === 1 ? '' : 's'} · overs`)}${bar}
-    <p class="note" style="margin:0 0 8px">Lines whose price falls in a winning odds range for <b>both</b> the player’s archetype and his position on that stat (our NBA straights, last 30 days), for players projected ${OBK.m}+ minutes. ${X.one} more line${X.one === 1 ? '' : 's'} fall in one bucket only. Then decide from there: the fair and the price are beside each line.</p>
+    <p class="note" style="margin:0 0 8px">Lines whose price is green for <b>both</b> the player’s archetype on that stat and ${OBK.b === 'pos' ? 'his position on that stat' : `the general odds range (all NBA straights${GODDS ? ': ' + GODDS.filter(obkOk).map(c => c.b).join(', ') + ' are green now' : ''})`} (our NBA straights, last 30 days), for players projected ${OBK.m}+ minutes. ${X.one} more line${X.one === 1 ? '' : 's'} fall in one bucket only. Then decide from there: the fair and the price are beside each line.</p>
     ${how}${body}</section>`;
 }
 // + on every ladder / threes rung (owner 2026-11-11: 'make all bets in there able to be added to the parlay builder even if i
