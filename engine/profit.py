@@ -2380,6 +2380,11 @@ def feed_data():
                   open(os.path.join(os.environ.get("SIM_SITE") or os.path.join(HERE, "site"), "markets", "role_odds_nfl.json"), "w"), separators=(",", ":"))
     except OSError:
         pass
+    try:                                                     # NBA position (owner 2026-12-10, Odds buckets: archetype AND position)
+        PS = json.load(open(os.path.join(os.environ.get("SIM_SITE") or os.path.join(HERE, "site"), "markets", "pos_nba.json")))
+    except (OSError, ValueError):
+        PS = {}
+    opz = {}
     for x in items:
         if x["date"] < since30 or not x.get("pay") or x["sport"] != "nba" or x["t"] != "bet" or x.get("dup"):
             continue
@@ -2389,6 +2394,16 @@ def feed_data():
         for (a_, i, k) in [(a_, i, k) for a_ in (ar, "All archetypes") for i, k in ((oband(x["pay"]), "all"), (-1, "all"), (oband(x["pay"]), st), (-1, st))]:
             b = oa.setdefault((a_, k, i), dict(n=0, w=0, exp=0.0, net=0.0, stake=0.0))
             b["n"] += 1; b["w"] += x["res"] == "W"; b["exp"] += 1 / x["pay"]; b["net"] += x["net"]; b["stake"] += STRAIGHT
+        if PS.get(nm) and st != "Game lines":
+            b = opz.setdefault((PS[nm], st, oband(x["pay"])), dict(n=0, w=0, exp=0.0, net=0.0, stake=0.0))
+            b["n"] += 1; b["w"] += x["res"] == "W"; b["exp"] += 1 / x["pay"]; b["net"] += x["net"]; b["stake"] += STRAIGHT
+    try:                                                     # Odds buckets tab: position -> stat -> odds range, the archetype file's twin
+        json.dump(dict(fetched=dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"), since=since30,
+                       cells=[dict(a=ps, s=st, b=ODDS_BANDS[i][2], n=b["n"], w=b["w"], e=round(b["exp"], 1), r=round(b["net"] / b["stake"], 4))
+                              for (ps, st, i), b in sorted(opz.items())]),
+                  open(os.path.join(os.environ.get("SIM_SITE") or os.path.join(HERE, "site"), "markets", "pos_odds_nba.json"), "w"), separators=(",", ":"))
+    except OSError:
+        pass
     odds_arch = [dict(arch=ar, st=k, lab="all" if i < 0 else ODDS_BANDS[i][2], n=b["n"], w=b["w"], exp=round(b["exp"], 1), net=round(b["net"], 2),
                       roi=round(b["net"] / b["stake"], 4)) for (ar, k, i), b in sorted(oa.items())]
     odds_arch = _merge_all(odds_arch, allprops_cells("nba", since30))

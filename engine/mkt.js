@@ -1260,6 +1260,14 @@ a.vtag{text-decoration:none} a.vtag:hover{background:color-mix(in srgb,var(--goo
     },
     // Kalshi yardage / catch ladders: the rungs 2+ above the one priced nearest 50/50 (Ladder candidates, NFL Parlays tab)
     booksAt(gid, name, kind, line, all){ return booksAt(gid, name, kind, line, all); },
+    // every over line the props file has for one player-stat (main + alts) with Hard Rock / Novig at it and our chance there
+    // (NBA Odds buckets tab, owner 2026-12-10)
+    propLines(gid, name, kind){
+      const e = PR && PR.props && ((PR.props[String(gid)] || {})[norm(name)] || {})[kind]; if (!e) return [];
+      const out = e.l != null ? [{l: +e.l, p: e.p ?? null, bk: booksAt(gid, name, kind, e.l)}] : [];
+      for (const [l, a] of Object.entries(e.a || {})) if (Math.abs(+l - (e.l ?? -99)) > 1e-9) out.push({l: +l, p: a && a.p != null ? a.p : null, bk: booksAt(gid, name, kind, +l)});
+      return out.filter(x => Object.keys(x.bk).length);
+    },
     // multi-book fair at one rung (owner 2026-11-03; research/ladder_multibook.py: the best forecast we have for NBA rungs,
     // log-loss .3922 vs carried consensus .3932, the book's own price .4045): every other source at that number with its
     // hold taken out -- two-way no-vig, else the book's over moved by the hold it shows at the main line; Kalshi's mid

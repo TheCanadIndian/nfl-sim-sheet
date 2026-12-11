@@ -184,6 +184,11 @@ table.mut td{padding:4px 6px;border-bottom:1px solid var(--faint)}table.mut td.c
 .mubt td small{display:block}.mubt a{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
 @media (max-width:640px){table.mubt thead{display:none}table.mubt,table.mubt tbody,table.mubt tr,table.mubt td{display:block;width:auto}table.mubt tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 8px;padding:8px 0;border-bottom:1px solid var(--faint)}table.mubt td{border:0;padding:2px 4px;text-align:left}table.mubt td:nth-child(1),table.mubt td:nth-child(2){grid-column:1/-1}table.mubt td:nth-child(3)::before{content:'Kalshi ';color:var(--muted);font-size:11px}table.mubt td:nth-child(4)::before{content:'HR ';color:var(--muted);font-size:11px}table.mubt td:nth-child(5)::before{content:'Novig ';color:var(--muted);font-size:11px}table.mubt td:nth-child(6)::before{content:'Edge ';color:var(--muted);font-size:11px}table.mubt td:nth-child(8)::before{content:'D chip ';color:var(--muted);font-size:11px}table.mubt td:nth-child(7){grid-column:span 2}}
 @media (max-width:640px){.mugh{display:none}.mugg{grid-template-columns:1fr}.mugl{padding:2px 4px}.mur{grid-template-columns:40px minmax(0,1fr) minmax(0,1fr)}.mur>b{grid-row:span 2}.muc>i{display:inline}.mupdf{margin-left:0}.mus{grid-template-columns:1fr}}
+.obkbar .seg button{padding:3px 10px;font-size:12.5px}.obkgm{font-weight:700;font-size:14px;margin:14px 0 0;padding-top:8px;border-top:2px solid var(--faint)}.obkgm small{font-weight:400;color:var(--muted);margin-left:6px}
+.obk .obg{margin-top:8px}.obgs{font-size:13.5px;margin-bottom:2px}.obgb{margin:4px 0 0 10px;padding-left:8px;border-left:2px solid var(--faint)}.obmore summary{font-size:12px;color:var(--muted);cursor:pointer;margin-top:4px}.obgh{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;font-size:13px}.obb{font-size:11.5px;font-weight:700;border:1px solid var(--faint);border-radius:4px;padding:0 6px;font-variant-numeric:tabular-nums}
+.obr{font-size:11.5px;border-radius:9px;padding:1px 8px;background:color-mix(in srgb,var(--good) 14%,transparent);white-space:nowrap;cursor:help}.obr b{font-weight:600}.obr i{font-style:normal;color:var(--muted);margin-left:3px}.obr i::after{content:' bets'}
+.lru.obl b.lbk,.lru.obl a.lbk{font-style:normal;margin-left:6px}.lru .obneg{color:var(--bad);font-weight:700;margin-left:4px}
+@media (max-width:640px){.obkbar{gap:6px 8px}.obkbar .mupdf{margin-left:0}}
 </style>
 <div class="wrap">
   <header>
@@ -194,6 +199,7 @@ table.mut td{padding:4px 6px;border-bottom:1px solid var(--faint)}table.mut td.c
       <button role="tab" data-view="dvp">Defense vs position</button>
       <button role="tab" data-view="mu">Matchups</button>
       <button role="tab" data-view="ladders">Ladders</button>
+      <button role="tab" data-view="buckets">Odds buckets</button>
       <button role="tab" data-view="parlays">Parlays</button>
     </div>
   </header>

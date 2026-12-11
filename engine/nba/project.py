@@ -218,6 +218,21 @@ def write_arch_map(fr):
     print(f"archetype map: {len(old)} players")
 
 
+def write_pos_map(payload):
+    """markets/pos_nba.json {normalized name: G | F | C} -- each listed player's ESPN position, merged into the old file like the
+    archetype map (seeded from every NBA page built since Oct 2026). The Profit page groups NBA straight bets by position x stat x
+    odds range with it (profit.py -> markets/pos_odds_nba.json), and the Odds buckets tab reads that (owner 2026-12-10)."""
+    import parlays as PL
+    fn = os.path.join(PL.SITE, "markets", "pos_nba.json")
+    try:
+        old = json.load(open(fn))
+    except (OSError, ValueError):
+        old = {}
+    old.update({PL.jsnorm(p["n"]): p["pos"] for p in payload.get("players", []) if p.get("n") and p.get("pos") in ("G", "F", "C")})
+    json.dump(dict(sorted(old.items())), open(fn, "w"), separators=(",", ":"))
+    print(f"position map: {len(old)} players")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date")
@@ -422,6 +437,10 @@ def main():
         write_arch_map(fr)
     except Exception as e:                                         # noqa: BLE001 -- display only
         print("archetype map skipped:", type(e).__name__, e)
+    try:                                                           # position map for the Odds buckets tab (owner 2026-12-10)
+        write_pos_map(payload)
+    except Exception as e:                                         # noqa: BLE001 -- display only
+        print("position map skipped:", type(e).__name__, e)
     json.dump(payload, open(jp, "w"), separators=(",", ":"))
     html = page.render(payload)
     for f in (f"{date}.html", "index.html"):
