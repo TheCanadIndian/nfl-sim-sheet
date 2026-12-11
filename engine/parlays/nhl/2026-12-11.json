@@ -2,7 +2,7 @@
 "sport": "nhl",
 "date": "2026-12-11",
 "lock": "2026-12-12T00:00:00+00:00",
-"frozen_at": "2026-12-11T20:52:15.407Z",
+"frozen_at": "2026-12-11T21:04:52.128Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -347,7 +347,7 @@
 "name": "lucas raymond",
 "lab": "Lucas Raymond to score",
 "p": 0.3234,
-"price": 216,
+"price": 211,
 "book": "Novig"
 },
 {
@@ -381,7 +381,7 @@
 "name": "lucas raymond",
 "lab": "Lucas Raymond to score",
 "p": 0.3234,
-"price": 216,
+"price": 211,
 "book": "Novig"
 },
 {
@@ -676,40 +676,6 @@
 },
 {
 "card": "Same-game combos (experimental)",
-"tier": "Goal + over 5.5",
-"legs": [
-{
-"gid": "2026020513",
-"start": "2026-12-12T03:00:00Z",
-"kind": "goal",
-"side": "o",
-"line": 0.5,
-"name": "macklin celebrini",
-"lab": "Macklin Celebrini to score",
-"p": 0.4222,
-"price": 121,
-"book": "Novig"
-},
-{
-"gid": "2026020513",
-"start": "2026-12-12T03:00:00Z",
-"kind": "total",
-"side": "over",
-"line": 5.5,
-"name": null,
-"lab": "LAK-SJS over 5.5",
-"p": 0.5796,
-"price": -174,
-"book": "Poly US"
-}
-],
-"p": 0.29436,
-"d": 3.397,
-"first": "2026-12-12T03:00:00+00:00",
-"res": null
-},
-{
-"card": "Same-game combos (experimental)",
 "tier": "3+ shots + goal",
 "legs": [
 {
@@ -778,7 +744,41 @@
 },
 {
 "card": "Same-game combos (experimental)",
-"tier": "Goal + over 5.5",
+"tier": "3+ shots + goal",
+"legs": [
+{
+"gid": "2026020513",
+"start": "2026-12-12T03:00:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "alex laferriere",
+"lab": "Alex Laferriere to score",
+"p": 0.3214,
+"price": 197,
+"book": "Novig"
+},
+{
+"gid": "2026020513",
+"start": "2026-12-12T03:00:00Z",
+"kind": "sog",
+"side": "o",
+"line": 2.5,
+"name": "alex laferriere",
+"lab": "Alex Laferriere 3+ shots",
+"p": 0.5815,
+"price": -149,
+"book": "Novig"
+}
+],
+"p": 0.24743,
+"d": 4.042,
+"first": "2026-12-12T03:00:00+00:00",
+"res": null
+},
+{
+"card": "Same-game combos (experimental)",
+"tier": "Goal + win",
 "legs": [
 {
 "gid": "2026020513",
@@ -795,24 +795,70 @@
 {
 "gid": "2026020513",
 "start": "2026-12-12T03:00:00Z",
-"kind": "total",
-"side": "over",
-"line": 5.5,
+"kind": "ml",
+"side": "away",
+"line": null,
 "name": null,
-"lab": "LAK-SJS over 5.5",
-"p": 0.5796,
-"price": -174,
-"book": "Poly US"
+"lab": "LAK moneyline",
+"p": 0.5321,
+"price": -130,
+"book": "Hard Rock"
 }
 ],
-"p": 0.25068,
-"d": 3.989,
+"p": 0.24672,
+"d": 4.053,
 "first": "2026-12-12T03:00:00+00:00",
 "res": null
 },
 {
 "card": "Parlays by payout (your books)",
-"tier": "+250 to +600",
+"tier": "+600 to +1500",
+"legs": [
+{
+"gid": "2026020510",
+"start": "2026-12-12T00:00:00Z",
+"kind": "total",
+"side": "under",
+"line": 5.5,
+"name": null,
+"lab": "NYR-DET under 5.5",
+"p": 0.4997,
+"price": 121,
+"book": "Novig"
+},
+{
+"gid": "2026020512",
+"start": "2026-12-12T00:00:00Z",
+"kind": "sog",
+"side": "u",
+"line": 1.5,
+"name": "william carrier",
+"lab": "William Carrier under 1.5 shots",
+"p": 0.5519,
+"price": -110,
+"book": "Novig"
+},
+{
+"gid": "2026020513",
+"start": "2026-12-12T03:00:00Z",
+"kind": "sog",
+"side": "o",
+"line": 1.5,
+"name": "darnell nurse",
+"lab": "Darnell Nurse over 1.5 shots",
+"p": 0.5556,
+"price": 100,
+"book": "Hard Rock"
+}
+],
+"p": 0.15324,
+"d": 8.438,
+"first": "2026-12-12T00:00:00+00:00",
+"res": null
+},
+{
+"card": "Parlays by payout (your books)",
+"tier": "+600 to +1500",
 "legs": [
 {
 "gid": "2026020510",
@@ -837,16 +883,28 @@
 "p": 0.5498,
 "price": -114,
 "book": "Novig"
+},
+{
+"gid": "2026020513",
+"start": "2026-12-12T03:00:00Z",
+"kind": "sog",
+"side": "o",
+"line": 1.5,
+"name": "darnell nurse",
+"lab": "Darnell Nurse over 1.5 shots",
+"p": 0.5556,
+"price": 100,
+"book": "Hard Rock"
 }
 ],
-"p": 0.27473,
-"d": 4.149,
+"p": 0.15265,
+"d": 8.297,
 "first": "2026-12-12T00:00:00+00:00",
 "res": null
 },
 {
-"card": "Parlays by payout (your books)",
-"tier": "+600 to +1500",
+"card": "Shots + moneyline parlays",
+"tier": "+250 to +600",
 "legs": [
 {
 "gid": "2026020511",
@@ -861,112 +919,20 @@
 "book": "Novig"
 },
 {
-"gid": "2026020513",
-"start": "2026-12-12T03:00:00Z",
+"gid": "2026020512",
+"start": "2026-12-12T00:00:00Z",
 "kind": "sog",
 "side": "o",
 "line": 1.5,
-"name": "alexander wennberg",
-"lab": "Alexander Wennberg over 1.5 shots",
-"p": 0.4249,
-"price": 148,
+"name": "shayne gostisbehere",
+"lab": "Shayne Gostisbehere over 1.5 shots",
+"p": 0.554,
+"price": -119,
 "book": "Novig"
 }
 ],
-"p": 0.15543,
-"d": 7.043,
-"first": "2026-12-12T00:00:00+00:00",
-"res": null
-},
-{
-"card": "Parlays by payout (your books)",
-"tier": "+600 to +1500",
-"legs": [
-{
-"gid": "2026020510",
-"start": "2026-12-12T00:00:00Z",
-"kind": "total",
-"side": "under",
-"line": 5.5,
-"name": null,
-"lab": "NYR-DET under 5.5",
-"p": 0.4997,
-"price": 121,
-"book": "Novig"
-},
-{
-"gid": "2026020511",
-"start": "2026-12-12T00:00:00Z",
-"kind": "total",
-"side": "under",
-"line": 5.5,
-"name": null,
-"lab": "CGY-PHI under 5.5",
-"p": 0.4947,
-"price": 115,
-"book": "Hard Rock"
-},
-{
-"gid": "2026020512",
-"start": "2026-12-12T00:00:00Z",
-"kind": "sog",
-"side": "u",
-"line": 1.5,
-"name": "william carrier",
-"lab": "William Carrier under 1.5 shots",
-"p": 0.5526,
-"price": -110,
-"book": "Novig"
-}
-],
-"p": 0.13661,
-"d": 9.071,
-"first": "2026-12-12T00:00:00+00:00",
-"res": null
-},
-{
-"card": "Parlays by payout (your books)",
-"tier": "+600 to +1500",
-"legs": [
-{
-"gid": "2026020510",
-"start": "2026-12-12T00:00:00Z",
-"kind": "sog",
-"side": "u",
-"line": 1.5,
-"name": "vladimir tarasenko",
-"lab": "Vladimir Tarasenko under 1.5 shots",
-"p": 0.4983,
-"price": 120,
-"book": "Hard Rock"
-},
-{
-"gid": "2026020511",
-"start": "2026-12-12T00:00:00Z",
-"kind": "total",
-"side": "under",
-"line": 5.5,
-"name": null,
-"lab": "CGY-PHI under 5.5",
-"p": 0.4947,
-"price": 115,
-"book": "Hard Rock"
-},
-{
-"gid": "2026020512",
-"start": "2026-12-12T00:00:00Z",
-"kind": "sog",
-"side": "u",
-"line": 1.5,
-"name": "william carrier",
-"lab": "William Carrier under 1.5 shots",
-"p": 0.5526,
-"price": -110,
-"book": "Novig"
-}
-],
-"p": 0.13621,
-"d": 9.03,
+"p": 0.20268,
+"d": 5.227,
 "first": "2026-12-12T00:00:00+00:00",
 "res": null
 },
