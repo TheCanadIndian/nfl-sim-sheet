@@ -2,7 +2,7 @@
 "sport": "nhl",
 "date": "2026-12-11",
 "lock": "2026-12-12T00:00:00+00:00",
-"frozen_at": "2026-12-11T23:27:07.656Z",
+"frozen_at": "2026-12-11T23:32:25.858Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -222,12 +222,12 @@
 "line": 0.5,
 "name": "macklin celebrini",
 "lab": "Macklin Celebrini to score",
-"p": 0.4231,
+"p": 0.4266,
 "price": 123,
 "book": "Novig"
 }
 ],
-"p": 0.13614,
+"p": 0.13725,
 "d": 6.623,
 "first": "2026-12-12T00:00:00+00:00",
 "res": null
@@ -268,12 +268,12 @@
 "line": 0.5,
 "name": "macklin celebrini",
 "lab": "Macklin Celebrini to score",
-"p": 0.4231,
+"p": 0.4266,
 "price": 123,
 "book": "Novig"
 }
 ],
-"p": 0.0602,
+"p": 0.06069,
 "d": 15.467,
 "first": "2026-12-12T00:00:00+00:00",
 "res": null
@@ -688,6 +688,40 @@
 },
 {
 "card": "Same-game combos (experimental)",
+"tier": "Goal + win",
+"legs": [
+{
+"gid": "2026020513",
+"start": "2026-12-12T03:00:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "macklin celebrini",
+"lab": "Macklin Celebrini to score",
+"p": 0.4266,
+"price": 123,
+"book": "Novig"
+},
+{
+"gid": "2026020513",
+"start": "2026-12-12T03:00:00Z",
+"kind": "ml",
+"side": "home",
+"line": null,
+"name": null,
+"lab": "SJS moneyline",
+"p": 0.4703,
+"price": 121,
+"book": "Novig"
+}
+],
+"p": 0.2618,
+"d": 3.82,
+"first": "2026-12-12T03:00:00+00:00",
+"res": null
+},
+{
+"card": "Same-game combos (experimental)",
 "tier": "3+ shots + goal",
 "legs": [
 {
@@ -717,40 +751,6 @@
 ],
 "p": 0.26051,
 "d": 3.839,
-"first": "2026-12-12T03:00:00+00:00",
-"res": null
-},
-{
-"card": "Same-game combos (experimental)",
-"tier": "Goal + win",
-"legs": [
-{
-"gid": "2026020513",
-"start": "2026-12-12T03:00:00Z",
-"kind": "goal",
-"side": "o",
-"line": 0.5,
-"name": "macklin celebrini",
-"lab": "Macklin Celebrini to score",
-"p": 0.4231,
-"price": 123,
-"book": "Novig"
-},
-{
-"gid": "2026020513",
-"start": "2026-12-12T03:00:00Z",
-"kind": "ml",
-"side": "home",
-"line": null,
-"name": null,
-"lab": "SJS moneyline",
-"p": 0.4703,
-"price": 121,
-"book": "Novig"
-}
-],
-"p": 0.25969,
-"d": 3.851,
 "first": "2026-12-12T03:00:00+00:00",
 "res": null
 },
@@ -829,13 +829,59 @@
 {
 "gid": "2026020510",
 "start": "2026-12-12T00:00:00Z",
+"kind": "total",
+"side": "under",
+"line": 5.5,
+"name": null,
+"lab": "NYR-DET under 5.5",
+"p": 0.4967,
+"price": 123,
+"book": "Novig"
+},
+{
+"gid": "2026020511",
+"start": "2026-12-12T00:00:00Z",
+"kind": "total",
+"side": "under",
+"line": 5.5,
+"name": null,
+"lab": "CGY-PHI under 5.5",
+"p": 0.4918,
+"price": 115,
+"book": "Hard Rock"
+},
+{
+"gid": "2026020512",
+"start": "2026-12-12T00:00:00Z",
 "kind": "sog",
 "side": "u",
 "line": 1.5,
-"name": "adam fox",
-"lab": "Adam Fox under 1.5 shots",
-"p": 0.5602,
-"price": -114,
+"name": "william carrier",
+"lab": "William Carrier under 1.5 shots",
+"p": 0.5769,
+"price": -117,
+"book": "Novig"
+}
+],
+"p": 0.14094,
+"d": 8.892,
+"first": "2026-12-12T00:00:00+00:00",
+"res": null
+},
+{
+"card": "Parlays by payout (your books)",
+"tier": "+600 to +1500",
+"legs": [
+{
+"gid": "2026020510",
+"start": "2026-12-12T00:00:00Z",
+"kind": "total",
+"side": "under",
+"line": 5.5,
+"name": null,
+"lab": "NYR-DET under 5.5",
+"p": 0.4967,
+"price": 123,
 "book": "Novig"
 },
 {
@@ -863,54 +909,8 @@
 "book": "Novig"
 }
 ],
-"p": 0.15739,
-"d": 7.694,
-"first": "2026-12-12T00:00:00+00:00",
-"res": null
-},
-{
-"card": "Parlays by payout (your books)",
-"tier": "+600 to +1500",
-"legs": [
-{
-"gid": "2026020510",
-"start": "2026-12-12T00:00:00Z",
-"kind": "sog",
-"side": "u",
-"line": 1.5,
-"name": "adam fox",
-"lab": "Adam Fox under 1.5 shots",
-"p": 0.5602,
-"price": -114,
-"book": "Novig"
-},
-{
-"gid": "2026020511",
-"start": "2026-12-12T00:00:00Z",
-"kind": "sog",
-"side": "u",
-"line": 1.5,
-"name": "mikael backlund",
-"lab": "Mikael Backlund under 1.5 shots",
-"p": 0.473,
-"price": 125,
-"book": "Hard Rock"
-},
-{
-"gid": "2026020512",
-"start": "2026-12-12T00:00:00Z",
-"kind": "sog",
-"side": "u",
-"line": 1.5,
-"name": "william carrier",
-"lab": "William Carrier under 1.5 shots",
-"p": 0.5769,
-"price": -117,
-"book": "Novig"
-}
-],
-"p": 0.15287,
-"d": 7.834,
+"p": 0.13955,
+"d": 9.141,
 "first": "2026-12-12T00:00:00+00:00",
 "res": null
 }
