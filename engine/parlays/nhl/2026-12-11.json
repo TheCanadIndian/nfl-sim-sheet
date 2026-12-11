@@ -2,7 +2,7 @@
 "sport": "nhl",
 "date": "2026-12-11",
 "lock": "2026-12-12T00:00:00+00:00",
-"frozen_at": "2026-12-11T21:17:16.868Z",
+"frozen_at": "2026-12-11T21:25:53.247Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -222,12 +222,12 @@
 "line": 0.5,
 "name": "macklin celebrini",
 "lab": "Macklin Celebrini to score",
-"p": 0.4222,
+"p": 0.4231,
 "price": 121,
 "book": "Novig"
 }
 ],
-"p": 0.13583,
+"p": 0.13614,
 "d": 6.652,
 "first": "2026-12-12T00:00:00+00:00",
 "res": null
@@ -347,7 +347,7 @@
 "name": "lucas raymond",
 "lab": "Lucas Raymond to score",
 "p": 0.3234,
-"price": 211,
+"price": 221,
 "book": "Novig"
 },
 {
@@ -381,7 +381,7 @@
 "name": "lucas raymond",
 "lab": "Lucas Raymond to score",
 "p": 0.3234,
-"price": 211,
+"price": 221,
 "book": "Novig"
 },
 {
@@ -392,13 +392,13 @@
 "line": 2.5,
 "name": "lucas raymond",
 "lab": "Lucas Raymond 3+ shots",
-"p": 0.4288,
+"p": 0.4267,
 "price": 123,
 "book": "Novig"
 }
 ],
-"p": 0.22008,
-"d": 4.544,
+"p": 0.21902,
+"d": 4.566,
 "first": "2026-12-12T00:00:00+00:00",
 "res": null
 },
@@ -494,13 +494,13 @@
 "line": 5.5,
 "name": null,
 "lab": "CGY-PHI over 5.5",
-"p": 0.5053,
+"p": 0.5049,
 "price": -145,
 "book": "Hard Rock"
 }
 ],
-"p": 0.20695,
-"d": 4.832,
+"p": 0.20679,
+"d": 4.836,
 "first": "2026-12-12T00:00:00+00:00",
 "res": null
 },
@@ -528,13 +528,13 @@
 "line": 5.5,
 "name": null,
 "lab": "CGY-PHI over 5.5",
-"p": 0.5053,
+"p": 0.5049,
 "price": -145,
 "book": "Hard Rock"
 }
 ],
-"p": 0.19156,
-"d": 5.22,
+"p": 0.19142,
+"d": 5.224,
 "first": "2026-12-12T00:00:00+00:00",
 "res": null
 },
@@ -676,6 +676,40 @@
 },
 {
 "card": "Same-game combos (experimental)",
+"tier": "Goal + win",
+"legs": [
+{
+"gid": "2026020513",
+"start": "2026-12-12T03:00:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "macklin celebrini",
+"lab": "Macklin Celebrini to score",
+"p": 0.4231,
+"price": 121,
+"book": "Novig"
+},
+{
+"gid": "2026020513",
+"start": "2026-12-12T03:00:00Z",
+"kind": "ml",
+"side": "home",
+"line": null,
+"name": null,
+"lab": "SJS moneyline",
+"p": 0.4679,
+"price": 121,
+"book": "Novig"
+}
+],
+"p": 0.25838,
+"d": 3.87,
+"first": "2026-12-12T03:00:00+00:00",
+"res": null
+},
+{
+"card": "Same-game combos (experimental)",
 "tier": "3+ shots + goal",
 "legs": [
 {
@@ -698,47 +732,13 @@
 "line": 2.5,
 "name": "adrian kempe",
 "lab": "Adrian Kempe 3+ shots",
-"p": 0.5042,
-"price": -119,
+"p": 0.5019,
+"price": -114,
 "book": "Novig"
 }
 ],
-"p": 0.25831,
-"d": 3.871,
-"first": "2026-12-12T03:00:00+00:00",
-"res": null
-},
-{
-"card": "Same-game combos (experimental)",
-"tier": "Goal + win",
-"legs": [
-{
-"gid": "2026020513",
-"start": "2026-12-12T03:00:00Z",
-"kind": "goal",
-"side": "o",
-"line": 0.5,
-"name": "macklin celebrini",
-"lab": "Macklin Celebrini to score",
-"p": 0.4222,
-"price": 121,
-"book": "Novig"
-},
-{
-"gid": "2026020513",
-"start": "2026-12-12T03:00:00Z",
-"kind": "ml",
-"side": "home",
-"line": null,
-"name": null,
-"lab": "SJS moneyline",
-"p": 0.4679,
-"price": 121,
-"book": "Novig"
-}
-],
-"p": 0.2578,
-"d": 3.879,
+"p": 0.25708,
+"d": 3.89,
 "first": "2026-12-12T03:00:00+00:00",
 "res": null
 },
@@ -812,6 +812,40 @@
 },
 {
 "card": "Parlays by payout (your books)",
+"tier": "+250 to +600",
+"legs": [
+{
+"gid": "2026020512",
+"start": "2026-12-12T00:00:00Z",
+"kind": "sog",
+"side": "u",
+"line": 1.5,
+"name": "william carrier",
+"lab": "William Carrier under 1.5 shots",
+"p": 0.5519,
+"price": -110,
+"book": "Novig"
+},
+{
+"gid": "2026020513",
+"start": "2026-12-12T03:00:00Z",
+"kind": "sog",
+"side": "o",
+"line": 1.5,
+"name": "erik haula",
+"lab": "Erik Haula over 1.5 shots",
+"p": 0.5183,
+"price": 110,
+"book": "Hard Rock"
+}
+],
+"p": 0.28606,
+"d": 4.009,
+"first": "2026-12-12T00:00:00+00:00",
+"res": null
+},
+{
+"card": "Parlays by payout (your books)",
 "tier": "+600 to +1500",
 "legs": [
 {
@@ -834,7 +868,7 @@
 "line": 1.5,
 "name": "william carrier",
 "lab": "William Carrier under 1.5 shots",
-"p": 0.5526,
+"p": 0.5519,
 "price": -110,
 "book": "Novig"
 },
@@ -851,7 +885,7 @@
 "book": "Hard Rock"
 }
 ],
-"p": 0.15342,
+"p": 0.15324,
 "d": 8.438,
 "first": "2026-12-12T00:00:00+00:00",
 "res": null
@@ -904,40 +938,6 @@
 },
 {
 "card": "Shots + moneyline parlays",
-"tier": "+250 to +600",
-"legs": [
-{
-"gid": "2026020511",
-"start": "2026-12-12T00:00:00Z",
-"kind": "ml",
-"side": "away",
-"line": null,
-"name": null,
-"lab": "CGY moneyline",
-"p": 0.3658,
-"price": 184,
-"book": "Novig"
-},
-{
-"gid": "2026020512",
-"start": "2026-12-12T00:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 1.5,
-"name": "shayne gostisbehere",
-"lab": "Shayne Gostisbehere over 1.5 shots",
-"p": 0.5539,
-"price": -119,
-"book": "Novig"
-}
-],
-"p": 0.20261,
-"d": 5.227,
-"first": "2026-12-12T00:00:00+00:00",
-"res": null
-},
-{
-"card": "Shots + moneyline parlays",
 "tier": "+600 to +1500",
 "legs": [
 {
@@ -960,13 +960,59 @@
 "line": 2.5,
 "name": "quinton byfield",
 "lab": "Quinton Byfield over 2.5 shots",
-"p": 0.4323,
+"p": 0.4273,
 "price": 150,
 "book": "theScore"
 }
 ],
-"p": 0.15814,
+"p": 0.1563,
 "d": 7.1,
+"first": "2026-12-12T00:00:00+00:00",
+"res": null
+},
+{
+"card": "Shots + moneyline parlays",
+"tier": "+600 to +1500",
+"legs": [
+{
+"gid": "2026020511",
+"start": "2026-12-12T00:00:00Z",
+"kind": "ml",
+"side": "away",
+"line": null,
+"name": null,
+"lab": "CGY moneyline",
+"p": 0.3658,
+"price": 184,
+"book": "Novig"
+},
+{
+"gid": "2026020512",
+"start": "2026-12-12T00:00:00Z",
+"kind": "sog",
+"side": "o",
+"line": 1.5,
+"name": "shayne gostisbehere",
+"lab": "Shayne Gostisbehere over 1.5 shots",
+"p": 0.5545,
+"price": -119,
+"book": "Novig"
+},
+{
+"gid": "2026020513",
+"start": "2026-12-12T03:00:00Z",
+"kind": "sog",
+"side": "o",
+"line": 1.5,
+"name": "erik haula",
+"lab": "Erik Haula over 1.5 shots",
+"p": 0.5183,
+"price": 110,
+"book": "Hard Rock"
+}
+],
+"p": 0.10514,
+"d": 10.976,
 "first": "2026-12-12T00:00:00+00:00",
 "res": null
 }
