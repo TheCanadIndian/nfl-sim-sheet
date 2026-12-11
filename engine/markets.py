@@ -578,16 +578,28 @@ def run(sport):
         if r["kind"] in ("hr", "goal") and (r.get("line") or 0) < 1:
             return True
         return r["kind"] == "anytime_td" or (r.get("edge_yes") or -1) >= .03
-    if True:
-        hr1 = [r for r in rows if wants_flow(r)]
-        with ThreadPoolExecutor(max_workers=4) as ex:
-            for r, fl in zip(hr1, ex.map(lambda r: kalshi_flow(r["ticker"]), hr1)):
-                r["flow"] = fl
     os.makedirs(OUT, exist_ok=True)
     date = min((g["date"] for g in O["games"]), default=dt.date.today().isoformat())
     path = os.path.join(OUT, f"{sport}_{date}.json")
     fresh = {g["id"] for g in upcoming}
     old = json.load(open(path)).get("markets", []) if os.path.exists(path) else []
+    # flow is one trades request per market (~2,500 on Dec 10): games starting in the next 12 h every run; later games
+    # (e.g. Sunday's NFL slate on a Thursday) keep their last reading for up to 3 h (2026-12-10, owner)
+    prev = {r["ticker"]: r["flow"] for r in old if isinstance(r.get("flow"), dict) and r["flow"].get("t")}
+    soon_ts = (now + pd.Timedelta(hours=12)).isoformat()
+    stale_ts = (now - pd.Timedelta(hours=3)).isoformat()
+    hr1 = []
+    for r in rows:
+        if not wants_flow(r):
+            continue
+        p = prev.get(r["ticker"])
+        if p and r.get("start", "") > soon_ts and p["t"] >= stale_ts:
+            r["flow"] = p
+        else:
+            hr1.append(r)
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        for r, fl in zip(hr1, ex.map(lambda r: kalshi_flow(r["ticker"]), hr1)):
+            r["flow"] = dict(fl, t=now.isoformat())
     keep = [r for r in old if r["game"] not in fresh]          # started games keep their last pregame snapshot
     snap = dict(sport=sport, fetched=dt.datetime.now().isoformat(timespec="minutes"), markets=keep + rows)
     if TAPE:                                                # cloud markets job: keep every snapshot (tape.py)
