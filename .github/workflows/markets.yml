@@ -18,7 +18,7 @@ concurrency:
 jobs:
   quote:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30          # 20 until 2026-12-10: a 13-game NBA night + the NFL week took 17-20 min
     env:
       SIM_SITE: ${{ github.workspace }}
       LIVE_BRANCH: ${{ github.ref_name == 'main' && 'live' || 'live-test' }}   # publish.py: pages + state branch (tests: live-test)
