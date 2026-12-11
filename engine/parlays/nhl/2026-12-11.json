@@ -2,7 +2,7 @@
 "sport": "nhl",
 "date": "2026-12-11",
 "lock": "2026-12-12T00:00:00+00:00",
-"frozen_at": "2026-12-11T15:22:52.866Z",
+"frozen_at": "2026-12-11T15:39:30.812Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -171,7 +171,7 @@
 "name": null,
 "lab": "NYR-DET over 5.5",
 "p": 0.5008,
-"price": -126,
+"price": -129,
 "book": "Novig"
 }
 ],
@@ -340,13 +340,13 @@
 "line": 5.5,
 "name": null,
 "lab": "CGY-PHI over 5.5",
-"p": 0.5006,
+"p": 0.5009,
 "price": -145,
 "book": "Hard Rock"
 }
 ],
-"p": 0.19058,
-"d": 5.247,
+"p": 0.19068,
+"d": 5.244,
 "first": "2026-12-12T00:00:00+00:00",
 "res": null
 },
@@ -374,13 +374,13 @@
 "line": 5.5,
 "name": null,
 "lab": "CGY-PHI over 5.5",
-"p": 0.5006,
+"p": 0.5009,
 "price": -145,
 "book": "Hard Rock"
 }
 ],
-"p": 0.18549,
-"d": 5.391,
+"p": 0.18559,
+"d": 5.388,
 "first": "2026-12-12T00:00:00+00:00",
 "res": null
 },
@@ -522,40 +522,6 @@
 },
 {
 "card": "Same-game combos (experimental)",
-"tier": "Goal + over 5.5",
-"legs": [
-{
-"gid": "2026020513",
-"start": "2026-12-12T03:00:00Z",
-"kind": "goal",
-"side": "o",
-"line": 0.5,
-"name": "macklin celebrini",
-"lab": "Macklin Celebrini to score",
-"p": 0.4088,
-"price": 123,
-"book": "Novig"
-},
-{
-"gid": "2026020513",
-"start": "2026-12-12T03:00:00Z",
-"kind": "total",
-"side": "over",
-"line": 5.5,
-"name": null,
-"lab": "LAK-SJS over 5.5",
-"p": 0.5796,
-"price": -174,
-"book": "Poly US"
-}
-],
-"p": 0.285,
-"d": 3.509,
-"first": "2026-12-12T03:00:00+00:00",
-"res": null
-},
-{
-"card": "Same-game combos (experimental)",
 "tier": "3+ shots + goal",
 "legs": [
 {
@@ -657,6 +623,40 @@
 "res": null
 },
 {
+"card": "Same-game combos (experimental)",
+"tier": "Goal + win",
+"legs": [
+{
+"gid": "2026020513",
+"start": "2026-12-12T03:00:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "adrian kempe",
+"lab": "Adrian Kempe to score",
+"p": 0.3471,
+"price": 176,
+"book": "Novig"
+},
+{
+"gid": "2026020513",
+"start": "2026-12-12T03:00:00Z",
+"kind": "ml",
+"side": "away",
+"line": null,
+"name": null,
+"lab": "LAK moneyline",
+"p": 0.5346,
+"price": -134,
+"book": "Novig"
+}
+],
+"p": 0.23902,
+"d": 4.184,
+"first": "2026-12-12T03:00:00+00:00",
+"res": null
+},
+{
 "card": "Parlays by payout (your books)",
 "tier": "+600 to +1500",
 "legs": [
@@ -669,8 +669,8 @@
 "name": null,
 "lab": "NYR-DET under 5.5",
 "p": 0.4992,
-"price": 115,
-"book": "Hard Rock"
+"price": 118,
+"book": "Novig"
 },
 {
 "gid": "2026020511",
@@ -687,18 +687,18 @@
 {
 "gid": "2026020512",
 "start": "2026-12-12T00:00:00Z",
-"kind": "sog",
-"side": "u",
-"line": 2.5,
-"name": "seth jarvis",
-"lab": "Seth Jarvis under 2.5 shots",
-"p": 0.501,
-"price": 109,
+"kind": "total",
+"side": "under",
+"line": 6.5,
+"name": null,
+"lab": "NYI-CAR under 6.5",
+"p": 0.5427,
+"price": -110,
 "book": "Novig"
 }
 ],
-"p": 0.12994,
-"d": 10.11,
+"p": 0.14076,
+"d": 9.364,
 "first": "2026-12-12T00:00:00+00:00",
 "res": null
 },
@@ -721,13 +721,13 @@
 {
 "gid": "2026020512",
 "start": "2026-12-12T00:00:00Z",
-"kind": "sog",
-"side": "u",
-"line": 2.5,
-"name": "seth jarvis",
-"lab": "Seth Jarvis under 2.5 shots",
-"p": 0.501,
-"price": 109,
+"kind": "total",
+"side": "under",
+"line": 6.5,
+"name": null,
+"lab": "NYI-CAR under 6.5",
+"p": 0.5427,
+"price": -110,
 "book": "Novig"
 },
 {
@@ -743,8 +743,8 @@
 "book": "Hard Rock"
 }
 ],
-"p": 0.12466,
-"d": 10.345,
+"p": 0.13504,
+"d": 9.45,
 "first": "2026-12-12T00:00:00+00:00",
 "res": null
 },
@@ -760,7 +760,7 @@
 "line": 1.5,
 "name": "shayne gostisbehere",
 "lab": "Shayne Gostisbehere over 1.5 shots",
-"p": 0.5566,
+"p": 0.5549,
 "price": -119,
 "book": "Novig"
 },
@@ -777,7 +777,7 @@
 "book": "Novig"
 }
 ],
-"p": 0.25906,
+"p": 0.25826,
 "d": 4.104,
 "first": "2026-12-12T00:00:00+00:00",
 "pick": "core",
