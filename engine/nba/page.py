@@ -187,6 +187,7 @@ table.mut td{padding:4px 6px;border-bottom:1px solid var(--faint)}table.mut td.c
 .obkbar .seg button{padding:3px 10px;font-size:12.5px}.obkgm{font-weight:700;font-size:14px;margin:14px 0 0;padding-top:8px;border-top:2px solid var(--faint)}.obkgm small{font-weight:400;color:var(--muted);margin-left:6px}
 .obk .obg{margin-top:8px}.obgs{font-size:13.5px;margin-bottom:2px}.obgb{margin:4px 0 0 10px;padding-left:8px;border-left:2px solid var(--faint)}.obmore summary{font-size:12px;color:var(--muted);cursor:pointer;margin-top:4px}.obgh{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 8px;font-size:13px}.obb{font-size:11.5px;font-weight:700;border:1px solid var(--faint);border-radius:4px;padding:0 6px;font-variant-numeric:tabular-nums}
 .obr{font-size:11.5px;border-radius:9px;padding:1px 8px;background:color-mix(in srgb,var(--good) 14%,transparent);white-space:nowrap;cursor:help}.obr b{font-weight:600}.obr i{font-style:normal;color:var(--muted);margin-left:3px}.obr i::after{content:' bets'}
+.lbkt{font-size:10.5px;font-weight:800;letter-spacing:.02em;color:#14163a;background:#A5B4FC;border-radius:4px;padding:1px 6px;margin-left:5px;white-space:nowrap;cursor:help}.obgh .lbkt{margin-left:0}
 .lru.obl b.lbk,.lru.obl a.lbk{font-style:normal;margin-left:6px}.lru .obneg{color:var(--bad);font-weight:700;margin-left:4px}
 @media (max-width:640px){.obkbar{gap:6px 8px}.obkbar .mupdf{margin-left:0}}
 </style>
