@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-12",
 "lock": "2026-12-12T22:00:00+00:00",
-"frozen_at": "2026-12-12T20:05:55.965Z",
+"frozen_at": "2026-12-12T20:13:11.001Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -60,16 +60,16 @@
 "tier": "2-leg",
 "legs": [
 {
-"gid": "401910095",
-"start": "2026-12-13T02:00Z",
-"kind": "fg3m",
+"gid": "401910094",
+"start": "2026-12-13T01:30Z",
+"kind": "ast",
 "side": "o",
-"line": 1.5,
-"name": "dejounte murray",
-"lab": "Dejounte Murray 2+ threes",
-"p": 0.2582,
-"price": 296,
-"book": "Kalshi",
+"line": 4.5,
+"name": "bam adebayo",
+"lab": "Bam Adebayo 5+ ast",
+"p": 0.2822,
+"price": 260,
+"book": "Hard Rock",
 "f": [
 "usage",
 "rotation",
@@ -94,9 +94,9 @@
 ]
 }
 ],
-"p": 0.10004,
-"d": 10.692,
-"first": "2026-12-13T02:00:00+00:00",
+"p": 0.10933,
+"d": 9.72,
+"first": "2026-12-13T01:30:00+00:00",
 "pick": "core",
 "res": null
 },
@@ -140,16 +140,16 @@
 ]
 },
 {
-"gid": "401910095",
-"start": "2026-12-13T02:00Z",
-"kind": "fg3m",
+"gid": "401910097",
+"start": "2026-12-13T03:00Z",
+"kind": "ast",
 "side": "o",
-"line": 1.5,
-"name": "dejounte murray",
-"lab": "Dejounte Murray 2+ threes",
-"p": 0.2582,
-"price": 296,
-"book": "Kalshi",
+"line": 2.5,
+"name": "onyeka okongwu",
+"lab": "Onyeka Okongwu 3+ ast",
+"p": 0.4487,
+"price": 125,
+"book": "Hard Rock",
 "f": [
 "usage",
 "rotation",
@@ -157,9 +157,70 @@
 ]
 }
 ],
-"p": 0.02849,
-"d": 35.64,
+"p": 0.04951,
+"d": 20.25,
 "first": "2026-12-13T00:00:00+00:00",
+"res": null
+},
+{
+"card": "Path longshots",
+"tier": "3-leg",
+"legs": [
+{
+"gid": "401910093",
+"start": "2026-12-13T01:00Z",
+"kind": "ast",
+"side": "o",
+"line": 4.5,
+"name": "yaxel lendeborg",
+"lab": "Yaxel Lendeborg 5+ ast",
+"p": 0.3952,
+"price": 155,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910095",
+"start": "2026-12-13T02:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 1.5,
+"name": "dejounte murray",
+"lab": "Dejounte Murray 2+ threes",
+"p": 0.2513,
+"price": 300,
+"book": "Novig",
+"f": [
+"usage",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910097",
+"start": "2026-12-13T03:00Z",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "onyeka okongwu",
+"lab": "Onyeka Okongwu 3+ ast",
+"p": 0.4487,
+"price": 125,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game"
+]
+}
+],
+"p": 0.04456,
+"d": 22.95,
+"first": "2026-12-13T01:00:00+00:00",
 "res": null
 },
 {
@@ -227,334 +288,124 @@
 "res": null
 },
 {
-"card": "Confluence parlays (experimental)",
-"tier": "4-leg longshot",
+"card": "Sharp move parlays (experimental)",
+"tier": "3 legs",
 "legs": [
-{
-"gid": "401910091",
-"start": "2026-12-13T00:00Z",
-"kind": "ast",
-"side": "o",
-"line": 4.5,
-"name": "coby white",
-"lab": "Coby White over 4.5 assists",
-"p": 0.5186,
-"price": 110,
-"book": "Hard Rock",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-],
-"v": [
-"usage",
-"matchup",
-"rotation",
-"game",
-"consensus up",
-"pinnacle up"
-],
-"sport": "nba",
-"edge": 0.0753
-},
-{
-"gid": "401910092",
-"start": "2026-12-13T00:30Z",
-"kind": "ast",
-"side": "o",
-"line": 6.5,
-"name": "lebron james",
-"lab": "LeBron James over 6.5 assists",
-"p": 0.4882,
-"price": 110,
-"book": "Hard Rock",
-"f": [
-"usage",
-"rotation",
-"game"
-],
-"v": [
-"usage",
-"rotation",
-"game",
-"consensus up",
-"pinnacle up"
-],
-"sport": "nba",
-"edge": 0.0188
-},
-{
-"gid": "401910097",
-"start": "2026-12-13T03:00Z",
-"kind": "ast",
-"side": "o",
-"line": 2.5,
-"name": "onyeka okongwu",
-"lab": "Onyeka Okongwu over 2.5 assists",
-"p": 0.4478,
-"price": 125,
-"book": "Hard Rock",
-"f": [
-"usage",
-"rotation",
-"game"
-],
-"v": [
-"usage",
-"rotation",
-"game",
-"our model above fair",
-"consensus up"
-],
-"sport": "nba",
-"edge": 0.0095
-},
 {
 "gid": "401910095",
 "start": "2026-12-13T02:00Z",
 "kind": "ast",
 "side": "o",
-"line": 2.5,
-"name": "rudy gobert",
-"lab": "Rudy Gobert over 2.5 assists",
-"p": 0.4023,
-"price": 150,
-"book": "Hard Rock",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-],
-"v": [
-"usage",
-"matchup",
-"rotation",
-"game",
-"consensus up"
-],
-"sport": "nba",
-"edge": 0.003
-}
-],
-"p": 0.04561,
-"d": 24.806,
-"first": "2026-12-13T00:00:00+00:00",
-"res": null
-},
-{
-"card": "Sharp move parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401910091",
-"start": "2026-12-13T00:00Z",
-"kind": "ast",
-"side": "o",
 "line": 5.5,
-"name": "coby white",
-"lab": "Coby White over 5.5 assists",
-"p": 0.3489,
-"fair": 0.3544,
-"price": 210,
+"name": "bones hyland",
+"lab": "Bones Hyland over 5.5 assists",
+"p": 0.3539,
+"fair": 0.3621,
+"price": 225,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0817,
+"edge": 0.1501,
 "v": [
-"Pinnacle odds drop",
-"consensus odds drop",
-"one rung above the main line (4.5)",
-"soft matchup"
-]
-},
-{
-"gid": "401910092",
-"start": "2026-12-13T00:30Z",
-"kind": "ast",
-"side": "o",
-"line": 7.5,
-"name": "lebron james",
-"lab": "LeBron James over 7.5 assists",
-"p": 0.3482,
-"fair": 0.3508,
-"price": 195,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.0271,
-"v": [
-"Pinnacle odds drop",
-"consensus odds drop",
-"one rung above the main line (6.5)"
-]
-}
-],
-"p": 0.12432,
-"d": 9.145,
-"first": "2026-12-13T00:00:00+00:00",
-"res": null
-},
-{
-"card": "Sharp move parlays (experimental)",
-"tier": "3 legs",
-"legs": [
-{
-"gid": "401910091",
-"start": "2026-12-13T00:00Z",
-"kind": "ast",
-"side": "o",
-"line": 5.5,
-"name": "coby white",
-"lab": "Coby White over 5.5 assists",
-"p": 0.3489,
-"fair": 0.3544,
-"price": 210,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.0817,
-"v": [
-"Pinnacle odds drop",
-"consensus odds drop",
-"one rung above the main line (4.5)",
-"soft matchup"
-]
-},
-{
-"gid": "401910092",
-"start": "2026-12-13T00:30Z",
-"kind": "ast",
-"side": "o",
-"line": 7.5,
-"name": "lebron james",
-"lab": "LeBron James over 7.5 assists",
-"p": 0.3482,
-"fair": 0.3508,
-"price": 195,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.0271,
-"v": [
-"Pinnacle odds drop",
-"consensus odds drop",
-"one rung above the main line (6.5)"
-]
-},
-{
-"gid": "401910093",
-"start": "2026-12-13T01:00Z",
-"kind": "ast",
-"side": "o",
-"line": 4.5,
-"name": "yaxel lendeborg",
-"lab": "Yaxel Lendeborg over 4.5 assists",
-"p": 0.3952,
-"fair": 0.396,
-"price": 155,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.0077,
-"v": [
-"Pinnacle odds drop",
-"consensus odds drop",
-"one rung above the main line (3.5)"
-]
-}
-],
-"p": 0.04923,
-"d": 23.32,
-"first": "2026-12-13T00:00:00+00:00",
-"res": null
-},
-{
-"card": "Sharp move parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401910093",
-"start": "2026-12-13T01:00Z",
-"kind": "ast",
-"side": "o",
-"line": 4.5,
-"name": "yaxel lendeborg",
-"lab": "Yaxel Lendeborg over 4.5 assists",
-"p": 0.3952,
-"fair": 0.396,
-"price": 155,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.0077,
-"v": [
-"Pinnacle odds drop",
-"consensus odds drop",
-"one rung above the main line (3.5)"
-]
-},
-{
-"gid": "401910097",
-"start": "2026-12-13T03:00Z",
-"kind": "reb",
-"side": "o",
-"line": 5.5,
-"name": "toumani camara",
-"lab": "Toumani Camara over 5.5 rebounds",
-"p": 0.3962,
-"fair": 0.3996,
-"price": 153,
-"book": "Novig",
-"sport": "nba",
-"edge": 0.0023,
-"v": [
-"Pinnacle odds drop",
+"Pinnacle line up",
 "consensus odds drop",
 "one rung above the main line (4.5)"
 ]
+},
+{
+"gid": "401910091",
+"start": "2026-12-13T00:00Z",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "coby white",
+"lab": "Coby White over 5.5 assists",
+"p": 0.3489,
+"fair": 0.3544,
+"price": 210,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.0817,
+"v": [
+"Pinnacle odds drop",
+"consensus odds drop",
+"one rung above the main line (4.5)",
+"soft matchup"
+]
+},
+{
+"gid": "401910092",
+"start": "2026-12-13T00:30Z",
+"kind": "ast",
+"side": "o",
+"line": 7.5,
+"name": "lebron james",
+"lab": "LeBron James over 7.5 assists",
+"p": 0.3482,
+"fair": 0.3508,
+"price": 195,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.0271,
+"v": [
+"Pinnacle odds drop",
+"consensus odds drop",
+"one rung above the main line (6.5)"
+]
 }
 ],
-"p": 0.15824,
-"d": 6.452,
-"first": "2026-12-13T01:00:00+00:00",
+"p": 0.04502,
+"d": 29.721,
+"first": "2026-12-13T00:00:00+00:00",
 "res": null
 },
 {
-"card": "Sweet-spot edge parlays (experimental)",
+"card": "Sharp move parlays (experimental)",
 "tier": "2 legs",
 "legs": [
 {
-"gid": "401910095",
-"start": "2026-12-13T02:00:00+00:00",
+"gid": "401910092",
+"start": "2026-12-13T00:30Z",
 "kind": "ast",
 "side": "o",
-"line": 5.5,
-"name": "bones hyland",
-"lab": "Bones Hyland over 5.5 assists",
-"p": 0.3685,
-"price": 225,
+"line": 7.5,
+"name": "lebron james",
+"lab": "LeBron James over 7.5 assists",
+"p": 0.3482,
+"fair": 0.3508,
+"price": 195,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.1975,
-"fair": 0.3874,
-"main": false
+"edge": 0.0271,
+"v": [
+"Pinnacle odds drop",
+"consensus odds drop",
+"one rung above the main line (6.5)"
+]
 },
 {
 "gid": "401910093",
-"start": "2026-12-13T01:00:00+00:00",
+"start": "2026-12-13T01:00Z",
 "kind": "ast",
 "side": "o",
-"line": 5.5,
+"line": 4.5,
 "name": "yaxel lendeborg",
-"lab": "Yaxel Lendeborg over 5.5 assists",
-"p": 0.2796,
-"price": 300,
+"lab": "Yaxel Lendeborg over 4.5 assists",
+"p": 0.3952,
+"fair": 0.396,
+"price": 155,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.1185,
-"fair": 0.2843,
-"main": false
+"edge": 0.0077,
+"v": [
+"Pinnacle odds drop",
+"consensus odds drop",
+"one rung above the main line (3.5)"
+]
 }
 ],
-"p": 0.10303,
-"d": 13.0,
-"first": "2026-12-13T01:00:00+00:00",
+"p": 0.13892,
+"d": 7.522,
+"first": "2026-12-13T00:30:00+00:00",
 "res": null
 },
 {
@@ -569,12 +420,12 @@
 "line": 5.5,
 "name": "bones hyland",
 "lab": "Bones Hyland over 5.5 assists",
-"p": 0.3685,
+"p": 0.3457,
 "price": 225,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.1975,
-"fair": 0.3874,
+"edge": 0.1235,
+"fair": 0.3621,
 "main": false
 },
 {
@@ -610,7 +461,7 @@
 "main": false
 }
 ],
-"p": 0.03277,
+"p": 0.03075,
 "d": 45.5,
 "first": "2026-12-12T22:00:00+00:00",
 "res": null
