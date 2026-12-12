@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-12",
 "lock": "2026-12-13T00:00:00+00:00",
-"frozen_at": "2026-12-12T22:39:06.875Z",
+"frozen_at": "2026-12-12T22:43:19.204Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -17,14 +17,14 @@
 {
 "gid": "401910091",
 "start": "2026-12-13T00:00Z",
-"kind": "ast",
+"kind": "fg3m",
 "side": "o",
-"line": 3.5,
+"line": 2.5,
 "name": "naz reid",
-"lab": "Naz Reid 4+ ast",
-"p": 0.257,
-"price": 280,
-"book": "Kalshi",
+"lab": "Naz Reid 3+ threes",
+"p": 0.3873,
+"price": 153,
+"book": "Novig",
 "f": [
 "usage",
 "matchup",
@@ -51,8 +51,8 @@
 ]
 }
 ],
-"p": 0.06762,
-"d": 15.2,
+"p": 0.10191,
+"d": 10.12,
 "first": "2026-12-13T00:00:00+00:00",
 "res": null
 },
@@ -100,6 +100,68 @@
 "d": 9.88,
 "first": "2026-12-13T01:30:00+00:00",
 "pick": "core",
+"res": null
+},
+{
+"card": "Path longshots",
+"tier": "3-leg",
+"legs": [
+{
+"gid": "401910091",
+"start": "2026-12-13T00:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "naz reid",
+"lab": "Naz Reid 3+ threes",
+"p": 0.3873,
+"price": 153,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910094",
+"start": "2026-12-13T01:30Z",
+"kind": "reb",
+"side": "o",
+"line": 8.5,
+"name": "bam adebayo",
+"lab": "Bam Adebayo 9+ reb",
+"p": 0.4121,
+"price": 147,
+"book": "Novig",
+"f": [
+"usage",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910097",
+"start": "2026-12-13T03:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 3.5,
+"name": "nickeil alexanderwalker",
+"lab": "Nickeil Alexander-Walker 4+ threes",
+"p": 0.387,
+"price": 170,
+"book": "Novig",
+"f": [
+"usage",
+"rotation",
+"game"
+]
+}
+],
+"p": 0.06177,
+"d": 16.873,
+"first": "2026-12-13T00:00:00+00:00",
 "res": null
 },
 {
@@ -194,40 +256,59 @@
 "edge": 0.0049
 },
 {
-"gid": "401910094",
-"start": "2026-12-13T01:30Z",
+"gid": "401910091",
+"start": "2026-12-13T00:00Z",
 "kind": "reb",
 "side": "o",
-"line": 8.5,
-"name": "bam adebayo",
-"lab": "Bam Adebayo over 8.5 rebounds",
-"p": 0.4086,
-"price": 147,
+"line": 5.5,
+"name": "alex sarr",
+"lab": "Alex Sarr over 5.5 rebounds",
+"p": 0.4338,
+"price": 130,
 "book": "Novig",
 "f": [
-"usage",
 "rotation",
 "game"
 ],
 "v": [
-"usage",
 "rotation",
 "game",
-"our model above fair"
+"our model above fair",
+"consensus up"
 ],
 "sport": "nba",
-"edge": 0.0179
+"edge": 0.0048
 }
 ],
-"p": 0.21484,
-"d": 4.715,
-"first": "2026-12-13T01:30:00+00:00",
+"p": 0.22809,
+"d": 4.391,
+"first": "2026-12-13T00:00:00+00:00",
 "res": null
 },
 {
 "card": "Sharp move parlays (experimental)",
 "tier": "2 legs",
 "legs": [
+{
+"gid": "401910092",
+"start": "2026-12-13T00:30Z",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "joel embiid",
+"lab": "Joel Embiid over 5.5 assists",
+"p": 0.4127,
+"fair": 0.4229,
+"price": 141,
+"book": "Novig",
+"sport": "nba",
+"edge": -0.0053,
+"v": [
+"Pinnacle odds drop",
+"consensus odds drop",
+"one rung above the main line (4.5)"
+]
+},
 {
 "gid": "401910097",
 "start": "2026-12-13T03:00Z",
@@ -247,29 +328,9 @@
 "consensus odds drop",
 "one rung above the main line (4.5)"
 ]
-},
-{
-"gid": "401910092",
-"start": "2026-12-13T00:30Z",
-"kind": "ast",
-"side": "o",
-"line": 5.5,
-"name": "joel embiid",
-"lab": "Joel Embiid over 5.5 assists",
-"p": 0.4094,
-"fair": 0.4194,
-"price": 141,
-"book": "Novig",
-"sport": "nba",
-"edge": -0.0134,
-"v": [
-"Pinnacle odds drop",
-"consensus odds drop",
-"one rung above the main line (4.5)"
-]
 }
 ],
-"p": 0.16965,
+"p": 0.17106,
 "d": 5.953,
 "first": "2026-12-13T00:30:00+00:00",
 "res": null
@@ -286,12 +347,12 @@
 "line": 5.5,
 "name": "yaxel lendeborg",
 "lab": "Yaxel Lendeborg over 5.5 assists",
-"p": 0.2791,
+"p": 0.2802,
 "price": 300,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.1165,
-"fair": 0.2843,
+"edge": 0.1208,
+"fair": 0.2855,
 "main": false
 },
 {
@@ -311,7 +372,7 @@
 "main": false
 }
 ],
-"p": 0.09528,
+"p": 0.09566,
 "d": 13.0,
 "first": "2026-12-13T01:00:00+00:00",
 "res": null
@@ -328,12 +389,12 @@
 "line": 5.5,
 "name": "yaxel lendeborg",
 "lab": "Yaxel Lendeborg over 5.5 assists",
-"p": 0.2791,
+"p": 0.2802,
 "price": 300,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.1165,
-"fair": 0.2843,
+"edge": 0.1208,
+"fair": 0.2855,
 "main": false
 },
 {
@@ -369,7 +430,7 @@
 "main": false
 }
 ],
-"p": 0.0438,
+"p": 0.04398,
 "d": 31.2,
 "first": "2026-12-13T01:00:00+00:00",
 "res": null
