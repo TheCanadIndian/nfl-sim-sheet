@@ -1293,6 +1293,40 @@ a.vtag{text-decoration:none} a.vtag:hover{background:color-mix(in srgb,var(--goo
       const v = Object.values(parts); if (!v.length) return null;
       return {f: 1 / (1 + Math.exp(-v.reduce((s, x) => s + L(x), 0) / v.length)), n, parts};
     },
+    // the screener's chance at one line for one book (twin of screener.js build; owner 2026-12-12: 'I also want to see the same
+    // edges on odds bucket'): main line = WPIN x ours + the sharp consensus without that book; alt line with a carried consensus =
+    // the stat's WPIN x ours + that fair (NBA / NFL; research/screener_altw*.py); a Kalshi rung the props file lacks = the main fair
+    // carried by our distribution (no model weight); else the books' two-way no-vig median (main line, or 2+ books both sides) at
+    // .5; else (NBA / NFL alts) the screener's estimate (≈). kx = {o: Kalshi American odds, p: ours} when Kalshi lists the line.
+    // {q, est, src} or null. Keep in step with screener.js (prices / fair branches) when either changes.
+    scrChance(gid, name, kind, line, book, kx){
+      const e = PR && PR.props && ((PR.props[String(gid)] || {})[norm(name)] || {})[kind]; if (!e || line == null) return null;
+      const sg = z => 1 / (1 + Math.exp(-z)), main = e.l != null && Math.abs(+e.l - line) < 1e-9;
+      const a = main ? null : ((e.a || {})[String(line)] || (e.a || {})[(+line).toFixed(1)] || null);
+      const p = main ? (e.p ?? (kx && kx.p)) : (a && a.p != null ? a.p : kx && kx.p != null ? kx.p : null);
+      const wS = (WPIN[sport] || {})[kind] ?? .5, mainFair = pinOk(e) ? e.pin.o : null;
+      let fair = null, w = .5, est = false, src = '';
+      if (main && pinOk(e)){ fair = sharpO(e, book); w = wS; src = 'sharp consensus'; }
+      else if (!main && a && a.pin != null && typeof a.pin === 'number'){ fair = a.pin; if (sport === 'nba' || sport === 'nfl') w = wS; src = 'sharp consensus, carried to this line'; }
+      else if (!main && !a){ if (mainFair != null && e.p > 0 && e.p < 1 && kx && kx.p > 0 && kx.p < 1){ fair = sg(lgt(mainFair) + lgt(kx.p) - lgt(e.p)); w = 0; src = '≈ main line’s fair carried by our distribution'; } }
+      else {
+        const o = {...((main ? e.o : a.o) || {})}, u = (main ? e.u : a.u) || {};
+        if (kx && !o.Kalshi) o.Kalshi = [kx.o, null];
+        const tv = Object.keys(o).filter(b => b !== 'Pinnacle' && b !== 'kalshi' && u[b] && o[b] && o[b][0] != null && u[b][0] != null)
+          .map(b => { const x = 1 / dec(o[b][0]), y = 1 / dec(u[b][0]); return x / (x + y); }).sort((x, y) => x - y);
+        const tw = tv.length ? (tv.length % 2 ? tv[(tv.length - 1) / 2] : (tv[tv.length / 2 - 1] + tv[tv.length / 2]) / 2) : null;
+        if (tw != null && (main || Object.keys(u).length >= 2)){ fair = tw; src = 'books’ no-vig median'; }
+        else if (!main && mainFair != null && (sport === 'nba' || sport === 'nfl') && p > 0 && p < 1 && e.p > 0 && e.p < 1){
+          const zs = Object.entries(o).filter(([b, v]) => b !== 'Pinnacle' && b !== 'kalshi' && v && v[0] != null && e.o && e.o[b] && e.o[b][0] != null)
+            .map(([b, v]) => lgt(1 / dec(v[0])) + lgt(mainFair) - lgt(1 / dec(e.o[b][0])));
+          const zc = lgt(mainFair) + lgt(p) - lgt(e.p), za = zs.length ? zs.reduce((s, z) => s + z, 0) / zs.length : null;
+          fair = sg(za == null ? (sport === 'nba' ? -.065 + 1.1518 * zc : zc) : sport === 'nba' ? -.0984 + .5245 * za + .6252 * zc : (za + zc) / 2);
+          w = 0; est = true; src = '≈ estimated: the book’s ladder from the main-line fair, with our distribution';
+        }
+      }
+      if (fair == null) return null;
+      return {q: p != null ? w * p + (1 - w) * fair : fair, est, src, w, fair};
+    },
     rungH(gid, pid, name, kind, line){ return rungH(gid, pid, name, kind, line); },
     rungTag(gid, pid, name, kind, line){ return rungTag(gid, pid, name, kind, line); },
     ladder(gid, pid, name, kinds){

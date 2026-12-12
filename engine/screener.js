@@ -356,9 +356,11 @@ function scBkt(r, books){
               let fair = null, w = .5, src = '';
               if (k === 'fg'){ const o = Object.entries(x.fgn || {}).filter(([bb]) => bb !== b).map(([, q]) => q); fair = o.length >= 2 ? med(o) : null; w = (WPIN[sport] || {}).fg ?? .2; src = 'every other book’s first-goal price, hold removed across the game’s field'; }
               else if (x.main && x.pin){ fair = sharpO(x.pin, b, sport); w = (WPIN[sport] || {})[k] ?? .5; src = 'sharp consensus'; }
-              // NBA alt lines: our number at the stat's WPIN weight (.05), as on the main line (owner 2026-12-12; research/screener_altw.py:
-              // Nov 16 - Dec 10, the 3,382 lines only the old .5 weight flagged won 670 vs 697.5 priced, -6.2%, both halves); NFL / NHL keep .5
-              else if (!x.main && x.apin != null){ fair = x.apin; if (sport === 'nba') w = (WPIN.nba || {})[k] ?? .5; src = 'sharp consensus, carried to this line'; }
+              // NBA / NFL alt lines: our number at the stat's WPIN weight (NBA .05, NFL .25), as on the main line (owner 2026-12-12;
+              // research/screener_altw.py: NBA Nov 16 - Dec 10, the 3,382 lines only the old .5 flagged won 670 vs 697.5 priced, -6.2%,
+              // both halves; screener_altw2.py: NFL Oct 25 - Dec 10, .5 the worst forecast in both halves, its extra picks -1.5% on 519).
+              // NHL has no alt lines (each shots line is its own main line, .5 there: the best forecast in its test). Twin: mkt.js scrChance
+              else if (!x.main && x.apin != null){ fair = x.apin; if (sport === 'nba' || sport === 'nfl') w = (WPIN[sport] || {})[k] ?? .5; src = 'sharp consensus, carried to this line'; }
               else if (!x.main && x.carry != null){ fair = x.carry; w = 0; src = '≈ main line’s fair carried by our distribution'; }   // our model is already in the carry: don't count it twice
               else { const tw = twoWay(x.o, x.u); if (tw != null && (x.main || Object.keys(x.u || {}).length >= 2)){ fair = tw; src = 'books’ no-vig median'; }
                 else if (k === 'goal' && f4O(x, b) != null){ fair = f4O(x, b); src = 'four books (Kalshi, FD, Fanatics, DK), hold removed'; }
