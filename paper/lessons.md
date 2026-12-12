@@ -60,3 +60,4 @@
 - **2026-12-10 evening:** skipped Thursday. NBA big edges are stale Kalshi off-market claims or Hard Rock alts after moves; NHL SOG gaps are 4 pts (paused). Record unchanged, 2 of 25 parlays.
 - **2026-12-11:** Friday 11:30 run: no games before 6 PM ET (one NBA game, four NHL, all 7 PM or later), so no bets. Record unchanged, 2 of 25 parlays.
 - **2026-12-11 evening:** skipped Friday. NBA Novig legs +1..4% with ours = fair; NHL top edges are sub-25% goal longshots or SOG at a 4-pt gap (paused). Record unchanged, 2 of 25 parlays.
+- **2026-12-12:** Saturday 11:30 run: skipped. Early NHL edges are sub-25% LC-tag goal longshots with ours = fair; the one NBA early game is a single game. Record unchanged, 2 of 25 parlays.
