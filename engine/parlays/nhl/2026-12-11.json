@@ -2,7 +2,7 @@
 "sport": "nhl",
 "date": "2026-12-11",
 "lock": "2026-12-12T00:00:00+00:00",
-"frozen_at": "2026-12-12T00:01:46.155Z",
+"frozen_at": "2026-12-12T00:11:30.257Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -866,7 +866,7 @@
 "name": "adrian kempe",
 "lab": "Adrian Kempe to score",
 "p": 0.3625,
-"price": 172,
+"price": 168,
 "book": "Novig"
 },
 {
@@ -877,13 +877,13 @@
 "line": 2.5,
 "name": "adrian kempe",
 "lab": "Adrian Kempe 3+ shots",
-"p": 0.5086,
-"price": -114,
+"p": 0.5088,
+"price": -112,
 "book": "Novig"
 }
 ],
-"p": 0.26291,
-"d": 3.804,
+"p": 0.26301,
+"d": 3.802,
 "first": "2026-12-12T03:00:00+00:00",
 "res": null
 },
@@ -900,7 +900,7 @@
 "name": "macklin celebrini",
 "lab": "Macklin Celebrini to score",
 "p": 0.4266,
-"price": 123,
+"price": 121,
 "book": "Novig"
 },
 {
@@ -918,6 +918,40 @@
 ],
 "p": 0.2618,
 "d": 3.82,
+"first": "2026-12-12T03:00:00+00:00",
+"res": null
+},
+{
+"card": "Same-game combos (experimental)",
+"tier": "Goal + win",
+"legs": [
+{
+"gid": "2026020513",
+"start": "2026-12-12T03:00:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "adrian kempe",
+"lab": "Adrian Kempe to score",
+"p": 0.3625,
+"price": 168,
+"book": "Novig"
+},
+{
+"gid": "2026020513",
+"start": "2026-12-12T03:00:00Z",
+"kind": "ml",
+"side": "away",
+"line": null,
+"name": null,
+"lab": "LAK moneyline",
+"p": 0.5297,
+"price": -130,
+"book": "Hard Rock"
+}
+],
+"p": 0.2485,
+"d": 4.024,
 "first": "2026-12-12T03:00:00+00:00",
 "res": null
 },
@@ -945,47 +979,13 @@
 "line": 2.5,
 "name": "alex laferriere",
 "lab": "Alex Laferriere 3+ shots",
-"p": 0.5872,
+"p": 0.5798,
 "price": -146,
 "book": "Novig"
 }
 ],
-"p": 0.25099,
-"d": 3.984,
-"first": "2026-12-12T03:00:00+00:00",
-"res": null
-},
-{
-"card": "Same-game combos (experimental)",
-"tier": "Goal + win",
-"legs": [
-{
-"gid": "2026020513",
-"start": "2026-12-12T03:00:00Z",
-"kind": "goal",
-"side": "o",
-"line": 0.5,
-"name": "adrian kempe",
-"lab": "Adrian Kempe to score",
-"p": 0.3625,
-"price": 172,
-"book": "Novig"
-},
-{
-"gid": "2026020513",
-"start": "2026-12-12T03:00:00Z",
-"kind": "ml",
-"side": "away",
-"line": null,
-"name": null,
-"lab": "LAK moneyline",
-"p": 0.5297,
-"price": -130,
-"book": "Hard Rock"
-}
-],
-"p": 0.2485,
-"d": 4.024,
+"p": 0.24783,
+"d": 4.035,
 "first": "2026-12-12T03:00:00+00:00",
 "res": null
 }
