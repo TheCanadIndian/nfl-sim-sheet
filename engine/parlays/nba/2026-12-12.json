@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-12",
 "lock": "2026-12-13T00:00:00+00:00",
-"frozen_at": "2026-12-12T23:01:49.778Z",
+"frozen_at": "2026-12-12T23:05:17.709Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -108,6 +108,23 @@
 "tier": "3-leg",
 "legs": [
 {
+"gid": "401910091",
+"start": "2026-12-13T00:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "trae young",
+"lab": "Trae Young 3+ threes",
+"p": 0.4039,
+"price": 152,
+"book": "Kalshi",
+"f": [
+"usage",
+"rotation",
+"game"
+]
+},
+{
 "gid": "401910092",
 "start": "2026-12-13T00:30Z",
 "kind": "reb",
@@ -121,23 +138,6 @@
 "f": [
 "usage",
 "matchup",
-"rotation",
-"game"
-]
-},
-{
-"gid": "401910094",
-"start": "2026-12-13T01:30Z",
-"kind": "reb",
-"side": "o",
-"line": 8.5,
-"name": "bam adebayo",
-"lab": "Bam Adebayo 9+ reb",
-"p": 0.4119,
-"price": 147,
-"book": "Novig",
-"f": [
-"usage",
 "rotation",
 "game"
 ]
@@ -161,9 +161,72 @@
 ]
 }
 ],
-"p": 0.03685,
-"d": 28.257,
-"first": "2026-12-13T00:30:00+00:00",
+"p": 0.03614,
+"d": 28.829,
+"first": "2026-12-13T00:00:00+00:00",
+"res": null
+},
+{
+"card": "Path longshots",
+"tier": "3-leg",
+"legs": [
+{
+"gid": "401910091",
+"start": "2026-12-13T00:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "trae young",
+"lab": "Trae Young 3+ threes",
+"p": 0.4039,
+"price": 152,
+"book": "Kalshi",
+"f": [
+"usage",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910092",
+"start": "2026-12-13T00:30Z",
+"kind": "reb",
+"side": "o",
+"line": 4.5,
+"name": "desmond bane",
+"lab": "Desmond Bane 5+ reb",
+"p": 0.3307,
+"price": 186,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910097",
+"start": "2026-12-13T03:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 3.5,
+"name": "nickeil alexanderwalker",
+"lab": "Nickeil Alexander-Walker 4+ threes",
+"p": 0.3842,
+"price": 178,
+"book": "Novig",
+"f": [
+"usage",
+"rotation",
+"game",
+"price"
+]
+}
+],
+"p": 0.05133,
+"d": 20.036,
+"first": "2026-12-13T00:00:00+00:00",
 "res": null
 },
 {
@@ -281,6 +344,31 @@
 "edge": 0.0032
 },
 {
+"gid": "401910095",
+"start": "2026-12-13T02:00Z",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "jaden mcdaniels",
+"lab": "Jaden McDaniels over 3.5 assists",
+"p": 0.5173,
+"price": -105,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.001
+},
+{
 "gid": "401910094",
 "start": "2026-12-13T01:30Z",
 "kind": "reb",
@@ -304,35 +392,10 @@
 ],
 "sport": "nba",
 "edge": 0.0173
-},
-{
-"gid": "401910095",
-"start": "2026-12-13T02:00Z",
-"kind": "reb",
-"side": "o",
-"line": 3.5,
-"name": "dejounte murray",
-"lab": "Dejounte Murray over 3.5 rebounds",
-"p": 0.4928,
-"price": 100,
-"book": "Novig",
-"f": [
-"usage",
-"rotation",
-"game"
-],
-"v": [
-"usage",
-"rotation",
-"game",
-"our model above fair"
-],
-"sport": "nba",
-"edge": 0.0018
 }
 ],
-"p": 0.04092,
-"d": 25.564,
+"p": 0.04296,
+"d": 24.956,
 "first": "2026-12-13T00:00:00+00:00",
 "res": null
 },
