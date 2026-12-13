@@ -62,3 +62,4 @@
 - **2026-12-11 evening:** skipped Friday. NBA Novig legs +1..4% with ours = fair; NHL top edges are sub-25% goal longshots or SOG at a 4-pt gap (paused). Record unchanged, 2 of 25 parlays.
 - **2026-12-12:** Saturday 11:30 run: skipped. Early NHL edges are sub-25% LC-tag goal longshots with ours = fair; the one NBA early game is a single game. Record unchanged, 2 of 25 parlays.
 - **2026-12-12 evening:** skipped Saturday. Same picture: Hard Rock alts after Pinnacle moves, Novig main legs with ours = fair, sub-25% goal longshots. Record unchanged, 2 of 25 parlays. Sunday 11:30: re-check NFL catches / rec yds 8+ pt gaps.
+- **2026-12-13:** Sunday 11:30: two small Novig 2-legs of main-line catches (gaps 15-19 pts; skipped alts and gaps over 20). Catches legs reach 4 more live; judge on legs vs price. No news check or agents this run, so inactive risk is open.
