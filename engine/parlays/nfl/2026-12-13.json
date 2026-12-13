@@ -2,7 +2,7 @@
 "sport": "nfl",
 "date": "2026-12-13",
 "lock": "2026-12-13T18:00:00+00:00",
-"frozen_at": "2026-12-12T23:42:02.614Z",
+"frozen_at": "2026-12-13T00:05:21.719Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -143,6 +143,51 @@
 "first": "2026-12-13T18:00:00+00:00"
 },
 {
+"card": "Ladder longshots (experimental)",
+"tier": "3-leg",
+"legs": [
+{
+"gid": "2026_14_TB_BAL",
+"start": "2026-12-13T13:00:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 39.5,
+"name": "cade otton",
+"lab": "Cade Otton 40+ rec yds",
+"p": 0.275,
+"price": 240,
+"book": "Kalshi"
+},
+{
+"gid": "2026_14_TEN_DET",
+"start": "2026-12-13T13:00:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 119.5,
+"name": "amonra st brown",
+"lab": "Amon-Ra St. Brown 120+ rec yds",
+"p": 0.235,
+"price": 296,
+"book": "Kalshi"
+},
+{
+"gid": "2026_14_IND_PHI",
+"start": "2026-12-13T13:00:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 59.5,
+"name": "tyler warren",
+"lab": "Tyler Warren 60+ rec yds",
+"p": 0.255,
+"price": 266,
+"book": "Kalshi"
+}
+],
+"p": 0.01648,
+"d": 49.188,
+"first": "2026-12-13T18:00:00+00:00"
+},
+{
 "card": "Parlays by payout (your books)",
 "tier": "+250 to +600",
 "legs": [
@@ -212,12 +257,12 @@
 "line": 19.5,
 "name": "germie bernard",
 "lab": "Germie Bernard over 19.5 rec yds",
-"p": 0.5654,
+"p": 0.567,
 "price": -110,
 "book": "Hard Rock"
 }
 ],
-"p": 0.16505,
+"p": 0.16552,
 "d": 8.018,
 "first": "2026-12-13T18:00:00+00:00",
 "pick": "core"
@@ -30448,6 +30493,47 @@
 "first": "2026-12-13T18:00:00+00:00"
 },
 {
+"card": "Sweet-spot edge parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "2026_14_ATL_CLE",
+"start": "2026-12-13T18:00:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "jerry jeudy",
+"lab": "Jerry Jeudy over 1.5 receptions",
+"p": 0.4361,
+"price": 148,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.0815,
+"fair": 0.3879,
+"main": true
+},
+{
+"gid": "2026_14_NO_CAR",
+"start": "2026-12-13T18:00:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 2.5,
+"name": "darren waller",
+"lab": "Darren Waller over 2.5 receptions",
+"p": 0.3994,
+"price": 165,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.0584,
+"fair": 0.3793,
+"main": true
+}
+],
+"p": 0.17418,
+"d": 6.572,
+"first": "2026-12-13T18:00:00+00:00"
+},
+{
 "card": "NFL edge straights (experimental)",
 "tier": "straight",
 "legs": [
@@ -30485,16 +30571,16 @@
 "line": 1.5,
 "name": "jerry jeudy",
 "lab": "Jerry Jeudy over 1.5 receptions",
-"p": 0.4344,
+"p": 0.4361,
 "price": 148,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0773,
-"fair": 0.3856,
+"edge": 0.0815,
+"fair": 0.3879,
 "main": true
 }
 ],
-"p": 0.4344,
+"p": 0.4361,
 "d": 2.48,
 "first": "2026-12-13T18:00:00+00:00",
 "pick": "straight"
@@ -30522,6 +30608,32 @@
 ],
 "p": 0.562,
 "d": 1.893,
+"first": "2026-12-13T18:00:00+00:00",
+"pick": "straight"
+},
+{
+"card": "NFL edge straights (experimental)",
+"tier": "straight",
+"legs": [
+{
+"gid": "2026_14_NO_CAR",
+"start": "2026-12-13T18:00:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 2.5,
+"name": "darren waller",
+"lab": "Darren Waller over 2.5 receptions",
+"p": 0.3994,
+"price": 165,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.0584,
+"fair": 0.3793,
+"main": true
+}
+],
+"p": 0.3994,
+"d": 2.65,
 "first": "2026-12-13T18:00:00+00:00",
 "pick": "straight"
 },
@@ -30563,44 +30675,18 @@
 "line": 1.5,
 "name": "jack bech",
 "lab": "Jack Bech over 1.5 receptions",
-"p": 0.513,
+"p": 0.5123,
 "price": 105,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0517,
-"fair": 0.4875,
+"edge": 0.0502,
+"fair": 0.4865,
 "main": true
 }
 ],
-"p": 0.513,
+"p": 0.5123,
 "d": 2.05,
 "first": "2026-12-13T21:05:00+00:00",
-"pick": "straight"
-},
-{
-"card": "NFL edge straights (experimental)",
-"tier": "straight",
-"legs": [
-{
-"gid": "2026_14_LA_SF",
-"start": "2026-12-13T21:25:00+00:00",
-"kind": "rec",
-"side": "o",
-"line": 2.5,
-"name": "kyren williams",
-"lab": "Kyren Williams over 2.5 receptions",
-"p": 0.5876,
-"price": -110,
-"book": "Hard Rock",
-"sport": "nfl",
-"edge": 0.1218,
-"fair": 0.5474,
-"main": true
-}
-],
-"p": 0.5876,
-"d": 1.909,
-"first": "2026-12-13T21:25:00+00:00",
 "pick": "straight"
 }
 ],
