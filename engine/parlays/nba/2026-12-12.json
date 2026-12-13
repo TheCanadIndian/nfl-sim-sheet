@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-12",
 "lock": "2026-12-13T00:00:00+00:00",
-"frozen_at": "2026-12-13T01:42:27.987Z",
+"frozen_at": "2026-12-13T01:45:41.584Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -345,18 +345,19 @@
 {
 "gid": "401910095",
 "start": "2026-12-13T02:00Z",
-"kind": "fg3m",
+"kind": "reb",
 "side": "o",
-"line": 3.5,
-"name": "bones hyland",
-"lab": "Bones Hyland 4+ threes",
-"p": 0.3957,
-"price": 156,
-"book": "Novig",
+"line": 6.5,
+"name": "jaden mcdaniels",
+"lab": "Jaden McDaniels 7+ reb",
+"p": 0.4456,
+"price": 140,
+"book": "Hard Rock",
 "f": [
 "usage",
 "rotation",
-"game"
+"game",
+"price"
 ]
 },
 {
@@ -367,7 +368,7 @@
 "line": 3.5,
 "name": "nickeil alexanderwalker",
 "lab": "Nickeil Alexander-Walker 4+ threes",
-"p": 0.3872,
+"p": 0.3862,
 "price": 178,
 "book": "Novig",
 "f": [
@@ -378,15 +379,78 @@
 ]
 }
 ],
-"p": 0.15322,
-"d": 7.117,
+"p": 0.17207,
+"d": 6.672,
 "first": "2026-12-13T02:00:00+00:00",
 "pick": "core",
 "res": null
 },
 {
+"card": "Path longshots",
+"tier": "3-leg",
+"legs": [
+{
+"gid": "401910095",
+"start": "2026-12-13T02:00Z",
+"kind": "reb",
+"side": "o",
+"line": 6.5,
+"name": "jaden mcdaniels",
+"lab": "Jaden McDaniels 7+ reb",
+"p": 0.4456,
+"price": 140,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game",
+"price"
+]
+},
+{
+"gid": "401910096",
+"start": "2026-12-13T02:30Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "ace bailey",
+"lab": "Ace Bailey 3+ threes",
+"p": 0.307,
+"price": 217,
+"book": "Novig",
+"f": [
+"usage",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910097",
+"start": "2026-12-13T03:00Z",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "donovan clingan",
+"lab": "Donovan Clingan 3+ ast",
+"p": 0.4161,
+"price": 133,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+}
+],
+"p": 0.05692,
+"d": 17.727,
+"first": "2026-12-13T02:00:00+00:00",
+"res": null
+},
+{
 "card": "Sharp move parlays (experimental)",
-"tier": "3 legs",
+"tier": "2 legs",
 "legs": [
 {
 "gid": "401910095",
@@ -396,12 +460,12 @@
 "line": 3.5,
 "name": "bones hyland",
 "lab": "Bones Hyland over 3.5 threes",
-"p": 0.3957,
-"fair": 0.3887,
-"price": 156,
+"p": 0.4101,
+"fair": 0.4038,
+"price": 150,
 "book": "Novig",
 "sport": "nba",
-"edge": 0.0129,
+"edge": 0.0252,
 "v": [
 "Pinnacle odds drop",
 "consensus odds drop",
@@ -416,12 +480,62 @@
 "line": 5.5,
 "name": "toumani camara",
 "lab": "Toumani Camara over 5.5 rebounds",
-"p": 0.4087,
-"fair": 0.4123,
+"p": 0.4068,
+"fair": 0.4105,
 "price": 141,
 "book": "Novig",
 "sport": "nba",
-"edge": -0.0151,
+"edge": -0.0195,
+"v": [
+"Pinnacle odds drop",
+"consensus odds drop",
+"one rung above the main line (4.5)"
+]
+}
+],
+"p": 0.16576,
+"d": 6.025,
+"first": "2026-12-13T02:00:00+00:00",
+"res": null
+},
+{
+"card": "Sharp move parlays (experimental)",
+"tier": "3 legs",
+"legs": [
+{
+"gid": "401910095",
+"start": "2026-12-13T02:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 3.5,
+"name": "bones hyland",
+"lab": "Bones Hyland over 3.5 threes",
+"p": 0.4101,
+"fair": 0.4038,
+"price": 150,
+"book": "Novig",
+"sport": "nba",
+"edge": 0.0252,
+"v": [
+"Pinnacle odds drop",
+"consensus odds drop",
+"one rung above the main line (2.5)"
+]
+},
+{
+"gid": "401910097",
+"start": "2026-12-13T03:00Z",
+"kind": "reb",
+"side": "o",
+"line": 5.5,
+"name": "toumani camara",
+"lab": "Toumani Camara over 5.5 rebounds",
+"p": 0.4068,
+"fair": 0.4105,
+"price": 141,
+"book": "Novig",
+"sport": "nba",
+"edge": -0.0195,
 "v": [
 "Pinnacle odds drop",
 "consensus odds drop",
@@ -433,23 +547,23 @@
 "start": "2026-12-13T02:30Z",
 "kind": "reb",
 "side": "o",
-"line": 4.5,
-"name": "keyonte george",
-"lab": "Keyonte George over 4.5 rebounds",
-"p": 0.3766,
-"fair": 0.3814,
-"price": 175,
-"book": "Hard Rock",
+"line": 5.5,
+"name": "christian braun",
+"lab": "Christian Braun over 5.5 rebounds",
+"p": 0.3198,
+"fair": 0.3205,
+"price": 208,
+"book": "Kalshi",
 "sport": "nba",
-"edge": 0.0356,
+"edge": -0.015,
 "v": [
 "consensus odds drop",
-"one rung above the main line (3.5)"
+"one rung above the main line (4.5)"
 ]
 }
 ],
-"p": 0.06112,
-"d": 16.966,
+"p": 0.05313,
+"d": 18.557,
 "first": "2026-12-13T02:00:00+00:00",
 "res": null
 }
