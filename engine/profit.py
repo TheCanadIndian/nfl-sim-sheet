@@ -868,8 +868,9 @@ def tag_label(e):
                 "open": "First basket: projected jumper or opening-shot taker (30%+), best price (retired 2026-11-21)"}.get(e.get("grp"), "First basket")
     if e.get("src") == "fg":
         if e.get("book") == "Kalshi":                         # owner 2026-11-21 (research/nhl_fg_kalshi_live.txt)
-            return ("First goal: every Kalshi ask (baseline)" if e.get("grp") == "all"
-                    else "First goal: Kalshi, our chance 30%+ over the ask (experimental)")
+            return {"all": "First goal: every Kalshi ask (baseline)",
+                    "kfill": "First goal: Kalshi, our chance 30%+ over the price a $10 order fills at (experimental)"}.get(
+                e.get("grp"), "First goal: Kalshi, our chance 30%+ over the ask (retired 2026-12-13: the best ask was often a dust order)")
         return {"all": "First goal: every FanDuel price (baseline)",
                 "fdtop_m": "First goal: FanDuel + Bovada longer than every other book, and our chance 15%+ over the fair (narrowed; retired 2026-11-21)"}.get(
             e.get("grp"), "First goal: FanDuel + Bovada same odds, longer than every other book (+5000 and up: 3 books) (retired 2026-11-21)")
@@ -1400,10 +1401,15 @@ def tags():
             # pregame quote it won 7 of 312 vs 6.3 priced, +55%, halves +160 / +21, 2026-27 only -- a lead). Judged at the LAST
             # pregame quote like the study: the row follows the latest price while it qualifies and is dropped if it stops qualifying
             # before the start.
+            # 2026-12-13 (owner 'yes do both' after the skeptic's fail, research/team/reviews/nhl_kalshi_first_goal.md): the stored
+            # ask was often a dust order (70% of the 30%+ picks had under 1 contract at it; a $10 order filled at 1.34x), so 'kedge'
+            # is retired and 'kfill' judges the same rule at the price a $10 order fills at (markets.py live rows y10; skipped when
+            # the book can't fill $10, yt; only files written with the fill, top-level 'fill').
             try:
-                LVF = json.load(open(os.path.join(site, "markets", "live_nhl.json"))).get("rows") or []
+                LVJ = json.load(open(os.path.join(site, "markets", "live_nhl.json")))
             except (OSError, ValueError):
-                LVF = []
+                LVJ = {}
+            LVF, FILL = LVJ.get("rows") or [], bool(LVJ.get("fill"))
             for r in LVF:
                 if r.get("s") != "kalshi" or r.get("k") != "first_goal" or not r.get("n") or r.get("ya") is None or r.get("yb") is None:
                     continue
@@ -1418,11 +1424,15 @@ def tags():
                 e = log.setdefault(f"fg|kall|{gid}|{nm}", dict(base, grp="all", first=now.isoformat()))
                 e.update(o=o, ya=ya, yb=float(r["yb"]), p=pm)
                 kk = f"fg|kedge|{gid}|{nm}"
-                if pm is not None and pm / ya - 1 >= .30:
-                    e = log.setdefault(kk, dict(base, grp="kedge", first=now.isoformat()))
-                    e.update(o=o, ya=ya, yb=float(r["yb"]), p=pm)
-                elif kk in log and log[kk].get("res") is None:
+                if kk in log and log[kk].get("res") is None:              # retired 2026-12-13: games not started yet drop out
                     del log[kk]
+                kf, f10 = f"fg|kfill|{gid}|{nm}", float(r.get("y10", ya))
+                if FILL and r.get("yt") is None and pm is not None and 0 < f10 < 1 and pm / f10 - 1 >= .30:
+                    qf = f10 + .07 * f10 * (1 - f10)
+                    e = log.setdefault(kf, dict(base, grp="kfill", first=now.isoformat()))
+                    e.update(o=round(-100 * qf / (1 - qf) if qf >= .5 else 100 * (1 - qf) / qf), ya=ya, yb=float(r["yb"]), f10=f10, p=pm)
+                elif kf in log and log[kf].get("res") is None:
+                    del log[kf]
         # NBA first basket (owner 2026-11-06, research/pbp_factors.py: who scores first is far flatter than scoring share --
         # centers and the 4th / 5th scoring starter score first more than their share; sharp.fb_nba -> markets/fb_nba.json). The best
         # price across every book for each player (its latest pregame price): every player (baseline), centers + the 4th / 5th
@@ -1493,8 +1503,10 @@ def tags():
             kal = {}
             for r in LV2:
                 if r.get("s") == "kalshi" and r.get("k") == "goal" and r.get("l") is not None and abs(float(r["l"]) - 1.5) < 1e-9 \
-                        and r.get("n") and r.get("ya") and r.get("yb") is not None and r["ya"] - r["yb"] <= .04 and .01 < r["ya"] < .99:
-                    q = r["ya"] + .07 * r["ya"] * (1 - r["ya"])
+                        and r.get("n") and r.get("ya") and r.get("yb") is not None and r["ya"] - r["yb"] <= .04 and .01 < r["ya"] < .99 \
+                        and r.get("yt") is None:
+                    f10 = float(r.get("y10", r["ya"]))         # the price a $10 order fills at (2026-12-13: the best ask can be dust)
+                    q = f10 + .07 * f10 * (1 - f10)
                     kal[(str(r["g"]), _norm(r["n"]))] = (round(-100 * q / (1 - q) if q >= .5 else 100 * (1 - q) / q), (r["ya"] + r["yb"]) / 2,
                                                         (r.get("p") or {}).get("model"))
             k1 = {(str(r["g"]), _norm(r["n"])): ((r["ya"] + r["yb"]) / 2, (r.get("p") or {}).get("model")) for r in LV2
@@ -2824,7 +2836,8 @@ document.addEventListener('click', e => { const b = e.target.closest('button[dat
 // ones that are up right now. Same with highlighting 2+ goal scorers'): one column per version, one row per odds range, green = up
 const FGV = [['base', 'Every FanDuel price', 'baseline', 'every FanDuel first-goal price, its last pregame price', /every FanDuel price/],
   ['kall', 'Every Kalshi ask', 'baseline', 'every listed skater at Kalshi’s ask + fee, its last pregame quote (from Nov 21)', /every Kalshi ask/],
-  ['kedge', 'Kalshi + our edge 30%+', 'experimental', 'Kalshi, our first-goal chance 30%+ over the ask, judged at the last pregame quote (from Nov 21; study +55% on 312, 7 wins)', /Kalshi, our chance 30/],
+  ['kfill', 'Kalshi + our edge 30%+ at the $10 fill', 'experimental', 'Kalshi, our first-goal chance 30%+ over the price a $10 order fills at (walking the order book), judged at the last pregame quote (from Dec 13)', /a [$]10 order fills at/],
+  ['kedge', 'Kalshi + our edge 30%+ at the ask', 'retired Dec 13', 'Kalshi, our first-goal chance 30%+ over the best ask (Nov 21 - Dec 12). Retired: the best ask was often a dust order (under 1 contract), so most of this record could not be bought at that price', /30%[+] over the ask/],
   ['fdtop', 'FD + Bovada longer', 'retired Nov 21', 'FanDuel and Bovada at the same odds, longer than every other book (at +5000 and up a third book must match)', /FanDuel [+] Bovada same odds/],
   ['narrow', 'FD + Bovada + our edge', 'retired Nov 21', 'the FD + Bovada sighting where our first-goal chance is 15%+ over the other books’ fair (narrowed)', /narrowed/]];
 const fgPct = v => { const r = Math.round(v * 100); return (r > 0 ? '+' : r < 0 ? '−' : '') + Math.abs(r) + '%'; };
@@ -2959,7 +2972,7 @@ fromHash();
 </script></body></html>"""
 
 
-FG_VER = (("base", "every FanDuel price"), ("kall", "every Kalshi ask"), ("kedge", "Kalshi, our chance 30%+"), ("narrow", "narrowed"),
+FG_VER = (("base", "every FanDuel price"), ("kall", "every Kalshi ask"), ("kfill", "a $10 order fills at"), ("kedge", "Kalshi, our chance 30%+ over the ask"), ("narrow", "narrowed"),
           ("fdtop", "FanDuel + Bovada same odds"))
 
 

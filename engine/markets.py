@@ -112,11 +112,25 @@ def summarize_book(bids, asks):
 
     def within(lv, ref, w, up):
         return round(sum(p * q for p, q in lv if ref is not None and (p <= ref + w + 1e-9 if up else p >= ref - w - 1e-9)), 2)
+
+    def fill(lv, stake=10.0):
+        """$ stake walking the YES asks (2026-12-13, skeptic on ledger 114: the best ask is often a dust order -- 0.01 contracts at
+        a cent under the real price -- and rules that buy 'X% over the ask' picked those): average price paid and dollars filled."""
+        left = stake; c = cost = 0.0
+        for p, q in lv:
+            if p <= 0 or q <= 0:
+                continue
+            take = min(q, left / p); c += take; cost += take * p; left -= take * p
+            if left < 1e-6:
+                break
+        return (round(cost / c, 4) if c > 0 else None), round(stake - max(left, 0), 2)
+    f10, f10d = fill(asks)
     return dict(best_ask=ba, best_bid=bb, spread=None if ba is None or bb is None else round(ba - bb, 4),
                 ask_1c=within(asks, ba, .01, True), ask_3c=within(asks, ba, .03, True), ask_5c=within(asks, ba, .05, True),
                 bid_1c=within(bids, bb, .01, False), bid_3c=within(bids, bb, .03, False),
                 no_3c=round(sum((1 - p) * q for p, q in bids if bb is not None and p >= bb - .03 - 1e-9), 2),   # cost of buying NO
                 ask_total=round(sum(p * q for p, q in asks), 2), bid_total=round(sum(p * q for p, q in bids), 2),
+                fill10=f10, fill10_usd=f10d,
                 asks=[[p, round(q)] for p, q in asks[:5]], bids=[[p, round(q)] for p, q in bids[:5]])
 
 
@@ -676,6 +690,13 @@ def write_live(sport):
                          pid=r.get("pid"), n=name, yb=r.get("yes_bid"), ya=r.get("yes_ask"), p=r["ours"],
                          by=None if by is None else round(by), bn=None if bn is None else round(bn), start=r.get("start"),
                          fl=(r.get("flow") or {}).get("imb")))
+        # what a $10 YES order really pays (2026-12-13, ledger 114 skeptic): y10 = the average price walking the asks, written
+        # when it differs from ya (a thin or dust best ask); yt = dollars on the ask side when under $10 (a $10 order can't fill)
+        if not b.get("empty") and b.get("fill10") is not None and r.get("yes_ask") is not None:
+            if abs(b["fill10"] - r["yes_ask"]) >= .0005:
+                rows[-1]["y10"] = b["fill10"]
+            if (b.get("fill10_usd") or 0) < 10:
+                rows[-1]["yt"] = b.get("fill10_usd") or 0
         if tagger:
             pats = tagger(r)
             if pats:
@@ -688,7 +709,7 @@ def write_live(sport):
         pass
     pp = os.path.join(OUT, "patterns.json")
     extra = json.load(open(pp)) if sport == "nfl" and os.path.exists(pp) else {}
-    json.dump(dict(sport=sport, fetched=f, weak=weak_kinds(sport), losing=losing_kinds(sport), rows=rows, **extra),
+    json.dump(dict(sport=sport, fetched=f, fill=1, weak=weak_kinds(sport), losing=losing_kinds(sport), rows=rows, **extra),
               open(os.path.join(SITE, "markets", f"live_{sport}.json"), "w"), separators=(",", ":"), default=str)
 
 
