@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-12",
 "lock": "2026-12-13T00:00:00+00:00",
-"frozen_at": "2026-12-13T00:29:28.317Z",
+"frozen_at": "2026-12-13T00:32:14.608Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -276,8 +276,26 @@
 },
 {
 "card": "Path longshots",
-"tier": "2-leg",
+"tier": "3-leg",
 "legs": [
+{
+"gid": "401910092",
+"start": "2026-12-13T00:30Z",
+"kind": "reb",
+"side": "o",
+"line": 4.5,
+"name": "desmond bane",
+"lab": "Desmond Bane 5+ reb",
+"p": 0.3333,
+"price": 182,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
 {
 "gid": "401910094",
 "start": "2026-12-13T01:30Z",
@@ -286,13 +304,59 @@
 "line": 2.5,
 "name": "landry shamet",
 "lab": "Landry Shamet 3+ threes",
-"p": 0.3573,
+"p": 0.3572,
 "price": 194,
 "book": "Novig",
 "f": [
 "matchup",
 "game",
 "price"
+]
+},
+{
+"gid": "401910097",
+"start": "2026-12-13T03:00Z",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "onyeka okongwu",
+"lab": "Onyeka Okongwu 4+ ast",
+"p": 0.2648,
+"price": 300,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game",
+"price"
+]
+}
+],
+"p": 0.03152,
+"d": 33.163,
+"first": "2026-12-13T00:30:00+00:00",
+"res": null,
+"locked": true
+},
+{
+"card": "Path longshots",
+"tier": "2-leg",
+"legs": [
+{
+"gid": "401910095",
+"start": "2026-12-13T02:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 3.5,
+"name": "bones hyland",
+"lab": "Bones Hyland 4+ threes",
+"p": 0.4057,
+"price": 156,
+"book": "Novig",
+"f": [
+"usage",
+"rotation",
+"game"
 ]
 },
 {
@@ -314,73 +378,10 @@
 ]
 }
 ],
-"p": 0.09599,
-"d": 11.76,
-"first": "2026-12-13T01:30:00+00:00",
+"p": 0.109,
+"d": 10.24,
+"first": "2026-12-13T02:00:00+00:00",
 "pick": "core",
-"res": null
-},
-{
-"card": "Path longshots",
-"tier": "3-leg",
-"legs": [
-{
-"gid": "401910092",
-"start": "2026-12-13T00:30Z",
-"kind": "reb",
-"side": "o",
-"line": 4.5,
-"name": "desmond bane",
-"lab": "Desmond Bane 5+ reb",
-"p": 0.3332,
-"price": 182,
-"book": "Novig",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-]
-},
-{
-"gid": "401910094",
-"start": "2026-12-13T01:30Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "landry shamet",
-"lab": "Landry Shamet 3+ threes",
-"p": 0.3573,
-"price": 194,
-"book": "Novig",
-"f": [
-"matchup",
-"game",
-"price"
-]
-},
-{
-"gid": "401910097",
-"start": "2026-12-13T03:00Z",
-"kind": "ast",
-"side": "o",
-"line": 3.5,
-"name": "onyeka okongwu",
-"lab": "Onyeka Okongwu 4+ ast",
-"p": 0.2646,
-"price": 300,
-"book": "Hard Rock",
-"f": [
-"usage",
-"rotation",
-"game",
-"price"
-]
-}
-],
-"p": 0.03149,
-"d": 33.163,
-"first": "2026-12-13T00:30:00+00:00",
 "res": null
 },
 {
@@ -491,56 +492,6 @@
 ],
 "p": 0.2318,
 "d": 5.062,
-"first": "2026-12-13T02:00:00+00:00",
-"res": null
-},
-{
-"card": "Sharp move parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401910095",
-"start": "2026-12-13T02:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 3.5,
-"name": "bones hyland",
-"lab": "Bones Hyland over 3.5 threes",
-"p": 0.4057,
-"fair": 0.401,
-"price": 156,
-"book": "Novig",
-"sport": "nba",
-"edge": 0.0386,
-"v": [
-"Pinnacle odds drop",
-"consensus odds drop",
-"one rung above the main line (2.5)"
-]
-},
-{
-"gid": "401910097",
-"start": "2026-12-13T03:00Z",
-"kind": "reb",
-"side": "o",
-"line": 5.5,
-"name": "toumani camara",
-"lab": "Toumani Camara over 5.5 rebounds",
-"p": 0.4098,
-"fair": 0.4132,
-"price": 145,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.0041,
-"v": [
-"Pinnacle odds drop",
-"consensus odds drop",
-"one rung above the main line (4.5)"
-]
-}
-],
-"p": 0.16569,
-"d": 6.272,
 "first": "2026-12-13T02:00:00+00:00",
 "res": null
 },
