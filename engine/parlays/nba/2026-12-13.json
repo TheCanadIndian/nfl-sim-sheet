@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-13",
 "lock": "2026-12-13T20:00:00+00:00",
-"frozen_at": "2026-12-13T18:32:26.840Z",
+"frozen_at": "2026-12-13T18:36:22.452Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -40,7 +40,7 @@
 "line": 5.5,
 "name": "daniss jenkins",
 "lab": "Daniss Jenkins 6+ ast",
-"p": 0.3697,
+"p": 0.3801,
 "price": 195,
 "book": "Hard Rock",
 "f": [
@@ -51,8 +51,55 @@
 ]
 }
 ],
-"p": 0.10074,
+"p": 0.10356,
 "d": 11.063,
+"first": "2026-12-13T20:30:00+00:00",
+"pick": "core",
+"res": null
+},
+{
+"card": "Path longshots",
+"tier": "2-leg",
+"legs": [
+{
+"gid": "401910099",
+"start": "2026-12-13T20:30Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "jakobe walter",
+"lab": "Ja'Kobe Walter 3+ threes",
+"p": 0.359,
+"price": 167,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910100",
+"start": "2026-12-13T22:00Z",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "daniss jenkins",
+"lab": "Daniss Jenkins 6+ ast",
+"p": 0.3801,
+"price": 195,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game",
+"price"
+]
+}
+],
+"p": 0.13644,
+"d": 7.877,
 "first": "2026-12-13T20:30:00+00:00",
 "pick": "core",
 "res": null
@@ -87,8 +134,8 @@
 "line": 3.5,
 "name": "duncan robinson",
 "lab": "Duncan Robinson 4+ threes",
-"p": 0.3963,
-"price": 147,
+"p": 0.3924,
+"price": 150,
 "book": "Novig",
 "f": [
 "usage",
@@ -115,10 +162,57 @@
 ]
 }
 ],
-"p": 0.045,
-"d": 23.619,
+"p": 0.04456,
+"d": 23.906,
 "first": "2026-12-13T20:30:00+00:00",
 "pick": "longshot",
+"res": null
+},
+{
+"card": "Learning parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910103",
+"start": "2026-12-14T02:00Z",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "zach lavine",
+"lab": "Zach LaVine over 2.5 assists",
+"p": 0.4168,
+"price": 155,
+"book": "Hard Rock",
+"f": [
+"usage",
+"game"
+],
+"sport": "nba",
+"edge": 0.0628
+},
+{
+"gid": "401910100",
+"start": "2026-12-13T22:00Z",
+"kind": "reb",
+"side": "o",
+"line": 3.5,
+"name": "daniss jenkins",
+"lab": "Daniss Jenkins over 3.5 rebounds",
+"p": 0.4475,
+"price": 135,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"sport": "nba",
+"edge": 0.0515
+}
+],
+"p": 0.18652,
+"d": 5.992,
+"first": "2026-12-13T22:00:00+00:00",
 "res": null
 },
 {
@@ -128,13 +222,13 @@
 {
 "gid": "401910100",
 "start": "2026-12-13T22:00Z",
-"kind": "ast",
+"kind": "reb",
 "side": "o",
-"line": 4.5,
+"line": 3.5,
 "name": "daniss jenkins",
-"lab": "Daniss Jenkins over 4.5 assists",
-"p": 0.5347,
-"price": 100,
+"lab": "Daniss Jenkins over 3.5 rebounds",
+"p": 0.4411,
+"price": 135,
 "book": "Hard Rock",
 "f": [
 "usage",
@@ -149,7 +243,7 @@
 "consensus up"
 ],
 "sport": "nba",
-"edge": 0.0731
+"edge": 0.0515
 },
 {
 "gid": "401910098",
@@ -176,8 +270,8 @@
 "edge": 0.0073
 }
 ],
-"p": 0.23955,
-"d": 4.5,
+"p": 0.19761,
+"d": 5.288,
 "first": "2026-12-13T20:00:00+00:00",
 "res": null
 },
@@ -350,64 +444,6 @@
 ],
 "p": 0.13926,
 "d": 6.75,
-"first": "2026-12-13T22:00:00+00:00",
-"res": null
-},
-{
-"card": "Sweet-spot edge parlays (experimental)",
-"tier": "3 legs",
-"legs": [
-{
-"gid": "401910100",
-"start": "2026-12-13T22:00:00+00:00",
-"kind": "ast",
-"side": "o",
-"line": 5.5,
-"name": "daniss jenkins",
-"lab": "Daniss Jenkins over 5.5 assists",
-"p": 0.3722,
-"price": 195,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.0981,
-"fair": 0.3672,
-"main": false
-},
-{
-"gid": "401910101",
-"start": "2026-12-13T23:00:00+00:00",
-"kind": "reb",
-"side": "o",
-"line": 5.5,
-"name": "matas buzelis",
-"lab": "Matas Buzelis over 5.5 rebounds",
-"p": 0.4107,
-"price": 160,
-"book": "Novig",
-"sport": "nba",
-"edge": 0.0678,
-"fair": 0.4215,
-"main": false
-},
-{
-"gid": "401910103",
-"start": "2026-12-14T02:00:00+00:00",
-"kind": "ast",
-"side": "o",
-"line": 2.5,
-"name": "zach lavine",
-"lab": "Zach LaVine over 2.5 assists",
-"p": 0.4165,
-"price": 155,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.0622,
-"fair": 0.417,
-"main": true
-}
-],
-"p": 0.06367,
-"d": 19.559,
 "first": "2026-12-13T22:00:00+00:00",
 "res": null
 }
