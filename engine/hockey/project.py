@@ -86,7 +86,10 @@ PAIRS_PER_NIGHT = 5
 # moved down a line scored 3.6 pts and players dropped a power-play unit 5.1 pts below our chance (n 161 / 89),
 # against 1.5 pts for players who didn't move; not yet significant (z about -1.2). Applied: about half of the
 # excess, as multipliers on the goal rate (they stack). {} turns it off. Recheck around 2026-12-01.
-DEMOTE = {"line": 0.94, "pp": 0.88}
+# 2026-12-13 recheck (owner: 'yes make both changes'; research/nhl_goal_recheck.py, ledger 77): with the cuts in, forwards moved
+# down a line scored 131 vs 126.4 expected (134.4 uncut) and players dropped down the PP 77 vs 63.9 (72.2 uncut), Oct 2 - Dec 10;
+# removing the line cut was better in both halves, the PP cut better overall (h1 +0.09 / h2 -1.46). Both cuts off (were .94 / .88).
+DEMOTE = {"line": 1.0, "pp": 1.0}
 
 
 SLATES = (("Early slate", 0, 17), ("Middle slate", 17, 21), ("Late slate", 21, 24))   # Eastern start hour

@@ -66,6 +66,12 @@ USE_OPP_FA = False              # opponent's unblocked shots allowed (volume, be
 USE_H2H = ""                    # "", "goals", "xg", "team": head-to-head vs this opponent as a goal-model input
 K_H2H, K_H2H_TEAM = 1.0, 5.0    # pseudo expected goals (player, team)
 POS_D_ABS = False              # True: raw rate vs league; False: relative to the team's overall rate
+# Shot-location style as a goal-model input (owner 2026-12-13, research/nhl_goal_recheck.py, ledger 15): in-close share
+# (22 ft, 50 degrees) of his last 50 unblocked, non-empty-net attempts before the game minus his position group's average
+# that season (0 under 15 attempts, clipped +-.3). Heavy in-close shooters score a little below their xG, perimeter shooters
+# a little above (fit 2023-26: -.29). Unseen 2026-27 games Oct 30 - Dec 12: log-loss better in both halves (-0.49 / -0.24e-4,
+# small), top-3 scorers per game 1.051 -> 1.073; better in 6 of 8 season halves since 2024-25.
+USE_STYLE = True
 
 
 # ------------------------------------------------------------------- xG
@@ -183,6 +189,34 @@ class Frames:
         self.starters, self.goalie_games = starters, gg
         self.tg = tg
         self._priors()
+        self.pg["sty"] = self._style(shots, games) if USE_STYLE else 0.0
+
+    def _style(self, shots, games):
+        """USE_STYLE's input for every player-game in self.pg (future rows too), from earlier games only."""
+        s = shots[(shots.kind != "blocked-shot") & (shots.empty_net == 0) & shots.shooter.notna() & shots.dist.notna()].copy()
+        gm = games.set_index("game_id")
+        s["shooter"] = s.shooter.astype("int64")
+        s["date"] = pd.to_datetime(s.game_id.map(gm.date))
+        s["season"] = s.game_id.map(gm.season)
+        s["inner"] = ((s.dist <= 22) & (s.angle <= 50)).astype(float)
+        posmap = self.pg.drop_duplicates("player_id").set_index("player_id").pos
+        s["grp"] = np.where(s.shooter.map(posmap) == "D", "D", "F")
+        s = s.sort_values(["shooter", "date", "game_id", "event_id"])
+        r = s.groupby("shooter", sort=False).inner.rolling(50, min_periods=1)
+        s["roll"] = r.mean().reset_index(level=0, drop=True)
+        s["rn"] = r.count().reset_index(level=0, drop=True)
+        avg = s.groupby(["season", "grp"]).inner.mean()
+        last = s.groupby(["shooter", "game_id"]).tail(1)[["shooter", "date", "roll", "rn"]] \
+            .rename(columns={"shooter": "player_id", "date": "sdate"}).sort_values("sdate")
+        x = self.pg[["player_id", "date", "season", "pos"]].reset_index(drop=True)
+        x["i"] = np.arange(len(x))
+        x["player_id"] = x.player_id.astype("int64")
+        x["date"] = pd.to_datetime(x.date)
+        x = pd.merge_asof(x.sort_values("date"), last, left_on="date", right_on="sdate", by="player_id",
+                          allow_exact_matches=False).sort_values("i")
+        a = np.array([avg.get((se, gr), np.nan) for se, gr in zip(x.season, np.where(x.pos == "D", "D", "F"))])
+        d = np.nan_to_num(np.where(x.rn.to_numpy() >= 15, x.roll.to_numpy() - a, 0.0))
+        return np.clip(d, -.3, .3)
 
     # ------------------------------------------------------------- priors
     def _priors(self):
@@ -379,7 +413,7 @@ class Frames:
 # ------------------------------------------------------------- goal model
 
 GLM_X = ["log_base", "log_opp_xga", "log_opp_gq", "log_pp_env", "is_home", "b2b", "opp_b2b", "F", "lg_env",
-         "log_base_sq", "log_opp_pos", "log_h2h", "log_opp_fa"]
+         "log_base_sq", "log_opp_pos", "log_h2h", "log_opp_fa", "sty"]
 BASE_CURVE = True     # log_base^2 term lets the top end bend (elite scorers were over-projected)
 
 
@@ -421,6 +455,7 @@ def design(pg):
     d["log_h2h"] = np.log(pg[h].fillna(1).clip(.3, 3)) if h and h in pg else 0.0
     c = np.log(0.17)                           # center near the average skater
     d["log_base_sq"] = (d.log_base - c) ** 2 if BASE_CURVE else 0.0
+    d["sty"] = pg.sty.fillna(0).astype(float) if USE_STYLE and "sty" in pg else 0.0
     return np.column_stack([np.ones(len(pg))] + [d[c] for c in GLM_X])
 
 
