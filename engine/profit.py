@@ -2148,6 +2148,8 @@ ST_LAB = {"pts": "Points", "points": "Points", "reb": "Rebounds", "rebounds": "R
           "rec_yds": "Receiving yds", "rec yds": "Receiving yds", "rec": "Catches", "receptions": "Catches", "rush_yds": "Rushing yds",
           "rush yds": "Rushing yds", "pass_yds": "Passing yds", "pass yds": "Passing yds", "TD": "Anytime TD", "td": "Anytime TD",
           "anytime_td": "Anytime TD"}
+ROLE_POS = {"Backup RB": "RB", "Receiving back": "RB", "Early-down back": "RB", "Three-down back": "RB", "Pass-catching TE": "TE",
+            "Blocking / low-target TE": "TE", "Dual-threat QB": "QB", "Pocket passer": "QB", "Slot WR": "WR", "Outside WR": "WR", "WR": "WR"}
 ODDS_BANDS = [(-99999, 99, "minus money"), (100, 150, "+100–150"), (151, 350, "+151–350"), (351, 600, "+351–600"), (601, 800, "+601–800"),
               (801, 1200, "+801–1200"), (1201, 1500, "+1201–1500"), (1501, 2500, "+1501–2500"), (2501, 10000, "+2501–10000"), (10001, 10 ** 9, "over +10000")]
 
@@ -2360,7 +2362,7 @@ def feed_data():
         RL = json.load(open(os.path.join(os.environ.get("SIM_SITE") or os.path.join(HERE, "site"), "markets", "role_nfl.json")))
     except (OSError, ValueError):
         RL = {}
-    oa, orl = {}, {}
+    oa, orl, opn = {}, {}, {}
     for x in items:
         if x["date"] < since30 or not x.get("pay") or x["t"] != "bet" or x["sport"] != "nfl" or x.get("dup"):
             continue
@@ -2370,6 +2372,9 @@ def feed_data():
         for (a_, i, k) in [(a_, i, k) for a_ in (ar, "All roles") for i, k in ((oband(x["pay"]), "all"), (-1, "all"), (oband(x["pay"]), st), (-1, st))]:
             b = orl.setdefault((a_, k, i), dict(n=0, w=0, exp=0.0, net=0.0, stake=0.0))
             b["n"] += 1; b["w"] += x["res"] == "W"; b["exp"] += 1 / x["pay"]; b["net"] += x["net"]; b["stake"] += STRAIGHT
+        if ROLE_POS.get(ar):                                 # NFL Odds buckets: position (from the role) -> stat -> odds range
+            b = opn.setdefault((ROLE_POS[ar], st, oband(x["pay"])), dict(n=0, w=0, exp=0.0, net=0.0, stake=0.0))
+            b["n"] += 1; b["w"] += x["res"] == "W"; b["exp"] += 1 / x["pay"]; b["net"] += x["net"]; b["stake"] += STRAIGHT
     odds_role = [dict(arch=ar, st=k, lab="all" if i < 0 else ODDS_BANDS[i][2], n=b["n"], w=b["w"], exp=round(b["exp"], 1), net=round(b["net"], 2),
                       roi=round(b["net"] / b["stake"], 4)) for (ar, k, i), b in sorted(orl.items())]
     odds_role = _merge_all(odds_role, allprops_cells("nfl", since30))
@@ -2378,6 +2383,15 @@ def feed_data():
                        cells=[dict(a=r["arch"], s=r["st"], b=r["lab"], n=r["n"], w=r["w"], e=r["exp"], r=r["roi"]) for r in odds_role
                               if r["arch"] not in ("All roles", "unknown", "Game lines") and r["st"] != "all" and r["lab"] != "all" and r["n"]]),
                   open(os.path.join(os.environ.get("SIM_SITE") or os.path.join(HERE, "site"), "markets", "role_odds_nfl.json"), "w"), separators=(",", ":"))
+    except OSError:
+        pass
+    try:                                                     # NFL Odds buckets tab (owner 2026-12-13: 'an odds bucket like page for nfl'):
+        # position -> stat -> odds range (pos_odds_nba.json's twin) + the general bucket = Results by odds, NFL straights, every stat
+        json.dump(dict(fetched=dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"), since=since30,
+                       cells=[dict(a=ps, s=st, b=ODDS_BANDS[i][2], n=b["n"], w=b["w"], e=round(b["exp"], 1), r=round(b["net"] / b["stake"], 4))
+                              for (ps, st, i), b in sorted(opn.items())],
+                       gen=[dict(b=r["lab"], n=r["n"], w=r["w"], e=r["exp"], r=r["roi"]) for r in odds if r["sport"] == "nfl" and r["t"] == "straight"]),
+                  open(os.path.join(os.environ.get("SIM_SITE") or os.path.join(HERE, "site"), "markets", "pos_odds_nfl.json"), "w"), separators=(",", ":"))
     except OSError:
         pass
     try:                                                     # NBA position (owner 2026-12-10, Odds buckets: archetype AND position)

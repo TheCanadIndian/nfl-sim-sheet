@@ -21,7 +21,7 @@ const state = {script:'all', view:'games', game:D.games[0]?.id, group:'receiving
 try { Object.assign(state, JSON.parse(localStorage.getItem('simsheet-ui') || '{}')); } catch (e) {}
 if (!D.games.some(g => g.id === state.game)) state.game = D.games[0]?.id;
 if (location.hash === '#books') location.replace('markets.html#books');          // Book odds moved to the Markets page
-if (['games','board','dvp','mu','fair','props','agree','parlays','ladders'].includes(location.hash.slice(1))) state.view = location.hash.slice(1);
+if (['games','board','dvp','mu','fair','props','agree','parlays','ladders','buckets'].includes(location.hash.slice(1))) state.view = location.hash.slice(1);
 if (state.view === 'wfair') state.view = 'games';      // the Experimental tab is gone (graded in the background on the Profit page)
 if (state.view === 'props' && !D.props.length) state.view = 'games';
 if (state.view === 'rz') { state.view = 'games'; state.group = 'td'; }
@@ -1161,6 +1161,140 @@ const SCR_ROOT = (() => { const el = document.querySelector('script[src*="slip.j
 // more than priced, positive return, last 30 days). Picked after the fact: display only.
 try { fetch(SCR_ROOT + 'markets/role_odds_nfl.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(d => { if (d && d.cells){ RODDS = d.cells; render(); } }).catch(() => {});
       fetch(SCR_ROOT + 'markets/role_nfl.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(d => { if (d){ ROLES = d; render(); } }).catch(() => {}); } catch (e) {}
+// Odds buckets (owner 2026-12-13: 'can you create an odds bucket like page for nfl'): the NBA tab's twin (nba/page.js bucketsView).
+// Every over this week at Hard Rock / Novig / Kalshi (Kalshi rungs and anytime TDs at the ask + fee, spread 5c or less; then the
+// props file's main + alt lines and anytime TDs Kalshi doesn't list) for players with real volume in that stat, whose price AT
+// THAT BOOK falls in an odds range green for BOTH his role on that stat (markets/role_odds_nfl.json = Breakdowns 'NFL straights by
+// role') and the general bucket (Results by odds, NFL straights, every stat) -- or his position (QB / RB / WR / TE, from the role)
+// on that stat -- our NFL straights, last 30 days (profit.py -> markets/pos_odds_nfl.json). Chance and edge = the screener's
+// (mkt.js MKT.scrChance). Picked after the fact; display only, nothing tracked.
+let NPODDS = null, NGODDS = null, NPODDS_SINCE = '';
+try { fetch(SCR_ROOT + 'markets/pos_odds_nfl.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(d => { if (d && d.cells){ NPODDS = d.cells; NGODDS = d.gen || []; NPODDS_SINCE = d.since || ''; if (state.view === 'buckets') render(); } }).catch(() => {}); } catch (e) {}
+const NOB = {m: 'reg', n: 20, v: 'game', s: '', b: 'gen', e: 0};
+try { Object.assign(NOB, JSON.parse(localStorage.getItem('nfl-obk') || '{}')); } catch (e) {}
+document.addEventListener('click', e => { const b = e.target.closest('[data-nob]'); if (!b) return;
+  const [k, v] = b.dataset.nob.split(':'); NOB[k] = k === 'n' || k === 'e' ? +v : v; try { localStorage.setItem('nfl-obk', JSON.stringify(NOB)); } catch (x) {} render(); });
+const NOB_ST = {rec: 'Catches', rec_yds: 'Receiving yds', rush_yds: 'Rushing yds', pass_yds: 'Passing yds', td: 'Anytime TD'};   // profit.py ST_LAB
+const NOB_LAB = {rec: 'Catches', rec_yds: 'Receiving yards', rush_yds: 'Rushing yards', pass_yds: 'Passing yards', td: 'Anytime TD'};
+const NOB_POS = {QB: 1, RB: 1, WR: 1, TE: 1};
+// volume (the NBA tab's minutes): projected targets for catches / receiving yards, carries for rushing, pass attempts for passing,
+// targets or carries for a TD. Regulars = the ladder rule's floors (targets 4+, carries 10+, attempts 25+)
+const NOB_VOL = {reg: {t: 4, c: 10, a: 25}, wide: {t: 3, c: 6, a: 20}};
+const nobM = (p, x) => (p.s[x] || [])[MEAN] || 0;
+const nobVol = (p, k) => { const V = NOB_VOL[NOB.m] || NOB_VOL.reg;
+  return k === 'pass_yds' ? nobM(p, 'att') >= V.a : k === 'rush_yds' ? nobM(p, 'car') >= V.c : k === 'td' ? nobM(p, 'tgt') >= V.t || nobM(p, 'car') >= V.c : nobM(p, 'tgt') >= V.t; };
+const nobPay = o => o > 0 ? 1 + o / 100 : 1 + 100 / -o;
+const nobBand = pay => { const am = pay < 2 ? 0 : Math.round((pay - 1) * 100); return am === 0 ? 'minus money' : (ROB.find(([lo, hi]) => am >= lo && am <= hi) || [])[2]; };
+const nobOk = c => !!c && c.n >= NOB.n && c.w > c.e && c.r > 0;
+const nobPct = r => { const v = Math.round(r * 100); return `${v >= 0 ? '+' : '−'}${Math.abs(v)}%`; };
+let NOBM = null;
+function nobMaps(){
+  if (!RODDS || !NPODDS || !ROLES) return null;
+  if (NOBM && NOBM.a === RODDS && NOBM.p === NPODDS) return NOBM;
+  const ix = L => { const m = {}; for (const c of L) m[`${c.a}|${c.s}|${c.b}`] = c; return m; };
+  const G = {}; for (const c of NGODDS || []) G[c.b] = {...c, s: 'every stat', a: 'All NFL straights'};
+  return (NOBM = {a: RODDS, p: NPODDS, A: ix(RODDS), P: ix(NPODDS), G});
+}
+// every over line of his stat at your books: Kalshi rungs / anytime TD (Hard Rock / Novig at the same number ride along), then the
+// props file's main + alt lines (and anytime TD) Kalshi doesn't list
+function nobLines(g, p, k){
+  const by = {}, key = l => (+l).toFixed(1);
+  for (const r of (MKT.ladderAll ? MKT.ladderAll(g.id, p.id, p.n, [k === 'td' ? 'anytime_td' : k]) : [])){
+    if (r.ya - r.yb > .05 || r.ya >= .97 || r.mid < .03) continue;
+    by[key(r.l)] = ladPrice(k === 'td' ? {...r, k, l: .5, bk: MKT.booksAt ? MKT.booksAt(g.id, p.n, 'td', .5) : {}} : r);
+  }
+  for (const x of (MKT.propLines ? MKT.propLines(g.id, p.n, k) : [])){
+    if (by[key(x.l)]) continue;
+    const opts = Object.entries(x.bk).map(([b, v]) => ({b, price: (v.o > 0 ? '+' : '') + v.o, u: v.u, pay: nobPay(v.o)}));
+    if (opts.length) by[key(x.l)] = {k, l: x.l, p: x.p, opts, best: opts.reduce((a, c) => c.pay > a.pay ? c : a)};
+  }
+  return Object.values(by).sort((a, b) => a.l - b.l);
+}
+function nobRows(){
+  const M = nobMaps(); if (!M || !window.MKT || !MKT.ladderAll) return null;
+  const now = Date.now(), out = [];
+  let one = 0, cut = 0;
+  for (const g of D.games){
+    if (g.sort && new Date(g.sort) <= now) continue;
+    for (const p of D.players.filter(x => x.g === g.id)){
+      const ro = ROLES[rnorm(p.n)], ps = NOB_POS[p.pos] ? p.pos : null;
+      if (!ro || (NOB.b === 'pos' && !ps)) continue;
+      const L = [];
+      for (const k of Object.keys(NOB_ST)){
+        if ((NOB.s && NOB.s !== k) || !nobVol(p, k)) continue;
+        for (const u of nobLines(g, p, k)){
+          for (const o of u.opts){ const bd = nobBand(o.pay); o.bd = bd; o.ca = M.A[`${ro}|${NOB_ST[k]}|${bd}`];
+            o.cp = NOB.b === 'pos' ? M.P[`${ps}|${NOB_ST[k]}|${bd}`] : M.G[bd]; o.ok = nobOk(o.ca) && nobOk(o.cp); }
+          const ok = u.opts.filter(o => o.ok);
+          if (!ok.length){ if (u.opts.some(o => nobOk(o.ca) || nobOk(o.cp))) one++; continue; }
+          const pick = ok.reduce((a, c) => c.pay > a.pay ? c : a);
+          // edge = the screener's: MKT.scrChance at the in-range book, Kalshi at the screener's rounded price (ask + fee)
+          const kx = u.cost != null ? {o: amK(u.cost), p: u.p} : null, sc = MKT.scrChance ? MKT.scrChance(g.id, p.n, k, u.l, pick.b, kx) : null;
+          const spay = pick.b === 'Kalshi' && kx ? nobPay(kx.o) : pick.pay, fe = sc ? sc.q * spay - 1 : null;
+          // screener-edge filter: above 0 (or 5%+), no more than 60% (the screener's stale-quote cap); no fair = no edge, dropped
+          if (NOB.e && !(fe != null && fe >= (NOB.e === 5 ? .05 : 1e-9) && fe <= .6)){ cut++; continue; }
+          L.push({k, u: {...u, best: pick}, pick, f: sc ? sc.q : null, fe, est: !!(sc && sc.est), src: sc ? sc.src : '', w: sc ? sc.w : null,
+                  sc: Math.min(pick.ca.w - pick.ca.e, pick.cp.w - pick.cp.e)});
+        }
+      }
+      if (L.length) out.push({g, p, ro, L, sc: Math.max(...L.map(x => x.sc)), fe: Math.max(-9, ...L.filter(x => x.fe != null).map(x => x.fe))});
+    }
+  }
+  return {rows: out, one, cut};
+}
+const nob2 = p => NOB.b === 'pos' ? p.pos : 'All NFL';
+const nobRec = (c, who) => `<span class="obr" title="${esc(`${who}, ${c.s.toLowerCase()}, ${c.b}: ${c.w} won vs ${c.e.toFixed(1)} priced on ${c.n} straights, ${nobPct(c.r)} (Profit page, our NFL straights, last 30 days)`)}"><b>${esc(who)}</b> ${nobPct(c.r)} <i>${c.n}</i></span>`;
+const nobNum = (u, k) => k === 'td' ? 'TD' : `${Math.round(u.l + .5)}+`;
+function nobSlip(g, p, u, k, q){
+  if (!window.SLIP || !u) return '';
+  const px = {};
+  for (const o of u.opts || []) px[o.b] = o.b === 'Kalshi' ? amK(u.cost) : Number(String(o.price).replace('+', ''));
+  const b = (u.best && u.best.b) || 'Kalshi', L = slipLeg(p, k === 'td' ? 'tds' : k, k === 'td' ? .5 : u.l, 'over', q);
+  return ' ' + SLIP.btn({...L, lab: k === 'td' ? `${p.n} anytime TD` : `${p.n} ${Math.round(u.l + .5)}+ ${SLIP_LAB[k] || k}`, book: b, o: px[b], px});
+}
+function nobPlayer(x){
+  const g = x.g, p = x.p, byS = {};
+  for (const l of x.L) ((byS[l.k] = byS[l.k] || {})[l.pick.bd] = byS[l.k][l.pick.bd] || []).push(l);
+  const vol = [nobM(p, 'att') >= 10 ? `${f1(nobM(p, 'att'))} att` : '', nobM(p, 'tgt') >= 1 ? `${f1(nobM(p, 'tgt'))} tgt` : '', nobM(p, 'car') >= 1 ? `${f1(nobM(p, 'car'))} car` : ''].filter(Boolean).join(' · ');
+  const chip = l => { const u = l.u, tx = o => `${o.b === 'Kalshi' ? 'K' : o.b === 'Hard Rock' ? 'HR' : 'NV'} ${o.price}`;
+    const bk = u.opts.map(o => o.ok ? (o.u ? `<a class="lbk best" href="${esc(o.u)}" target="_blank" rel="noopener">${tx(o)} ↗</a>` : `<b class="lbk best">${tx(o)}</b>`) : `<i class="lbk" title="${esc(`${o.b} at ${o.price} is in the ${o.bd} range: not a winning range for both`)}">${tx(o)}</i>`).join('');
+    const tip = `${l.k === 'td' ? 'Anytime TD' : `${nobNum(u, l.k)} ${KL[l.k]} (over ${u.l})`} · best in-range price ${l.pick.b} ${l.pick.price}${l.f != null ? ` · chance ${Math.round(l.f * 100)}% and edge ${nobPct(l.fe)}, as the screener prices it (${l.src}${l.w ? `, our model at ${Math.round(l.w * 100)}%` : ''})` : ' · no fair at this number (the screener shows no edge here)'}${u.p != null ? ` · our model ${Math.round(u.p * 100)}%` : ''}`;
+    return `<span class="lru obl" title="${esc(tip)}"><b>${nobNum(u, l.k)}</b>${l.k !== 'td' && u.mid != null && MKT.rungTag ? MKT.rungTag(g.id, p.id, p.n, l.k, u.l) : ''} ${bk}${l.f != null ? ` <i class="lbk">${l.est ? '≈' : ''}chance ${Math.round(l.f * 100)}%</i> <b class="${Math.round(l.fe * 100) >= 0 ? 'ledge' : 'obneg'}">${nobPct(l.fe)}</b>` : ''}${nobSlip(g, p, u, l.k, l.f ?? u.p)}</span>`; };
+  // inside one odds range: lines with an edge first (best edge), then the rest by number; two shown, the others folded
+  const ord = (a, b) => ((b.fe != null) - (a.fe != null)) || ((b.fe ?? 0) - (a.fe ?? 0)) || a.u.l - b.u.l;
+  const grp = Object.keys(NOB_ST).filter(k => byS[k]).map(k => `<div class="obg"><div class="obgs"><b>${esc(NOB_LAB[k])}</b>${k === 'td' ? (p.s.anytime_td ? ` <i class="lavg">ours <b>${Math.round(p.s.anytime_td[MEAN] * 100)}%</b></i>` : '') : ladAvg(p, k)}</div>${Object.values(byS[k]).map(G => {
+    const a = G[0], L = [...G].sort(ord), more = L.slice(2);
+    return `<div class="obgb"><div class="obgh"><span class="obb">${esc(a.pick.bd)}</span>${nobRec(a.pick.ca, x.ro)}${nobRec(a.pick.cp, nob2(p))}</div><div class="ladr">${L.slice(0, 2).map(chip).join('')}${more.length ? `<details class="obmore"><summary>+${more.length} more in this range</summary><div class="ladr">${more.map(chip).join('')}</div></details>` : ''}</div></div>`; }).join('')}</div>`).join('');
+  return `<div class="lad obk"><div class="ladh"><b>${esc(p.n)}</b> <span class="small muted">${esc(p.t)} vs ${esc(p.o)} · ${esc(p.pos)} · ${esc(x.ro)}${vol ? ' · ' + vol : ''}</span></div>${grp}</div>`;
+}
+const NOB_VTX = () => NOB.m === 'wide' ? 'targets 3+ / carries 6+ / pass attempts 20+' : 'targets 4+ / carries 10+ / pass attempts 25+';
+function nobText(R){
+  const L = [`NFL odds buckets (week ${D.week}): overs whose price is in a winning odds range for BOTH the player's role on that stat and ${NOB.b === 'pos' ? 'his position on that stat' : 'all our NFL straights (Results by odds)'} (our NFL straights, last 30 days, ${NOB.n}+ bets each), projected ${NOB_VTX()}${NOB.e ? `, screener edge ${NOB.e === 5 ? '5%+' : 'above 0'}` : ''}. Picked after the fact, not a tested rule.`];
+  for (const x of R){ L.push('', `${x.p.n} (${x.p.t} vs ${x.p.o}, ${x.p.pos}, ${x.ro}, ${x.g.away} @ ${x.g.home} ${x.g.kickoff || ''})`);
+    for (const l of x.L) L.push(`  ${l.k === 'td' ? 'anytime TD' : `${nobNum(l.u, l.k)} ${KL[l.k]}`} at ${l.pick.b} ${l.pick.price} [${l.pick.bd}: ${x.ro} ${nobPct(l.pick.ca.r)} on ${l.pick.ca.n}, ${nob2(x.p)} ${nobPct(l.pick.cp.r)} on ${l.pick.cp.n}]${l.f != null ? ` chance ${l.est ? '~' : ''}${Math.round(l.f * 100)}%, edge ${nobPct(l.fe)} (as the screener)` : ''}`); }
+  return L.join('\n').replace(/[–−]/g, '-').replace(/·/g, '-');
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-nobcopy]'); if (!b) return;
+  const X = nobRows(); if (!X) return; const t = nobText(nobSort(X.rows));
+  const done = () => { b.textContent = 'Copied ✓'; setTimeout(() => { b.textContent = 'Copy list'; }, 1800); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, () => { prompt('Copy the list:', t); });
+  else prompt('Copy the list:', t); });
+const nobSort = R => NOB.v === 'best' ? [...R].sort((a, c) => c.sc - a.sc) : NOB.v === 'fair' ? [...R].sort((a, c) => c.fe - a.fe) : R;
+function renderBuckets(){
+  const seg = (k, opts) => `<div class="seg" role="group">${opts.map(([v, l]) => `<button type="button" data-nob="${k}:${v}" aria-pressed="${String(NOB[k]) === String(v)}">${l}</button>`).join('')}</div>`;
+  const bar = `<div class="mubar obkbar"><span class="small muted">Volume</span>${seg('m', [['reg', 'Regulars'], ['wide', 'Wider']])}<span class="small muted">With</span>${seg('b', [['gen', 'General odds'], ['pos', 'Position']])}<span class="small muted">Each range</span>${seg('n', [[10, '10+ bets'], [20, '20+'], [30, '30+']])}${seg('s', [['', 'All stats'], ['rec', 'Catches'], ['rec_yds', 'Rec yds'], ['rush_yds', 'Rush yds'], ['pass_yds', 'Pass yds'], ['td', 'TD']])}<span class="small muted">Screener edge</span>${seg('e', [[0, 'Any'], [1, 'Positive'], [5, '5%+']])}<span class="small muted">Sort</span>${seg('v', [['game', 'By game'], ['best', 'Most extra wins'], ['fair', 'Best edge']])}<button type="button" class="mupdf" data-nobcopy="1">Copy list</button></div>`;
+  const how = `<details class="how"><summary>How this list is picked</summary><p class="note">Every over this week at Hard Rock, Novig and Kalshi (main and alt lines and anytime TDs; Kalshi at the ask with the fee, spread 5¢ or less) for players with real volume in that stat (<b>Regulars</b>: projected ${NOB_VOL.reg.t}+ targets for catches and receiving yards, ${NOB_VOL.reg.c}+ carries for rushing, ${NOB_VOL.reg.a}+ pass attempts for passing, targets or carries for a TD; <b>Wider</b>: ${NOB_VOL.wide.t}+ / ${NOB_VOL.wide.c}+ / ${NOB_VOL.wide.a}+), whose price at that book falls in an odds range that is green for <b>both</b> his <b>role</b> on that stat (the Profit page’s Breakdowns ‘NFL straights by role’: receiving / three-down / early-down / backup back, slot / outside WR, pass-catching / blocking TE, dual-threat QB / pocket passer) and the <b>general odds range</b> (all our NFL straights at that price, every stat: the Profit page’s ‘Results by odds’; the <b>Position</b> switch uses QB / RB / WR / TE on that stat instead). The ranges are our own NFL straights over the last 30 days (since ${esc(NPODDS_SINCE || '30 days ago')}). A range counts with ${NOB.n}+ bets, more won than its prices implied, and a positive return. Each line lists the books at that number: <b>bold</b> = in a winning range for both, grey = that book’s price lands in another range. <b>chance</b> and the % after it are the screener’s numbers for that price (the same edge the screener shows): the sharp consensus at that line (leaving out the book you’d bet; carried up the ladder on alt lines) with our model at 25% (0 on TDs); ≈ = no sharp or two-way price reaches the line, so it is the screener’s estimate. Below 0 means the price is short. <b>Screener edge</b>: Positive keeps only lines whose edge is above 0, 5%+ only those at 5% or more (both drop lines with no fair, and edges over 60%, which the screener hides as stale quotes). In each range two lines show, best edge first; the rest fold under ‘more’. Sorts: <b>Most extra wins</b> = the weaker of the two ranges’ wins above what their prices implied, <b>Best edge</b> = the player whose in-range price has the biggest edge. Tap <b>+</b> to add a line to My parlay. <b>Read it as a lead, not a rule:</b> the ranges are picked after the fact and move week to week (the role ★ on Ladder candidates is the same idea); nothing here is tracked.</p></details>`;
+  const head = n => `<div class="phead"><h2>Odds buckets <span class="exp3">experimental</span></h2><span class="small muted">${n}</span></div>`;
+  if (!window.MKT || !MKT.ladderAll) return `<section class="panel">${head('')}<p class="note">Prices load on this week’s NFL page only (past weeks don’t load them).</p>${how}</section>`;
+  const X = nobRows();
+  if (!X) return `<section class="panel">${head('')}${bar}<p class="note">Loading the odds-range records…</p>${how}</section>`;
+  const R = nobSort(X.rows), nl = R.reduce((s, x) => s + x.L.length, 0), eTx = NOB.e === 5 ? 'a screener edge of 5%+' : 'a positive screener edge';
+  const body = !R.length ? `<p class="note">No line ${NOB.e ? `with ${eTx} ` : ''}falls in a winning range for both his role and ${NOB.b === 'pos' ? 'his position' : 'the general odds range'}${NOB.e ? ` (${X.cut} in-range line${X.cut === 1 ? '' : 's'} without it; try Screener edge: Any)` : ''}${NOB.n > 10 ? ' (try 10+ bets)' : ''}${NOB.m === 'reg' ? ' (or Wider volume)' : ''}. Started games are left out.</p>`
+    : (NOB.v !== 'game' ? R.map(nobPlayer).join('') : D.games.filter(g => R.some(x => x.g.id === g.id)).map(g => `<div class="obkgm">${esc(g.away)} @ ${esc(g.home)} <small>${esc(g.kickoff || '')}</small></div>${R.filter(x => x.g.id === g.id).map(nobPlayer).join('')}`).join(''));
+  return `<section class="panel">${head(`${R.length} player${R.length === 1 ? '' : 's'} · ${nl} line${nl === 1 ? '' : 's'} · overs${NOB.e ? ` with ${eTx} · ${X.cut} other${X.cut === 1 ? '' : 's'} hidden` : ''}`)}${bar}
+    <p class="note" style="margin:0 0 8px">Lines whose price is green for <b>both</b> the player’s role on that stat and ${NOB.b === 'pos' ? 'his position on that stat' : `the general odds range (all NFL straights${NGODDS ? ': ' + NGODDS.filter(nobOk).map(c => c.b).join(', ') + ' are green now' : ''})`} (our NFL straights, last 30 days), for players projected ${NOB_VTX()}. ${X.one} more line${X.one === 1 ? '' : 's'} fall in one bucket only. Then decide from there: each line shows the price, our chance and the edge, the same numbers the screener shows.</p>
+    ${how}${body}</section>`;
+}
 function scriptDraws(gid){
   if (SCR[gid] === undefined){
     SCR[gid] = 'load';
@@ -2006,7 +2140,7 @@ function render(){
   try {
   main.innerHTML = state.view === 'board' ? renderBoard() : state.view === 'props' ? renderProps()
     : state.view === 'books' ? (window.MKT && MKT.oddsView ? MKT.oddsView(D.games.map(g => ({id: g.id, label: `${g.away} @ ${g.home}`, away: g.away, home: g.home}))) : '<div class="empty">Loading prices…</div>')
-    : state.view === 'parlays' ? renderParlays() : state.view === 'ladders' ? renderLadders() : state.view === 'fair' ? renderFair() : state.view === 'agree' ? renderAgree() : state.view === 'dvp' ? renderDvp() : state.view === 'mu' ? renderMatchups() : renderGames();
+    : state.view === 'parlays' ? renderParlays() : state.view === 'ladders' ? renderLadders() : state.view === 'buckets' ? renderBuckets() : state.view === 'fair' ? renderFair() : state.view === 'agree' ? renderAgree() : state.view === 'dvp' ? renderDvp() : state.view === 'mu' ? renderMatchups() : renderGames();
   } catch (e) { console.error(e); main.innerHTML = `<div class="empty">This view hit an error (${esc(String(e && e.message || e))}). The other tabs still work; it is fixed on the next page build.</div>`; }
   // field map player lists (a strip on phones, a scrolling column on desktop): keep the picked player in view after a redraw
   for (const pl of document.querySelectorAll('.nfm-pl, .nfm-arr')){ const b = pl.querySelector('[aria-pressed="true"]'); if (!b) continue;

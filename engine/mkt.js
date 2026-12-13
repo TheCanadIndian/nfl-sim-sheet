@@ -398,7 +398,7 @@ a.vtag{text-decoration:none} a.vtag:hover{background:color-mix(in srgb,var(--goo
   // all = every book but Pinnacle (the NBA threes board, owner 2026-11-11: 'take into account all books')
   const booksAt = (gid, name, kind, line, all) => {
     const e = PR && PR.props && ((PR.props[String(gid)] || {})[norm(name)] || {})[kind]; if (!e || line == null) return {};
-    const x = Math.abs((e.l ?? -99) - line) < 1e-9 ? e.o : ((e.a || {})[String(line)] || (e.a || {})[(+line).toFixed(1)] || {}).o;
+    const x = Math.abs((e.l ?? (kind === 'td' ? .5 : -99)) - line) < 1e-9 ? e.o : ((e.a || {})[String(line)] || (e.a || {})[(+line).toFixed(1)] || {}).o;   // anytime TD: one line, no number (= .5)
     const out = {};
     for (const [b, v] of Object.entries(x || {})) if ((all ? b !== 'Pinnacle' && b !== 'Kalshi' : ['Hard Rock', 'Novig'].includes(b)) && v && v[0] != null)
       out[b] = {o: v[0], u: v[1] ? (String(v[1]).startsWith('http') ? v[1] : `https://www.gambly.com/deeplink/odds/${v[1]}?utm_campaign=${encodeURIComponent(PR.partner || '')}`) : null};
@@ -1264,8 +1264,9 @@ a.vtag{text-decoration:none} a.vtag:hover{background:color-mix(in srgb,var(--goo
     // (NBA Odds buckets tab, owner 2026-12-10)
     propLines(gid, name, kind){
       const e = PR && PR.props && ((PR.props[String(gid)] || {})[norm(name)] || {})[kind]; if (!e) return [];
-      const out = e.l != null ? [{l: +e.l, p: e.p ?? null, bk: booksAt(gid, name, kind, e.l)}] : [];
-      for (const [l, a] of Object.entries(e.a || {})) if (Math.abs(+l - (e.l ?? -99)) > 1e-9) out.push({l: +l, p: a && a.p != null ? a.p : null, bk: booksAt(gid, name, kind, +l)});
+      const ml = e.l ?? (kind === 'td' && e.o ? .5 : null);          // NFL anytime TD: its one line (no number in the file)
+      const out = ml != null ? [{l: +ml, p: e.p ?? null, bk: booksAt(gid, name, kind, ml)}] : [];
+      for (const [l, a] of Object.entries(e.a || {})) if (Math.abs(+l - (ml ?? -99)) > 1e-9) out.push({l: +l, p: a && a.p != null ? a.p : null, bk: booksAt(gid, name, kind, +l)});
       return out.filter(x => Object.keys(x.bk).length);
     },
     // multi-book fair at one rung (owner 2026-11-03; research/ladder_multibook.py: the best forecast we have for NBA rungs,
@@ -1301,7 +1302,7 @@ a.vtag{text-decoration:none} a.vtag:hover{background:color-mix(in srgb,var(--goo
     // {q, est, src} or null. Keep in step with screener.js (prices / fair branches) when either changes.
     scrChance(gid, name, kind, line, book, kx){
       const e = PR && PR.props && ((PR.props[String(gid)] || {})[norm(name)] || {})[kind]; if (!e || line == null) return null;
-      const sg = z => 1 / (1 + Math.exp(-z)), main = e.l != null && Math.abs(+e.l - line) < 1e-9;
+      const ml = e.l ?? (kind === 'td' && e.o ? .5 : null), sg = z => 1 / (1 + Math.exp(-z)), main = ml != null && Math.abs(+ml - line) < 1e-9;
       const a = main ? null : ((e.a || {})[String(line)] || (e.a || {})[(+line).toFixed(1)] || null);
       const p = main ? (e.p ?? (kx && kx.p)) : (a && a.p != null ? a.p : kx && kx.p != null ? kx.p : null);
       const wS = (WPIN[sport] || {})[kind] ?? .5, mainFair = pinOk(e) ? e.pin.o : null;
@@ -1324,6 +1325,11 @@ a.vtag{text-decoration:none} a.vtag:hover{background:color-mix(in srgb,var(--goo
           w = 0; est = true; src = '≈ estimated: the book’s ladder from the main-line fair, with our distribution';
         }
       }
+      // NFL anytime TD with no sharp price: the screener's estimate (estFair) -- median Yes of the books (3+), hold removed
+      if (fair == null && kind === 'td' && main && sport === 'nfl'){
+        const v = Object.entries(e.o || {}).filter(([b, x]) => b !== 'Pinnacle' && b !== 'kalshi' && x && x[0] != null).map(([, x]) => 1 / dec(x[0])).sort((x, y) => x - y);
+        if (v.length >= 3){ const m = v.length % 2 ? v[(v.length - 1) / 2] : (v[v.length / 2 - 1] + v[v.length / 2]) / 2;
+          fair = sg(-.0647 + 1.1037 * lgt(m)); w = 0; est = true; src = '≈ estimated: median of the books, hold removed'; } }
       if (fair == null) return null;
       return {q: p != null ? w * p + (1 - w) * fair : fair, est, src, w, fair};
     },
