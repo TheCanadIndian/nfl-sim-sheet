@@ -2,7 +2,7 @@
 "sport": "nhl",
 "date": "2026-12-12",
 "lock": "2026-12-12T18:00:00+00:00",
-"frozen_at": "2026-12-13T02:16:05.823Z",
+"frozen_at": "2026-12-13T02:18:33.686Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -2809,6 +2809,40 @@
 "kind": "goal",
 "side": "o",
 "line": 0.5,
+"name": "adrian kempe",
+"lab": "Adrian Kempe to score",
+"p": 0.4039,
+"price": 142,
+"book": "Novig"
+},
+{
+"gid": "2026020525",
+"start": "2026-12-13T03:00:00Z",
+"kind": "ml",
+"side": "home",
+"line": null,
+"name": null,
+"lab": "LAK moneyline",
+"p": 0.6816,
+"price": -241,
+"book": "Novig"
+}
+],
+"p": 0.32487,
+"d": 3.078,
+"first": "2026-12-13T03:00:00+00:00",
+"res": null
+},
+{
+"card": "Same-game combos (experimental)",
+"tier": "Goal + win",
+"legs": [
+{
+"gid": "2026020525",
+"start": "2026-12-13T03:00:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
 "name": "artemi panarin",
 "lab": "Artemi Panarin to score",
 "p": 0.3975,
@@ -2828,14 +2862,14 @@
 "book": "Novig"
 }
 ],
-"p": 0.32133,
-"d": 3.112,
+"p": 0.31645,
+"d": 3.16,
 "first": "2026-12-13T03:00:00+00:00",
 "res": null
 },
 {
 "card": "Same-game combos (experimental)",
-"tier": "Goal + win",
+"tier": "3+ shots + goal",
 "legs": [
 {
 "gid": "2026020525",
@@ -2845,25 +2879,25 @@
 "line": 0.5,
 "name": "adrian kempe",
 "lab": "Adrian Kempe to score",
-"p": 0.4068,
+"p": 0.4039,
 "price": 142,
 "book": "Novig"
 },
 {
 "gid": "2026020525",
 "start": "2026-12-13T03:00:00Z",
-"kind": "ml",
-"side": "home",
-"line": null,
-"name": null,
-"lab": "LAK moneyline",
-"p": 0.6816,
-"price": -241,
+"kind": "sog",
+"side": "o",
+"line": 2.5,
+"name": "adrian kempe",
+"lab": "Adrian Kempe 3+ shots",
+"p": 0.5084,
+"price": -121,
 "book": "Novig"
 }
 ],
-"p": 0.32108,
-"d": 3.114,
+"p": 0.29632,
+"d": 3.375,
 "first": "2026-12-13T03:00:00+00:00",
 "res": null
 },
@@ -2896,42 +2930,8 @@
 "book": "Novig"
 }
 ],
-"p": 0.29866,
-"d": 3.348,
-"first": "2026-12-13T03:00:00+00:00",
-"res": null
-},
-{
-"card": "Same-game combos (experimental)",
-"tier": "Goal + win",
-"legs": [
-{
-"gid": "2026020525",
-"start": "2026-12-13T03:00:00Z",
-"kind": "goal",
-"side": "o",
-"line": 0.5,
-"name": "alex laferriere",
-"lab": "Alex Laferriere to score",
-"p": 0.3681,
-"price": 161,
-"book": "Novig"
-},
-{
-"gid": "2026020525",
-"start": "2026-12-13T03:00:00Z",
-"kind": "ml",
-"side": "home",
-"line": null,
-"name": null,
-"lab": "LAK moneyline",
-"p": 0.6816,
-"price": -241,
-"book": "Novig"
-}
-],
-"p": 0.29355,
-"d": 3.407,
+"p": 0.29596,
+"d": 3.379,
 "first": "2026-12-13T03:00:00+00:00",
 "res": null
 },
@@ -2959,13 +2959,13 @@
 "line": 2.5,
 "name": "filip forsberg",
 "lab": "Filip Forsberg 3+ shots",
-"p": 0.597,
+"p": 0.6002,
 "price": -188,
 "book": "Novig"
 }
 ],
-"p": 0.3052,
-"d": 3.277,
+"p": 0.30982,
+"d": 3.228,
 "first": "2026-12-13T03:00:00+00:00",
 "res": null
 },
@@ -2998,8 +2998,8 @@
 "book": "Novig"
 }
 ],
-"p": 0.28652,
-"d": 3.49,
+"p": 0.29205,
+"d": 3.424,
 "first": "2026-12-13T03:00:00+00:00",
 "res": null
 },
@@ -3032,8 +3032,8 @@
 "book": "Novig"
 }
 ],
-"p": 0.28455,
-"d": 3.514,
+"p": 0.28267,
+"d": 3.538,
 "first": "2026-12-13T03:00:00+00:00",
 "res": null
 },
@@ -3061,13 +3061,13 @@
 "line": 2.5,
 "name": "steven stamkos",
 "lab": "Steven Stamkos 3+ shots",
-"p": 0.4324,
-"price": 116,
+"p": 0.4394,
+"price": 118,
 "book": "Novig"
 }
 ],
-"p": 0.25721,
-"d": 3.888,
+"p": 0.26054,
+"d": 3.838,
 "first": "2026-12-13T03:00:00+00:00",
 "res": null
 }
