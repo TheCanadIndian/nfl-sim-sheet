@@ -11,9 +11,13 @@ permissions:
   pages: write
   id-token: write
 
+# Queue, don't cancel (2026-12-13, owner: 'Price is not updating'): on a busy NFL Sunday runs start a deploy every
+# 1-3 min while deploy-pages took 3-5 min, so each new deploy cancelled the running one and none finished from
+# 2:06 PM ET (site heartbeat stuck at 19:01 UTC). Now the running deploy finishes; GitHub keeps only the newest
+# waiting one, and it overlays the newest live branch when it starts.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   deploy:
