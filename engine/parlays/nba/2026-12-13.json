@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-13",
 "lock": "2026-12-13T20:00:00+00:00",
-"frozen_at": "2026-12-13T21:58:37.229Z",
+"frozen_at": "2026-12-13T22:02:27.717Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -475,18 +475,19 @@
 {
 "gid": "401910100",
 "start": "2026-12-13T22:00Z",
-"kind": "reb",
+"kind": "ast",
 "side": "o",
-"line": 4.5,
+"line": 5.5,
 "name": "daniss jenkins",
-"lab": "Daniss Jenkins 5+ reb",
-"p": 0.2986,
-"price": 240,
+"lab": "Daniss Jenkins 6+ ast",
+"p": 0.4273,
+"price": 150,
 "book": "Hard Rock",
 "f": [
 "usage",
 "rotation",
-"game"
+"game",
+"price"
 ]
 },
 {
@@ -497,23 +498,74 @@
 "line": 2.5,
 "name": "zach lavine",
 "lab": "Zach LaVine 3+ ast",
-"p": 0.4175,
+"p": 0.4202,
 "price": 155,
 "book": "Hard Rock",
 "f": [
 "usage",
+"rotation",
 "game",
 "price"
 ]
 }
 ],
-"p": 0.12467,
-"d": 8.67,
+"p": 0.17955,
+"d": 6.375,
 "first": "2026-12-13T22:00:00+00:00",
 "pick": "core",
 "res": null,
 "locked": true,
 "final": true
+},
+{
+"card": "Sharp move parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910103",
+"start": "2026-12-14T02:00Z",
+"kind": "reb",
+"side": "o",
+"line": 5.5,
+"name": "deandre hunter",
+"lab": "De'Andre Hunter over 5.5 rebounds",
+"p": 0.3469,
+"fair": 0.3494,
+"price": 185,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": -0.0112,
+"v": [
+"Pinnacle odds drop",
+"consensus odds drop",
+"one rung above the main line (4.5)",
+"soft matchup"
+]
+},
+{
+"gid": "401910102",
+"start": "2026-12-14T00:00Z",
+"kind": "reb",
+"side": "o",
+"line": 6.5,
+"name": "rui hachimura",
+"lab": "Rui Hachimura over 6.5 rebounds",
+"p": 0.2987,
+"fair": 0.301,
+"price": 220,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": -0.0441,
+"v": [
+"consensus line up",
+"one rung above the main line (5.5)"
+]
+}
+],
+"p": 0.10517,
+"d": 9.12,
+"first": "2026-12-14T00:00:00+00:00",
+"res": null
 }
 ],
 "graded": false
