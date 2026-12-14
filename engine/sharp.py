@@ -803,7 +803,9 @@ def stale(c, now, minutes):
     """True when a cached pull is missing or older than `minutes` (refresh within the credit pacing)."""
     return not c or now - pd.Timestamp(c.get("fetched", "2000-01-01")).tz_convert("UTC") >= pd.Timedelta(minutes=minutes)
 HR_CACHE = os.path.join(M.OUT, "hr_props_{}.json")
-MORNING_HOUR, FAST = 8, 30           # owner 2026-10-23: one early-morning pull for early value, then every 30 min
+MORNING_HOUR, FAST = 8, 12           # owner 2026-10-23: one early-morning pull for early value, then every 30 min;
+# every ~15 min since 2026-12-14 (owner: 'you can switch the final hours pulls'; ~25% of the month's credits used): 12, not 15,
+# because markets runs come every ~15 min and each pull's timestamp drifts a minute or two, so 15 would skip every other run
 
 
 OPEN_PROBE_MIN = 60                    # minutes between opening checks of a game we have no prices for (empty answers are free)
@@ -909,7 +911,7 @@ PIN_MKT = {"player_reception_yds": "rec_yds", "player_rush_yds": "rush_yds", "pl
 PIN_K = 1.04                          # power exponent when a game has no two-way lines to solve it from
 PIN_HOURS = 24.0                      # games within a day of kickoff (paid plan; was one pull 3.5 h out)
 PIN_REFRESH = 120                     # minutes between pulls of a game (Pinnacle's lines sharpen toward kickoff)
-PIN_NEAR_H, PIN_NEAR_MIN = 6, 30      # every 30 min in the last 6 h (owner 2026-11-01: wants to see Pinnacle move; a move needs two readings before kickoff)
+PIN_NEAR_H, PIN_NEAR_MIN = 6, 12      # every 30 min in the last 6 h (owner 2026-11-01: wants to see Pinnacle move; a move needs two readings before kickoff); every ~15 min since 2026-12-14 (FAST)
 PIN_CACHE = os.path.join(M.OUT, "pin_props_nfl.json")
 PIN_NFL_LOG = os.path.join(M.OUT, "pin_nfl_history.json")   # every pull kept (closing-line grading in profit.py)
 
@@ -1480,7 +1482,7 @@ NBA_BOOKS = ["pinnacle", "novig", "hardrockbet", "draftkings", "fanduel", "betmg
 NBA_SHORT = {"draftkings": "DK", "fanduel": "FD", "betmgm": "MGM", "williamhill_us": "Caesars", "fanatics": "Fanatics", "novig": "Novig",
              "hardrockbet": "Hard Rock", "espnbet": "ESPN BET", "betrivers": "BetRivers", "pinnacle": "Pinnacle"}
 NBA_HOURS, NBA_REFRESH = 8.0, 120       # games within 8 h of tip-off, re-pulled every 2 h (4 credits a game: one per market)
-NBA_FAST_HOURS = 4.0                    # ... and every 30 min in the last 4 h (sharp.wanted; a morning pull before that)
+NBA_FAST_HOURS = 4.0                    # ... and every ~15 min in the last 4 h (sharp.wanted FAST; every 30 min before 2026-12-14; a morning pull before that)
 NBA_CACHE = os.path.join(M.OUT, "oa_props_nba.json")
 
 
