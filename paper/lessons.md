@@ -64,3 +64,4 @@
 - **2026-12-12 evening:** skipped Saturday. Same picture: Hard Rock alts after Pinnacle moves, Novig main legs with ours = fair, sub-25% goal longshots. Record unchanged, 2 of 25 parlays. Sunday 11:30: re-check NFL catches / rec yds 8+ pt gaps.
 - **2026-12-13:** Sunday 11:30: two small Novig 2-legs of main-line catches (gaps 15-19 pts; skipped alts and gaps over 20). Catches legs reach 4 more live; judge on legs vs price. No news check or agents this run, so inactive risk is open.
 - **2026-12-13 evening:** skipped Sunday night. 3 NBA + 3 NHL games: Novig/Kalshi main legs ours = fair, big edges are Hard Rock alts after consensus moves or sub-25% goal longshots. Record 2 of 27 settled parlays, legs 10 of 36 vs 16.0 priced; 2 catches parlays from today pending.
+- **2026-12-14:** Monday 11:30 run: only one game (an NHL 2 PM) before 6 PM ET, so no parlay is possible. Record unchanged, 2 of 27 settled parlays, legs 10 of 36 vs 16.0 priced.
