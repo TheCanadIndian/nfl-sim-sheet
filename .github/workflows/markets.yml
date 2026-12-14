@@ -47,8 +47,11 @@ jobs:
           UNABATED_API_KEY: ${{ secrets.UNABATED_API_KEY }}
           ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
         run: python books.py || true
+      # Runs even when markets.py live skips (no game in 12 h; 2026-12-14, owner: 'player prop lines for tomorrows nba games
+      # are up now i want them pulled'): the opening watch (sharp.wanted open_h: NBA props 36 h, Hard Rock NHL 36 h / NFL
+      # 5 days) lives here, and the skip had switched it off every night, so NBA props were first seen ~12 h before tip.
+      # Every paid pull keeps its own window / credit pacing; with nothing due it makes no paid calls.
       - name: Value tags on player props (SharpAPI; publishes only our tag, no book data)
-        if: steps.q.outputs.skip != 'true'
         working-directory: engine
         env:
           UNABATED_API_KEY: ${{ secrets.UNABATED_API_KEY }}
