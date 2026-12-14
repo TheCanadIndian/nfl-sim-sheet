@@ -812,7 +812,7 @@ OPEN_PROBE_MIN = 60                    # minutes between opening checks of a gam
 OPEN_H = {"nfl": 120, "nhl": 36}     # Hard Rock over / unders: how far ahead the opening watch looks
 
 
-def wanted(games, cache, now, window_h, base_min, bst, slow_h=None, fast_min=None, open_h=None):
+def wanted(games, cache, now, window_h, base_min, bst, slow_h=None, fast_min=None, open_h=None, night_min=None):
     """Games due a paid prop pull: inside a game's window (last window_h hours) every FAST minutes while today's credits
     are on pace (books.tight: 75% of the day's allowance spent -> back to base_min, so the pulls nearest each game are
     never the ones the budget cuts); outside it, one pull of every game later today from MORNING_HOUR ET on.
@@ -848,6 +848,8 @@ def wanted(games, cache, now, window_h, base_min, bst, slow_h=None, fast_min=Non
         elif st.tz_convert("America/New_York").date() == et.date() and et >= morning:
             if not c or pd.Timestamp(c.get("fetched", "2000-01-01")).tz_convert("America/New_York") < morning:
                 out[ga] = g
+        elif night_min and st.tz_convert("America/New_York").date() == et.date() and stale(c, now, night_min):
+            out[ga] = g      # night_min (owner 2026-12-14): today's games already priced, re-pulled overnight until the morning pull
     return out
 
 
@@ -1482,6 +1484,8 @@ NBA_BOOKS = ["pinnacle", "novig", "hardrockbet", "draftkings", "fanduel", "betmg
 NBA_SHORT = {"draftkings": "DK", "fanduel": "FD", "betmgm": "MGM", "williamhill_us": "Caesars", "fanatics": "Fanatics", "novig": "Novig",
              "hardrockbet": "Hard Rock", "espnbet": "ESPN BET", "betrivers": "BetRivers", "pinnacle": "Pinnacle"}
 NBA_HOURS, NBA_REFRESH = 8.0, 120       # games within 8 h of tip-off, re-pulled every 2 h (4 credits a game: one per market)
+NBA_NIGHT_MIN = 55                      # owner 2026-12-14 ('Yes' to hourly overnight re-pulls): tonight's games, midnight ET to the 8 AM
+                                        # pull, re-pulled hourly so players the books add overnight show up (4 credits a game; 55 for run drift)
 NBA_FAST_HOURS = 4.0                    # ... and every ~15 min in the last 4 h (sharp.wanted FAST; every 30 min before 2026-12-14; a morning pull before that)
 NBA_CACHE = os.path.join(M.OUT, "oa_props_nba.json")
 
@@ -1506,7 +1510,7 @@ def oa_nba(now):
     except (OSError, ValueError):
         cache = {}
     bst = B.load_state()
-    todo = wanted(games, cache, now, NBA_FAST_HOURS, NBA_REFRESH, bst, slow_h=NBA_HOURS, open_h=36)
+    todo = wanted(games, cache, now, NBA_FAST_HOURS, NBA_REFRESH, bst, slow_h=NBA_HOURS, open_h=36, night_min=NBA_NIGHT_MIN)
     if todo:
         r = requests.get("https://api.the-odds-api.com/v4/sports/basketball_nba/events", params=dict(apiKey=k), timeout=30)   # free
         for e in (r.json() if r.status_code == 200 else []):
