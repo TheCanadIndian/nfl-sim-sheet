@@ -21,7 +21,7 @@
   function ruleChip(c){
     const r = RULE[c]; if (!r) return '';
     const tip = `${c}\nOvers / YES at your books: won ${r.won} of ${r.n} vs ${r.priced} priced, ${sgn(r.roi)}` +
-      `${r.moe != null ? ' (±' + Math.round(r.moe * 100) + '% day-clustered)' : ''}\nEarlier / later half of its bet days: ${sgn(r.h1)} / ${sgn(r.h2)} · since ${r.since}`;
+      `${r.moe != null ? ' (±' + Math.round(r.moe * 100) + '% day-clustered' + (r.z != null ? ', z ' + r.z : '') + ')' : ''}\nEarlier / later half of its bet days: ${sgn(r.h1)} / ${sgn(r.h2)} · since ${r.since}`;
     return `<span class="bbr" title="${esc(tip)}">${esc(r.short)} <b>${sgn(r.roi)}</b> <em>on ${r.n}</em></span>`;
   }
   function leg(x){
@@ -61,7 +61,7 @@
     const chip = (k, lab, n) => `<button type="button" data-bbsp="${k}" aria-pressed="${ui.sp === k}">${lab}${n != null ? ` <small>${n}</small>` : ''}</button>`;
     const rules = (D.rules || []);
     const how = `<details class="bbhow"><summary>How this list is picked</summary>
-      <p>A rule joins the list while its overs / YES bets at your books (Hard Rock, Novig, Kalshi) have <b>${D.bar.n}+ graded bets, are up ${Math.round(D.bar.roi * 100)}%+ and are up in both halves of its bet days</b>; it drops off by itself when its record turns. Each row is that rule’s own pick right now: Kalshi rules re-run on the latest quotes (fee in), tag rules only while they still flag the bet, at the price they see now. Ordered by each rule’s best pick in turn, strongest record first (so one busy rule can’t fill the top), then each rule’s next best. Records are on the Profit page’s Every tracked rule table (theirs count every book; these count your books only). Picked after the fact and small: every rule here is experimental, not proven.</p>
+      <p>A rule joins the list while its overs / YES bets at your books (Hard Rock, Novig, Kalshi) have <b>${D.bar.n}+ graded bets, are up ${Math.round(D.bar.roi * 100)}%+, are up in both halves of its bet days and sit ${D.bar.z || 2}+ standard errors above break-even</b> (each day’s bets counted as one cluster, since they win and lose together; with ~100 rules tracked, less than that is luck-level); it drops off by itself when its record turns. Each row is that rule’s own pick right now: Kalshi rules re-run on the latest quotes at the price a $10 order fills at (fee in), tag rules only while they still flag the bet, at the price they see now. Ordered by each rule’s best pick in turn, strongest record first (so one busy rule can’t fill the top), then each rule’s next best. Records are on the Profit page’s Every tracked rule table (theirs count every book; these count your books only). Picked after the fact and small: every rule here is experimental, not proven.</p>
       ${rules.length ? `<table class="bbtab"><thead><tr><th>Rule</th><th>Return</th><th>Won / priced</th><th>Halves</th></tr></thead><tbody>${rules.map(r => `<tr><td><b>${SP[r.sport]}</b> ${esc(r.cat.replace(/^(NBA|NFL|NHL|MLB) /, '').replace(/ \(experimental\)/g, ''))}</td><td class="${r.roi >= 0 ? 'up' : 'dn'}">${sgn(r.roi)}${r.moe != null ? ` <small>±${Math.round(r.moe * 100)}</small>` : ''} <small>on ${r.n}</small></td><td>${r.won} / ${r.priced}</td><td>${sgn(r.h1)} / ${sgn(r.h2)}</td></tr>`).join('')}</tbody></table>` : ''}
       <p><a href="profit.html">Profit page →</a> · <a href="screener.html">Screener →</a></p></details>`;
     if (!open.length){

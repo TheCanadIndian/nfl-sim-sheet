@@ -35,6 +35,33 @@ sys.path.insert(0, HERE)
 OUT = os.path.join(HERE, "markets")
 ET = ZoneInfo("America/New_York")
 FEE = {"kalshi": .07, "polymarket": 0.0}
+
+
+def kfill(r, stake=10.0):
+    """Kalshi YES price a $10 order pays, walking the ask levels (2026-12-14, owner 'Yes' to pricing every Kalshi rule at the $10 fill
+    after ledger 114 / 130: the best ask can be a dust order, and thin books cost the NFL rec-yds rule +8.4% -> +0.2%). The daily
+    file's stored fill10 (markets.summarize_book, from Dec 13), else its top-5 ask levels (sizes rounded, so a dust order shows 0
+    contracts and is skipped). None = the book can't take $10 (the rule skips it); no stored book = the ask."""
+    b = r.get("book") or {}
+    if b.get("fill10") is not None:
+        return float(b["fill10"]) if (b.get("fill10_usd") or 0) >= stake - .01 else None
+    lv = b.get("asks")
+    if not lv:
+        return r.get("yes_ask")
+    left, c, cost = stake, 0.0, 0.0
+    for pr, q in sorted(lv):
+        if pr <= 0 or q <= 0:
+            continue
+        take = min(q, left / pr); c += take; cost += take * pr; left -= take * pr
+        if left < 1e-6:
+            break
+    return round(cost / c, 4) if c > 0 and left < 1e-6 else None
+
+
+def kcost(r):
+    """kfill plus Kalshi's 7% fee (None when the book can't take $10)."""
+    a = kfill(r)
+    return None if a is None or not 0 < a < 1 else a + FEE["kalshi"] * a * (1 - a)
 PROP_KINDS = {"anytime_td", "rec", "rec_yds", "rush_yds", "pass_yds", "pts", "reb", "ast", "fg3m"}
 LINE_KINDS = {"win", "total", "spread"}
 LAB = {"rec yds": "rec_yds", "rush yds": "rush_yds", "pass yds": "pass_yds", "receptions": "rec", "points": "pts", "rebounds": "reb",
@@ -111,7 +138,7 @@ def _file_rows(sport, date, mk, R, GM, PP, PL, CL):
             continue
         m = (ya + yb) / 2 if yb is not None and yb > 0 else ya
         fee = FEE[src]
-        cy = ya + fee * ya * (1 - ya)
+        cy = kcost(r) if src == "kalshi" else ya + fee * ya * (1 - ya)     # Kalshi YES at the $10 fill (kfill; None = too thin)
         cn = na + fee * na * (1 - na) if na else None
         if sport == "mlb":
             if k != "hr" or (r.get("line") or .5) >= 1:
@@ -121,7 +148,7 @@ def _file_rows(sport, date, mk, R, GM, PP, PL, CL):
             # 50/50 mix .3447 beat both; VALUE +21% on 98 bets, 25/75-anchored 5%+ edge +16% on 45, neither proven):
             # the market-anchored version, graded on the same quotes so next season decides
             qa = .25 * p + .75 * m
-            if qa / cy - 1 >= .05:
+            if cy and qa / cy - 1 >= .05:
                 ya_ = GM.outcome(sport, r, R)
                 if ya_ is not None:
                     rows.append(dict(date=date, sport=sport, cat="MLB home runs (VALUE) · market-anchored", src=src, kind=k, title=r.get("title"), t0=r.get("start"),
@@ -139,7 +166,7 @@ def _file_rows(sport, date, mk, R, GM, PP, PL, CL):
             wk = .10 if dep >= 1000 else .25 if dep >= 100 else .5
             if (ya - (yb or 0)) <= .035 and yb:
                 q50 = .5 * p + .5 * m
-                if q50 / cy - 1 > .05 and (sport != "nfl" or k not in ("rec", "rec_yds", "rush_yds", "pass_yds") or (p >= .5 and abs(p - m) >= .10 and cy >= .15)):
+                if cy and q50 / cy - 1 > .05 and (sport != "nfl" or k not in ("rec", "rec_yds", "rush_yds", "pass_yds") or (p >= .5 and abs(p - m) >= .10 and cy >= .15)):
                     yo = GM.outcome(sport, r, R)
                     if yo is not None:
                         rows.append(dict(date=date, sport=sport, cat=f"{sport.upper()} player props · old 50/50", src=src, kind=k, title=r.get("title"), t0=r.get("start"),
@@ -169,7 +196,7 @@ def _file_rows(sport, date, mk, R, GM, PP, PL, CL):
         # NFL yardage / catch props: the side our median is on, our number 10+ pts from the mid, a tight 15c+ market
         nflp = sport == "nfl" and k in ("rec", "rec_yds", "rush_yds", "pass_yds")
         ok = lambda ps, c_: not nflp or (ps >= .5 and abs(p - m) >= .10 and (ya - (yb or ya)) <= .035 and c_ >= .15)
-        if "YES" in sides and q / cy - 1 > need and ok(p, ya):
+        if "YES" in sides and cy and q / cy - 1 > need and ok(p, ya):
             bet, cost, win = "YES", cy, q
         elif "NO" in sides and cn and (1 - q) / cn - 1 > need and ok(1 - p, na):
             bet, cost, win = "NO", cn, 1 - q
@@ -213,7 +240,9 @@ def ladder_rows(date, mk, R, GM):
             y = GM.outcome("nfl", r, R)
             if y is None:
                 continue
-            ya = r["yes_ask"]; cy = ya + FEE["kalshi"] * ya * (1 - ya)
+            cy = kcost(r)                                                # $10 fill + fee (2026-12-14)
+            if cy is None:
+                continue
             po = (r.get("ours") or {}).get("vegas")                      # our chance: the claimed edge is po / cost - 1
             if po is not None and date >= "2026-11-11":                  # edge audit fix D: market-anchored (nfl_page.js ladAnchor)
                 cl = lambda v: min(max(v, .002), .998)
@@ -226,8 +255,8 @@ def ladder_rows(date, mk, R, GM):
         if date >= "2026-11-17":
             one = next((r for r in rs[i0 + 2:] if r["yes_ask"] - r["yes_bid"] <= .06 and .03 <= mid(r) <= .97), None)
             y = None if one is None else GM.outcome("nfl", one, R)
-            if y is not None:
-                ya = one["yes_ask"]; cy = ya + FEE["kalshi"] * ya * (1 - ya)
+            cy = None if one is None else kcost(one)
+            if y is not None and cy is not None:
                 po = (one.get("ours") or {}).get("vegas")                # same market-anchored chance as the rows above (ladAnchor)
                 if po is not None:
                     cl = lambda v: min(max(v, .002), .998)
@@ -251,8 +280,8 @@ def ladder_rows(date, mk, R, GM):
                     continue
                 mk_ = .0711 + .9303 * lg(min(max(m_, .005), .995))
                 q_ = 1 / (1 + math.exp(-(mk_ + .35 * (lg(min(max(po, .002), .998)) - mk_))))
-                cy = a_ + FEE["kalshi"] * a_ * (1 - a_)
-                if .05 <= q_ / cy - 1 <= .6 and (best is None or q_ / cy > best[0]):
+                cy = kcost(x)
+                if cy and .05 <= q_ / cy - 1 <= .6 and (best is None or q_ / cy > best[0]):
                     best = (q_ / cy, x, cy, q_, m_)
             if best:
                 y = GM.outcome("nfl", best[1], R)
@@ -305,7 +334,9 @@ def nba_ladder_rows(date, mk, R, GM):
         for r in rs[i0 + 2:]:
             if mid(r) >= mid(rs[i0]):
                 continue
-            ya = r["yes_ask"]; cy = ya + FEE["kalshi"] * ya * (1 - ya)
+            cy = kcost(r)                                                # $10 fill + fee (2026-12-14)
+            if cy is None:
+                continue
             p = (r.get("ours") or {}).get("vegas")
             # fix J (owner 2026-11-11): the card's anchored chance (nba/page.js ladAnchor), tracked beside the raw-model row
             pa = None
@@ -339,8 +370,8 @@ def nba_ladder_rows(date, mk, R, GM):
                     continue
                 mk_ = -.0794 + 1.0023 * lg(min(max(m_, .005), .995))
                 q_ = 1 / (1 + math.exp(-(mk_ + .75 * (lg(min(max(po, .002), .998)) - mk_))))
-                cy = a_ + FEE["kalshi"] * a_ * (1 - a_)
-                if .05 <= q_ / cy - 1 <= .6 and (best is None or q_ / cy > best[0]):
+                cy = kcost(x)
+                if cy and .05 <= q_ / cy - 1 <= .6 and (best is None or q_ / cy > best[0]):
                     best = (q_ / cy, x, cy, q_, m_)
             if best:
                 y = GM.outcome("nba", best[1], R)
@@ -365,8 +396,8 @@ def nba_ladder_rows(date, mk, R, GM):
                     continue
                 mk_ = .0215 + .9740 * lg(min(max(m_, .005), .995))
                 q_ = 1 / (1 + math.exp(-(mk_ + .25 * (lg(min(max(po, .002), .998)) - mk_))))
-                cy = a_ + FEE["kalshi"] * a_ * (1 - a_)
-                if .05 <= q_ / cy - 1 <= .6 and (best is None or q_ / cy > best[0]):
+                cy = kcost(x)
+                if cy and .05 <= q_ / cy - 1 <= .6 and (best is None or q_ / cy > best[0]):
                     best = (q_ / cy, x, cy, q_, m_)
             if best:
                 y = GM.outcome("nba", best[1], R)
@@ -383,8 +414,8 @@ def nba_ladder_rows(date, mk, R, GM):
                 b_, a_ = x["yes_bid"], x["yes_ask"]; m_ = (a_ + b_) / 2; po = (x.get("ours") or {}).get("vegas")
                 if po is None or a_ - b_ > .05 or not .03 <= m_ <= .97 or a_ >= .97:
                     continue
-                cy = a_ + FEE["kalshi"] * a_ * (1 - a_)
-                if .15 <= po / cy - 1 <= .40 and (best is None or po / cy > best[0]):
+                cy = kcost(x)
+                if cy and .15 <= po / cy - 1 <= .40 and (best is None or po / cy > best[0]):
                     best = (po / cy, x, cy, po, m_)
             if best:
                 y = GM.outcome("nba", best[1], R)
@@ -554,7 +585,7 @@ def experimental(date, sport, src, k, r, fy, cy, cn, R, GM):
         return []
     o = r.get("ours") or {}
     bet = cat = None
-    if k == "anytime_td" and fy / cy - 1 >= .05:
+    if k == "anytime_td" and cy and fy / cy - 1 >= .05:
         bet, cost, fair, cat = "YES", cy, fy, "NFL anytime TD: Kalshi under the sharp line (experimental)"
     elif k in ("rec", "rec_yds", "rush_yds", "pass_yds") and cn and o.get("vegas") is not None and o.get("blind") is not None \
             and o["vegas"] <= fy - .05 and o["blind"] <= fy - .05:
@@ -574,7 +605,7 @@ def pin_rule(date, sport, cat, src, k, r, p, fy, cy, cn, ya, na, need, sides, R,
     last pregame price), same edge bar. Tracked as '<category> · Pinnacle-anchored' next to the current rule."""
     w = WPIN[sport][k]
     q = w * p + (1 - w) * fy
-    bet = "YES" if "YES" in sides and q / cy - 1 > need else "NO" if "NO" in sides and cn and (1 - q) / cn - 1 > need else None
+    bet = "YES" if "YES" in sides and cy and q / cy - 1 > need else "NO" if "NO" in sides and cn and (1 - q) / cn - 1 > need else None
     if not bet:
         return []
     y = GM.outcome(sport, r, R)
@@ -1059,9 +1090,9 @@ def tags():
                 LVn = []
             kq = {}
             for r in LVn:
-                if r.get("s") == "kalshi" and r.get("k") in ("rec", "rec_yds", "anytime_td") and r.get("n") and r.get("ya"):
+                if r.get("s") == "kalshi" and r.get("k") in ("rec", "rec_yds", "anytime_td") and r.get("n") and r.get("ya") and r.get("yt") is None:
                     kk_ = "td" if r["k"] == "anytime_td" else r["k"]
-                    kq[(str(r["g"]), PL.jsnorm(r["n"]), kk_, None if kk_ == "td" or r.get("l") is None else round(float(r["l"]), 1))] = float(r["ya"])
+                    kq[(str(r["g"]), PL.jsnorm(r["n"]), kk_, None if kk_ == "td" or r.get("l") is None else round(float(r["l"]), 1))] = float(r.get("y10", r["ya"]))      # $10 fill (2026-12-14)
             for gid, pl in (PR.get("props") or {}).items():
                 st = starts.get(str(gid))
                 if not st or PL.when(st) <= now:
@@ -3041,6 +3072,8 @@ def rung_records():
 # changes, nothing new graded. markets/bestbets.json (publish.py LIVE_JSON), read by bestbets.js on the home page.
 BB_OWN = ("Hard Rock", "Novig", "Kalshi")
 BB_MIN_N, BB_MIN_ROI = 100, .05
+BB_MIN_Z = 2.0      # owner 2026-12-14 ('Yes' to a tighter Best bets bar, the one 'bet this' list): the return must also sit 2+
+                    # day-clustered standard errors above break-even (with ~100 tracked rules, z under 2 is luck-level)
 BB_SKIP = ("baseline", "retired", "expected to lose", "look-ahead", "polymarket", "parlays", "today's card", "same-game")
 BB_TWIN = (" · pinnacle-anchored", " · consensus-anchored", " · liquidity consensus", " · old 50/50", " · market-anchored")
 
@@ -3143,8 +3176,9 @@ def best_bets(log=None, now=None):
         if len(rs) < BB_MIN_N or any(w in lc for w in BB_SKIP) or any(w in lc for w in BB_TWIN):
             continue
         rec = _bb_rec(rs)
-        if rec["roi"] >= BB_MIN_ROI and (rec["h1"] or 0) > 0 and (rec["h2"] or 0) > 0:
-            rules[cat] = dict(cat=cat, sport=sp, short=_bb_short(cat), **rec)
+        z_ = rec["roi"] / (rec["moe"] / 1.96) if rec.get("moe") else 0
+        if rec["roi"] >= BB_MIN_ROI and (rec["h1"] or 0) > 0 and (rec["h2"] or 0) > 0 and z_ >= BB_MIN_Z:
+            rules[cat] = dict(cat=cat, sport=sp, short=_bb_short(cat), z=round(z_, 2), **rec)
     # 2. names and games from the Kalshi daily files (tags store normalized names and bare game ids)
     NAMES, GAMES, picks = {}, {}, []
     for sp in ("nfl", "nhl", "nba", "mlb"):
@@ -3264,7 +3298,7 @@ def best_bets(log=None, now=None):
     rl = sorted(rules.values(), key=lambda x: -z(x["cat"]))
     for x in rl:
         x["z"] = round(z(x["cat"]), 2)
-    res = dict(t=now.isoformat(timespec="seconds"), bar=dict(n=BB_MIN_N, roi=BB_MIN_ROI), rules=rl, picks=rows)
+    res = dict(t=now.isoformat(timespec="seconds"), bar=dict(n=BB_MIN_N, roi=BB_MIN_ROI, z=BB_MIN_Z), rules=rl, picks=rows)
     site = os.environ.get("SIM_SITE") or os.path.join(HERE, "site")
     json.dump(res, open(os.path.join(site, "markets", "bestbets.json"), "w", encoding="utf-8"), separators=(",", ":"), ensure_ascii=False)
     print(f"best bets: {len(rl)} rules qualify ({', '.join(x['short'] for x in rl)}); {len(rows)} open picks")

@@ -392,10 +392,10 @@ def lc_tags(sport, PR):
                     if isinstance(v, list) and v[0] is not None:
                         f = fair(bk); q = w * e["p"] + (1 - w) * f
                         cands.append(dict(k=bk, o=v[0], u=v[1] if len(v) > 1 else None, m=round(f, 4), q=round(q, 4), ev=round(q * dec(v[0]) - 1, 4)))
-                if "kalshi" in P:                                      # Kalshi: its ask plus the 7% fee
+                if "kalshi" in P and kfill_row(P["kalshi"][2]) is not None:   # Kalshi: its $10 fill plus the 7% fee
                     mid, dep, r = P["kalshi"]
                     f = fair("Kalshi"); q = w * e["p"] + (1 - w) * f
-                    cost = r["ya"] + .07 * r["ya"] * (1 - r["ya"])
+                    a_ = kfill_row(r); cost = a_ + .07 * a_ * (1 - a_)
                     o = -round(100 * cost / (1 - cost)) if cost >= .5 else round(100 * (1 - cost) / cost)
                     cands.append(dict(k="Kalshi", o=o, u=None, m=round(f, 4), q=round(q, 4), ev=round(q / cost - 1, 4)))
                 cands = [c for c in cands if .05 <= c["ev"] <= .40]
@@ -457,7 +457,10 @@ def off_market(sport, PR):
                             continue
                         ladder[ln] = dict(fair=1 / (1 + math.exp(-(_lg(po) + gap))), carried=True, prices={})
                     src = "Kalshi" if r["s"] == "kalshi" else "Polymarket"
-                    cost = r["ya"] + (.07 * r["ya"] * (1 - r["ya"]) if r["s"] == "kalshi" else 0)
+                    a_ = kfill_row(r) if r["s"] == "kalshi" else r["ya"]      # Kalshi at the $10 fill (2026-12-14)
+                    if a_ is None or not 0 < a_ < 1:
+                        continue
+                    cost = a_ + (.07 * a_ * (1 - a_) if r["s"] == "kalshi" else 0)
                     o = -round(100 * cost / (1 - cost)) if cost >= .5 else round(100 * (1 - cost) / cost)
                     ladder[ln]["prices"] = dict(ladder[ln]["prices"], **{src: [o, None, round(float(r.get("by") or 0))]})
                 for ln, spot in ladder.items():
@@ -797,6 +800,12 @@ def tags(rows):
 # ---------------------------------------------------------------- Hard Rock props (The Odds API; Unabated's free feed lacks Hard Rock)
 HR_MKT = {"nhl": ("icehockey_nhl", "player_goal_scorer_anytime", "goal", 6), "nfl": ("americanfootball_nfl", "player_anytime_td", "td", 6)}
 HR_REFRESH = 60                       # minutes: re-pull a game's Hard Rock prices this often (paid plan)
+
+
+def kfill_row(r):
+    """live_<sport>.json row -> the Kalshi YES price a $10 order fills at (markets.write_live y10 since 2026-12-13; the best ask can be
+    a dust order). None when the ask side holds under $10 (yt). Every Kalshi rule prices at it since 2026-12-14 (owner 'Yes')."""
+    return None if r.get("yt") is not None else float(r.get("y10", r["ya"]))
 
 
 def stale(c, now, minutes):
@@ -1975,7 +1984,8 @@ def ladder_knees(sport, now):
         for r in json.load(open(os.path.join(M.SITE, "markets", f"live_{sport}.json"))).get("rows", []):
             if r.get("s") == "kalshi" and r.get("k") in LC_LAB and r.get("l") is not None and r.get("n") and r.get("ya") and r.get("yb") is not None \
                     and r["ya"] - r["yb"] <= .03 and .01 < r["ya"] < .99:
-                kal.setdefault((str(r["g"]), jsnorm(r["n"]), r["k"]), {})[float(r["l"])] = (r["ya"], (r.get("p") or {}).get("vegas"))
+                if kfill_row(r) is not None:                       # the $10 fill (2026-12-14)
+                    kal.setdefault((str(r["g"]), jsnorm(r["n"]), r["k"]), {})[float(r["l"])] = (kfill_row(r), (r.get("p") or {}).get("vegas"))
     except (OSError, ValueError):
         pass
     am = lambda q: round(-100 * q / (1 - q)) if q >= .5 else round(100 * (1 - q) / q)
