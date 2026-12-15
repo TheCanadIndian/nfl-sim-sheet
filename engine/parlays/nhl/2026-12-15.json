@@ -2,7 +2,7 @@
 "sport": "nhl",
 "date": "2026-12-15",
 "lock": "2026-12-16T00:00:00+00:00",
-"frozen_at": "2026-12-15T20:39:42.042Z",
+"frozen_at": "2026-12-15T20:52:57.549Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -1054,8 +1054,8 @@
 "name": "adrian kempe",
 "lab": "Adrian Kempe 3+ shots",
 "p": 0.4459,
-"price": 105,
-"book": "Novig"
+"price": 110,
+"book": "Hard Rock"
 }
 ],
 "p": 0.22871,
@@ -1530,7 +1530,7 @@
 "name": "dylan guenther",
 "lab": "Dylan Guenther 3+ shots",
 "p": 0.5193,
-"price": -140,
+"price": -145,
 "book": "Hard Rock"
 }
 ],
@@ -1748,6 +1748,18 @@
 "tier": "+250 to +600",
 "legs": [
 {
+"gid": "2026020538",
+"start": "2026-12-16T00:30:00Z",
+"kind": "sog",
+"side": "u",
+"line": 1.5,
+"name": "erik haula",
+"lab": "Erik Haula under 1.5 shots",
+"p": 0.6006,
+"price": -120,
+"book": "Hard Rock"
+},
+{
 "gid": "2026020540",
 "start": "2026-12-16T00:00:00Z",
 "kind": "sog",
@@ -1758,22 +1770,10 @@
 "p": 0.5999,
 "price": 115,
 "book": "Hard Rock"
-},
-{
-"gid": "2026020543",
-"start": "2026-12-16T01:00:00Z",
-"kind": "sog",
-"side": "u",
-"line": 1.5,
-"name": "nils hoglander",
-"lab": "Nils Hoglander under 1.5 shots",
-"p": 0.5832,
-"price": -121,
-"book": "Novig"
 }
 ],
-"p": 0.34983,
-"d": 3.927,
+"p": 0.3603,
+"d": 3.942,
 "first": "2026-12-16T00:00:00+00:00",
 "res": null
 },
@@ -1786,13 +1786,35 @@
 "start": "2026-12-16T00:30:00Z",
 "kind": "sog",
 "side": "u",
-"line": 2.5,
-"name": "artemi panarin",
-"lab": "Artemi Panarin under 2.5 shots",
-"p": 0.5703,
-"price": -106,
-"book": "Novig"
+"line": 1.5,
+"name": "erik haula",
+"lab": "Erik Haula under 1.5 shots",
+"p": 0.6006,
+"price": -120,
+"book": "Hard Rock"
 },
+{
+"gid": "2026020544",
+"start": "2026-12-16T01:00:00Z",
+"kind": "sog",
+"side": "u",
+"line": 1.5,
+"name": "michael mccarron",
+"lab": "Michael Mccarron under 1.5 shots",
+"p": 0.5858,
+"price": -110,
+"book": "Hard Rock"
+}
+],
+"p": 0.35186,
+"d": 3.5,
+"first": "2026-12-16T00:30:00+00:00",
+"res": null
+},
+{
+"card": "Parlays by payout (your books)",
+"tier": "+250 to +600",
+"legs": [
 {
 "gid": "2026020540",
 "start": "2026-12-16T00:00:00Z",
@@ -1804,10 +1826,22 @@
 "p": 0.5999,
 "price": 115,
 "book": "Hard Rock"
+},
+{
+"gid": "2026020544",
+"start": "2026-12-16T01:00:00Z",
+"kind": "sog",
+"side": "u",
+"line": 1.5,
+"name": "michael mccarron",
+"lab": "Michael Mccarron under 1.5 shots",
+"p": 0.5858,
+"price": -110,
+"book": "Hard Rock"
 }
 ],
-"p": 0.34216,
-"d": 4.178,
+"p": 0.35145,
+"d": 4.105,
 "first": "2026-12-16T00:00:00+00:00",
 "res": null
 },
@@ -1835,12 +1869,12 @@
 "line": 1.5,
 "name": "ryan leonard",
 "lab": "Ryan Leonard under 1.5 shots",
-"p": 0.4439,
+"p": 0.4208,
 "price": 192,
 "book": "Novig"
 }
 ],
-"p": 0.25884,
+"p": 0.24535,
 "d": 7.154,
 "first": "2026-12-16T00:00:00+00:00",
 "res": null
@@ -1857,7 +1891,7 @@
 "line": 1.5,
 "name": "carter verhaeghe",
 "lab": "Carter Verhaeghe under 1.5 shots",
-"p": 0.437,
+"p": 0.4143,
 "price": 197,
 "book": "Novig"
 },
@@ -1874,42 +1908,8 @@
 "book": "Hard Rock"
 }
 ],
-"p": 0.25482,
+"p": 0.24159,
 "d": 7.276,
-"first": "2026-12-16T00:00:00+00:00",
-"res": null
-},
-{
-"card": "Shots + moneyline parlays",
-"tier": "+250 to +600",
-"legs": [
-{
-"gid": "2026020536",
-"start": "2026-12-16T00:00:00Z",
-"kind": "ml",
-"side": "home",
-"line": null,
-"name": null,
-"lab": "BOS moneyline",
-"p": 0.5333,
-"price": 109,
-"book": "ProphetX"
-},
-{
-"gid": "2026020544",
-"start": "2026-12-16T01:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 1.5,
-"name": "michael mccarron",
-"lab": "Michael Mccarron over 1.5 shots",
-"p": 0.5818,
-"price": -120,
-"book": "Hard Rock"
-}
-],
-"p": 0.31027,
-"d": 3.832,
 "first": "2026-12-16T00:00:00+00:00",
 "res": null
 },
@@ -1971,7 +1971,7 @@
 "line": 1.5,
 "name": "vince dunn",
 "lab": "Vince Dunn over 1.5 shots",
-"p": 0.564,
+"p": 0.5602,
 "price": -119,
 "book": "Novig"
 },
@@ -1988,7 +1988,7 @@
 "book": "Hard Rock"
 }
 ],
-"p": 0.17501,
+"p": 0.1738,
 "d": 7.052,
 "first": "2026-12-16T00:00:00+00:00",
 "res": null
@@ -1998,32 +1998,44 @@
 "tier": "+600 to +1500",
 "legs": [
 {
-"gid": "2026020537",
+"gid": "2026020536",
 "start": "2026-12-16T00:00:00Z",
 "kind": "ml",
-"side": "away",
+"side": "home",
 "line": null,
 "name": null,
-"lab": "CGY moneyline",
-"p": 0.4301,
-"price": 135,
-"book": "theScore"
+"lab": "BOS moneyline",
+"p": 0.5333,
+"price": 109,
+"book": "ProphetX"
 },
 {
-"gid": "2026020540",
-"start": "2026-12-16T00:00:00Z",
+"gid": "2026020544",
+"start": "2026-12-16T01:00:00Z",
+"kind": "sog",
+"side": "o",
+"line": 1.5,
+"name": "michael mccarron",
+"lab": "Michael Mccarron over 1.5 shots",
+"p": 0.5818,
+"price": -120,
+"book": "Hard Rock"
+},
+{
+"gid": "2026020545",
+"start": "2026-12-16T02:00:00Z",
 "kind": "sog",
 "side": "o",
 "line": 2.5,
-"name": "ben kindel",
-"lab": "Ben Kindel over 2.5 shots",
-"p": 0.4046,
-"price": 206,
-"book": "Novig"
+"name": "dylan guenther",
+"lab": "Dylan Guenther over 2.5 shots",
+"p": 0.5388,
+"price": -115,
+"book": "DK"
 }
 ],
-"p": 0.17405,
-"d": 7.191,
+"p": 0.16719,
+"d": 7.164,
 "first": "2026-12-16T00:00:00+00:00",
 "res": null
 }
