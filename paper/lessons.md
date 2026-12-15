@@ -67,3 +67,4 @@
 - **2026-12-14:** Monday 11:30 run: only one game (an NHL 2 PM) before 6 PM ET, so no parlay is possible. Record unchanged, 2 of 27 settled parlays, legs 10 of 36 vs 16.0 priced.
 - **2026-12-14 evening:** skipped Monday. Same as every non-NFL slate: Hard Rock alts after moves, Novig / Kalshi main legs ours = fair. Record unchanged, 2 of 27 settled parlays.
 - **2026-12-15:** Tuesday 11:30 run: no games before 6 PM ET (2 NBA, 11 NHL, all 7 PM or later), so no bets. Record unchanged, 2 of 27 settled parlays.
+- **2026-12-15 evening:** skipped Tuesday. Same picture: Hard Rock alts after moves, NHL SOG with ours 4-6 pts under fair (paused), sub-25% goal longshots. Record unchanged, 2 of 27 settled parlays.
