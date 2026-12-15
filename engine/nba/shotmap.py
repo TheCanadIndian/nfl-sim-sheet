@@ -136,12 +136,20 @@ def build(db, season, pids=None, arch=None, slate=None):
         for t in [t for t in teams if slate is None or t in set(slate)]:
             a = x[x.opp == t]
             archs.setdefault(t, {})[ar] = dict(n=int(len(a)), a=_enc(_rel(a, d, msk, A_ARCH)), g=_enc(_frel(a, fg, msk)), z=_zones(a))
+    # threes attempted a game: his last 5 games played vs his season (box scores, games with minutes; owner 2026-12-15: 'add 3pa for
+    # the last five games to the players stats in the shot map player selection give arrows of the number has increased or decreased')
+    b = pd.read_sql(f"""SELECT p.player_id, g.date, p.game_id, p.fg3a FROM players p JOIN games g USING(game_id)
+                        WHERE g.season = {int(season)} AND g.game_type IN (2, 3) AND p.min > 0 AND p.fg3a IS NOT NULL""", con)
+    b = b.sort_values(["date", "game_id"], kind="stable")
+    t3 = {int(pid): [round(float(x.fg3a.tail(5).mean()), 1), round(float(x.fg3a.mean()), 1), int(len(x)), [int(v) for v in x.fg3a.tail(5)]]
+          for pid, x in b.groupby("player_id")}
     players = {}
     s = s.sort_values(["date", "game_id"], kind="stable")
     for pid, x in (s if pids is None else s[s.player_id.isin({int(p) for p in pids})]).groupby("player_id", sort=False):
         ar = x.arch.iloc[-1]
         players[str(int(pid))] = dict(n=int(len(x)), gp=int(x.game_id.nunique()), fg=round(float(x.made.mean()), 3), z=_zones(x),
-                                      s=_pack(x.tail(N_DOTS)), **({"ar": ar} if isinstance(ar, str) else {}))
+                                      s=_pack(x.tail(N_DOTS)), **({"ar": ar} if isinstance(ar, str) else {}),
+                                      **({"t3": t3[int(pid)]} if int(pid) in t3 else {}))
     return dict(season=int(season), through=str(s.date.max())[:10], games=int(s.game_id.nunique()), shots=int(len(s)), cols=COLS, rows=ROWS,
                 lg=dict(d=[[None if mask[i, j] else round(float(lg[i, j]) * 1000, 2) for j in range(COLS)] for i in range(ROWS)],
                         fg=[[None if mask[i, j] else round(float(lgfg[i, j]), 3) for j in range(COLS)] for i in range(ROWS)],

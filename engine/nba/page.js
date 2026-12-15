@@ -409,6 +409,14 @@ function nsFit(pz, def){
   }
   return b > 0 ? a / b : null;
 }
+// threes attempted a game over his last 5 games played vs his season (shotmap.py `t3` [last 5, season, games, last 5 games oldest
+// first]; owner 2026-12-15); arrow at 0.5+ a game either way, none with under 6 games (the last 5 would be most of his season)
+function ns3pa(t, full){
+  if (!t || t[2] < 6) return '';
+  const d = t[0] - t[1], c = d >= .5 ? 'u' : d <= -.5 ? 'd' : '';
+  const tip = `Threes attempted: ${f1(t[0])} a game over his last 5 games played (${t[3].join(', ')}, oldest first) vs ${f1(t[1])} a game this season (${t[2]} games)${c ? `, ${c === 'u' ? 'up' : 'down'} ${f1(Math.abs(d))}` : ', about the same'}. Arrow at 0.5+ a game either way.`;
+  return `<span class="nsm-3pa" title="${tip}">3PA L5 <b>${f1(t[0])}</b>${c ? ` <i class="nsm-3${c}">${c === 'u' ? '▲' : '▼'}</i>` : ''} <small>${full ? `(${t[3].join(', ')}) vs ${f1(t[1])} season` : `szn ${f1(t[1])}`}</small></span>`;
+}
 function nsBlock(off, def, g){
   const O = NSM.teams[off], F = NSM.teams[def], L = NSM.lg.z, fg = NSMET === 'fg';
   if (!O || !F) return `<div class="nsm-b"><h3>${esc(off)} offense <small>vs ${esc(def)} defense</small></h3><div class="empty">No shot data yet.</div></div>`;
@@ -461,7 +469,7 @@ function nsBlock(off, def, g){
     const fc = fit != null && Math.abs(fit - 1) >= .05 ? `<span class="nsm-fit ${fit > 1 ? 'up' : 'dn'}" title="${esc(def)} allows ${nsPc(fit)} points per shot vs average in the zones ${esc(r.p.n)} shoots from (its FG% by zone, pulled toward average). Display only, untested.">${nsPc(fit)} pts/shot</span>` : '';
     return `<button type="button" class="nsm-p" data-nsmp="${esc(off)}:${r.p.id}" aria-pressed="${!!on}">
       <span class="nsm-pn"><b>${esc(r.p.n)}</b> <small>${esc(r.p.pos || '')}</small>${fc}</span>${nsBar(x.z)}
-      <span class="nsm-ps">${(x.n / x.gp).toFixed(1)} FGA · rim ${nsF(x.z.rim[0])} · 3PT ${nsF(x.z.c3[0] + x.z.ab3[0])} · FG ${nsF(x.fg)}${x.ar ? ` · ${esc(x.ar)}` : ''}</span></button>`; };
+      <span class="nsm-ps">${(x.n / x.gp).toFixed(1)} FGA · rim ${nsF(x.z.rim[0])} · 3PT ${nsF(x.z.c3[0] + x.z.ab3[0])} · FG ${nsF(x.fg)}${x.t3 && x.t3[2] >= 6 ? ` · ${ns3pa(x.t3)}` : ''}${x.ar ? ` · ${esc(x.ar)}` : ''}</span></button>`; };
   const df = ['all', 'made', 'miss'].map(k => `<button type="button" data-nsdf="${k}" aria-pressed="${NSDF === k}">${k === 'all' ? 'All' : k === 'made' ? 'Makes' : 'Misses'}</button>`).join('');
   const pv2 = ['spots', 'dots'].map(k => `<button type="button" data-nspv="${k}" aria-pressed="${NSPV === k}">${k === 'spots' ? 'His spots' : 'Every shot'}</button>`).join('');
   // how favourable his spots are (higher = better for his side in every view but 'Where they shoot'): attempts and makes both
@@ -470,7 +478,7 @@ function nsBlock(off, def, g){
     : NSMODE === 'off' ? `From his spots ${esc(off)} shoots ${fpc(fitA)} and makes ${fpc(fitF)} vs average`
     : `His spots tonight: ${fpc(fitA)} on attempts (${esc(off)} likes them, ${esc(def)} gives them up), ${fpc(fitF)} on makes`;
   const fitLine = SP && (fitA != null || fitF != null) ? `<div class="nsm-fitl">${fitSay()} · on this map ${Math.round(SP.up * 100)}% of his shots come from squares above average, ${Math.round(SP.dn * 100)}% below</div>` : '';
-  const selNote = S ? `<div class="nsm-sel"><b>${esc(sel.p.n)}</b>${arTag(S.ar)} · last ${Math.min(S.n, 300)} of ${S.n} shots in ${S.gp} games <span class="gmsw nsm-df" role="group" aria-label="Show">${pv2}</span>${SP ? ' <span class="nsm-spk">circle size = how often he shoots there · colour = the map at that spot (pale = about average)</span>' : ` <span class="gmsw nsm-df" role="group" aria-label="Shots shown">${df}</span> <i class="nsm-k m"></i>made <i class="nsm-k x"></i>missed`}${fitLine}
+  const selNote = S ? `<div class="nsm-sel"><b>${esc(sel.p.n)}</b>${arTag(S.ar)} · last ${Math.min(S.n, 300)} of ${S.n} shots in ${S.gp} games${S.t3 && S.t3[2] >= 6 ? ` · ${ns3pa(S.t3, true)}` : ''} <span class="gmsw nsm-df" role="group" aria-label="Show">${pv2}</span>${SP ? ' <span class="nsm-spk">circle size = how often he shoots there · colour = the map at that spot (pale = about average)</span>' : ` <span class="gmsw nsm-df" role="group" aria-label="Shots shown">${df}</span> <i class="nsm-k m"></i>made <i class="nsm-k x"></i>missed`}${fitLine}
       <span class="nsm-pz">${NSZ.map(([k, lab, col]) => { const z = S.z[k]; if (!z[2]) return ''; const d = z[1] - L[k][1];
         return `<span title="${Math.round(z[1] * z[2])} of ${z[2]} (league ${nsF(L[k][1])})"><i class="nsm-sw" style="background:${col}"></i>${lab} ${nsF(z[0])} · <b class="${z[2] >= 15 && d >= .04 ? 'good' : z[2] >= 15 && d <= -.04 ? 'bad' : ''}">${nsF(z[1])}</b></span>`; }).join('')}</span>
       <button type="button" class="nsm-x" data-nsmp="${esc(off)}:0">clear</button></div>` : '';
