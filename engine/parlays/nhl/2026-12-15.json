@@ -2,7 +2,7 @@
 "sport": "nhl",
 "date": "2026-12-15",
 "lock": "2026-12-16T00:00:00+00:00",
-"frozen_at": "2026-12-15T13:37:58.101Z",
+"frozen_at": "2026-12-15T13:51:56.163Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -170,13 +170,13 @@
 "line": null,
 "name": null,
 "lab": "BOS moneyline",
-"p": 0.5191,
+"p": 0.5185,
 "price": -104,
 "book": "Novig"
 }
 ],
-"p": 0.21153,
-"d": 4.727,
+"p": 0.21131,
+"d": 4.732,
 "first": "2026-12-16T00:00:00+00:00",
 "res": null
 },
@@ -204,13 +204,13 @@
 "line": null,
 "name": null,
 "lab": "FLA moneyline",
-"p": 0.4809,
+"p": 0.4815,
 "price": -106,
 "book": "Novig"
 }
 ],
-"p": 0.20481,
-"d": 4.882,
+"p": 0.20505,
+"d": 4.877,
 "first": "2026-12-16T00:00:00+00:00",
 "res": null
 },
@@ -306,13 +306,13 @@
 "line": null,
 "name": null,
 "lab": "BUF moneyline",
-"p": 0.5784,
+"p": 0.5837,
 "price": -150,
 "book": "Hard Rock"
 }
 ],
-"p": 0.28968,
-"d": 3.452,
+"p": 0.29229,
+"d": 3.421,
 "first": "2026-12-16T00:00:00+00:00",
 "res": null
 },
@@ -374,13 +374,13 @@
 "line": null,
 "name": null,
 "lab": "BUF moneyline",
-"p": 0.5784,
+"p": 0.5837,
 "price": -150,
 "book": "Hard Rock"
 }
 ],
-"p": 0.23418,
-"d": 4.27,
+"p": 0.2363,
+"d": 4.232,
 "first": "2026-12-16T00:00:00+00:00",
 "res": null
 },
@@ -408,13 +408,13 @@
 "line": null,
 "name": null,
 "lab": "NJD moneyline",
-"p": 0.6702,
+"p": 0.6711,
 "price": -225,
 "book": "Novig"
 }
 ],
-"p": 0.32258,
-"d": 3.1,
+"p": 0.32304,
+"d": 3.096,
 "first": "2026-12-16T00:00:00+00:00",
 "res": null
 },
@@ -442,13 +442,13 @@
 "line": null,
 "name": null,
 "lab": "NJD moneyline",
-"p": 0.6702,
+"p": 0.6711,
 "price": -225,
 "book": "Novig"
 }
 ],
-"p": 0.26309,
-"d": 3.801,
+"p": 0.26347,
+"d": 3.796,
 "first": "2026-12-16T00:00:00+00:00",
 "res": null
 },
@@ -476,13 +476,13 @@
 "line": null,
 "name": null,
 "lab": "NJD moneyline",
-"p": 0.6702,
+"p": 0.6711,
 "price": -225,
 "book": "Novig"
 }
 ],
-"p": 0.25917,
-"d": 3.859,
+"p": 0.25953,
+"d": 3.853,
 "first": "2026-12-16T00:00:00+00:00",
 "res": null
 },
@@ -578,13 +578,47 @@
 "line": null,
 "name": null,
 "lab": "TBL moneyline",
-"p": 0.5458,
+"p": 0.5438,
 "price": -124,
 "book": "Novig"
 }
 ],
-"p": 0.27655,
-"d": 3.616,
+"p": 0.27555,
+"d": 3.629,
+"first": "2026-12-16T00:00:00+00:00",
+"res": null
+},
+{
+"card": "Same-game combos (experimental)",
+"tier": "Goal + over 5.5",
+"legs": [
+{
+"gid": "2026020540",
+"start": "2026-12-16T00:00:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "jake guentzel",
+"lab": "Jake Guentzel to score",
+"p": 0.3956,
+"price": 126,
+"book": "Novig"
+},
+{
+"gid": "2026020540",
+"start": "2026-12-16T00:00:00Z",
+"kind": "total",
+"side": "over",
+"line": 5.5,
+"name": null,
+"lab": "TBL-PIT over 5.5",
+"p": 0.492,
+"price": -145,
+"book": "Hard Rock"
+}
+],
+"p": 0.25376,
+"d": 3.941,
 "first": "2026-12-16T00:00:00+00:00",
 "res": null
 },
@@ -612,47 +646,13 @@
 "line": null,
 "name": null,
 "lab": "TBL moneyline",
-"p": 0.5458,
+"p": 0.5438,
 "price": -124,
 "book": "Novig"
 }
 ],
-"p": 0.23404,
-"d": 4.273,
-"first": "2026-12-16T00:00:00+00:00",
-"res": null
-},
-{
-"card": "Same-game combos (experimental)",
-"tier": "3+ shots + goal",
-"legs": [
-{
-"gid": "2026020540",
-"start": "2026-12-16T00:00:00Z",
-"kind": "goal",
-"side": "o",
-"line": 0.5,
-"name": "brayden point",
-"lab": "Brayden Point to score",
-"p": 0.3347,
-"price": 165,
-"book": "Novig"
-},
-{
-"gid": "2026020540",
-"start": "2026-12-16T00:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 2.5,
-"name": "brayden point",
-"lab": "Brayden Point 3+ shots",
-"p": 0.3773,
-"price": 136,
-"book": "Novig"
-}
-],
-"p": 0.21358,
-"d": 4.682,
+"p": 0.2332,
+"d": 4.288,
 "first": "2026-12-16T00:00:00+00:00",
 "res": null
 },
@@ -680,13 +680,13 @@
 "line": null,
 "name": null,
 "lab": "CAR moneyline",
-"p": 0.688,
+"p": 0.6893,
 "price": -250,
 "book": "Hard Rock"
 }
 ],
-"p": 0.27985,
-"d": 3.573,
+"p": 0.28036,
+"d": 3.567,
 "first": "2026-12-16T00:00:00+00:00",
 "res": null
 },
@@ -714,13 +714,13 @@
 "line": null,
 "name": null,
 "lab": "CAR moneyline",
-"p": 0.688,
+"p": 0.6893,
 "price": -250,
 "book": "Hard Rock"
 }
 ],
-"p": 0.26343,
-"d": 3.796,
+"p": 0.26391,
+"d": 3.789,
 "first": "2026-12-16T00:00:00+00:00",
 "res": null
 },
@@ -794,40 +794,6 @@
 },
 {
 "card": "Same-game combos (experimental)",
-"tier": "Goal + win",
-"legs": [
-{
-"gid": "2026020538",
-"start": "2026-12-16T00:30:00Z",
-"kind": "goal",
-"side": "o",
-"line": 0.5,
-"name": "alex debrincat",
-"lab": "Alex DeBrincat to score",
-"p": 0.3428,
-"price": 168,
-"book": "Novig"
-},
-{
-"gid": "2026020538",
-"start": "2026-12-16T00:30:00Z",
-"kind": "ml",
-"side": "home",
-"line": null,
-"name": null,
-"lab": "DET moneyline",
-"p": 0.5145,
-"price": -106,
-"book": "Novig"
-}
-],
-"p": 0.22753,
-"d": 4.395,
-"first": "2026-12-16T00:30:00+00:00",
-"res": null
-},
-{
-"card": "Same-game combos (experimental)",
 "tier": "3+ shots + goal",
 "legs": [
 {
@@ -857,6 +823,40 @@
 ],
 "p": 0.22564,
 "d": 4.432,
+"first": "2026-12-16T00:30:00+00:00",
+"res": null
+},
+{
+"card": "Same-game combos (experimental)",
+"tier": "Goal + win",
+"legs": [
+{
+"gid": "2026020538",
+"start": "2026-12-16T00:30:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "alex debrincat",
+"lab": "Alex DeBrincat to score",
+"p": 0.3428,
+"price": 168,
+"book": "Novig"
+},
+{
+"gid": "2026020538",
+"start": "2026-12-16T00:30:00Z",
+"kind": "ml",
+"side": "home",
+"line": null,
+"name": null,
+"lab": "DET moneyline",
+"p": 0.5076,
+"price": -106,
+"book": "Novig"
+}
+],
+"p": 0.22445,
+"d": 4.455,
 "first": "2026-12-16T00:30:00+00:00",
 "res": null
 },
@@ -986,13 +986,13 @@
 "line": null,
 "name": null,
 "lab": "WPG moneyline",
-"p": 0.4428,
+"p": 0.4418,
 "price": 113,
 "book": "Novig"
 }
 ],
-"p": 0.24643,
-"d": 4.058,
+"p": 0.24585,
+"d": 4.068,
 "first": "2026-12-16T01:00:00+00:00",
 "res": null
 },
@@ -1020,13 +1020,13 @@
 "line": null,
 "name": null,
 "lab": "STL moneyline",
-"p": 0.5572,
+"p": 0.5582,
 "price": -124,
 "book": "Novig"
 }
 ],
-"p": 0.24305,
-"d": 4.114,
+"p": 0.2435,
+"d": 4.107,
 "first": "2026-12-16T01:00:00+00:00",
 "res": null
 },
@@ -1088,13 +1088,13 @@
 "line": null,
 "name": null,
 "lab": "NSH moneyline",
-"p": 0.6582,
+"p": 0.6575,
 "price": -210,
 "book": "Novig"
 }
 ],
-"p": 0.30652,
-"d": 3.262,
+"p": 0.3062,
+"d": 3.266,
 "first": "2026-12-16T01:00:00+00:00",
 "res": null
 },
@@ -1156,13 +1156,13 @@
 "line": null,
 "name": null,
 "lab": "NSH moneyline",
-"p": 0.6582,
+"p": 0.6575,
 "price": -210,
 "book": "Novig"
 }
 ],
-"p": 0.29499,
-"d": 3.39,
+"p": 0.29468,
+"d": 3.393,
 "first": "2026-12-16T01:00:00+00:00",
 "res": null
 },
@@ -1258,13 +1258,13 @@
 "line": null,
 "name": null,
 "lab": "MIN moneyline",
-"p": 0.6056,
+"p": 0.6028,
 "price": -176,
 "book": "Novig"
 }
 ],
-"p": 0.29872,
-"d": 3.348,
+"p": 0.29733,
+"d": 3.363,
 "first": "2026-12-16T01:00:00+00:00",
 "res": null
 },
@@ -1462,13 +1462,13 @@
 "line": null,
 "name": null,
 "lab": "NYI moneyline",
-"p": 0.4854,
+"p": 0.4838,
 "price": 105,
 "book": "Hard Rock"
 }
 ],
-"p": 0.20887,
-"d": 4.788,
+"p": 0.20816,
+"d": 4.804,
 "first": "2026-12-16T02:00:00+00:00",
 "res": null
 },
@@ -1530,13 +1530,13 @@
 "line": null,
 "name": null,
 "lab": "DAL moneyline",
-"p": 0.5386,
+"p": 0.5397,
 "price": -124,
 "book": "Novig"
 }
 ],
-"p": 0.25455,
-"d": 3.928,
+"p": 0.25506,
+"d": 3.921,
 "first": "2026-12-16T02:30:00+00:00",
 "res": null
 },
@@ -1598,13 +1598,13 @@
 "line": null,
 "name": null,
 "lab": "DAL moneyline",
-"p": 0.5386,
+"p": 0.5397,
 "price": -124,
 "book": "Novig"
 }
 ],
-"p": 0.23964,
-"d": 4.173,
+"p": 0.24011,
+"d": 4.165,
 "first": "2026-12-16T02:30:00+00:00",
 "res": null
 },
@@ -1632,7 +1632,7 @@
 "line": 6.5,
 "name": null,
 "lab": "NYR-NJD under 6.5",
-"p": 0.5619,
+"p": 0.5613,
 "price": -108,
 "book": "Novig"
 },
@@ -1649,7 +1649,7 @@
 "book": "Hard Rock"
 }
 ],
-"p": 0.21553,
+"p": 0.21533,
 "d": 7.03,
 "first": "2026-12-16T00:00:00+00:00",
 "res": null
@@ -1690,12 +1690,12 @@
 "line": 6.5,
 "name": null,
 "lab": "WPG-STL under 6.5",
-"p": 0.5617,
+"p": 0.5561,
 "price": -106,
 "book": "Novig"
 }
 ],
-"p": 0.21548,
+"p": 0.2133,
 "d": 7.094,
 "first": "2026-12-16T00:00:00+00:00",
 "res": null
@@ -1712,7 +1712,7 @@
 "line": null,
 "name": null,
 "lab": "BOS moneyline",
-"p": 0.5191,
+"p": 0.5185,
 "price": -103,
 "book": "ProphetX"
 },
@@ -1729,7 +1729,7 @@
 "book": "Hard Rock"
 }
 ],
-"p": 0.2787,
+"p": 0.27841,
 "d": 3.848,
 "first": "2026-12-16T00:00:00+00:00",
 "res": null
@@ -1758,48 +1758,14 @@
 "line": null,
 "name": null,
 "lab": "NYI moneyline",
-"p": 0.4854,
-"price": 112,
-"book": "betPARX"
+"p": 0.4838,
+"price": 110,
+"book": "Caesars"
 }
 ],
-"p": 0.26064,
-"d": 4.139,
+"p": 0.25976,
+"d": 4.1,
 "first": "2026-12-16T00:30:00+00:00",
-"res": null
-},
-{
-"card": "Shots + moneyline parlays",
-"tier": "+600 to +1500",
-"legs": [
-{
-"gid": "2026020539",
-"start": "2026-12-16T00:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 1.5,
-"name": "tye kartye",
-"lab": "Tye Kartye over 1.5 shots",
-"p": 0.4792,
-"price": 116,
-"book": "Novig"
-},
-{
-"gid": "2026020541",
-"start": "2026-12-16T00:00:00Z",
-"kind": "ml",
-"side": "home",
-"line": null,
-"name": null,
-"lab": "CBJ moneyline",
-"p": 0.312,
-"price": 235,
-"book": "ProphetX"
-}
-],
-"p": 0.14948,
-"d": 7.236,
-"first": "2026-12-16T00:00:00+00:00",
 "res": null
 },
 {
@@ -1826,12 +1792,12 @@
 "line": null,
 "name": null,
 "lab": "SEA moneyline",
-"p": 0.3418,
+"p": 0.3425,
 "price": 196,
 "book": "ProphetX"
 }
 ],
-"p": 0.14938,
+"p": 0.14968,
 "d": 7.104,
 "first": "2026-12-16T00:00:00+00:00",
 "res": null
@@ -1848,7 +1814,7 @@
 "line": null,
 "name": null,
 "lab": "CBJ moneyline",
-"p": 0.312,
+"p": 0.3107,
 "price": 235,
 "book": "ProphetX"
 },
@@ -1865,8 +1831,42 @@
 "book": "FD"
 }
 ],
-"p": 0.14926,
+"p": 0.14865,
 "d": 7.102,
+"first": "2026-12-16T00:00:00+00:00",
+"res": null
+},
+{
+"card": "Shots + moneyline parlays",
+"tier": "+600 to +1500",
+"legs": [
+{
+"gid": "2026020541",
+"start": "2026-12-16T00:00:00Z",
+"kind": "ml",
+"side": "home",
+"line": null,
+"name": null,
+"lab": "CBJ moneyline",
+"p": 0.3107,
+"price": 235,
+"book": "ProphetX"
+},
+{
+"gid": "2026020544",
+"start": "2026-12-16T01:00:00Z",
+"kind": "sog",
+"side": "o",
+"line": 2.5,
+"name": "darren raddysh",
+"lab": "Darren Raddysh over 2.5 shots",
+"p": 0.4763,
+"price": 130,
+"book": "DK"
+}
+],
+"p": 0.14799,
+"d": 7.705,
 "first": "2026-12-16T00:00:00+00:00",
 "res": null
 },
@@ -1882,7 +1882,7 @@
 "line": null,
 "name": null,
 "lab": "BOS moneyline",
-"p": 0.5191,
+"p": 0.5185,
 "price": -103,
 "book": "ProphetX"
 },
@@ -1899,7 +1899,7 @@
 "book": "DK"
 }
 ],
-"p": 0.24722,
+"p": 0.24695,
 "d": 4.533,
 "first": "2026-12-16T00:00:00+00:00",
 "res": null
