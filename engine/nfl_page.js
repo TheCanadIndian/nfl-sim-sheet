@@ -1170,6 +1170,24 @@ try { fetch(SCR_ROOT + 'markets/role_odds_nfl.json?t=' + Date.now(), {cache: 'no
 // (mkt.js MKT.scrChance). Picked after the fact; display only, nothing tracked.
 let NPODDS = null, NGODDS = null, NPODDS_SINCE = '';
 try { fetch(SCR_ROOT + 'markets/pos_odds_nfl.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(d => { if (d && d.cells){ NPODDS = d.cells; NGODDS = d.gen || []; NPODDS_SINCE = d.since || ''; if (state.view === 'buckets') render(); } }).catch(() => {}); } catch (e) {}
+// Re-read the record files every 15 min (owner 2026-12-14: 'Does the bucket odds page update as the buckets update' -> 'Yes'):
+// profit.py rewrites them on every markets run (role_nfl.json with each NFL run), but an open page kept what it loaded until a
+// refresh. Current page only (mkt.js loaded); skipped while hidden, re-read on return when 15+ min old; redraws only on a change.
+let NBKT_T = Date.now();
+function nbktReload(){
+  NBKT_T = Date.now();
+  const get = f => fetch(SCR_ROOT + 'markets/' + f + '.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null);
+  Promise.all([get('role_odds_nfl'), get('role_nfl'), get('pos_odds_nfl')]).then(([a, rl, p]) => {
+    let ch = false;
+    if (a && a.cells && JSON.stringify(a.cells) !== JSON.stringify(RODDS)){ RODDS = a.cells; ch = true; }
+    if (rl && JSON.stringify(rl) !== JSON.stringify(ROLES)){ ROLES = rl; ch = true; }
+    if (p && p.cells && JSON.stringify([p.cells, p.gen || [], p.since || '']) !== JSON.stringify([NPODDS, NGODDS, NPODDS_SINCE])){
+      NPODDS = p.cells; NGODDS = p.gen || []; NPODDS_SINCE = p.since || ''; ch = true; }
+    if (ch) render();
+  });
+}
+try { setInterval(() => { if (window.MKT && !document.hidden) nbktReload(); }, 9e5);
+      document.addEventListener('visibilitychange', () => { if (window.MKT && !document.hidden && Date.now() - NBKT_T > 9e5) nbktReload(); }); } catch (e) {}
 const NOB = {m: 'reg', n: 20, v: 'game', s: '', b: 'gen', e: 0};
 try { Object.assign(NOB, JSON.parse(localStorage.getItem('nfl-obk') || '{}')); } catch (e) {}
 document.addEventListener('click', e => { const b = e.target.closest('[data-nob]'); if (!b) return;

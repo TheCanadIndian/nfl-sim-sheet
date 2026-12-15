@@ -1320,6 +1320,23 @@ function laddersView(){ return `<div class="pstack">${ladderCard() + threesBoard
 // general one = the Profit page's Results by odds, NBA straights of every stat (pos_odds_nba.json `gen`); position stays a switch.
 let PODDS = null, GODDS = null, PODDS_SINCE = '';
 try { fetch('../markets/pos_odds_nba.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null).then(d => { if (d && d.cells){ PODDS = d.cells; GODDS = d.gen || []; PODDS_SINCE = d.since || ''; if (state.view === 'buckets') render(); } }).catch(() => {}); } catch (e) {}
+// Re-read both record files every 15 min (owner 2026-12-14: 'Does the bucket odds page update as the buckets update' -> 'Yes'):
+// profit.py rewrites them on every markets run, but an open page kept the ranges it loaded until a refresh. Current-slate pages
+// only (mkt.js loaded); skipped while the tab is hidden, re-read on return when 15+ min old; redraws only when a record changed.
+let BKT_T = Date.now();
+function bktReload(){
+  BKT_T = Date.now();
+  const get = f => fetch('../markets/' + f + '.json?t=' + Date.now(), {cache: 'no-store'}).then(r => r.ok ? r.json() : null).catch(() => null);
+  Promise.all([get('arch_odds_nba'), get('pos_odds_nba')]).then(([a, p]) => {
+    let ch = false;
+    if (a && a.cells && JSON.stringify(a.cells) !== JSON.stringify(AODDS)){ AODDS = a.cells; ch = true; }
+    if (p && p.cells && JSON.stringify([p.cells, p.gen || [], p.since || '']) !== JSON.stringify([PODDS, GODDS, PODDS_SINCE])){
+      PODDS = p.cells; GODDS = p.gen || []; PODDS_SINCE = p.since || ''; ch = true; }
+    if (ch) render();
+  });
+}
+try { setInterval(() => { if (window.MKT && !document.hidden) bktReload(); }, 9e5);
+      document.addEventListener('visibilitychange', () => { if (window.MKT && !document.hidden && Date.now() - BKT_T > 9e5) bktReload(); }); } catch (e) {}
 const OBK = {m: 24, n: 20, v: 'game', s: '', b: 'gen', e: 0};   // e: screener edge filter, 0 any / 1 positive / 5 = 5%+
 try { Object.assign(OBK, JSON.parse(localStorage.getItem('nba-obk') || '{}')); } catch (e) {}
 document.addEventListener('click', e => { const b = e.target.closest('[data-obk]'); if (!b) return;
