@@ -2,7 +2,7 @@
 "sport": "nhl",
 "date": "2026-12-14",
 "lock": "2026-12-14T19:00:00+00:00",
-"frozen_at": "2026-12-15T00:15:30.995Z",
+"frozen_at": "2026-12-15T00:18:53.074Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -664,7 +664,7 @@
 "name": "leon draisaitl",
 "lab": "Leon Draisaitl to score",
 "p": 0.4723,
-"price": 109,
+"price": 105,
 "book": "Novig"
 },
 {
@@ -681,7 +681,7 @@
 }
 ],
 "p": 0.16157,
-"d": 6.207,
+"d": 6.088,
 "first": "2026-12-15T00:30:00+00:00",
 "res": null
 },
@@ -698,7 +698,7 @@
 "name": "leon draisaitl",
 "lab": "Leon Draisaitl to score",
 "p": 0.4723,
-"price": 109,
+"price": 105,
 "book": "Novig"
 },
 {
@@ -709,13 +709,47 @@
 "line": 2.5,
 "name": "leon draisaitl",
 "lab": "Leon Draisaitl 3+ shots",
-"p": 0.5925,
+"p": 0.5948,
 "price": -165,
 "book": "ProphetX"
 }
 ],
-"p": 0.36294,
-"d": 2.755,
+"p": 0.36916,
+"d": 2.709,
+"first": "2026-12-15T00:30:00+00:00",
+"res": null
+},
+{
+"card": "Same-game combos (experimental)",
+"tier": "Goal + over 5.5",
+"legs": [
+{
+"gid": "2026020533",
+"start": "2026-12-15T00:30:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "leon draisaitl",
+"lab": "Leon Draisaitl to score",
+"p": 0.4723,
+"price": 105,
+"book": "Novig"
+},
+{
+"gid": "2026020533",
+"start": "2026-12-15T00:30:00Z",
+"kind": "total",
+"side": "over",
+"line": 5.5,
+"name": null,
+"lab": "EDM-MTL over 5.5",
+"p": 0.517,
+"price": -112,
+"book": "Novig"
+}
+],
+"p": 0.30009,
+"d": 3.332,
 "first": "2026-12-15T00:30:00+00:00",
 "res": null
 },
@@ -743,47 +777,13 @@
 "line": 2.5,
 "name": "connor mcdavid",
 "lab": "Connor McDavid 3+ shots",
-"p": 0.5337,
-"price": -132,
+"p": 0.5278,
+"price": -121,
 "book": "Novig"
 }
 ],
-"p": 0.29952,
-"d": 3.339,
-"first": "2026-12-15T00:30:00+00:00",
-"res": null
-},
-{
-"card": "Same-game combos (experimental)",
-"tier": "Goal + over 5.5",
-"legs": [
-{
-"gid": "2026020533",
-"start": "2026-12-15T00:30:00Z",
-"kind": "goal",
-"side": "o",
-"line": 0.5,
-"name": "leon draisaitl",
-"lab": "Leon Draisaitl to score",
-"p": 0.4723,
-"price": 109,
-"book": "Novig"
-},
-{
-"gid": "2026020533",
-"start": "2026-12-15T00:30:00Z",
-"kind": "total",
-"side": "over",
-"line": 5.5,
-"name": null,
-"lab": "EDM-MTL over 5.5",
-"p": 0.517,
-"price": -112,
-"book": "Novig"
-}
-],
-"p": 0.29593,
-"d": 3.379,
+"p": 0.28821,
+"d": 3.47,
 "first": "2026-12-15T00:30:00+00:00",
 "res": null
 },
@@ -800,7 +800,7 @@
 "name": "leon draisaitl",
 "lab": "Leon Draisaitl to score",
 "p": 0.4723,
-"price": 109,
+"price": 105,
 "book": "Novig"
 },
 {
@@ -816,43 +816,9 @@
 "book": "Novig"
 }
 ],
-"p": 0.28119,
-"d": 3.556,
+"p": 0.28227,
+"d": 3.543,
 "first": "2026-12-15T00:30:00+00:00",
-"res": null
-},
-{
-"card": "Same-game combos (experimental)",
-"tier": "Goal + win",
-"legs": [
-{
-"gid": "2026020534",
-"start": "2026-12-15T02:00:00Z",
-"kind": "goal",
-"side": "o",
-"line": 0.5,
-"name": "artturi lehkonen",
-"lab": "Artturi Lehkonen to score",
-"p": 0.34,
-"price": 188,
-"book": "Novig"
-},
-{
-"gid": "2026020534",
-"start": "2026-12-15T02:00:00Z",
-"kind": "ml",
-"side": "home",
-"line": null,
-"name": null,
-"lab": "COL moneyline",
-"p": 0.5994,
-"price": -150,
-"book": "Hard Rock"
-}
-],
-"p": 0.24779,
-"d": 4.036,
-"first": "2026-12-15T02:00:00+00:00",
 "res": null
 },
 {
@@ -884,8 +850,42 @@
 "book": "Hard Rock"
 }
 ],
-"p": 0.2392,
-"d": 4.181,
+"p": 0.24316,
+"d": 4.113,
+"first": "2026-12-15T02:00:00+00:00",
+"res": null
+},
+{
+"card": "Same-game combos (experimental)",
+"tier": "Goal + win",
+"legs": [
+{
+"gid": "2026020534",
+"start": "2026-12-15T02:00:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "artturi lehkonen",
+"lab": "Artturi Lehkonen to score",
+"p": 0.3311,
+"price": 188,
+"book": "Novig"
+},
+{
+"gid": "2026020534",
+"start": "2026-12-15T02:00:00Z",
+"kind": "ml",
+"side": "home",
+"line": null,
+"name": null,
+"lab": "COL moneyline",
+"p": 0.5994,
+"price": -150,
+"book": "Hard Rock"
+}
+],
+"p": 0.24171,
+"d": 4.137,
 "first": "2026-12-15T02:00:00+00:00",
 "res": null
 },
@@ -913,13 +913,13 @@
 "line": 2.5,
 "name": "martin necas",
 "lab": "Martin Necas 3+ shots",
-"p": 0.4216,
+"p": 0.422,
 "price": 142,
 "book": "Novig"
 }
 ],
-"p": 0.20646,
-"d": 4.844,
+"p": 0.21054,
+"d": 4.75,
 "first": "2026-12-15T02:00:00+00:00",
 "res": null
 },
@@ -935,7 +935,7 @@
 "line": 0.5,
 "name": "artturi lehkonen",
 "lab": "Artturi Lehkonen to score",
-"p": 0.34,
+"p": 0.3311,
 "price": 188,
 "book": "Novig"
 },
@@ -947,13 +947,13 @@
 "line": 2.5,
 "name": "artturi lehkonen",
 "lab": "Artturi Lehkonen 3+ shots",
-"p": 0.3591,
+"p": 0.3601,
 "price": 172,
 "book": "Novig"
 }
 ],
-"p": 0.20644,
-"d": 4.844,
+"p": 0.20196,
+"d": 4.951,
 "first": "2026-12-15T02:00:00+00:00",
 "res": null
 },
@@ -969,7 +969,7 @@
 "line": 0.5,
 "name": "macklin celebrini",
 "lab": "Macklin Celebrini to score",
-"p": 0.5032,
+"p": 0.4967,
 "price": -124,
 "book": "Novig"
 },
@@ -981,13 +981,13 @@
 "line": 2.5,
 "name": "macklin celebrini",
 "lab": "Macklin Celebrini 3+ shots",
-"p": 0.67,
+"p": 0.6683,
 "price": -266,
 "book": "Novig"
 }
 ],
-"p": 0.4248,
-"d": 2.354,
+"p": 0.42029,
+"d": 2.379,
 "first": "2026-12-15T03:00:00+00:00",
 "res": null
 },
@@ -1003,7 +1003,7 @@
 "line": 0.5,
 "name": "macklin celebrini",
 "lab": "Macklin Celebrini to score",
-"p": 0.5032,
+"p": 0.4967,
 "price": -124,
 "book": "Novig"
 },
@@ -1020,8 +1020,8 @@
 "book": "Novig"
 }
 ],
-"p": 0.38193,
-"d": 2.618,
+"p": 0.38389,
+"d": 2.605,
 "first": "2026-12-15T03:00:00+00:00",
 "res": null
 },
@@ -1054,8 +1054,8 @@
 "book": "Novig"
 }
 ],
-"p": 0.26169,
-"d": 3.821,
+"p": 0.26664,
+"d": 3.75,
 "first": "2026-12-15T03:00:00+00:00",
 "res": null
 },
@@ -1072,7 +1072,7 @@
 "name": "will smith",
 "lab": "Will Smith to score",
 "p": 0.325,
-"price": 180,
+"price": 184,
 "book": "Novig"
 },
 {
@@ -1088,8 +1088,8 @@
 "book": "Novig"
 }
 ],
-"p": 0.24773,
-"d": 4.037,
+"p": 0.2533,
+"d": 3.948,
 "first": "2026-12-15T03:00:00+00:00",
 "res": null
 },
@@ -1098,67 +1098,33 @@
 "tier": "+250 to +600",
 "legs": [
 {
-"gid": "2026020534",
-"start": "2026-12-15T02:00:00Z",
-"kind": "total",
-"side": "under",
-"line": 6.5,
-"name": null,
-"lab": "UTA-COL under 6.5",
-"p": 0.5236,
-"price": 105,
-"book": "Hard Rock"
-},
-{
-"gid": "2026020535",
-"start": "2026-12-15T03:00:00Z",
+"gid": "2026020533",
+"start": "2026-12-15T00:30:00Z",
 "kind": "sog",
 "side": "u",
-"line": 1.5,
-"name": "elias pettersson",
-"lab": "Elias Pettersson under 1.5 shots",
-"p": 0.5512,
-"price": 134,
-"book": "Novig"
-}
-],
-"p": 0.28859,
-"d": 4.797,
-"first": "2026-12-15T02:00:00+00:00",
-"res": null
+"line": 2.5,
+"name": "cole caufield",
+"lab": "Cole Caufield under 2.5 shots",
+"p": 0.505,
+"price": 125,
+"book": "Hard Rock"
 },
-{
-"card": "Parlays by payout (your books)",
-"tier": "+250 to +600",
-"legs": [
 {
 "gid": "2026020534",
 "start": "2026-12-15T02:00:00Z",
 "kind": "sog",
 "side": "u",
 "line": 1.5,
-"name": "vincent trocheck",
-"lab": "Vincent Trocheck under 1.5 shots",
-"p": 0.5066,
-"price": 110,
-"book": "Hard Rock"
-},
-{
-"gid": "2026020535",
-"start": "2026-12-15T03:00:00Z",
-"kind": "sog",
-"side": "u",
-"line": 3.5,
-"name": "macklin celebrini",
-"lab": "Macklin Celebrini under 3.5 shots",
-"p": 0.5556,
-"price": -110,
+"name": "barrett hayton",
+"lab": "Barrett Hayton under 1.5 shots",
+"p": 0.6007,
+"price": -120,
 "book": "Hard Rock"
 }
 ],
-"p": 0.28145,
-"d": 4.009,
-"first": "2026-12-15T02:00:00+00:00",
+"p": 0.30337,
+"d": 4.125,
+"first": "2026-12-15T00:30:00+00:00",
 "res": null
 },
 {
@@ -1183,15 +1149,15 @@
 "kind": "sog",
 "side": "u",
 "line": 1.5,
-"name": "logan cooley",
-"lab": "Logan Cooley under 1.5 shots",
-"p": 0.4479,
-"price": 135,
+"name": "sam malinski",
+"lab": "Sam Malinski under 1.5 shots",
+"p": 0.5101,
+"price": 130,
 "book": "Hard Rock"
 }
 ],
-"p": 0.15132,
-"d": 7.308,
+"p": 0.17231,
+"d": 7.153,
 "first": "2026-12-15T00:30:00+00:00",
 "res": null
 },
@@ -1207,20 +1173,20 @@
 "line": 2.5,
 "name": "cole caufield",
 "lab": "Cole Caufield under 2.5 shots",
-"p": 0.504,
+"p": 0.505,
 "price": 125,
 "book": "Hard Rock"
 },
 {
 "gid": "2026020534",
 "start": "2026-12-15T02:00:00Z",
-"kind": "total",
-"side": "under",
-"line": 6.5,
-"name": null,
-"lab": "UTA-COL under 6.5",
-"p": 0.5236,
-"price": 105,
+"kind": "sog",
+"side": "u",
+"line": 1.5,
+"name": "barrett hayton",
+"lab": "Barrett Hayton under 1.5 shots",
+"p": 0.6007,
+"price": -120,
 "book": "Hard Rock"
 },
 {
@@ -1228,16 +1194,16 @@
 "start": "2026-12-15T03:00:00Z",
 "kind": "sog",
 "side": "u",
-"line": 3.5,
-"name": "macklin celebrini",
-"lab": "Macklin Celebrini under 3.5 shots",
-"p": 0.5556,
-"price": -110,
-"book": "Hard Rock"
+"line": 1.5,
+"name": "elias pettersson",
+"lab": "Elias Pettersson under 1.5 shots",
+"p": 0.5512,
+"price": 134,
+"book": "Novig"
 }
 ],
-"p": 0.14662,
-"d": 8.806,
+"p": 0.1672,
+"d": 9.652,
 "first": "2026-12-15T00:30:00+00:00",
 "res": null
 },
@@ -1265,7 +1231,7 @@
 "line": 1.5,
 "name": "brent burns",
 "lab": "Brent Burns over 1.5 shots",
-"p": 0.4743,
+"p": 0.4732,
 "price": 140,
 "book": "theScore"
 },
@@ -1277,13 +1243,13 @@
 "line": 1.5,
 "name": "filip hronek",
 "lab": "Filip Hronek over 1.5 shots",
-"p": 0.5465,
-"price": -112,
-"book": "Novig"
+"p": 0.5479,
+"price": -115,
+"book": "DK"
 }
 ],
-"p": 0.1404,
-"d": 8.599,
+"p": 0.14042,
+"d": 8.493,
 "first": "2026-12-15T00:30:00+00:00",
 "res": null
 }

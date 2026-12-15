@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-14",
 "lock": "2026-12-15T00:00:00+00:00",
-"frozen_at": "2026-12-15T00:15:33.303Z",
+"frozen_at": "2026-12-15T00:18:54.715Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -273,23 +273,6 @@
 "tier": "2-leg",
 "legs": [
 {
-"gid": "401910110",
-"start": "2026-12-15T01:00Z",
-"kind": "reb",
-"side": "o",
-"line": 4.5,
-"name": "kris murray",
-"lab": "Kris Murray 5+ reb",
-"p": 0.3984,
-"price": 165,
-"book": "Hard Rock",
-"f": [
-"rotation",
-"game",
-"price"
-]
-},
-{
 "gid": "401910111",
 "start": "2026-12-15T01:30Z",
 "kind": "fg3m",
@@ -297,7 +280,7 @@
 "line": 2.5,
 "name": "jabari smith",
 "lab": "Jabari Smith Jr. 3+ threes",
-"p": 0.3749,
+"p": 0.375,
 "price": 165,
 "book": "Hard Rock",
 "f": [
@@ -306,11 +289,28 @@
 "rotation",
 "game"
 ]
+},
+{
+"gid": "401910113",
+"start": "2026-12-15T02:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "ayo dosunmu",
+"lab": "Ayo Dosunmu 3+ threes",
+"p": 0.3745,
+"price": 174,
+"book": "Novig",
+"f": [
+"usage",
+"rotation",
+"game"
+]
 }
 ],
-"p": 0.14937,
-"d": 7.022,
-"first": "2026-12-15T01:00:00+00:00",
+"p": 0.14044,
+"d": 7.261,
+"first": "2026-12-15T01:30:00+00:00",
 "res": null
 },
 {
@@ -318,20 +318,82 @@
 "tier": "2-leg",
 "legs": [
 {
-"gid": "401910108",
+"gid": "401910110",
 "start": "2026-12-15T01:00Z",
+"kind": "ast",
+"side": "o",
+"line": 4.5,
+"name": "cedric coward",
+"lab": "Cedric Coward 5+ ast",
+"p": 0.3594,
+"price": 175,
+"book": "Hard Rock",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910113",
+"start": "2026-12-15T02:00Z",
 "kind": "fg3m",
 "side": "o",
-"line": 1.5,
-"name": "bam adebayo",
-"lab": "Bam Adebayo 2+ threes",
-"p": 0.3099,
-"price": 239,
+"line": 2.5,
+"name": "ayo dosunmu",
+"lab": "Ayo Dosunmu 3+ threes",
+"p": 0.3745,
+"price": 174,
 "book": "Novig",
 "f": [
 "usage",
-"game",
-"price"
+"rotation",
+"game"
+]
+}
+],
+"p": 0.13462,
+"d": 7.535,
+"first": "2026-12-15T01:00:00+00:00",
+"res": null
+},
+{
+"card": "Path longshots",
+"tier": "3-leg",
+"legs": [
+{
+"gid": "401910107",
+"start": "2026-12-15T00:30Z",
+"kind": "fg3m",
+"side": "o",
+"line": 3.5,
+"name": "paul george",
+"lab": "Paul George 4+ threes",
+"p": 0.395,
+"price": 156,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation"
+]
+},
+{
+"gid": "401910110",
+"start": "2026-12-15T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 6.5,
+"name": "brandin podziemski",
+"lab": "Brandin Podziemski 7+ reb",
+"p": 0.2537,
+"price": 300,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game"
 ]
 },
 {
@@ -342,7 +404,7 @@
 "line": 2.5,
 "name": "jabari smith",
 "lab": "Jabari Smith Jr. 3+ threes",
-"p": 0.3749,
+"p": 0.375,
 "price": 165,
 "book": "Hard Rock",
 "f": [
@@ -353,9 +415,9 @@
 ]
 }
 ],
-"p": 0.11617,
-"d": 8.983,
-"first": "2026-12-15T01:00:00+00:00",
+"p": 0.03758,
+"d": 27.136,
+"first": "2026-12-15T00:30:00+00:00",
 "res": null
 },
 {
@@ -363,21 +425,20 @@
 "tier": "3-leg",
 "legs": [
 {
-"gid": "401910108",
-"start": "2026-12-15T01:00Z",
+"gid": "401910107",
+"start": "2026-12-15T00:30Z",
 "kind": "fg3m",
 "side": "o",
-"line": 2.5,
-"name": "norman powell",
-"lab": "Norman Powell 3+ threes",
-"p": 0.3656,
-"price": 167,
+"line": 3.5,
+"name": "paul george",
+"lab": "Paul George 4+ threes",
+"p": 0.395,
+"price": 156,
 "book": "Novig",
 "f": [
 "usage",
 "matchup",
-"rotation",
-"game"
+"rotation"
 ]
 },
 {
@@ -388,7 +449,7 @@
 "line": 5.5,
 "name": "ryan rollins",
 "lab": "Ryan Rollins 6+ reb",
-"p": 0.2691,
+"p": 0.2696,
 "price": 266,
 "book": "Kalshi",
 "f": [
@@ -403,85 +464,22 @@
 "start": "2026-12-15T01:00Z",
 "kind": "reb",
 "side": "o",
-"line": 4.5,
-"name": "kris murray",
-"lab": "Kris Murray 5+ reb",
-"p": 0.3984,
-"price": 165,
+"line": 6.5,
+"name": "brandin podziemski",
+"lab": "Brandin Podziemski 7+ reb",
+"p": 0.2537,
+"price": 300,
 "book": "Hard Rock",
 "f": [
-"rotation",
-"game",
-"price"
-]
-}
-],
-"p": 0.03919,
-"d": 25.896,
-"first": "2026-12-15T01:00:00+00:00",
-"res": null
-},
-{
-"card": "Path longshots",
-"tier": "3-leg",
-"legs": [
-{
-"gid": "401910108",
-"start": "2026-12-15T01:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 1.5,
-"name": "bam adebayo",
-"lab": "Bam Adebayo 2+ threes",
-"p": 0.3099,
-"price": 239,
-"book": "Novig",
-"f": [
 "usage",
-"game",
-"price"
-]
-},
-{
-"gid": "401910109",
-"start": "2026-12-15T01:00Z",
-"kind": "reb",
-"side": "o",
-"line": 5.5,
-"name": "ryan rollins",
-"lab": "Ryan Rollins 6+ reb",
-"p": 0.2691,
-"price": 266,
-"book": "Kalshi",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-]
-},
-{
-"gid": "401910110",
-"start": "2026-12-15T01:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "jaylen wells",
-"lab": "Jaylen Wells 3+ threes",
-"p": 0.3086,
-"price": 217,
-"book": "Novig",
-"f": [
-"usage",
-"matchup",
 "rotation",
 "game"
 ]
 }
 ],
-"p": 0.02573,
-"d": 39.331,
-"first": "2026-12-15T01:00:00+00:00",
+"p": 0.02702,
+"d": 37.478,
+"first": "2026-12-15T00:30:00+00:00",
 "res": null
 },
 {
@@ -512,7 +510,7 @@
 "consensus up"
 ],
 "sport": "nba",
-"edge": 0.0109
+"edge": 0.0106
 },
 {
 "gid": "401910112",
@@ -538,7 +536,7 @@
 "consensus up"
 ],
 "sport": "nba",
-"edge": 0.005
+"edge": 0.0047
 }
 ],
 "p": 0.21118,
@@ -563,7 +561,7 @@
 "price": 125,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": -0.1049,
+"edge": -0.105,
 "v": [
 "Pinnacle odds drop",
 "consensus odds drop",
@@ -578,12 +576,12 @@
 "line": 7.5,
 "name": "miles bridges",
 "lab": "Miles Bridges over 7.5 rebounds",
-"p": 0.3296,
+"p": 0.3299,
 "fair": 0.3316,
 "price": 195,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": -0.0276,
+"edge": -0.0267,
 "v": [
 "consensus line up + odds drop",
 "one rung above the main line (6.5)"
@@ -607,9 +605,9 @@
 "line": 6.5,
 "name": "derrick white",
 "lab": "Derrick White over 6.5 assists",
-"p": 0.469,
-"fair": 0.469,
-"price": 106,
+"p": 0.462,
+"fair": 0.462,
+"price": 104,
 "book": "Novig",
 "sport": "nba",
 "grp": "cs",
@@ -638,8 +636,8 @@
 ]
 }
 ],
-"p": 0.19557,
-"d": 4.8,
+"p": 0.19265,
+"d": 4.753,
 "first": "2026-12-15T00:30:00+00:00",
 "res": null
 },
@@ -657,14 +655,14 @@
 "lab": "Pelle Larsson over 5.5 rebounds",
 "p": 0.095,
 "fair": 0.095,
-"ours": 0.1417,
+"ours": 0.1481,
 "price": 841,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.333,
+"edge": 0.3932,
 "grp": "k15n",
 "v": [
-"Kalshi 6+ rebounds: our chance 14% vs 11% with the fee (+33%)",
+"Kalshi 6+ rebounds: our chance 15% vs 11% with the fee (+39%)",
 "game total 233.5",
 "projected 27 min"
 ]
@@ -679,14 +677,14 @@
 "lab": "Daniel Gafford over 0.5 threes",
 "p": 0.15,
 "fair": 0.15,
-"ours": 0.2225,
+"ours": 0.2238,
 "price": 490,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.3134,
+"edge": 0.3211,
 "grp": "k15n",
 "v": [
-"Kalshi 1+ threes: our chance 22% vs 17% with the fee (+31%)",
+"Kalshi 1+ threes: our chance 22% vs 17% with the fee (+32%)",
 "game total 232.5",
 "projected 29 min"
 ]
@@ -711,14 +709,14 @@
 "lab": "Daniel Gafford over 0.5 threes",
 "p": 0.15,
 "fair": 0.15,
-"ours": 0.2225,
+"ours": 0.2238,
 "price": 490,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.3134,
+"edge": 0.3211,
 "grp": "k15n",
 "v": [
-"Kalshi 1+ threes: our chance 22% vs 17% with the fee (+31%)",
+"Kalshi 1+ threes: our chance 22% vs 17% with the fee (+32%)",
 "game total 232.5",
 "projected 29 min"
 ]
@@ -733,14 +731,14 @@
 "lab": "Pelle Larsson over 3.5 assists",
 "p": 0.275,
 "fair": 0.275,
-"ours": 0.3853,
+"ours": 0.3828,
 "price": 240,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.31,
+"edge": 0.3015,
 "grp": "k15n",
 "v": [
-"Kalshi 4+ assists: our chance 39% vs 29% with the fee (+31%)",
+"Kalshi 4+ assists: our chance 38% vs 29% with the fee (+30%)",
 "game total 233.5",
 "projected 27 min"
 ]
@@ -765,14 +763,14 @@
 "lab": "Pelle Larsson over 3.5 assists",
 "p": 0.275,
 "fair": 0.275,
-"ours": 0.3853,
+"ours": 0.3828,
 "price": 240,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.31,
+"edge": 0.3015,
 "grp": "k15n",
 "v": [
-"Kalshi 4+ assists: our chance 39% vs 29% with the fee (+31%)",
+"Kalshi 4+ assists: our chance 38% vs 29% with the fee (+30%)",
 "game total 233.5",
 "projected 27 min"
 ]
@@ -780,28 +778,28 @@
 {
 "gid": "401910109",
 "start": "2026-12-15T01:00:00+00:00",
-"kind": "reb",
+"kind": "ast",
 "side": "o",
-"line": 7.5,
-"name": "tyler herro",
-"lab": "Tyler Herro over 7.5 rebounds",
-"p": 0.095,
-"fair": 0.095,
-"ours": 0.1304,
-"price": 841,
+"line": 3.5,
+"name": "daniel gafford",
+"lab": "Daniel Gafford over 3.5 assists",
+"p": 0.195,
+"fair": 0.195,
+"ours": 0.2552,
+"price": 373,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.2267,
+"edge": 0.2083,
 "grp": "k15n",
 "v": [
-"Kalshi 8+ rebounds: our chance 13% vs 11% with the fee (+23%)",
+"Kalshi 4+ assists: our chance 26% vs 21% with the fee (+21%)",
 "game total 232.5",
-"projected 32 min"
+"projected 29 min"
 ]
 }
 ],
-"p": 0.02613,
-"d": 31.994,
+"p": 0.05363,
+"d": 16.082,
 "first": "2026-12-15T01:00:00+00:00",
 "res": null
 },
@@ -819,14 +817,14 @@
 "lab": "Isaac Okoro over 5.5 rebounds",
 "p": 0.075,
 "fair": 0.075,
-"ours": 0.1115,
+"ours": 0.1079,
 "price": 1074,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.3094,
+"edge": 0.2671,
 "grp": "k15n",
 "v": [
-"Kalshi 6+ rebounds: our chance 11% vs 9% with the fee (+31%)",
+"Kalshi 6+ rebounds: our chance 11% vs 9% with the fee (+27%)",
 "game total 233.5",
 "projected 24 min"
 ]
@@ -834,28 +832,28 @@
 {
 "gid": "401910109",
 "start": "2026-12-15T01:00:00+00:00",
-"kind": "reb",
+"kind": "ast",
 "side": "o",
-"line": 7.5,
-"name": "tyler herro",
-"lab": "Tyler Herro over 7.5 rebounds",
-"p": 0.095,
-"fair": 0.095,
-"ours": 0.1304,
-"price": 841,
+"line": 3.5,
+"name": "daniel gafford",
+"lab": "Daniel Gafford over 3.5 assists",
+"p": 0.195,
+"fair": 0.195,
+"ours": 0.2552,
+"price": 373,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.2267,
+"edge": 0.2083,
 "grp": "k15n",
 "v": [
-"Kalshi 8+ rebounds: our chance 13% vs 11% with the fee (+23%)",
+"Kalshi 4+ assists: our chance 26% vs 21% with the fee (+21%)",
 "game total 232.5",
-"projected 32 min"
+"projected 29 min"
 ]
 }
 ],
-"p": 0.00712,
-"d": 110.473,
+"p": 0.01462,
+"d": 55.53,
 "first": "2026-12-15T01:00:00+00:00",
 "res": null
 }
