@@ -314,6 +314,7 @@ section.t4-card h2{font-family:var(--display);font-size:24px;margin:0;line-heigh
       <li><b>A regular teammate out</b> (24+ minutes a game): ×1.12 each, up to two.</li>
       <li><b>The defense</b>: real but small (±5%, above).</li>
       <li>Nothing from the game total, the spread, pace, home or away, back-to-backs or his team’s threes rate.</li>
+      <li>Nothing from hot zones either: his last 5 games’ 3P% overall or by zone (corner vs above the break), a shift in where he shoots, or tonight’s defense giving up the spots where he makes them. A hot shooter takes slightly more threes next game (about +0.8% for a 3P% 10% above his norm); his makes don’t carry over.</li>
     </ul>
     <p>Even then most of a player’s night-to-night swing is chance. Of this season’s player-games 9.7% had 4+ made threes; the best pregame ranking (the site’s threes projection, or these factors together) hits about 32% in its top tenth, and that tenth catches only a third of all 4+ nights. The site’s projection already uses minutes, the lineup, teammates out and the matchup: on its own frozen numbers (Nov 4 – Dec 14, 5,325 player-games) none of these added anything reliable.</p>
     <p class="t4-note">Study of Dec 14, 2026 (fixed numbers; the run doesn’t update this part). Where the projection disagrees with Kalshi’s price, the Threes board on the Ladders tab has it.</p>
