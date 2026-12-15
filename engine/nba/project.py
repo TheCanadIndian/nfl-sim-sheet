@@ -433,6 +433,11 @@ def main():
         NSMAP.write(payload, F.DB, int(fut.season.iloc[0]))
     except Exception as e:                                         # noqa: BLE001 -- display only
         print("shot maps skipped:", type(e).__name__, e)
+    try:                                                           # 4+ threes nights page (threes4.py, owner 2026-12-14) -> markets/threes4_nba.json + nba/threes.html
+        import threes4 as T4
+        T4.write(F.DB, int(fut.season.iloc[0]))
+    except Exception as e:                                         # noqa: BLE001 -- display only
+        print("4+ threes skipped:", type(e).__name__, e)
     try:                                                           # archetype map for the Profit page (owner 2026-11-06)
         write_arch_map(fr)
     except Exception as e:                                         # noqa: BLE001 -- display only
