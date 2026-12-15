@@ -19,6 +19,10 @@
   const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z ]/g, '').replace(/\b(jr|sr|ii|iii|iv)\b/g, '').replace(/\s+/g, ' ').trim();
   const SP = {nfl: 'NFL', nba: 'NBA', nhl: 'NHL'};
   const idOf = it => [it.sport, it.gid, norm(it.name), it.kind, it.line, it.book].join('|');
+  // anyBook items (the NHL page's anytime goal, owner 2026-12-15): the ☆ stays lit when the same line is saved at another book
+  // (the best price can move between books after it was saved)
+  const key5 = it => [it.sport, it.gid, norm(it.name), it.kind, it.line].join('|');
+  const same = (x, it) => it.anyBook ? key5(x) === key5(it) : x.id === idOf(it);
   const fee = ya => ya + .07 * ya * (1 - ya);
   const toAm = q => q >= .5 ? -100 * q / (1 - q) : 100 * (1 - q) / q;
 
@@ -38,6 +42,9 @@
       const at = (e.l == null && (it.line == null || +it.line === .5)) || (e.l != null && Math.abs(+e.l - +it.line) < 1e-9) ? e : (e.a || {})[String(it.line)] || (e.a || {})[(+it.line).toFixed(1)];
       if (at && at.o && at.o[it.book] && at.o[it.book][0] != null) out.o = at.o[it.book][0];
       if (at === e && e.pin && e.pin.o != null && (e.l == null || Math.abs((e.pin.l ?? e.l) - e.l) < 1e-9)) out.fair = e.pin.o;   // no line: yes props (goal, double-double)
+      else if (at === e && it.kind === 'goal' && e.f4 && e.f4.parts){   // NHL goal, no Pinnacle: the four-book fair without the book watched (mkt.js f4O)
+        const P = Object.entries(e.f4.parts).filter(([b]) => b !== it.book);
+        if (P.length) out.fair = 1 / (1 + Math.exp(-P.reduce((s, [, q]) => s + Math.log(q / (1 - q)), 0) / P.length)); }
       else if (at && at !== e && at.pin != null) out.fair = at.pin;
     }
     if (out.o == null && it.book === 'Kalshi' && D.L){                    // Kalshi's ladder rungs (ask + fee)
@@ -54,6 +61,7 @@
       if (it.start && new Date(it.start) <= Date.now()){ it.done = true; continue; }       // started: keep the last pregame price
       const n = now(it); if (!n) continue;
       it.cur = n; it.seen = Date.now();
+      if (it.fair == null && n.fair != null && (it.h || []).length <= 1) it.fair = n.fair;        // added without a fair: the first one seen
       const last = (it.h || [])[it.h.length - 1];
       if (!last || last.o !== n.o || last.m !== n.main){ (it.h = it.h || []).push({t: Date.now(), o: n.o, m: n.main}); it.h = it.h.slice(-12); ch = true; }
     }
@@ -220,7 +228,7 @@
     place();
     if (panel.hidden) return;
     if (!items.length){
-      panel.innerHTML = `<h3>Watchlist <button class="x" data-watchclose aria-label="Close">✕</button></h3><p class="note">Tap ☆ next to a price in the Screener, on the Markets page’s best lines or on a ladder rung to watch it. Each saved line shows its price then and now, whether the books moved the line, and the fair price and edge, refreshed every minute while a page is open. Saved in this browser.</p>`;
+      panel.innerHTML = `<h3>Watchlist <button class="x" data-watchclose aria-label="Close">✕</button></h3><p class="note">Tap ☆ next to a price in the Screener, on the Markets page’s best lines, on a ladder rung or beside an NHL player’s anytime-goal price to watch it. Each saved line shows its price then and now, whether the books moved the line, and the fair price and edge, refreshed every minute while a page is open. Saved in this browser.</p>`;
       return;
     }
     panel.innerHTML = `<h3>Watchlist · ${items.length} <button class="x" data-watchclose aria-label="Close">✕</button></h3>${byGame().map(([g, xs]) => `<div class="wg">${esc(gameHead(g))}</div>${xs.map(row).join('')}`).join('')}
@@ -228,11 +236,11 @@
       <div class="acts"><button data-watchcopy>Copy by game</button><button data-watchclean>Remove started</button><button data-watchclear>Clear all</button></div>`;
     panel.querySelectorAll('[data-wch]').forEach(h => { const it = items.find(x => x.id === h.dataset.wch); if (it) openChart(it, h); });
   }
-  function rerenderPage(){ try { window.render && window.render(); } catch (e) {} document.querySelectorAll('[data-watch]').forEach(b => { let it; try { it = JSON.parse(b.dataset.watch); } catch (e) { return; } const on = items.some(x => x.id === idOf(it)); b.classList.toggle('on', on); b.textContent = on ? '★' : '☆'; }); }
+  function rerenderPage(){ try { window.render && window.render(); } catch (e) {} document.querySelectorAll('[data-watch]').forEach(b => { let it; try { it = JSON.parse(b.dataset.watch); } catch (e) { return; } const on = items.some(x => same(x, it)); b.classList.toggle('on', on); b.textContent = on ? '★' : '☆'; }); }
   document.addEventListener('click', e => {
     const a = e.target.closest('[data-watch]');
     if (a){ e.preventDefault(); e.stopPropagation(); let it; try { it = JSON.parse(a.dataset.watch); } catch (err) { return; }
-      const id = idOf(it), i = items.findIndex(x => x.id === id);
+      const id = idOf(it), i = items.findIndex(x => same(x, it));
       if (i >= 0) items.splice(i, 1);
       else { items.push({...it, id, t: Date.now(), main0: it.main ?? null, h: [{t: Date.now(), o: it.o, m: it.main ?? null}]}); }
       save(); draw(); rerenderPage(); return; }
@@ -252,8 +260,8 @@
     if (!panel.hidden && !e.target.closest('.watchpanel') && !e.target.closest('.watchfab')){ panel.hidden = true; draw(); }
   });
   window.WATCH = {
-    has: it => items.some(x => x.id === idOf(it)),
-    btn(it){ const on = items.some(x => x.id === idOf(it)); return `<button type="button" class="watchadd${on ? ' on' : ''}" data-watch="${esc(JSON.stringify(it))}" title="${on ? 'Remove from' : 'Add to'} watchlist">${on ? '★' : '☆'}</button>`; },
+    has: it => items.some(x => same(x, it)),
+    btn(it){ const on = items.some(x => same(x, it)); return `<button type="button" class="watchadd${on ? ' on' : ''}" data-watch="${esc(JSON.stringify(it))}" title="${on ? 'Remove from' : 'Add to'} watchlist">${on ? '★' : '☆'}</button>`; },
     chartBtn(it){ return `<button type="button" class="chartadd" data-oddschart="${esc(JSON.stringify(it))}" title="How the books' prices moved">📈</button>`; },
     both(it){ return this.btn(it) + this.chartBtn(it); },
     text: () => copyText(),
