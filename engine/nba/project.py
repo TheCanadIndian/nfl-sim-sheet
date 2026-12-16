@@ -178,6 +178,25 @@ def stat_avgs(season, pids):
     return pd.DataFrame(out, columns=cols)
 
 
+def three_trend(season, pids):
+    """Per player, threes attempted a game over his last 5 games played vs this season (owner 2026-12-16: 'In player boards can you
+    add a tab for increasing three volume over the past five games'): box scores, games with minutes, regular season + playoffs
+    (the shot map's '3PA L5' numbers), plus threes made and minutes the same two ways and the five games' attempts oldest first.
+    Display only (Player board, '3PA rising')."""
+    import sqlite3
+    con = sqlite3.connect(M.DB)
+    q = f"""SELECT p.player_id, g.date, p.game_id, p.fg3a, p.fg3m, p.min FROM players p JOIN games g USING (game_id)
+             WHERE g.season = {int(season)} AND g.game_type IN (2, 3) AND p.min > 0 AND p.fg3a IS NOT NULL
+             AND p.player_id IN ({','.join(map(str, pids)) or 0})"""
+    d = pd.read_sql(q, con).sort_values(["date", "game_id"], kind="stable")
+    out = []
+    for pid, x in d.groupby("player_id"):
+        f = x.tail(5)
+        out.append(dict(player_id=int(pid), t3_l5=float(f.fg3a.mean()), t3_szn=float(x.fg3a.mean()), t3_gp=int(len(x)),
+                        t3_five=",".join(str(int(v)) for v in f.fg3a), t3_m5=float(f.fg3m.fillna(0).mean()), t3_mszn=float(x.fg3m.fillna(0).mean()),
+                        t3_min5=float(f["min"].mean()), t3_minszn=float(x["min"].mean())))
+    return pd.DataFrame(out, columns=["player_id", "t3_l5", "t3_szn", "t3_gp", "t3_five", "t3_m5", "t3_mszn", "t3_min5", "t3_minszn"])
+
 def save_draws(out, sims, n=1000, hist=None):
     """First n simulations per player and stat, packed as small ints: <OUT>/draws/<game_id>.json. hist: per-row
     [dd20, td60, dd60] (steps.ddtd_hist), stored as "h" for the double / triple-double calibration (sharp._ddtd_ours)."""
@@ -353,6 +372,10 @@ def main():
         meta = meta.merge(stat_avgs(int(fut.season.iloc[0]), set(meta.player_id.astype(int))), on="player_id", how="left")
     except Exception as e:                                         # noqa: BLE001 -- display only
         print("stat averages skipped:", type(e).__name__, e)
+    try:                                                           # threes attempted, last 5 vs season (Player board '3PA rising')
+        meta = meta.merge(three_trend(int(fut.season.iloc[0]), set(meta.player_id.astype(int))), on="player_id", how="left")
+    except Exception as e:                                         # noqa: BLE001 -- display only
+        print("three-point volume trend skipped:", type(e).__name__, e)
     # per-game team view
     games = []
     # each out player's usual minutes (his latest expected minutes before this game): a teammate out matters when he plays

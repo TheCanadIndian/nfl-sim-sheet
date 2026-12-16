@@ -592,13 +592,48 @@ function fbPanel(g){
     ${R.length > 6 ? `<button class="flagbtn" data-fball="1" aria-pressed="${FBALL}" style="margin-top:6px">${FBALL ? 'Show top 6' : `All ${R.length} starters`}</button>` : ''}
     <details class="how"><summary>How this works</summary><p class="note">Our chance that he makes the game’s first field goal: who wins the opening tip (each projected jumper’s tip record), then inside his team’s five his share of the scoring, how often he takes his team’s first shot (opening plays repeat), how often he makes it, and whether he jumps. In 5,746 games since 2023 this beat a plain scoring-share model in every half of every season. Value = our chance × the price − 1 (green at 10%+). Prices from every book we pull; Hard Rock / Novig / Kalshi are your books. Untested against real prices: tracked on the Profit page, not a rule.</p></details></section>`;
 }
+// 3PA rising (owner 2026-12-16: 'In player boards can you add a tab for increasing three volume over the past five games'): players
+// whose threes attempted a game over their last 5 games played sit above their season (box scores, regular season + playoffs; the
+// shot map's '3PA L5' numbers, nba/project.py three_trend -> payload t3 [last 5, season, games, the five oldest first, 3PM last 5,
+// 3PM season, min last 5, min season]); 6+ games this season and 2+ a game lately. Why: more minutes and / or more shots a minute
+// (each 10%+ up). Display only: the live threes projection already leans on recent form (Dec 14 study, research/nba_3pa_predict.txt).
+const T3 = {d: .5, s: 'up'};
+try { Object.assign(T3, JSON.parse(localStorage.getItem('nba-t3') || '{}')); } catch (e) {}
+document.addEventListener('click', e => { const b = e.target.closest('[data-t3]'); if (!b) return;
+  const [k, v] = b.dataset.t3.split(':'); T3[k] = k === 'd' ? +v : v; try { localStorage.setItem('nba-t3', JSON.stringify(T3)); } catch (x) {} render(); });
+function t3Board(seg){
+  const up = p => p.t3[0] - p.t3[1], pc = p => p.t3[1] > 0 ? p.t3[0] / p.t3[1] - 1 : null;
+  const rows = D.players.filter(p => p.t3 && p.st !== 'Out' && p.t3[2] >= 6 && p.t3[0] >= 2 && up(p) >= T3.d - 1e-9)
+    .sort((a, b) => T3.s === 'l5' ? b.t3[0] - a.t3[0] : T3.s === 'pct' ? (pc(b) ?? 0) - (pc(a) ?? 0) : up(b) - up(a));
+  const opt = (k, L) => `<div class="seg" role="group">${L.map(([v, l]) => `<button type="button" data-t3="${k}:${v}" aria-pressed="${String(T3[k]) === String(v)}">${l}</button>`).join('')}</div>`;
+  const why = p => { const [l5, sz, , , , , m5, msz] = p.t3, mr = msz > 0 ? m5 / msz : 1, rr = sz > 0 && m5 > 0 && msz > 0 ? (l5 / m5) / (sz / msz) : 1, W = [];
+    if (mr >= 1.1) W.push(`<span class="t3w" title="${esc(`Minutes: ${f1(m5)} a game over his last 5 vs ${f1(msz)} this season`)}">more minutes</span>`);
+    if (rr >= 1.1) W.push(`<span class="t3w" title="${esc(`Threes attempted a minute: ${(l5 / m5 * 36).toFixed(1)} per 36 over his last 5 vs ${(sz / msz * 36).toFixed(1)} this season`)}">more shots a minute</span>`);
+    return W.join('') || '<span class="small muted">–</span>'; };
+  const tr = (p, i) => { const [l5, sz, gp, five, m3, m3s, m5, msz] = p.t3, d = up(p), q = pc(p);
+    return `<tr><td class="muted">${i + 1}</td><td class="l name">${esc(p.n)}<small>${esc(p.t)} vs ${esc(p.o)} · ${esc(p.pos || '')}</small>${chips(p, p.g)}</td>
+      <td class="cell" data-l="3PA last 5" title="${esc(`Threes attempted, his last 5 games played (oldest first): ${five.join(', ')}`)}"><b>${f1(l5)}</b><small>${five.join(' · ')}</small></td>
+      <td class="cell" data-l="Season"><b>${f1(sz)}</b><small>${gp} games</small></td>
+      <td class="cell t3d" data-l="Change"><b>+${f1(d)}</b><small>${q != null ? '+' + Math.round(q * 100) + '%' : ''}</small></td>
+      <td class="l t3wc" data-l="Why">${why(p)}</td>
+      <td class="cell" data-l="Min last 5"><b>${f1(m5)}</b><small>szn ${f1(msz)}</small></td>
+      <td class="cell" data-l="3PM last 5"><b>${f1(m3)}</b><small>szn ${f1(m3s)}</small></td>
+      ${cell(p, 'fg3m', p.g).replace('<td class="cell"', '<td data-l="Tonight 3PM" class="cell"')}</tr>`; };
+  const how = `<details class="how"><summary>How to read this</summary><p class="note">Players whose <b>threes attempted a game over their last 5 games played</b> are up ${f1(T3.d)}+ on their season average (box scores, regular season and playoffs; 6+ games this season and 2+ attempts a game lately; players ruled out left off). Under the last-5 number are the five games, oldest first. <b>Why</b>: ‘more minutes’ = his minutes over those 5 games are 10%+ above his season; ‘more shots a minute’ = his attempts per minute are 10%+ above (a bigger share of the team’s threes while he is on the floor). <b>Tonight 3PM</b> is our threes projection: median, with the 8-in-10 range under it. What it means: in our Dec 14 study (the ‘4+ threes nights’ page) a player’s last-5 attempts a minute against his season rate was the strongest pregame sign of his volume next game, with about half the gap carrying over; but added to our threes projection it did not help in both halves, because the projection already leans on recent form. A lead to look at, not a bet rule; nothing here is tracked.</p></details>`;
+  return `<section class="panel"><div class="phead">${seg}<span class="muted small">${rows.length} player${rows.length === 1 ? '' : 's'} with 3PA up ${f1(T3.d)}+ a game over the last 5</span></div>
+  <div class="mubar t3bar"><span class="small muted">Up at least</span>${opt('d', [[.5, '+0.5'], [1, '+1'], [2, '+2 a game']])}<span class="small muted">Sort</span>${opt('s', [['up', 'Biggest rise'], ['pct', 'Biggest % rise'], ['l5', 'Most attempts']])}</div>
+  ${how}${rows.length ? `<div class="tw"><table class="t t3t"><thead><tr><th>#</th><th class="l">Player</th><th title="Threes attempted a game, his last 5 games played">3PA last 5</th><th>Season</th><th>Change</th><th class="l">Why</th><th>Min last 5</th><th>3PM last 5</th><th title="Our threes projection tonight: median, 8-in-10 range">Tonight 3PM</th></tr></thead><tbody>
+  ${rows.map(tr).join('')}</tbody></table></div>` : `<p class="note">No player’s threes attempted are up ${f1(T3.d)}+ a game over his last 5${T3.d > .5 ? ' (try +0.5)' : ''}. Pages built before Dec 16 don’t have these numbers.</p>`}</section>`;
+}
 let BPIN = false;                                 // board filter: only players Pinnacle has moved (sharp.pin_moves)
 function board(){
+  const T3B = `<button data-bstat="t3" aria-pressed="${state.bstat === 't3'}" title="Players whose threes attempted over the last 5 games are up on their season">3PA rising ▲</button>`;
+  if (state.bstat === 't3') return t3Board(`<div class="seg">${COLS.map(c => `<button data-bstat="${c}" aria-pressed="false">${LAB[c]}</button>`).join('')}${T3B}</div>`);
   const st = state.bstat, rows = D.players.filter(p => p.s.vegas && p.s.vegas[st] && (!BPIN || (window.MKT && MKT.pinMoves && MKT.pinMoves(p.g, p.n).some(m => m.src === 'pin'))))
     .sort((a,b) => b.s[mode(a.g)][st][MED] - a.s[mode(b.g)][st][MED] || 0);
   rows.sort((a,b) => b.s[mode(b.g)][st][MED] - a.s[mode(a.g)][st][MED]);
-  return `<section class="panel"><div class="phead"><div class="seg">${COLS.map(c => `<button data-bstat="${c}" aria-pressed="${c === st}">${LAB[c]}</button>`).join('')}</div><button class="flagbtn" data-bpin="1" aria-pressed="${BPIN}" title="Players whose prop Pinnacle has moved: line up and / or the over shortened (tracked, experimental)">Pinnacle moved</button><span class="muted small">${BPIN ? rows.length + ' players · ' : ''}Uses each game's selected model</span></div>
-  <div class="tw"><table class="t"><thead><tr><th>#</th><th class="l">Player</th><th class="l">Game</th>${COLS.map(c => `<th>${c === 'fg3m' ? '3PM' : c === 'pra' ? 'PRA' : c.toUpperCase()}</th>`).join('')}</tr></thead><tbody>
+  return `<section class="panel"><div class="phead"><div class="seg">${COLS.map(c => `<button data-bstat="${c}" aria-pressed="${c === st}">${LAB[c]}</button>`).join('')}${T3B}</div><button class="flagbtn" data-bpin="1" aria-pressed="${BPIN}" title="Players whose prop Pinnacle has moved: line up and / or the over shortened (tracked, experimental)">Pinnacle moved</button><span class="muted small">${BPIN ? rows.length + ' players · ' : ''}Uses each game's selected model</span></div>
+  <div class="tw"><table class="t bdt"><thead><tr><th>#</th><th class="l">Player</th><th class="l">Game</th>${COLS.map(c => `<th>${c === 'fg3m' ? '3PM' : c === 'pra' ? 'PRA' : c.toUpperCase()}</th>`).join('')}</tr></thead><tbody>
   ${rows.slice(0, 150).map((p,i) => `<tr><td class="muted">${i+1}</td><td class="l name">${esc(p.n)}${chips(p, p.g)}</td><td class="l">${esc(p.t)} <span class="small muted">vs ${esc(p.o)}</span></td>${COLS.map(c => cell(p, c, p.g)).join('')}</tr>`).join('')}</tbody></table></div></section>`;
 }
 // By archetype: what each defense allows per minute to each playstyle (points, threes: the stats where it beat position)

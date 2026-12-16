@@ -38,6 +38,9 @@ def player_payload(tab, meta, dists):
                             gp=int(mm.av_gp), season=int(mm.av_season), cur=bool(mm.av_cur),
                             **{c: [round(float(mm[f"av_{c}"]), 1), round(float(mm[f"av_{c}10"]), 1)] for c in ("pts", "reb", "ast", "fg3m")},
                             **({t: [int(mm[f"av_{t}"]), int(mm[f"av_{t}10"]), int(mm.av_n10)] for t in ("dd", "td")} if "av_dd" in mm.index and pd.notna(mm.av_dd) else {})),
+                        t3=None if mm is None or "t3_gp" not in mm.index or pd.isna(mm.t3_gp) else [
+                            round(float(mm.t3_l5), 1), round(float(mm.t3_szn), 2), int(mm.t3_gp), [int(v) for v in str(mm.t3_five).split(",") if v != ""],
+                            round(float(mm.t3_m5), 1), round(float(mm.t3_mszn), 2), round(float(mm.t3_min5), 1), round(float(mm.t3_minszn), 1)],
                         pp=None if mm is None or pd.isna(mm.p_play) else round(float(mm.p_play), 3),
                         nm=None if mm is None or "nm_gain" not in mm.index or pd.isna(mm.nm_gain) or mm.nm_gain < 2 else [round(float(mm.nm_gain), 1), round(float(mm.e_min_usual), 1)],
                         bx=None if mm is None or "bx" not in mm.index or not isinstance(mm.bx, dict) else mm.bx,
@@ -89,6 +92,8 @@ __CSS__
 .mxw{display:flex;flex-wrap:wrap;gap:3px 6px;margin:2px 0 0 18px}.mxl{font-size:11px;font-weight:700;white-space:nowrap;cursor:help}.mxl i{font-style:normal;font-weight:500;color:var(--muted)}
 .mxl.up{color:var(--good)}.mxl.dn{color:var(--bad)}
 .drw{display:flex;flex-wrap:wrap;align-items:center;gap:3px 5px;margin:3px 0 0 18px}.drh{font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.03em;cursor:help}.drc{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:600;border-radius:999px;padding:0 6px;border:1px solid;white-space:nowrap;cursor:help;margin-left:4px}.drw .drc{margin-left:0}.drc i{font-style:normal;font-weight:700}.drc b{font-weight:800}.drc.drg-tough{color:#fff;background:var(--bad);border-color:var(--bad)}.drc.drg-stough{color:var(--bad);border-color:var(--bad)}.drc.drg-neutral{color:var(--muted);border-color:var(--faint)}.drc.drg-ssoft{color:var(--good);border-color:var(--good)}.drc.drg-soft{color:#0b2e17;background:var(--good);border-color:var(--good)}
+.t3w{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:999px;border:1px solid var(--faint);margin:1px 4px 1px 0;white-space:nowrap;cursor:help}.t3t td.t3d b{color:var(--good)}.t3t td.t3wc{white-space:normal;min-width:120px}.bdt td.name,.t3t td.name{white-space:normal;min-width:190px}
+@media (max-width:640px){.t3t thead{display:none}.t3t,.t3t tbody{display:block}.t3t tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 6px;padding:10px 0;border-bottom:1px solid var(--faint)}.t3t td{border:0;padding:3px 6px;text-align:left;min-width:0}.t3t td:first-child{display:none}.t3t td.name{grid-column:1/-1;min-width:0;width:auto}.t3t td.t3wc{grid-column:1/-1;order:9;min-width:0}.t3t td[data-l]::before{content:attr(data-l);display:block;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:1px}.t3t td.t3wc::before{display:inline;margin-right:6px}}.t3bar{margin:0 0 6px}
 .usw{display:flex;flex-wrap:wrap;gap:2px 10px;margin:2px 0 0 18px}.usl{font-size:11px;color:var(--muted);white-space:nowrap;cursor:help}.usl b{color:var(--ink);font-weight:700}.usl i{font-style:normal}
 .mxstrip{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 10px;padding:8px 10px;border:1px solid var(--faint);border-radius:8px;background:var(--sunk)}
 .mxstrip .eyebrow{margin-right:2px}.mxstrip .eyebrow:not(:first-child){margin-left:6px}
