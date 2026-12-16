@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-16",
 "lock": "2026-12-17T00:00:00+00:00",
-"frozen_at": "2026-12-16T22:30:07.602Z",
+"frozen_at": "2026-12-16T22:35:57.156Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -17,13 +17,13 @@
 {
 "gid": "401910123",
 "start": "2026-12-17T00:30Z",
-"kind": "fg3m",
+"kind": "reb",
 "side": "o",
-"line": 1.5,
+"line": 6.5,
 "name": "rj barrett",
-"lab": "RJ Barrett 2+ threes",
-"p": 0.432,
-"price": 150,
+"lab": "RJ Barrett 7+ reb",
+"p": 0.2701,
+"price": 300,
 "book": "Hard Rock",
 "f": [
 "usage",
@@ -40,7 +40,7 @@
 "line": 7.5,
 "name": "lamelo ball",
 "lab": "LaMelo Ball 8+ ast",
-"p": 0.3409,
+"p": 0.3624,
 "price": 240,
 "book": "Hard Rock",
 "f": [
@@ -51,8 +51,8 @@
 ]
 }
 ],
-"p": 0.14726,
-"d": 8.5,
+"p": 0.09788,
+"d": 13.6,
 "first": "2026-12-17T00:30:00+00:00",
 "pick": "core",
 "res": null
@@ -87,7 +87,7 @@
 "line": 7.5,
 "name": "lamelo ball",
 "lab": "LaMelo Ball 8+ ast",
-"p": 0.3409,
+"p": 0.3624,
 "price": 240,
 "book": "Hard Rock",
 "f": [
@@ -98,7 +98,7 @@
 ]
 }
 ],
-"p": 0.1388,
+"p": 0.14755,
 "d": 9.01,
 "first": "2026-12-17T01:00:00+00:00",
 "pick": "core",
@@ -111,13 +111,13 @@
 {
 "gid": "401910123",
 "start": "2026-12-17T00:30Z",
-"kind": "fg3m",
+"kind": "reb",
 "side": "o",
-"line": 1.5,
+"line": 6.5,
 "name": "rj barrett",
-"lab": "RJ Barrett 2+ threes",
-"p": 0.432,
-"price": 150,
+"lab": "RJ Barrett 7+ reb",
+"p": 0.2701,
+"price": 300,
 "book": "Hard Rock",
 "f": [
 "usage",
@@ -152,7 +152,7 @@
 "line": 2.5,
 "name": "jonathan kuminga",
 "lab": "Jonathan Kuminga 3+ ast",
-"p": 0.4042,
+"p": 0.4229,
 "price": 175,
 "book": "Hard Rock",
 "f": [
@@ -163,8 +163,8 @@
 ]
 }
 ],
-"p": 0.07109,
-"d": 18.219,
+"p": 0.04651,
+"d": 29.15,
 "first": "2026-12-17T00:30:00+00:00",
 "pick": "longshot",
 "res": null
@@ -217,7 +217,7 @@
 "line": 2.5,
 "name": "jonathan kuminga",
 "lab": "Jonathan Kuminga 3+ ast",
-"p": 0.4042,
+"p": 0.4229,
 "price": 175,
 "book": "Hard Rock",
 "f": [
@@ -228,7 +228,7 @@
 ]
 }
 ],
-"p": 0.05882,
+"p": 0.06154,
 "d": 19.528,
 "first": "2026-12-17T00:00:00+00:00",
 "pick": "longshot",
@@ -246,7 +246,7 @@
 "line": 6.5,
 "name": "lamelo ball",
 "lab": "LaMelo Ball over 6.5 assists",
-"p": 0.4936,
+"p": 0.5073,
 "price": 135,
 "book": "Hard Rock",
 "f": [
@@ -255,7 +255,7 @@
 "game"
 ],
 "sport": "nba",
-"edge": 0.1599
+"edge": 0.1922
 },
 {
 "gid": "401910120",
@@ -276,8 +276,229 @@
 "edge": 0.1084
 }
 ],
-"p": 0.25445,
+"p": 0.26151,
 "d": 5.053,
+"first": "2026-12-17T00:00:00+00:00",
+"res": null
+},
+{
+"card": "Confluence parlays (experimental)",
+"tier": "3 legs",
+"legs": [
+{
+"gid": "401910125",
+"start": "2026-12-17T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 3.5,
+"name": "kris murray",
+"lab": "Kris Murray over 3.5 rebounds",
+"p": 0.5622,
+"price": -120,
+"book": "Hard Rock",
+"f": [
+"matchup",
+"rotation",
+"game"
+],
+"v": [
+"matchup",
+"rotation",
+"game",
+"our model above fair",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.0314
+},
+{
+"gid": "401910127",
+"start": "2026-12-17T01:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 1.5,
+"name": "alex caruso",
+"lab": "Alex Caruso over 1.5 threes",
+"p": 0.4477,
+"price": 130,
+"book": "Hard Rock",
+"f": [
+"matchup",
+"rotation"
+],
+"v": [
+"matchup",
+"rotation",
+"our model above fair",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.035
+},
+{
+"gid": "401910124",
+"start": "2026-12-17T01:00Z",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "norman powell",
+"lab": "Norman Powell over 2.5 assists",
+"p": 0.4467,
+"price": 130,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.018
+}
+],
+"p": 0.11243,
+"d": 9.698,
+"first": "2026-12-17T01:00:00+00:00",
+"res": null
+},
+{
+"card": "Confluence parlays (experimental)",
+"tier": "5-leg longshot",
+"legs": [
+{
+"gid": "401910120",
+"start": "2026-12-17T00:00Z",
+"kind": "ast",
+"side": "o",
+"line": 4.5,
+"name": "yaxel lendeborg",
+"lab": "Yaxel Lendeborg over 4.5 assists",
+"p": 0.5243,
+"price": 115,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation"
+],
+"v": [
+"usage",
+"rotation",
+"consensus up",
+"knee",
+"pinnacle up"
+],
+"sport": "nba",
+"edge": 0.1084
+},
+{
+"gid": "401910128",
+"start": "2026-12-17T01:30Z",
+"kind": "ast",
+"side": "o",
+"line": 4.5,
+"name": "ryan rollins",
+"lab": "Ryan Rollins over 4.5 assists",
+"p": 0.5029,
+"price": 100,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"consensus up",
+"pinnacle up"
+],
+"sport": "nba",
+"edge": 0.0001
+},
+{
+"gid": "401910125",
+"start": "2026-12-17T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 3.5,
+"name": "kris murray",
+"lab": "Kris Murray over 3.5 rebounds",
+"p": 0.5622,
+"price": -120,
+"book": "Hard Rock",
+"f": [
+"matchup",
+"rotation",
+"game"
+],
+"v": [
+"matchup",
+"rotation",
+"game",
+"our model above fair",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.0314
+},
+{
+"gid": "401910127",
+"start": "2026-12-17T01:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 1.5,
+"name": "alex caruso",
+"lab": "Alex Caruso over 1.5 threes",
+"p": 0.4477,
+"price": 130,
+"book": "Hard Rock",
+"f": [
+"matchup",
+"rotation"
+],
+"v": [
+"matchup",
+"rotation",
+"our model above fair",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.035
+},
+{
+"gid": "401910124",
+"start": "2026-12-17T01:00Z",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "norman powell",
+"lab": "Norman Powell over 2.5 assists",
+"p": 0.4467,
+"price": 130,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.018
+}
+],
+"p": 0.02965,
+"d": 41.703,
 "first": "2026-12-17T00:00:00+00:00",
 "res": null
 },
@@ -328,54 +549,6 @@
 ],
 "p": 0.14044,
 "d": 7.08,
-"first": "2026-12-17T00:00:00+00:00",
-"res": null
-},
-{
-"card": "Study-pick parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401910120",
-"start": "2026-12-17T00:00:00+00:00",
-"kind": "reb",
-"side": "o",
-"line": 4.5,
-"name": "gui santos",
-"lab": "Gui Santos over 4.5 rebounds",
-"p": 0.4791,
-"fair": 0.4791,
-"price": 105,
-"book": "Hard Rock",
-"sport": "nba",
-"grp": "cs",
-"v": [
-"consensus line up + odds drop",
-"soft matchup (6%+) on this stat"
-]
-},
-{
-"gid": "401910123",
-"start": "2026-12-17T00:30:00+00:00",
-"kind": "pts",
-"side": "o",
-"line": 16.5,
-"name": "rj barrett",
-"lab": "Rj Barrett over 16.5 points",
-"p": 0.55,
-"fair": 0.55,
-"price": -120,
-"book": "Hard Rock",
-"sport": "nba",
-"grp": "cr",
-"v": [
-"consensus line up + odds drop",
-"Pinnacle higher-rung outlier"
-]
-}
-],
-"p": 0.26351,
-"d": 3.758,
 "first": "2026-12-17T00:00:00+00:00",
 "res": null
 }
