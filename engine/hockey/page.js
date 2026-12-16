@@ -581,9 +581,9 @@ function smSvg(vals, tipf, dots){
 }
 // watchlist from the shot map (owner 2026-12-16: 'When looking at player shot maps i want to be able to add them as well to the watchlist
 // whether it be for goals, yards, receptions, threes, or points'): the picked player's main line for each stat at the best of your books
-// (MKT.propBest, the Best odds rule; never Pinnacle), ☆ saves it to the watchlist (stays lit if the best price moves to another book),
-// 📈 opens every book's price history. Current-slate pages only (dated pages don't load mkt.js); started games have no live price.
-const SMW_BK = {'Hard Rock': 'HR', Novig: 'NV', Kalshi: 'K', Caesars: 'CZR', BetRivers: 'BR', Fanatics: 'FAN', Polymarket: 'PM', ProphetX: 'PX'};
+// (MKT.propBest, the Best odds rule; never Pinnacle), ☆ saves it to the watchlist (stays lit if the best price moves to another book).
+// Just the stat and the star (owner same day: 'I dont need the lines i just need the pts or threes'): the line and price are in the
+// tooltip and the watchlist. Current-slate pages only (dated pages don't load mkt.js); started games have no live price.
 function smWatch(sport, gid, glab, start, name, kinds){
   if (!window.WATCH || !window.MKT || !MKT.propBest || !MKT.propEntry) return '';
   const L = kinds.map(([k, lab, word, yes]) => {
@@ -591,7 +591,7 @@ function smWatch(sport, gid, glab, start, name, kinds){
     const e = MKT.propEntry(gid, name, k), l = e && e.l != null ? +e.l : null; if (!yes && l == null) return '';
     const it = {sport, gid: String(gid), name: MKT.norm(name), kind: k, line: l, book: b.k, o: b.o, fair: null, main: l, anyBook: 1, glab, start: start || null,
       lab: l != null ? `${name} over ${l} ${word}` : `${name} ${word}`};
-    return `<span class="smwi" title="${esc(`${it.lab}: best of your books ${b.name} ${b.o > 0 ? '+' : ''}${b.o}. ☆ adds it to the watchlist (price, line and fair tracked through the day); 📈 shows how every book’s price moved.`)}">${lab}${l != null ? ` o${l}` : ''} <b>${b.o > 0 ? '+' : ''}${b.o}</b> <i>${esc(SMW_BK[b.k] || b.k)}</i>${WATCH.both(it)}</span>`;
+    return `<span class="smwi" title="${esc(`${it.lab}: best of your books ${b.name} ${b.o > 0 ? '+' : ''}${b.o}. ☆ adds it to the watchlist (price, line and fair tracked through the day; 📈 Chart there shows how every book’s price moved).`)}">${lab}${WATCH.btn(it)}</span>`;
   }).filter(Boolean);
   return L.length ? `<span class="smwl"><span class="smwh">Watch</span>${L.join('')}</span>` : '';
 }
@@ -637,16 +637,17 @@ function smBlock(off, def, g){
       <span class="smps"><b class="${d >= .08 ? 'up' : d <= -.08 ? 'dn' : ''}">${Math.round((x.z.inner || 0) * 100)}%</b> in close · ${esc(tyl(x.ty[0][0]))} ${Math.round(x.ty[0][1] * 100)}%</span></button>`; };
   const goodLine = good.length ? `<div class="smgood"><span class="small muted">Shoots where ${esc(def.team)} is soft:</span>${good.slice(0, 4).map(p =>
       `<button type="button" class="smfit" data-smp="${esc(off.team)}:${p.id}" data-tip="${fitTip(p)}">${esc(p.name)} +${Math.round((p._fit - 1) * 100)}%</button>`).join('')}</div>` : '';
-  const shooters = pl.length ? `${goodLine}<details class="smsh"${selId ? ' open' : ''}><summary>Shooters <span class="small muted">· tap one to see his last shots</span></summary>
+  // shooters beside the map, a swipe strip above it on phones (owner 2026-12-16: 'I think all shot maps should have player selection like nfl and nba')
+  const shooters = pl.length ? `<div class="smpc"><div class="smph">${esc(off.team)} shooters <small>tap one to see his last shots</small></div>${goodLine}
       <div class="smzk"><span><i class="zi"></i>in close</span><span><i class="zh"></i>high slot</span><span><i class="zp"></i>outside</span><span class="muted">${esc(off.team)} forwards average ${Math.round(((PZ.F || {}).inner || 0) * 100)}% in close, D ${Math.round(((PZ.D || {}).inner || 0) * 100)}%</span></div>
-      <div class="smpl">${pl.filter((p, i) => i < 12 || good.includes(p)).map(srow).join('')}</div></details>` : '';
+      <div class="smpl">${pl.map(srow).join('')}</div></div>` : '';
   const selNote = S ? `<div class="smsel"><b>${esc(sel.name)}</b>: last ${S.n} shots, <i class="smd-k g"></i>${S.g} goal${S.g === 1 ? '' : 's'} · average ${S.dist} ft out · ${S.ty.map(t => `${esc(tyl(t[0]))} ${Math.round(t[1] * 100)}%`).join(', ')} <button type="button" class="smx" data-smp="${esc(off.team)}:0">clear</button>${g ? smWatch('nhl', g.id, `${g.away.team} @ ${g.home.team}`, g.start_utc, sel.name, [['goal', 'Goal', 'to score', 1]]) : ''}</div>` : '';
   return `<div class="smb"><h3>${esc(off.team)} attack <small>vs ${esc(def.team)} defense</small></h3>
     <div class="smchips"><span class="ladc">${esc(off.team)} ${O.f} shots/gm (${ordn(O.f_rk)})</span><span class="ladc">${Math.round(O.fi * 100)}% from in close (${ordn(O.fi_rk)})</span>
       <span class="ladc">${esc(def.team)} allows ${F.a}/gm (${ordn(F.a_rk)} most)</span><span class="ladc">${Math.round(F.ai * 100)}% in close (${ordn(F.ai_rk)} most)</span></div>
-    ${selNote}${smSvg(vals, tipf, dots)}
+    <div class="smrow"><div class="smmapc">${selNote}${smSvg(vals, tipf, dots)}
     <ul class="smlist">${hot.map(x => `<li><b class="up">${pc(x.v)}</b> ${x.k}: ${esc(off.team)} goes there and ${esc(def.team)} gives it up</li>`).join('')}${cold.map(x => `<li><b class="dn">${pc(x.v)}</b> ${x.k}: little room for ${esc(off.team)}</li>`).join('')}${!hot.length && !cold.length ? '<li class="muted">No area stands out.</li>' : ''}</ul>
-    ${gz ? `<div class="smgl"><span class="small muted">${esc(def.goalie)} save %:</span>${gz}</div>` : ''}${shooters}</div>`;
+    ${gz ? `<div class="smgl"><span class="small muted">${esc(def.goalie)} save %:</span>${gz}</div>` : ''}</div>${shooters}</div></div>`;
 }
 function shotMapPanel(g){
   if (!D.shotmap) return '<section class="panel"><div class="empty">No shot maps on this page yet.</div></section>';
@@ -917,6 +918,10 @@ function render(){
   document.getElementById('main').innerHTML = state.view === 'board' ? board() : state.view === 'posdef' ? posdef() : state.view === 'goalies' ? goaliesView() : state.view === 'shots' ? shotsView() : state.view === 'plays' ? playsView()
     : state.view === 'books' ? (window.MKT && MKT.oddsView ? MKT.oddsView(D.games.map(g => ({id: g.id, label: `${g.away.team} @ ${g.home.team}`, away: g.away.team, home: g.home.team}))) : '<div class="empty">Loading prices…</div>')
  : games();
+  // shot map shooter lists (a strip on phones, a scrolling column on desktop): keep the picked player in view after a redraw
+  for (const pl of document.querySelectorAll('.smpc .smpl')){ const b = pl.querySelector('[aria-pressed="true"]'); if (!b) continue;
+    if (pl.scrollWidth > pl.clientWidth){ const x = b.offsetLeft - pl.offsetLeft; if (x + b.offsetWidth > pl.clientWidth) pl.scrollLeft = x - 8; }
+    else if (pl.scrollHeight > pl.clientHeight){ const y = b.offsetTop - pl.offsetTop; if (y + b.offsetHeight > pl.clientHeight) pl.scrollTop = y - 8; } }
   const cur = document.querySelector('.rail .game-btn[aria-current="true"]');   // the picked game stays in view in the scrolling list
   if (cur){ const r = cur.parentElement, rr = r.getBoundingClientRect(), cr = cur.getBoundingClientRect(); if (r.scrollHeight > r.clientHeight && (cr.top < rr.top || cr.bottom > rr.bottom - 64)) r.scrollTop += cr.top - rr.top - (r.clientHeight - cr.height) / 2; }
 }

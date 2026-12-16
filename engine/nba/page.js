@@ -419,9 +419,9 @@ function ns3pa(t, full){
 }
 // watchlist from the shot map (owner 2026-12-16: 'When looking at player shot maps i want to be able to add them as well to the watchlist
 // whether it be for goals, yards, receptions, threes, or points'): the picked player's main line for each stat at the best of your books
-// (MKT.propBest, the Best odds rule; never Pinnacle), ☆ saves it to the watchlist (stays lit if the best price moves to another book),
-// 📈 opens every book's price history. Current-slate pages only (dated pages don't load mkt.js); started games have no live price.
-const SMW_BK = {'Hard Rock': 'HR', Novig: 'NV', Kalshi: 'K', Caesars: 'CZR', BetRivers: 'BR', Fanatics: 'FAN', Polymarket: 'PM', ProphetX: 'PX'};
+// (MKT.propBest, the Best odds rule; never Pinnacle), ☆ saves it to the watchlist (stays lit if the best price moves to another book).
+// Just the stat and the star (owner same day: 'I dont need the lines i just need the pts or threes'): the line and price are in the
+// tooltip and the watchlist. Current-slate pages only (dated pages don't load mkt.js); started games have no live price.
 function smWatch(sport, gid, glab, start, name, kinds){
   if (!window.WATCH || !window.MKT || !MKT.propBest || !MKT.propEntry) return '';
   const L = kinds.map(([k, lab, word, yes]) => {
@@ -429,7 +429,7 @@ function smWatch(sport, gid, glab, start, name, kinds){
     const e = MKT.propEntry(gid, name, k), l = e && e.l != null ? +e.l : null; if (!yes && l == null) return '';
     const it = {sport, gid: String(gid), name: MKT.norm(name), kind: k, line: l, book: b.k, o: b.o, fair: null, main: l, anyBook: 1, glab, start: start || null,
       lab: l != null ? `${name} over ${l} ${word}` : `${name} ${word}`};
-    return `<span class="smwi" title="${esc(`${it.lab}: best of your books ${b.name} ${b.o > 0 ? '+' : ''}${b.o}. ☆ adds it to the watchlist (price, line and fair tracked through the day); 📈 shows how every book’s price moved.`)}">${lab}${l != null ? ` o${l}` : ''} <b>${b.o > 0 ? '+' : ''}${b.o}</b> <i>${esc(SMW_BK[b.k] || b.k)}</i>${WATCH.both(it)}</span>`;
+    return `<span class="smwi" title="${esc(`${it.lab}: best of your books ${b.name} ${b.o > 0 ? '+' : ''}${b.o}. ☆ adds it to the watchlist (price, line and fair tracked through the day; 📈 Chart there shows how every book’s price moved).`)}">${lab}${WATCH.btn(it)}</span>`;
   }).filter(Boolean);
   return L.length ? `<span class="smwl"><span class="smwh">Watch</span>${L.join('')}</span>` : '';
 }
