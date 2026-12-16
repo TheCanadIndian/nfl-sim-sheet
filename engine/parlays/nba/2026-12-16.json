@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-16",
 "lock": "2026-12-17T00:00:00+00:00",
-"frozen_at": "2026-12-16T21:41:19.631Z",
+"frozen_at": "2026-12-16T21:47:39.140Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -181,8 +181,8 @@
 "line": 3.5,
 "name": "tristan da silva",
 "lab": "Tristan da Silva 4+ threes",
-"p": 0.3734,
-"price": 178,
+"p": 0.3816,
+"price": 160,
 "book": "Novig",
 "f": [
 "usage",
@@ -192,21 +192,21 @@
 ]
 },
 {
-"gid": "401910123",
+"gid": "401910122",
 "start": "2026-12-17T00:30Z",
 "kind": "ast",
 "side": "o",
-"line": 7.5,
-"name": "stephon castle",
-"lab": "Stephon Castle 8+ ast",
-"p": 0.412,
-"price": 155,
-"book": "Hard Rock",
+"line": 3.5,
+"name": "trey murphy",
+"lab": "Trey Murphy III 4+ ast",
+"p": 0.2974,
+"price": 233,
+"book": "Novig",
 "f": [
 "usage",
+"matchup",
 "rotation",
-"game",
-"price"
+"game"
 ]
 },
 {
@@ -228,8 +228,8 @@
 ]
 }
 ],
-"p": 0.06212,
-"d": 19.495,
+"p": 0.04583,
+"d": 23.81,
 "first": "2026-12-17T00:00:00+00:00",
 "pick": "longshot",
 "res": null
@@ -238,6 +238,24 @@
 "card": "Learning parlays (experimental)",
 "tier": "2 legs",
 "legs": [
+{
+"gid": "401910120",
+"start": "2026-12-17T00:00Z",
+"kind": "reb",
+"side": "o",
+"line": 4.5,
+"name": "gui santos",
+"lab": "Gui Santos over 4.5 rebounds",
+"p": 0.5233,
+"price": 130,
+"book": "Hard Rock",
+"f": [
+"matchup",
+"game"
+],
+"sport": "nba",
+"edge": 0.2037
+},
 {
 "gid": "401910129",
 "start": "2026-12-17T02:30Z",
@@ -256,29 +274,10 @@
 ],
 "sport": "nba",
 "edge": 0.1591
-},
-{
-"gid": "401910120",
-"start": "2026-12-17T00:00Z",
-"kind": "ast",
-"side": "o",
-"line": 7.5,
-"name": "tyrese haliburton",
-"lab": "Tyrese Haliburton over 7.5 assists",
-"p": 0.4511,
-"price": 150,
-"book": "Hard Rock",
-"f": [
-"usage",
-"rotation",
-"game"
-],
-"sport": "nba",
-"edge": 0.1277
 }
 ],
-"p": 0.22248,
-"d": 5.875,
+"p": 0.25809,
+"d": 5.405,
 "first": "2026-12-17T00:00:00+00:00",
 "res": null
 },
@@ -294,7 +293,7 @@
 "line": 7.5,
 "name": "tyrese haliburton",
 "lab": "Tyrese Haliburton over 7.5 assists",
-"p": 0.4566,
+"p": 0.4513,
 "price": 150,
 "book": "Hard Rock",
 "f": [
@@ -310,7 +309,7 @@
 "lc"
 ],
 "sport": "nba",
-"edge": 0.1277
+"edge": 0.1151
 },
 {
 "gid": "401910122",
@@ -365,7 +364,7 @@
 "edge": 0.0009
 }
 ],
-"p": 0.11027,
+"p": 0.10899,
 "d": 10.75,
 "first": "2026-12-17T00:00:00+00:00",
 "res": null
@@ -402,12 +401,12 @@
 "line": 3.5,
 "name": "trey murphy",
 "lab": "Trey Murphy III over 3.5 threes",
-"p": 0.2615,
-"fair": 0.261,
+"p": 0.2627,
+"fair": 0.2623,
 "price": 275,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": -0.0195,
+"edge": -0.0148,
 "v": [
 "Pinnacle odds drop",
 "consensus odds drop",
@@ -415,9 +414,57 @@
 ]
 }
 ],
-"p": 0.08446,
+"p": 0.08488,
 "d": 11.625,
 "first": "2026-12-17T00:30:00+00:00",
+"res": null
+},
+{
+"card": "Study-pick parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910119",
+"start": "2026-12-17T00:00:00+00:00",
+"kind": "reb",
+"side": "o",
+"line": 7.5,
+"name": "khaman maluach",
+"lab": "Khaman Maluach over 7.5 rebounds",
+"p": 0.4696,
+"fair": 0.4696,
+"price": 125,
+"book": "Hard Rock",
+"sport": "nba",
+"grp": "cr",
+"v": [
+"consensus line up + odds drop",
+"Pinnacle higher-rung outlier"
+]
+},
+{
+"gid": "401910120",
+"start": "2026-12-17T00:00:00+00:00",
+"kind": "reb",
+"side": "o",
+"line": 4.5,
+"name": "gui santos",
+"lab": "Gui Santos over 4.5 rebounds",
+"p": 0.5326,
+"fair": 0.5326,
+"price": 130,
+"book": "Hard Rock",
+"sport": "nba",
+"grp": "cs",
+"v": [
+"consensus line up + odds drop",
+"soft matchup (6%+) on this stat"
+]
+}
+],
+"p": 0.25011,
+"d": 5.175,
+"first": "2026-12-17T00:00:00+00:00",
 "res": null
 }
 ],
