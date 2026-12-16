@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-16",
 "lock": "2026-12-17T00:00:00+00:00",
-"frozen_at": "2026-12-16T15:39:19.369Z",
+"frozen_at": "2026-12-16T15:54:56.117Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -35,25 +35,24 @@
 {
 "gid": "401910124",
 "start": "2026-12-17T01:00Z",
-"kind": "ast",
+"kind": "fg3m",
 "side": "o",
 "line": 1.5,
 "name": "jaren jackson",
-"lab": "Jaren Jackson Jr. 2+ ast",
-"p": 0.4439,
-"price": 166,
+"lab": "Jaren Jackson Jr. 2+ threes",
+"p": 0.3125,
+"price": 266,
 "book": "Kalshi",
 "f": [
 "usage",
-"matchup",
 "rotation",
 "game",
 "price"
 ]
 }
 ],
-"p": 0.16185,
-"d": 7.687,
+"p": 0.11392,
+"d": 10.577,
 "first": "2026-12-17T00:00:00+00:00",
 "pick": "core",
 "res": null
@@ -65,17 +64,16 @@
 {
 "gid": "401910124",
 "start": "2026-12-17T01:00Z",
-"kind": "ast",
+"kind": "fg3m",
 "side": "o",
 "line": 1.5,
 "name": "jaren jackson",
-"lab": "Jaren Jackson Jr. 2+ ast",
-"p": 0.4439,
-"price": 166,
+"lab": "Jaren Jackson Jr. 2+ threes",
+"p": 0.3125,
+"price": 266,
 "book": "Kalshi",
 "f": [
 "usage",
-"matchup",
 "rotation",
 "game",
 "price"
@@ -100,8 +98,8 @@
 ]
 }
 ],
-"p": 0.12773,
-"d": 9.736,
+"p": 0.08991,
+"d": 13.396,
 "first": "2026-12-17T01:00:00+00:00",
 "pick": "core",
 "res": null
@@ -176,23 +174,6 @@
 "tier": "3-leg",
 "legs": [
 {
-"gid": "401910118",
-"start": "2026-12-17T00:00Z",
-"kind": "ast",
-"side": "o",
-"line": 2.5,
-"name": "moussa diabate",
-"lab": "Moussa Diabate 3+ ast",
-"p": 0.3892,
-"price": 170,
-"book": "Hard Rock",
-"f": [
-"rotation",
-"game",
-"price"
-]
-},
-{
 "gid": "401910121",
 "start": "2026-12-17T00:00Z",
 "kind": "fg3m",
@@ -211,16 +192,34 @@
 ]
 },
 {
+"gid": "401910122",
+"start": "2026-12-17T00:30Z",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "julius randle",
+"lab": "Julius Randle 6+ ast",
+"p": 0.254,
+"price": 280,
+"book": "Kalshi",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
 "gid": "401910125",
 "start": "2026-12-17T01:00Z",
 "kind": "reb",
 "side": "o",
-"line": 3.5,
-"name": "jaylen wells",
-"lab": "Jaylen Wells 4+ reb",
-"p": 0.3683,
-"price": 174,
-"book": "Novig",
+"line": 9.5,
+"name": "cedric coward",
+"lab": "Cedric Coward 10+ reb",
+"p": 0.2982,
+"price": 240,
+"book": "Kalshi",
 "f": [
 "usage",
 "matchup",
@@ -229,10 +228,9 @@
 ]
 }
 ],
-"p": 0.05291,
-"d": 20.566,
+"p": 0.02796,
+"d": 35.918,
 "first": "2026-12-17T00:00:00+00:00",
-"pick": "longshot",
 "res": null
 },
 {
@@ -302,48 +300,47 @@
 "tier": "2 legs",
 "legs": [
 {
-"gid": "401910125",
-"start": "2026-12-17T01:00Z",
-"kind": "reb",
-"side": "o",
-"line": 4.5,
-"name": "kris murray",
-"lab": "Kris Murray over 4.5 rebounds",
-"p": 0.3924,
-"fair": 0.3916,
-"price": 165,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.04,
-"v": [
-"consensus odds drop",
-"one rung above the main line (3.5)",
-"soft matchup"
-]
-},
-{
-"gid": "401910119",
-"start": "2026-12-17T00:00Z",
-"kind": "reb",
+"gid": "401910122",
+"start": "2026-12-17T00:30Z",
+"kind": "fg3m",
 "side": "o",
 "line": 3.5,
-"name": "devin booker",
-"lab": "Devin Booker over 3.5 rebounds",
-"p": 0.4074,
-"fair": 0.4085,
-"price": 152,
+"name": "kyrie irving",
+"lab": "Kyrie Irving over 3.5 threes",
+"p": 0.3373,
+"fair": 0.3411,
+"price": 218,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.0266,
+"edge": 0.0726,
 "v": [
 "consensus odds drop",
 "one rung above the main line (2.5)"
 ]
+},
+{
+"gid": "401910127",
+"start": "2026-12-17T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 5.5,
+"name": "deandre hunter",
+"lab": "De'Andre Hunter over 5.5 rebounds",
+"p": 0.337,
+"fair": 0.3397,
+"price": 218,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.0716,
+"v": [
+"consensus odds drop",
+"one rung above the main line (4.5)"
+]
 }
 ],
-"p": 0.15997,
-"d": 6.678,
-"first": "2026-12-17T00:00:00+00:00",
+"p": 0.11587,
+"d": 10.112,
+"first": "2026-12-17T00:30:00+00:00",
 "res": null
 },
 {
