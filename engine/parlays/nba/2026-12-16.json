@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-16",
 "lock": "2026-12-17T00:00:00+00:00",
-"frozen_at": "2026-12-16T19:25:50.203Z",
+"frozen_at": "2026-12-16T19:39:59.390Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -210,26 +210,27 @@
 ]
 },
 {
-"gid": "401910123",
-"start": "2026-12-17T00:30Z",
-"kind": "ast",
+"gid": "401910128",
+"start": "2026-12-17T01:30Z",
+"kind": "fg3m",
 "side": "o",
-"line": 7.5,
-"name": "stephon castle",
-"lab": "Stephon Castle 8+ ast",
-"p": 0.4063,
-"price": 155,
+"line": 3.5,
+"name": "fred vanvleet",
+"lab": "Fred VanVleet 4+ threes",
+"p": 0.2884,
+"price": 275,
 "book": "Hard Rock",
 "f": [
-"usage",
-"rotation",
-"game"
+"matchup",
+"game",
+"price"
 ]
 }
 ],
-"p": 0.04384,
-"d": 23.946,
+"p": 0.03112,
+"d": 35.215,
 "first": "2026-12-17T00:00:00+00:00",
+"pick": "longshot",
 "res": null
 },
 {
@@ -258,6 +259,7 @@
 "game",
 "our model above fair",
 "consensus up",
+"lc",
 "pinnacle up"
 ],
 "sport": "nba",
@@ -405,6 +407,7 @@
 "game",
 "our model above fair",
 "consensus up",
+"lc",
 "pinnacle up"
 ],
 "sport": "nba",
@@ -517,28 +520,28 @@
 ]
 },
 {
-"gid": "401910122",
-"start": "2026-12-17T00:30Z",
-"kind": "fg3m",
+"gid": "401910128",
+"start": "2026-12-17T01:30Z",
+"kind": "ast",
 "side": "o",
-"line": 3.5,
-"name": "trey murphy",
-"lab": "Trey Murphy III over 3.5 threes",
-"p": 0.2555,
-"fair": 0.2537,
-"price": 280,
-"book": "Kalshi",
+"line": 5.5,
+"name": "ryan rollins",
+"lab": "Ryan Rollins over 5.5 assists",
+"p": 0.3387,
+"fair": 0.341,
+"price": 195,
+"book": "Hard Rock",
 "sport": "nba",
-"edge": -0.0293,
+"edge": -0.0009,
 "v": [
 "Pinnacle odds drop",
 "consensus odds drop",
-"one rung above the main line (2.5)"
+"one rung above the main line (4.5)"
 ]
 }
 ],
-"p": 0.08397,
-"d": 11.78,
+"p": 0.11287,
+"d": 9.145,
 "first": "2026-12-17T00:00:00+00:00",
 "res": null
 },
@@ -567,6 +570,56 @@
 ]
 },
 {
+"gid": "401910128",
+"start": "2026-12-17T01:30Z",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "ryan rollins",
+"lab": "Ryan Rollins over 5.5 assists",
+"p": 0.3387,
+"fair": 0.341,
+"price": 195,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": -0.0009,
+"v": [
+"Pinnacle odds drop",
+"consensus odds drop",
+"one rung above the main line (4.5)"
+]
+},
+{
+"gid": "401910122",
+"start": "2026-12-17T00:30Z",
+"kind": "fg3m",
+"side": "o",
+"line": 3.5,
+"name": "trey murphy",
+"lab": "Trey Murphy III over 3.5 threes",
+"p": 0.2555,
+"fair": 0.2537,
+"price": 280,
+"book": "Kalshi",
+"sport": "nba",
+"edge": -0.0293,
+"v": [
+"Pinnacle odds drop",
+"consensus odds drop",
+"one rung above the main line (2.5)"
+]
+}
+],
+"p": 0.02864,
+"d": 34.751,
+"first": "2026-12-17T00:00:00+00:00",
+"res": null
+},
+{
+"card": "Sharp move parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
 "gid": "401910122",
 "start": "2026-12-17T00:30Z",
 "kind": "fg3m",
@@ -608,60 +661,51 @@
 ]
 }
 ],
-"p": 0.03216,
-"d": 30.039,
+"p": 0.09717,
+"d": 9.69,
 "first": "2026-12-17T00:00:00+00:00",
 "res": null
 },
 {
-"card": "Sharp move parlays (experimental)",
+"card": "Sweet-spot edge parlays (experimental)",
 "tier": "2 legs",
 "legs": [
 {
-"gid": "401910120",
-"start": "2026-12-17T00:00Z",
-"kind": "reb",
+"gid": "401910128",
+"start": "2026-12-17T01:30:00+00:00",
+"kind": "fg3m",
 "side": "o",
-"line": 8.5,
-"name": "yaxel lendeborg",
-"lab": "Yaxel Lendeborg over 8.5 rebounds",
-"p": 0.3795,
-"fair": 0.383,
-"price": 155,
+"line": 3.5,
+"name": "fred vanvleet",
+"lab": "Fred VanVleet over 3.5 threes",
+"p": 0.2877,
+"price": 275,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": -0.0322,
-"v": [
-"Pinnacle odds drop",
-"consensus odds drop",
-"one rung above the main line (7.5)",
-"soft matchup"
-]
+"edge": 0.079,
+"fair": 0.2891,
+"main": false
 },
 {
-"gid": "401910121",
-"start": "2026-12-17T00:00Z",
+"gid": "401910126",
+"start": "2026-12-17T01:00:00+00:00",
 "kind": "ast",
 "side": "o",
-"line": 5.5,
-"name": "donovan mitchell",
-"lab": "Donovan Mitchell over 5.5 assists",
-"p": 0.2888,
-"fair": 0.2901,
-"price": 233,
+"line": 2.5,
+"name": "michael porter",
+"lab": "Michael Porter Jr. over 2.5 assists",
+"p": 0.3421,
+"price": 213,
 "book": "Novig",
 "sport": "nba",
-"edge": -0.0381,
-"v": [
-"Pinnacle odds drop",
-"consensus odds drop",
-"one rung above the main line (4.5)"
-]
+"edge": 0.0709,
+"fair": 0.3406,
+"main": false
 }
 ],
-"p": 0.11111,
-"d": 8.492,
-"first": "2026-12-17T00:00:00+00:00",
+"p": 0.09842,
+"d": 11.737,
+"first": "2026-12-17T01:00:00+00:00",
 "res": null
 }
 ],
