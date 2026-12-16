@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-16",
 "lock": "2026-12-17T00:00:00+00:00",
-"frozen_at": "2026-12-16T20:10:57.805Z",
+"frozen_at": "2026-12-16T20:25:29.436Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -22,7 +22,7 @@
 "line": 4.5,
 "name": "kris murray",
 "lab": "Kris Murray 5+ reb",
-"p": 0.4122,
+"p": 0.4172,
 "price": 165,
 "book": "Hard Rock",
 "f": [
@@ -51,7 +51,7 @@
 ]
 }
 ],
-"p": 0.16426,
+"p": 0.16623,
 "d": 7.287,
 "first": "2026-12-17T01:00:00+00:00",
 "pick": "core",
@@ -69,9 +69,74 @@
 "line": 2.5,
 "name": "jalen suggs",
 "lab": "Jalen Suggs 3+ threes",
-"p": 0.3664,
+"p": 0.3666,
 "price": 190,
 "book": "Novig",
+"f": [
+"usage",
+"rotation",
+"game",
+"price"
+]
+},
+{
+"gid": "401910125",
+"start": "2026-12-17T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 4.5,
+"name": "kris murray",
+"lab": "Kris Murray 5+ reb",
+"p": 0.4172,
+"price": 165,
+"book": "Hard Rock",
+"f": [
+"matchup",
+"rotation",
+"game",
+"price"
+]
+}
+],
+"p": 0.15291,
+"d": 7.685,
+"first": "2026-12-17T00:00:00+00:00",
+"pick": "core",
+"res": null
+},
+{
+"card": "Path longshots",
+"tier": "3-leg",
+"legs": [
+{
+"gid": "401910121",
+"start": "2026-12-17T00:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "jalen suggs",
+"lab": "Jalen Suggs 3+ threes",
+"p": 0.3666,
+"price": 190,
+"book": "Novig",
+"f": [
+"usage",
+"rotation",
+"game",
+"price"
+]
+},
+{
+"gid": "401910123",
+"start": "2026-12-17T00:30Z",
+"kind": "ast",
+"side": "o",
+"line": 8.5,
+"name": "stephon castle",
+"lab": "Stephon Castle 9+ ast",
+"p": 0.2918,
+"price": 260,
+"book": "Hard Rock",
 "f": [
 "usage",
 "rotation",
@@ -98,73 +163,8 @@
 ]
 }
 ],
-"p": 0.14602,
-"d": 7.975,
-"first": "2026-12-17T00:00:00+00:00",
-"pick": "core",
-"res": null
-},
-{
-"card": "Path longshots",
-"tier": "3-leg",
-"legs": [
-{
-"gid": "401910121",
-"start": "2026-12-17T00:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "jalen suggs",
-"lab": "Jalen Suggs 3+ threes",
-"p": 0.3664,
-"price": 190,
-"book": "Novig",
-"f": [
-"usage",
-"rotation",
-"game",
-"price"
-]
-},
-{
-"gid": "401910122",
-"start": "2026-12-17T00:30Z",
-"kind": "ast",
-"side": "o",
-"line": 3.5,
-"name": "trey murphy",
-"lab": "Trey Murphy III 4+ ast",
-"p": 0.2945,
-"price": 233,
-"book": "Novig",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-]
-},
-{
-"gid": "401910125",
-"start": "2026-12-17T01:00Z",
-"kind": "reb",
-"side": "o",
-"line": 4.5,
-"name": "kris murray",
-"lab": "Kris Murray 5+ reb",
-"p": 0.4122,
-"price": 165,
-"book": "Hard Rock",
-"f": [
-"matchup",
-"rotation",
-"game",
-"price"
-]
-}
-],
-"p": 0.04448,
-"d": 25.591,
+"p": 0.04262,
+"d": 28.71,
 "first": "2026-12-17T00:00:00+00:00",
 "pick": "longshot",
 "res": null
@@ -181,7 +181,7 @@
 "line": 3.5,
 "name": "tristan da silva",
 "lab": "Tristan da Silva 4+ threes",
-"p": 0.3732,
+"p": 0.3733,
 "price": 178,
 "book": "Novig",
 "f": [
@@ -192,16 +192,16 @@
 ]
 },
 {
-"gid": "401910125",
-"start": "2026-12-17T01:00Z",
-"kind": "reb",
+"gid": "401910122",
+"start": "2026-12-17T00:30Z",
+"kind": "ast",
 "side": "o",
-"line": 9.5,
-"name": "cedric coward",
-"lab": "Cedric Coward 10+ reb",
-"p": 0.2885,
-"price": 240,
-"book": "Kalshi",
+"line": 3.5,
+"name": "trey murphy",
+"lab": "Trey Murphy III 4+ ast",
+"p": 0.2948,
+"price": 233,
+"book": "Novig",
 "f": [
 "usage",
 "matchup",
@@ -210,25 +210,26 @@
 ]
 },
 {
-"gid": "401910128",
-"start": "2026-12-17T01:30Z",
-"kind": "fg3m",
+"gid": "401910123",
+"start": "2026-12-17T00:30Z",
+"kind": "ast",
 "side": "o",
-"line": 3.5,
-"name": "fred vanvleet",
-"lab": "Fred VanVleet 4+ threes",
-"p": 0.2882,
-"price": 275,
+"line": 8.5,
+"name": "stephon castle",
+"lab": "Stephon Castle 9+ ast",
+"p": 0.2918,
+"price": 260,
 "book": "Hard Rock",
 "f": [
-"matchup",
+"usage",
+"rotation",
 "game",
 "price"
 ]
 }
 ],
-"p": 0.03103,
-"d": 35.445,
+"p": 0.03211,
+"d": 33.327,
 "first": "2026-12-17T00:00:00+00:00",
 "pick": "longshot",
 "res": null
@@ -263,7 +264,7 @@
 "pinnacle up"
 ],
 "sport": "nba",
-"edge": 0.0406
+"edge": 0.0407
 },
 {
 "gid": "401910120",
@@ -289,7 +290,7 @@
 "lc"
 ],
 "sport": "nba",
-"edge": 0.1261
+"edge": 0.1279
 }
 ],
 "p": 0.18995,
@@ -325,7 +326,7 @@
 "pinnacle up"
 ],
 "sport": "nba",
-"edge": 0.0307
+"edge": 0.0309
 },
 {
 "gid": "401910119",
@@ -335,7 +336,7 @@
 "line": 7.5,
 "name": "khaman maluach",
 "lab": "Khaman Maluach over 7.5 rebounds",
-"p": 0.4646,
+"p": 0.4713,
 "price": 125,
 "book": "Hard Rock",
 "f": [
@@ -348,7 +349,7 @@
 "pinnacle up"
 ],
 "sport": "nba",
-"edge": 0.044
+"edge": 0.0583
 },
 {
 "gid": "401910125",
@@ -374,10 +375,10 @@
 "consensus up"
 ],
 "sport": "nba",
-"edge": 0.0338
+"edge": 0.0337
 }
 ],
-"p": 0.12563,
+"p": 0.12744,
 "d": 8.869,
 "first": "2026-12-17T00:00:00+00:00",
 "res": null
@@ -412,7 +413,7 @@
 "pinnacle up"
 ],
 "sport": "nba",
-"edge": 0.0406
+"edge": 0.0407
 },
 {
 "gid": "401910120",
@@ -438,7 +439,7 @@
 "lc"
 ],
 "sport": "nba",
-"edge": 0.1261
+"edge": 0.1279
 },
 {
 "gid": "401910122",
@@ -464,7 +465,7 @@
 "pinnacle up"
 ],
 "sport": "nba",
-"edge": 0.0307
+"edge": 0.0309
 },
 {
 "gid": "401910119",
@@ -474,7 +475,7 @@
 "line": 7.5,
 "name": "khaman maluach",
 "lab": "Khaman Maluach over 7.5 rebounds",
-"p": 0.4646,
+"p": 0.4713,
 "price": 125,
 "book": "Hard Rock",
 "f": [
@@ -487,10 +488,10 @@
 "pinnacle up"
 ],
 "sport": "nba",
-"edge": 0.044
+"edge": 0.0583
 }
 ],
-"p": 0.04232,
+"p": 0.04293,
 "d": 30.234,
 "first": "2026-12-17T00:00:00+00:00",
 "res": null
@@ -507,42 +508,42 @@
 "line": 8.5,
 "name": "khaman maluach",
 "lab": "Khaman Maluach over 8.5 rebounds",
-"p": 0.3658,
-"fair": 0.3664,
+"p": 0.3718,
+"fair": 0.3727,
 "price": 210,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.1341,
+"edge": 0.1526,
 "v": [
-"Pinnacle line up",
+"Pinnacle line up + odds drop",
 "consensus line up + odds drop",
 "one rung above the main line (7.5)",
 "LC"
 ]
 },
 {
-"gid": "401910121",
+"gid": "401910120",
 "start": "2026-12-17T00:00Z",
 "kind": "ast",
 "side": "o",
 "line": 5.5,
-"name": "anthony black",
-"lab": "Anthony Black over 5.5 assists",
-"p": 0.4228,
-"fair": 0.4292,
-"price": 144,
-"book": "Novig",
+"name": "yaxel lendeborg",
+"lab": "Yaxel Lendeborg over 5.5 assists",
+"p": 0.2854,
+"fair": 0.2901,
+"price": 275,
+"book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0316,
+"edge": 0.0701,
 "v": [
 "Pinnacle odds drop",
-"consensus odds drop",
+"consensus line up",
 "one rung above the main line (4.5)"
 ]
 }
 ],
-"p": 0.15726,
-"d": 7.564,
+"p": 0.10812,
+"d": 11.625,
 "first": "2026-12-17T00:00:00+00:00",
 "res": null
 },
@@ -558,62 +559,62 @@
 "line": 8.5,
 "name": "khaman maluach",
 "lab": "Khaman Maluach over 8.5 rebounds",
-"p": 0.3658,
-"fair": 0.3664,
+"p": 0.3718,
+"fair": 0.3727,
 "price": 210,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.1341,
+"edge": 0.1526,
 "v": [
-"Pinnacle line up",
+"Pinnacle line up + odds drop",
 "consensus line up + odds drop",
 "one rung above the main line (7.5)",
 "LC"
 ]
 },
 {
-"gid": "401910121",
+"gid": "401910120",
 "start": "2026-12-17T00:00Z",
 "kind": "ast",
 "side": "o",
 "line": 5.5,
-"name": "anthony black",
-"lab": "Anthony Black over 5.5 assists",
-"p": 0.4228,
-"fair": 0.4292,
-"price": 144,
-"book": "Novig",
+"name": "yaxel lendeborg",
+"lab": "Yaxel Lendeborg over 5.5 assists",
+"p": 0.2854,
+"fair": 0.2901,
+"price": 275,
+"book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0316,
+"edge": 0.0701,
 "v": [
 "Pinnacle odds drop",
-"consensus odds drop",
+"consensus line up",
 "one rung above the main line (4.5)"
 ]
 },
 {
 "gid": "401910128",
 "start": "2026-12-17T01:30Z",
-"kind": "reb",
+"kind": "ast",
 "side": "o",
-"line": 6.5,
-"name": "brayden burries",
-"lab": "Brayden Burries over 6.5 rebounds",
-"p": 0.3242,
-"fair": 0.3268,
-"price": 210,
+"line": 5.5,
+"name": "ryan rollins",
+"lab": "Ryan Rollins over 5.5 assists",
+"p": 0.3395,
+"fair": 0.341,
+"price": 195,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.005,
+"edge": 0.0014,
 "v": [
 "Pinnacle odds drop",
 "consensus odds drop",
-"one rung above the main line (5.5)"
+"one rung above the main line (4.5)"
 ]
 }
 ],
-"p": 0.05139,
-"d": 23.448,
+"p": 0.03687,
+"d": 34.294,
 "first": "2026-12-17T00:00:00+00:00",
 "res": null
 },
@@ -624,48 +625,47 @@
 {
 "gid": "401910128",
 "start": "2026-12-17T01:30Z",
-"kind": "reb",
+"kind": "ast",
 "side": "o",
-"line": 6.5,
-"name": "brayden burries",
-"lab": "Brayden Burries over 6.5 rebounds",
-"p": 0.3242,
-"fair": 0.3268,
-"price": 210,
+"line": 5.5,
+"name": "ryan rollins",
+"lab": "Ryan Rollins over 5.5 assists",
+"p": 0.3395,
+"fair": 0.341,
+"price": 195,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.005,
+"edge": 0.0014,
 "v": [
 "Pinnacle odds drop",
 "consensus odds drop",
-"one rung above the main line (5.5)"
+"one rung above the main line (4.5)"
 ]
 },
 {
-"gid": "401910120",
-"start": "2026-12-17T00:00Z",
-"kind": "reb",
+"gid": "401910122",
+"start": "2026-12-17T00:30Z",
+"kind": "fg3m",
 "side": "o",
-"line": 8.5,
-"name": "yaxel lendeborg",
-"lab": "Yaxel Lendeborg over 8.5 rebounds",
-"p": 0.3845,
-"fair": 0.3882,
-"price": 155,
-"book": "Hard Rock",
+"line": 3.5,
+"name": "trey murphy",
+"lab": "Trey Murphy III over 3.5 threes",
+"p": 0.2547,
+"fair": 0.2537,
+"price": 277,
+"book": "Novig",
 "sport": "nba",
-"edge": -0.0194,
+"edge": -0.0399,
 "v": [
 "Pinnacle odds drop",
 "consensus odds drop",
-"one rung above the main line (7.5)",
-"soft matchup"
+"one rung above the main line (2.5)"
 ]
 }
 ],
-"p": 0.12686,
-"d": 7.905,
-"first": "2026-12-17T00:00:00+00:00",
+"p": 0.08651,
+"d": 11.122,
+"first": "2026-12-17T00:30:00+00:00",
 "res": null
 },
 {
@@ -696,16 +696,16 @@
 "line": 3.5,
 "name": "fred vanvleet",
 "lab": "Fred VanVleet over 3.5 threes",
-"p": 0.2872,
+"p": 0.2874,
 "price": 275,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0771,
+"edge": 0.0779,
 "fair": 0.2891,
 "main": false
 }
 ],
-"p": 0.11,
+"p": 0.11007,
 "d": 10.575,
 "first": "2026-12-17T00:00:00+00:00",
 "res": null
