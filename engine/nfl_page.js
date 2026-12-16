@@ -1013,6 +1013,22 @@ const nfFitOf = (cnt, vals) => { let w = 0, s = 0; cnt.forEach((n, i) => { if (n
 const nfAgg = (C, ix) => ix.reduce((a, i) => [a[0] + C[i][0], a[1] + C[i][1], a[2] + C[i][2], a[3] + C[i][3]], [0, 0, 0, 0]);
 const nfName = (k, i) => k === 'r' ? `Runs ${NF_LANES[i] === 'Middle' ? 'up the middle' : 'off ' + NF_LANES[i].replace('L ', 'left ').replace('R ', 'right ')}`
   : (() => { const r = Math.floor(i / 3), c = i % 3; return r ? `${NF_COLS[c][0].toUpperCase() + NF_COLS[c].slice(1)}, ${NF_ROWS[r][0]}` : `Behind the line, ${NF_COLS[c]}`; })();
+// watchlist from the shot map (owner 2026-12-16: 'When looking at player shot maps i want to be able to add them as well to the watchlist
+// whether it be for goals, yards, receptions, threes, or points'): the picked player's main line for each stat at the best of your books
+// (MKT.propBest, the Best odds rule; never Pinnacle), ☆ saves it to the watchlist (stays lit if the best price moves to another book),
+// 📈 opens every book's price history. Current-slate pages only (dated pages don't load mkt.js); started games have no live price.
+const SMW_BK = {'Hard Rock': 'HR', Novig: 'NV', Kalshi: 'K', Caesars: 'CZR', BetRivers: 'BR', Fanatics: 'FAN', Polymarket: 'PM', ProphetX: 'PX'};
+function smWatch(sport, gid, glab, start, name, kinds){
+  if (!window.WATCH || !window.MKT || !MKT.propBest || !MKT.propEntry) return '';
+  const L = kinds.map(([k, lab, word, yes]) => {
+    const b = MKT.propBest(gid, name, k); if (!b || b.k === 'Pinnacle') return '';
+    const e = MKT.propEntry(gid, name, k), l = e && e.l != null ? +e.l : null; if (!yes && l == null) return '';
+    const it = {sport, gid: String(gid), name: MKT.norm(name), kind: k, line: l, book: b.k, o: b.o, fair: null, main: l, anyBook: 1, glab, start: start || null,
+      lab: l != null ? `${name} over ${l} ${word}` : `${name} ${word}`};
+    return `<span class="smwi" title="${esc(`${it.lab}: best of your books ${b.name} ${b.o > 0 ? '+' : ''}${b.o}. ☆ adds it to the watchlist (price, line and fair tracked through the day); 📈 shows how every book’s price moved.`)}">${lab}${l != null ? ` o${l}` : ''} <b>${b.o > 0 ? '+' : ''}${b.o}</b> <i>${esc(SMW_BK[b.k] || b.k)}</i>${WATCH.both(it)}</span>`;
+  }).filter(Boolean);
+  return L.length ? `<span class="smwl"><span class="smwh">Watch</span>${L.join('')}</span>` : '';
+}
 function nfBlock(off, def, g){
   const O = NFM.teams[off], F = NFM.teams[def];
   if (!O || !F) return `<div class="nfm-b"><h3>${esc(off)} offense <small>vs ${esc(def)} defense</small></h3><div class="empty">No plays yet this season.</div></div>`;
@@ -1109,7 +1125,7 @@ function nfBlock(off, def, g){
       <span class="nfm-ps">tonight ${proj} · season ${ssn} (${x.gp} gm)</span></button>`; };
   const df = ['all', 'made', 'miss'].map(k => `<button type="button" data-nfdf="${k}" aria-pressed="${NFDF === k}">${k === 'all' ? 'All' : k === 'made' ? 'Caught' : 'Not caught'}</button>`).join('');
   const pv2 = ['spots', 'dots'].map(k => `<button type="button" data-nfpv="${k}" aria-pressed="${NFPV === k}">${k === 'spots' ? 'His spots' : 'Every target'}</button>`).join('');
-  const selNote = S ? `<div class="nfm-sel"><b>${esc(sel.p.n)}</b> · ${SC.T.length} targets${SC.rc.some(n => n) ? `, ${SC.rc.reduce((s, n) => s + n, 0)} carries` : ''} this season (${S.gp} games) ${SC.T.length ? `<span class="gmsw nfm-df" role="group" aria-label="Show">${pv2}</span>` : ''}${spots || !SC.T.length ? ' <span class="nfm-spk">circle size = how often he gets the ball there · colour = the map at that spot (pale = about average)</span>' : ` <span class="gmsw nfm-df" role="group" aria-label="Targets shown">${df}</span> <i class="nfm-k m"></i>caught <i class="nfm-k x"></i>not caught`}${fitLine}
+  const selNote = S ? `<div class="nfm-sel"><b>${esc(sel.p.n)}</b> · ${SC.T.length} targets${SC.rc.some(n => n) ? `, ${SC.rc.reduce((s, n) => s + n, 0)} carries` : ''} this season (${S.gp} games) ${SC.T.length ? `<span class="gmsw nfm-df" role="group" aria-label="Show">${pv2}</span>` : ''}${spots || !SC.T.length ? ' <span class="nfm-spk">circle size = how often he gets the ball there · colour = the map at that spot (pale = about average)</span>' : ` <span class="gmsw nfm-df" role="group" aria-label="Targets shown">${df}</span> <i class="nfm-k m"></i>caught <i class="nfm-k x"></i>not caught`}${fitLine}${smWatch('nfl', g.id, `${g.away} @ ${g.home}`, g.sort, sel.p.n, [['rec', 'Catches', 'catches'], ['rec_yds', 'Rec yds', 'receiving yards'], ['rush_yds', 'Rush yds', 'rushing yards'], ['pass_yds', 'Pass yds', 'passing yards'], ['td', 'TD', 'anytime TD', 1]])}
       <span class="nfm-pz">${NF_PZ.map(([lab, ix, col]) => { const a = ix.reduce((s, i) => s + SC.pc[i], 0), k = ix.reduce((s, i) => s + SC.pk[i], 0); return a ? `<span><i class="nfm-sw" style="background:${col}"></i>${lab} ${a} · ${Math.round(k / a * 100)}% caught</span>` : ''; }).join('')}</span>
       <button type="button" class="nfm-x" data-nfmp="${esc(off)}:0">clear</button></div>` : '';
   const grpNote = G ? `<div class="nfm-arn">${esc(def)} vs ${esc(who)}: ${nfSum(F.g[G])} targets faced, against where the league throws to ${esc(who)}${nfSum(F.g[G]) < 60 ? ' (a small sample: the map stays close to average)' : ''}. Runs stay every carry.</div>` : '';

@@ -417,6 +417,22 @@ function ns3pa(t, full){
   const tip = `Threes attempted: ${f1(t[0])} a game over his last 5 games played (${t[3].join(', ')}, oldest first) vs ${f1(t[1])} a game this season (${t[2]} games)${c ? `, ${c === 'u' ? 'up' : 'down'} ${f1(Math.abs(d))}` : ', about the same'}. Arrow at 0.5+ a game either way.`;
   return `<span class="nsm-3pa" title="${tip}">3PA L5 <b>${f1(t[0])}</b>${c ? ` <i class="nsm-3${c}">${c === 'u' ? '▲' : '▼'}</i>` : ''} <small>${full ? `(${t[3].join(', ')}) vs ${f1(t[1])} season` : `szn ${f1(t[1])}`}</small></span>`;
 }
+// watchlist from the shot map (owner 2026-12-16: 'When looking at player shot maps i want to be able to add them as well to the watchlist
+// whether it be for goals, yards, receptions, threes, or points'): the picked player's main line for each stat at the best of your books
+// (MKT.propBest, the Best odds rule; never Pinnacle), ☆ saves it to the watchlist (stays lit if the best price moves to another book),
+// 📈 opens every book's price history. Current-slate pages only (dated pages don't load mkt.js); started games have no live price.
+const SMW_BK = {'Hard Rock': 'HR', Novig: 'NV', Kalshi: 'K', Caesars: 'CZR', BetRivers: 'BR', Fanatics: 'FAN', Polymarket: 'PM', ProphetX: 'PX'};
+function smWatch(sport, gid, glab, start, name, kinds){
+  if (!window.WATCH || !window.MKT || !MKT.propBest || !MKT.propEntry) return '';
+  const L = kinds.map(([k, lab, word, yes]) => {
+    const b = MKT.propBest(gid, name, k); if (!b || b.k === 'Pinnacle') return '';
+    const e = MKT.propEntry(gid, name, k), l = e && e.l != null ? +e.l : null; if (!yes && l == null) return '';
+    const it = {sport, gid: String(gid), name: MKT.norm(name), kind: k, line: l, book: b.k, o: b.o, fair: null, main: l, anyBook: 1, glab, start: start || null,
+      lab: l != null ? `${name} over ${l} ${word}` : `${name} ${word}`};
+    return `<span class="smwi" title="${esc(`${it.lab}: best of your books ${b.name} ${b.o > 0 ? '+' : ''}${b.o}. ☆ adds it to the watchlist (price, line and fair tracked through the day); 📈 shows how every book’s price moved.`)}">${lab}${l != null ? ` o${l}` : ''} <b>${b.o > 0 ? '+' : ''}${b.o}</b> <i>${esc(SMW_BK[b.k] || b.k)}</i>${WATCH.both(it)}</span>`;
+  }).filter(Boolean);
+  return L.length ? `<span class="smwl"><span class="smwh">Watch</span>${L.join('')}</span>` : '';
+}
 function nsBlock(off, def, g){
   const O = NSM.teams[off], F = NSM.teams[def], L = NSM.lg.z, fg = NSMET === 'fg';
   if (!O || !F) return `<div class="nsm-b"><h3>${esc(off)} offense <small>vs ${esc(def)} defense</small></h3><div class="empty">No shot data yet.</div></div>`;
@@ -478,7 +494,7 @@ function nsBlock(off, def, g){
     : NSMODE === 'off' ? `From his spots ${esc(off)} shoots ${fpc(fitA)} and makes ${fpc(fitF)} vs average`
     : `His spots tonight: ${fpc(fitA)} on attempts (${esc(off)} likes them, ${esc(def)} gives them up), ${fpc(fitF)} on makes`;
   const fitLine = SP && (fitA != null || fitF != null) ? `<div class="nsm-fitl">${fitSay()} · on this map ${Math.round(SP.up * 100)}% of his shots come from squares above average, ${Math.round(SP.dn * 100)}% below</div>` : '';
-  const selNote = S ? `<div class="nsm-sel"><b>${esc(sel.p.n)}</b>${arTag(S.ar)} · last ${Math.min(S.n, 300)} of ${S.n} shots in ${S.gp} games${S.t3 && S.t3[2] >= 6 ? ` · ${ns3pa(S.t3, true)}` : ''} <span class="gmsw nsm-df" role="group" aria-label="Show">${pv2}</span>${SP ? ' <span class="nsm-spk">circle size = how often he shoots there · colour = the map at that spot (pale = about average)</span>' : ` <span class="gmsw nsm-df" role="group" aria-label="Shots shown">${df}</span> <i class="nsm-k m"></i>made <i class="nsm-k x"></i>missed`}${fitLine}
+  const selNote = S ? `<div class="nsm-sel"><b>${esc(sel.p.n)}</b>${arTag(S.ar)} · last ${Math.min(S.n, 300)} of ${S.n} shots in ${S.gp} games${S.t3 && S.t3[2] >= 6 ? ` · ${ns3pa(S.t3, true)}` : ''} <span class="gmsw nsm-df" role="group" aria-label="Show">${pv2}</span>${SP ? ' <span class="nsm-spk">circle size = how often he shoots there · colour = the map at that spot (pale = about average)</span>' : ` <span class="gmsw nsm-df" role="group" aria-label="Shots shown">${df}</span> <i class="nsm-k m"></i>made <i class="nsm-k x"></i>missed`}${fitLine}${smWatch('nba', g.id, `${g.away} @ ${g.home}`, g.start_utc, sel.p.n, [['pts', 'PTS', 'points'], ['fg3m', '3PM', 'threes']])}
       <span class="nsm-pz">${NSZ.map(([k, lab, col]) => { const z = S.z[k]; if (!z[2]) return ''; const d = z[1] - L[k][1];
         return `<span title="${Math.round(z[1] * z[2])} of ${z[2]} (league ${nsF(L[k][1])})"><i class="nsm-sw" style="background:${col}"></i>${lab} ${nsF(z[0])} · <b class="${z[2] >= 15 && d >= .04 ? 'good' : z[2] >= 15 && d <= -.04 ? 'bad' : ''}">${nsF(z[1])}</b></span>`; }).join('')}</span>
       <button type="button" class="nsm-x" data-nsmp="${esc(off)}:0">clear</button></div>` : '';

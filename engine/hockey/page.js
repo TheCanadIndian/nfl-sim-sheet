@@ -579,7 +579,23 @@ function smSvg(vals, tipf, dots){
       <polygon points="${P(-3, 0)} ${P(-22, 20)} ${P(-22, 35)} ${P(22, 35)} ${P(22, 20)} ${P(3, 0)}" class="hp"/>
     </g></svg>`;
 }
-function smBlock(off, def){
+// watchlist from the shot map (owner 2026-12-16: 'When looking at player shot maps i want to be able to add them as well to the watchlist
+// whether it be for goals, yards, receptions, threes, or points'): the picked player's main line for each stat at the best of your books
+// (MKT.propBest, the Best odds rule; never Pinnacle), ☆ saves it to the watchlist (stays lit if the best price moves to another book),
+// 📈 opens every book's price history. Current-slate pages only (dated pages don't load mkt.js); started games have no live price.
+const SMW_BK = {'Hard Rock': 'HR', Novig: 'NV', Kalshi: 'K', Caesars: 'CZR', BetRivers: 'BR', Fanatics: 'FAN', Polymarket: 'PM', ProphetX: 'PX'};
+function smWatch(sport, gid, glab, start, name, kinds){
+  if (!window.WATCH || !window.MKT || !MKT.propBest || !MKT.propEntry) return '';
+  const L = kinds.map(([k, lab, word, yes]) => {
+    const b = MKT.propBest(gid, name, k); if (!b || b.k === 'Pinnacle') return '';
+    const e = MKT.propEntry(gid, name, k), l = e && e.l != null ? +e.l : null; if (!yes && l == null) return '';
+    const it = {sport, gid: String(gid), name: MKT.norm(name), kind: k, line: l, book: b.k, o: b.o, fair: null, main: l, anyBook: 1, glab, start: start || null,
+      lab: l != null ? `${name} over ${l} ${word}` : `${name} ${word}`};
+    return `<span class="smwi" title="${esc(`${it.lab}: best of your books ${b.name} ${b.o > 0 ? '+' : ''}${b.o}. ☆ adds it to the watchlist (price, line and fair tracked through the day); 📈 shows how every book’s price moved.`)}">${lab}${l != null ? ` o${l}` : ''} <b>${b.o > 0 ? '+' : ''}${b.o}</b> <i>${esc(SMW_BK[b.k] || b.k)}</i>${WATCH.both(it)}</span>`;
+  }).filter(Boolean);
+  return L.length ? `<span class="smwl"><span class="smwh">Watch</span>${L.join('')}</span>` : '';
+}
+function smBlock(off, def, g){
   const SM = D.shotmap, O = SM.teams[off.team], F = SM.teams[def.team];
   if (!O || !F) return `<div class="smb"><h3>${esc(off.team)} attack</h3><div class="empty">No shot data yet.</div></div>`;
   const ov = O.off.map((row, r) => row.map((v, c) => v == null || F.dfn[r][c] == null ? null : v * F.dfn[r][c] / 1e4));
@@ -624,7 +640,7 @@ function smBlock(off, def){
   const shooters = pl.length ? `${goodLine}<details class="smsh"${selId ? ' open' : ''}><summary>Shooters <span class="small muted">· tap one to see his last shots</span></summary>
       <div class="smzk"><span><i class="zi"></i>in close</span><span><i class="zh"></i>high slot</span><span><i class="zp"></i>outside</span><span class="muted">${esc(off.team)} forwards average ${Math.round(((PZ.F || {}).inner || 0) * 100)}% in close, D ${Math.round(((PZ.D || {}).inner || 0) * 100)}%</span></div>
       <div class="smpl">${pl.filter((p, i) => i < 12 || good.includes(p)).map(srow).join('')}</div></details>` : '';
-  const selNote = S ? `<div class="smsel"><b>${esc(sel.name)}</b>: last ${S.n} shots, <i class="smd-k g"></i>${S.g} goal${S.g === 1 ? '' : 's'} · average ${S.dist} ft out · ${S.ty.map(t => `${esc(tyl(t[0]))} ${Math.round(t[1] * 100)}%`).join(', ')} <button type="button" class="smx" data-smp="${esc(off.team)}:0">clear</button></div>` : '';
+  const selNote = S ? `<div class="smsel"><b>${esc(sel.name)}</b>: last ${S.n} shots, <i class="smd-k g"></i>${S.g} goal${S.g === 1 ? '' : 's'} · average ${S.dist} ft out · ${S.ty.map(t => `${esc(tyl(t[0]))} ${Math.round(t[1] * 100)}%`).join(', ')} <button type="button" class="smx" data-smp="${esc(off.team)}:0">clear</button>${g ? smWatch('nhl', g.id, `${g.away.team} @ ${g.home.team}`, g.start_utc, sel.name, [['goal', 'Goal', 'to score', 1]]) : ''}</div>` : '';
   return `<div class="smb"><h3>${esc(off.team)} attack <small>vs ${esc(def.team)} defense</small></h3>
     <div class="smchips"><span class="ladc">${esc(off.team)} ${O.f} shots/gm (${ordn(O.f_rk)})</span><span class="ladc">${Math.round(O.fi * 100)}% from in close (${ordn(O.fi_rk)})</span>
       <span class="ladc">${esc(def.team)} allows ${F.a}/gm (${ordn(F.a_rk)} most)</span><span class="ladc">${Math.round(F.ai * 100)}% in close (${ordn(F.ai_rk)} most)</span></div>
@@ -639,7 +655,7 @@ function shotMapPanel(g){
   const n = (D.shotmap.teams[g.home.team] || {}).n || 30;
   return `<section class="panel"><div class="phead"><h2>${esc(g.away.team)} at ${esc(g.home.team)}: shot map</h2>${seg}</div>
     <div class="smkey">${heatKey('cold', 'hot', heatPct(smCap())[0], heatPct(smCap())[1])}<span>blue fewer · red more shots than average · brighter = bigger gap</span><span class="muted">net at the top · last ${n} games · faded where few shots happen · tap a square</span></div>
-    <div class="smw">${smBlock(g.away, g.home)}${smBlock(g.home, g.away)}</div>
+    <div class="smw">${smBlock(g.away, g.home, g)}${smBlock(g.home, g.away, g)}</div>
     <p class="note">Overlay = where this team shoots more than average times where the other team allows more than average (unblocked shots, empty nets left out). Goalie save % by zone is from the last two seasons. Display only: in our 2024-26 tests neither the overlay nor zone save % predicted goals beyond what the model already uses (it rates every shot by location through expected goals, and goalies by goals saved above expected), so the maps don’t change any number on the page.</p></section>`;
 }
 const ulam = p => -Math.log(1 - Math.min(p.p, .999)) * (p.um ?? 1);
