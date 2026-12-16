@@ -536,7 +536,7 @@ function gameView(){
   const tables = PVIEW === 'map' ? nsmPanel(g, pv) : PVIEW === 'box'
     ? `<section class="panel"><div class="phead"><h2>Projected box score <span class="exp3">highly experimental</span></h2>${pv}<span class="muted small">${mode(g.id) === 'vegas' ? 'With Vegas' : 'Market-blind'} · each player’s simulated average, rounded so team totals hold</span></div>${boxTable(g, g.away)}${boxTable(g, g.home)}
       <p class="note" style="margin:8px 0 0">One number per stat: the average of each player’s simulated games (the most accurate single guess, and averages add up to the team score). The 11 players with the most expected minutes (about how many play); the rest of the bench’s expected share goes to them so totals match the projected score. Tested on 2024-26 games: points off by 4.4 a player on average. Starters are the five with the most projected minutes; Q = questionable. Highlighted = above the books’ main line for that prop (an over lean; the chips list the line). On those chips, <b>Ladder</b> = that stat is on Ladder edges (Ladders tab); then <b>15%+ K</b> = a Kalshi rung where our chance beats the ask + fee by 15%+, and <b>NV +N%</b> = a Novig rung 10%+ under the other books’ fair (the rung number follows; both tracked, not proven). Points come from his makes (2 × twos + 3 × threes + free throws); shooting splits use his 3P% and FT% this season and last, pulled toward league average on small samples. <a href="boxes.html">How accurate it has been, graded every night →</a></p></section>`
-    : `<section class="panel"><div class="phead"><h2>Players</h2>${pv}<span class="muted small" style="display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center">Median, with 8-in-10 range below. Tap a name to slide a line. ${mgKey('tough matchup', 'soft matchup')}</span></div>${softStrip(g)}${teamTable(g, g.away)}${teamTable(g, g.home)}</section>`;
+    : `<section class="panel"><div class="phead"><h2>Players</h2>${pv}<span class="muted small" style="display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center">Median, with 8-in-10 range below. Tap a name to slide a line. ${mgKey('tough matchup', 'soft matchup')}</span><button type="button" class="mupdf" data-ppdf="1" title="Every game on the slate as one PDF: both teams’ tables as here (median + 8-in-10 range, cells shaded by matchup, tags, D rating, 3PA / REB% / AST%), one game a page">⤓ PDF · every team</button></div>${softStrip(g)}${teamTable(g, g.away)}${teamTable(g, g.home)}</section>`;
   return `<div class="games"><nav class="rail" aria-label="Games">${rail}</nav><div class="detail">${head}${fbPanel(g)}${tables}</div></div>`;
 }
 // First basket (owner 2026-11-07: 'build the model and show me who is projected and if they have value'): nba/firstbasket.py
@@ -1325,6 +1325,89 @@ async function muPdf(btn){
   } catch (e) { console.error(e); window.print(); }
   finally { btn.disabled = false; btn.textContent = t0; }
 }
+// Projections sheet as one PDF, every team (owner 2026-12-16, a phone screenshot of the game view's Players table: 'Let me get pdfs
+// for this for all teams'): each game of the slate on its own landscape page -- the game line and our projected score, where the
+// game is soft / tough, then both teams' tables as on the page: median with the 8-in-10 range per stat, each stat cell shaded by
+// tonight's matchup (the page's tint), the chips under his name as text (lineup / minutes / market tags, archetype), the matchup
+// line, the D rating and 3PA / REB% / AST%. Each game uses its current With Vegas / Market-blind switch. Same libraries and phone
+// handling as the Matchups PDF (muLoad / muOut); a phone's first tap loads them and the next tap saves (the share sheet needs a
+// fresh tap). Display only.
+const PP_ARR = [[/▲▼\s*both/g, 'both'], [/▲\s*line/g, 'line up'], [/▼\s*odds/g, 'odds down'], [/odds\s*▼/g, 'odds down'], [/▲\s*starts/g, 'starts'], [/▼\s*bench/g, 'bench'],
+  [/▲\s*min\b/g, 'min up'], [/▼\s*min\b/g, 'min down'], [/▲\s*blind/g, 'blind higher'], [/▼\s*blind/g, 'blind lower'], [/[▲▼]\s*/g, ''], [/\s*·\s*/g, ', '], [/→/g, '->'], [/[↗✓]/g, '']];
+const ppAsc = s => { s = String(s ?? ''); for (const [a, b] of PP_ARR) s = s.replace(a, b); return muAsc(s).replace(/\s+/g, ' ').trim(); };
+const ppTxt = h => { const d = document.createElement('div'); d.innerHTML = h || ''; return [...d.children].map(e => ppAsc(e.textContent)).filter(Boolean); };
+const ppDv = (p, st) => { if (st === 'min') return null; const dp = DVP[p.o + '|' + p.pg] && DVP[p.o + '|' + p.pg][st], da = p.va && p.va[st]; return dp && da ? Math.sqrt(dp * da) : dp || null; };
+const ppFill = v => { const t = MGT(v), a = Math.abs(t) * .5; if (a < .04) return null; const c = t > 0 ? [46, 158, 91] : [214, 80, 80]; return c.map(x => Math.round(255 + (x - 255) * a)); };
+function ppNotes(p){
+  const mxs = ['pts', 'reb', 'ast', 'fg3m'].filter(st => vol(p, st)).map(st => ({st, m: mx(p, st)})).filter(x => x.m && Math.abs(x.m.v - 1) >= .08)
+    .sort((a, b) => Math.abs(b.m.v - 1) - Math.abs(a.m.v - 1)).slice(0, 2).map(x => `${SL[x.st]} ${sgn(x.m.v)} vs ${x.m.da && x.m.da !== x.m.dp ? (ARCH_PL[p.ar] || PG_PL[p.pg]) : PG_PL[p.pg]}`);
+  const DRW = {T: 'tough', t: 'sl. tough', s: 'sl. soft', S: 'soft'};
+  const dr = p.dr ? ['pts', 'reb', 'ast', 'fg3m'].filter(st => p.dr[st] && vol(p, st)).map(st => { const [v, gr] = p.dr[st]; return `${SL[st]} ${v > 0 ? '+' : v < 0 ? '-' : ''}${Math.abs(v).toFixed(1)}${DRW[gr] ? ' ' + DRW[gr] : ''}`; }) : [];
+  return [...mxs, ...(dr.length ? ['D rating: ' + dr.join(', ')] : [])].map(ppAsc).join('\n');
+}
+function ppUse(p){
+  const x = p.x; if (!x) return '';
+  const p1 = v => (v * 100).toFixed(1), L = [];
+  if (x.fg3a >= 1) L.push(`3PA ${f1(x.fg3a)}${x.fg3a10 != null && Math.abs(x.fg3a10 - x.fg3a) >= 1 ? ` (L10 ${f1(x.fg3a10)})` : ''}`);
+  if (x.reb >= 2 && x.rch) L.push(`Reb ${f1(x.reb)}, REB% ${p1(x.rr)}`);
+  if (x.ast >= 1.5 && x.ach) L.push(`Ast ${f1(x.ast)}, AST% ${p1(x.ar)}`);
+  return L.join('\n');
+}
+async function projPdf(btn){
+  const t0 = btn.dataset.t0 || btn.textContent; btn.dataset.t0 = t0;
+  if (!muReady()){
+    btn.disabled = true; btn.textContent = 'Loading…';
+    try { await muLoad(); } catch (e) { btn.disabled = false; btn.textContent = t0; window.print(); return; }
+    if (muTouch()){ btn.disabled = false; btn.textContent = '⤓ PDF ready · tap to save'; return; }
+  }
+  btn.disabled = true; btn.textContent = 'Building PDF…';
+  try {
+    const doc = new window.jspdf.jsPDF({unit: 'pt', format: 'letter', orientation: 'landscape'}), W = doc.internal.pageSize.getWidth(), H = doc.internal.pageSize.getHeight(), M = 30;
+    const SC = {2: 'min', 3: 'pts', 4: 'reb', 5: 'ast', 6: 'fg3m', 7: 'pra'};
+    const sty = {theme: 'grid', styles: {fontSize: 6.6, cellPadding: 2, textColor: [25, 25, 25], lineColor: [205, 209, 215], lineWidth: .4, valign: 'middle', overflow: 'linebreak'},
+      headStyles: {fillColor: [31, 41, 55], textColor: 255, fontStyle: 'bold', fontSize: 7.2, halign: 'center'}, margin: {left: M, right: M, top: 34, bottom: 30},
+      columnStyles: {0: {cellWidth: 96, fontStyle: 'bold', fontSize: 7.6}, 1: {cellWidth: 22, halign: 'center'}, 2: {cellWidth: 36}, 3: {cellWidth: 36}, 4: {cellWidth: 36}, 5: {cellWidth: 36}, 6: {cellWidth: 36}, 7: {cellWidth: 36},
+        8: {cellWidth: 158}, 9: {cellWidth: 140}, 10: {cellWidth: 100}},
+      willDrawCell: d => { if (d.section === 'body' && SC[d.column.index] && d.cell.raw && d.cell.raw.pp) d.cell.text = ['']; },
+      didDrawCell: d => { const r = d.cell.raw; if (d.section !== 'body' || !SC[d.column.index] || !r || !r.pp) return;
+        const cx = d.cell.x + d.cell.width / 2, cy = d.cell.y + d.cell.height / 2;
+        doc.setFont('helvetica', 'bold'); doc.setFontSize(8.6); doc.setTextColor(15); doc.text(r.pp[0], cx, cy - .5, {align: 'center'});
+        doc.setFont('helvetica', 'normal'); doc.setFontSize(6); doc.setTextColor(95); doc.text(r.pp[1], cx, cy + 6.5, {align: 'center'}); doc.setTextColor(0); }};
+    const head = (t, y, size) => { doc.setFont('helvetica', 'bold'); doc.setFontSize(size || 15); doc.setTextColor(0); doc.text(ppAsc(t), M, y); };
+    const para = (t, y, size, col) => { doc.setFont('helvetica', 'normal'); doc.setFontSize(size || 8); doc.setTextColor(col == null ? 70 : col); const L = doc.splitTextToSize(ppAsc(t), W - 2 * M); doc.text(L, M, y); doc.setTextColor(0); return y + L.length * (size || 8) * 1.25; };
+    D.games.forEach((g, gi) => {
+      if (gi) doc.addPage();
+      const md = mode(g.id), Mo = g.models[md];
+      let y = 40;
+      if (!gi){ head(`NBA projections - every team - ${D.date}`, y, 17); y = para(`${D.games.length} games, built ${D.generated}. Each stat: our median, with the 8-in-10 range under it. A stat cell's shading = what tonight's defense allows per minute to his position (and his archetype for points / threes) vs the league: green = soft, red = tough, full strength at 15%; the model already uses it. Tags = the chips under his name on the page (lineup, minutes trend, market moves, archetype). D rating = how far tonight's defense moves his over from the market price, in points at a 50/50 line (tough ran 3-5 pts under the price on unseen games; no grade beat the price). Display only, not a bet rule.`, y + 14, 7.6) + 8; }
+      head(`${g.away} @ ${g.home}`, y + 8, 14);
+      const line = `${g.start || ''}${g.has_line ? ` - ${g.home} ${g.spread > 0 ? '+' : ''}${g.spread} - O/U ${g.total}` : ' - no line yet'} - projected ${g.away} ${f1(Mo.away_pts)}, ${g.home} ${f1(Mo.home_pts)} (${g.home} win ${pct(Mo.home_win)}) - ${md === 'vegas' ? 'With Vegas' : 'Market-blind'}`;
+      y = para(line, y + 22, 8, 40);
+      const ss = document.createElement('div'); ss.innerHTML = softStrip(g);
+      const soft = [...ss.querySelectorAll('.mxs.up')].map(e => ppAsc(e.textContent)), tough = [...ss.querySelectorAll('.mxs.dn')].map(e => ppAsc(e.textContent));
+      if (soft.length || tough.length) y = para(`${soft.length ? 'Where this game is soft: ' + soft.join('; ') : ''}${soft.length && tough.length ? '   |   ' : ''}${tough.length ? 'Tough: ' + tough.join('; ') : ''}`, y, 7.4, 60);
+      y += 4;
+      for (const team of [g.away, g.home]){
+        const ps = D.players.filter(p => p.g === g.id && p.t === team).sort((a, b) => (b.s[md]?.min?.[MED] ?? 0) - (a.s[md]?.min?.[MED] ?? 0));
+        const outs = (g.out && g.out[team]) || [], opp = team === g.home ? g.away : g.home;
+        const top = `${team} (${g.away} @ ${g.home}) vs the ${opp} defense${outs.length ? ' - Out: ' + outs.map(o => `${o.n}${o.st && o.st !== 'Out' ? ` (${o.st})` : ''}`).join(', ') : ''}`;
+        const body = ps.map(p => { const s = p.s[md] || {};
+          return [ppAsc(p.n), ppAsc(p.pos), ...['min', 'pts', 'reb', 'ast', 'fg3m', 'pra'].map(st => { const v = s[st]; if (!v) return {content: '-', styles: {halign: 'center'}};
+              const a = st === 'min' ? f0(v[MED]) : f1(v[MED]), b = `${f0(v[P10])}-${f0(v[P90])}`, fc = ppFill(ppDv(p, st));
+              return {content: `${a}\n${b}`, pp: [a, b], styles: fc ? {fillColor: fc} : {}}; }),
+            ppTxt(chips(p, g.id)).join(', '), ppNotes(p), ppUse(p)]; });
+        doc.autoTable({...sty, startY: y, head: [[{content: ppAsc(top), colSpan: 11, styles: {halign: 'left', fillColor: [17, 24, 39], fontSize: 8.4}}], ['Player', 'Pos', 'MIN', 'PTS', 'REB', 'AST', '3PM', 'PRA', 'Tags', 'Matchup / D rating', '3PA / REB% / AST%']],
+          body: body.length ? body : [[{content: 'No players listed.', colSpan: 11}]], rowPageBreak: 'avoid', pageBreak: 'avoid'});      // a team starts on a new page rather than split
+        y = doc.lastAutoTable.finalY + 12;
+      }
+    });
+    const n = doc.internal.getNumberOfPages();
+    for (let i = 1; i <= n; i++){ doc.setPage(i); doc.setFont('helvetica', 'normal'); doc.setFontSize(7); doc.setTextColor(130); doc.text(`Sim Sheet - NBA projections - ${D.date} - page ${i} of ${n} - medians with the 8-in-10 range; shading = tonight's matchup - display only, not a bet rule`, W / 2, H - 14, {align: 'center'}); }
+    await muOut(doc, `NBA_projections_${D.date}.pdf`, btn);
+  } catch (e) { console.error(e); window.print(); }
+  finally { btn.disabled = false; btn.textContent = t0; }
+}
+document.addEventListener('pointerdown', e => { if (e.target.closest && e.target.closest('[data-ppdf]')) muLoad().catch(() => {}); });
 // tags for the Ladders tab: the stat's cell when it is his team's best (light green or better), and a warning when the cell
 // disagrees with the D rating
 function muTags(p, sts, noBest){
@@ -1517,6 +1600,7 @@ document.addEventListener('click', e => {
   else if (t.dataset.dgrp){ state.dgrp = t.dataset.dgrp; render(); }
   else if (t.dataset.muv){ MUV = t.dataset.muv; try { localStorage.setItem('nba-muv', MUV); } catch (e) {} render(); }
   else if (t.dataset.mupdf){ muPdf(t); }
+  else if (t.dataset.ppdf){ projPdf(t); }
   else if (t.dataset.dsort != null){ state.dsort = state.dsort === t.dataset.dsort ? null : t.dataset.dsort; render(); }
 });
 document.addEventListener('input', e => {
