@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-15",
 "lock": "2026-12-16T01:00:00+00:00",
-"frozen_at": "2026-12-16T00:42:28.251Z",
+"frozen_at": "2026-12-16T00:45:36.161Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -11,81 +11,9 @@
 "final_at": "2026-12-16T00:00:00+00:00",
 "parlays": [
 {
-"card": "Path longshots",
-"tier": "2-leg",
-"legs": [
-{
-"gid": "401910115",
-"start": "2026-12-16T01:00Z",
-"kind": "ast",
-"side": "o",
-"line": 9.5,
-"name": "stephon castle",
-"lab": "Stephon Castle 10+ ast",
-"p": 0.3166,
-"price": 213,
-"book": "Novig",
-"f": [
-"usage",
-"rotation",
-"game"
-]
-},
-{
-"gid": "401910116",
-"start": "2026-12-16T04:00Z",
-"kind": "ast",
-"side": "o",
-"line": 7.5,
-"name": "ja morant",
-"lab": "Ja Morant 8+ ast",
-"p": 0.3293,
-"price": 208,
-"book": "Novig",
-"f": [
-"usage",
-"rotation",
-"game"
-]
-}
-],
-"p": 0.10425,
-"d": 9.64,
-"first": "2026-12-16T01:00:00+00:00",
-"res": null
-},
-{
-"card": "Confluence parlays (experimental)",
+"card": "Learning parlays (experimental)",
 "tier": "2 legs",
 "legs": [
-{
-"gid": "401910116",
-"start": "2026-12-16T04:00Z",
-"kind": "ast",
-"side": "o",
-"line": 2.5,
-"name": "donovan clingan",
-"lab": "Donovan Clingan over 2.5 assists",
-"p": 0.4832,
-"price": 120,
-"book": "Hard Rock",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-],
-"v": [
-"usage",
-"matchup",
-"rotation",
-"game",
-"our model above fair",
-"consensus up"
-],
-"sport": "nba",
-"edge": 0.0661
-},
 {
 "gid": "401910115",
 "start": "2026-12-16T01:00Z",
@@ -94,7 +22,7 @@
 "line": 1.5,
 "name": "carter bryant",
 "lab": "Carter Bryant over 1.5 threes",
-"p": 0.4631,
+"p": 0.4632,
 "price": 135,
 "book": "Hard Rock",
 "f": [
@@ -102,18 +30,31 @@
 "rotation",
 "game"
 ],
-"v": [
+"sport": "nba",
+"edge": 0.0885
+},
+{
+"gid": "401910116",
+"start": "2026-12-16T04:00Z",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "donovan clingan",
+"lab": "Donovan Clingan over 2.5 assists",
+"p": 0.4851,
+"price": 120,
+"book": "Hard Rock",
+"f": [
+"usage",
 "matchup",
 "rotation",
-"game",
-"consensus up",
-"lc"
+"game"
 ],
 "sport": "nba",
-"edge": 0.0771
+"edge": 0.0671
 }
 ],
-"p": 0.22377,
+"p": 0.2247,
 "d": 5.17,
 "first": "2026-12-16T01:00:00+00:00",
 "res": null
@@ -130,12 +71,12 @@
 "line": 7.5,
 "name": "deni avdija",
 "lab": "Deni Avdija over 7.5 assists",
-"p": 0.427,
+"p": 0.4271,
 "fair": 0.4318,
 "price": 145,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0462,
+"edge": 0.0465,
 "v": [
 "Pinnacle odds drop",
 "consensus odds drop",
@@ -151,12 +92,12 @@
 "line": 5.5,
 "name": "devin vassell",
 "lab": "Devin Vassell over 5.5 rebounds",
-"p": 0.2776,
+"p": 0.2774,
 "fair": 0.2774,
 "price": 245,
 "book": "Novig",
 "sport": "nba",
-"edge": -0.0422,
+"edge": -0.043,
 "v": [
 "consensus line up + odds drop",
 "one rung above the main line (4.5)"
@@ -180,11 +121,11 @@
 "line": 3.5,
 "name": "scoot henderson",
 "lab": "Scoot Henderson over 3.5 assists",
-"p": 0.3699,
+"p": 0.3694,
 "price": 210,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.1467,
+"edge": 0.1451,
 "fair": 0.373,
 "main": false
 },
@@ -196,16 +137,16 @@
 "line": 1.5,
 "name": "carter bryant",
 "lab": "Carter Bryant over 1.5 threes",
-"p": 0.4536,
+"p": 0.4633,
 "price": 135,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0659,
+"edge": 0.0887,
 "fair": 0.4631,
 "main": true
 }
 ],
-"p": 0.16779,
+"p": 0.17114,
 "d": 7.285,
 "first": "2026-12-16T01:00:00+00:00",
 "res": null
