@@ -2,7 +2,7 @@
 "sport": "nfl",
 "date": "2026-12-20",
 "lock": "2026-12-20T18:00:00+00:00",
-"frozen_at": "2026-12-16T21:50:59.096Z",
+"frozen_at": "2026-12-16T21:58:03.929Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -15,6 +15,52 @@
 "tier": "2-leg",
 "legs": [
 {
+"gid": "2026_15_IND_TEN",
+"start": "2026-12-20T13:00:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 109.5,
+"name": "carnell tate",
+"lab": "Carnell Tate 110+ rec yds",
+"p": 0.3058,
+"price": 240,
+"book": "Kalshi",
+"sc": "Shootout",
+"f": [
+"usage",
+"rotation",
+"script"
+]
+},
+{
+"gid": "2026_15_JAX_HOU",
+"start": "2026-12-20T13:00:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 89.5,
+"name": "nico collins",
+"lab": "Nico Collins 90+ rec yds",
+"p": 0.33,
+"price": 240,
+"book": "Kalshi",
+"sc": "Shootout",
+"f": [
+"usage",
+"script",
+"price"
+]
+}
+],
+"p": 0.10091,
+"d": 11.56,
+"first": "2026-12-20T18:00:00+00:00",
+"pick": "core"
+},
+{
+"card": "Path longshots",
+"tier": "3-leg",
+"legs": [
+{
 "gid": "2026_15_CIN_CAR",
 "start": "2026-12-20T13:00:00",
 "kind": "rec_yds",
@@ -22,7 +68,7 @@
 "line": 129.5,
 "name": "jamarr chase",
 "lab": "Ja'Marr Chase 130+ rec yds",
-"p": 0.2424,
+"p": 0.2225,
 "price": 296,
 "book": "Kalshi",
 "sc": "Shootout",
@@ -40,55 +86,38 @@
 "line": 109.5,
 "name": "carnell tate",
 "lab": "Carnell Tate 110+ rec yds",
-"p": 0.3187,
+"p": 0.3058,
 "price": 240,
 "book": "Kalshi",
 "sc": "Shootout",
 "f": [
 "usage",
 "rotation",
+"script"
+]
+},
+{
+"gid": "2026_15_JAX_HOU",
+"start": "2026-12-20T13:00:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 89.5,
+"name": "nico collins",
+"lab": "Nico Collins 90+ rec yds",
+"p": 0.33,
+"price": 240,
+"book": "Kalshi",
+"sc": "Shootout",
+"f": [
+"usage",
 "script",
 "price"
 ]
 }
 ],
-"p": 0.07725,
-"d": 13.464,
+"p": 0.02245,
+"d": 45.778,
 "first": "2026-12-20T18:00:00+00:00"
-},
-{
-"card": "Parlays by payout (your books)",
-"tier": "+250 to +600",
-"legs": [
-{
-"gid": "2026_15_DAL_LA",
-"start": "2026-12-20T16:25:00",
-"kind": "rec",
-"side": "o",
-"line": 2.5,
-"name": "kyren williams",
-"lab": "Kyren Williams over 2.5 receptions",
-"p": 0.5016,
-"price": 111,
-"book": "Novig"
-},
-{
-"gid": "2026_15_CIN_CAR",
-"start": "2026-12-20T13:00:00",
-"kind": "rec",
-"side": "o",
-"line": 1.5,
-"name": "andrei iosivas",
-"lab": "Andrei Iosivas over 1.5 receptions",
-"p": 0.3861,
-"price": 172,
-"book": "Novig"
-}
-],
-"p": 0.19366,
-"d": 5.739,
-"first": "2026-12-20T18:00:00+00:00",
-"pick": "core"
 },
 {
 "card": "Same-game parlays",
@@ -27310,54 +27339,69 @@
 "first": "2026-12-20T21:05:00+00:00"
 },
 {
-"card": "NFL edge straights (experimental)",
-"tier": "straight",
+"card": "Sweet-spot edge parlays (experimental)",
+"tier": "2 legs",
 "legs": [
 {
-"gid": "2026_15_IND_TEN",
-"start": "2026-12-20T18:00:00+00:00",
-"kind": "rec_yds",
+"gid": "2026_15_DEN_LV",
+"start": "2026-12-20T21:25:00+00:00",
+"kind": "rec",
 "side": "o",
-"line": 81.5,
-"name": "carnell tate",
-"lab": "Carnell Tate over 81.5 rec yds",
-"p": 0.5112,
-"price": 111,
+"line": 1.5,
+"name": "jonah coleman",
+"lab": "Jonah Coleman over 1.5 receptions",
+"p": 0.5045,
+"price": 155,
+"book": "Hard Rock",
+"sport": "nfl",
+"edge": 0.2863,
+"fair": 0.4467,
+"main": true
+},
+{
+"gid": "2026_15_JAX_HOU",
+"start": "2026-12-20T18:00:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 2.5,
+"name": "woody marks",
+"lab": "Woody Marks over 2.5 receptions",
+"p": 0.4695,
+"price": 126,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0786,
-"fair": 0.4849,
+"edge": 0.061,
+"fair": 0.4743,
 "main": true
 }
 ],
-"p": 0.5112,
-"d": 2.11,
-"first": "2026-12-20T18:00:00+00:00",
-"pick": "straight"
+"p": 0.23686,
+"d": 5.763,
+"first": "2026-12-20T18:00:00+00:00"
 },
 {
 "card": "NFL edge straights (experimental)",
 "tier": "straight",
 "legs": [
 {
-"gid": "2026_15_CIN_CAR",
+"gid": "2026_15_JAX_HOU",
 "start": "2026-12-20T18:00:00+00:00",
 "kind": "rec",
 "side": "o",
-"line": 1.5,
-"name": "andrei iosivas",
-"lab": "Andrei Iosivas over 1.5 receptions",
-"p": 0.3861,
-"price": 172,
+"line": 2.5,
+"name": "woody marks",
+"lab": "Woody Marks over 2.5 receptions",
+"p": 0.4695,
+"price": 126,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0501,
-"fair": 0.339,
+"edge": 0.061,
+"fair": 0.4743,
 "main": true
 }
 ],
-"p": 0.3861,
-"d": 2.72,
+"p": 0.4695,
+"d": 2.26,
 "first": "2026-12-20T18:00:00+00:00",
 "pick": "straight"
 },
@@ -27373,16 +27417,16 @@
 "line": 1.5,
 "name": "jonah coleman",
 "lab": "Jonah Coleman over 1.5 receptions",
-"p": 0.4813,
+"p": 0.5045,
 "price": 155,
 "book": "Hard Rock",
 "sport": "nfl",
-"edge": 0.2273,
-"fair": 0.4146,
+"edge": 0.2863,
+"fair": 0.4467,
 "main": true
 }
 ],
-"p": 0.4813,
+"p": 0.5045,
 "d": 2.55,
 "first": "2026-12-20T21:25:00+00:00",
 "pick": "straight"
@@ -27399,17 +27443,17 @@
 "line": 2.5,
 "name": "kyren williams",
 "lab": "Kyren Williams over 2.5 receptions",
-"p": 0.4977,
-"price": 111,
+"p": 0.5529,
+"price": 109,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0501,
-"fair": 0.4588,
+"edge": 0.1555,
+"fair": 0.5328,
 "main": true
 }
 ],
-"p": 0.4977,
-"d": 2.11,
+"p": 0.5529,
+"d": 2.09,
 "first": "2026-12-20T21:25:00+00:00",
 "pick": "straight"
 }
