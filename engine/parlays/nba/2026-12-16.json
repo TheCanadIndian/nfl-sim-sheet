@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-16",
 "lock": "2026-12-17T00:00:00+00:00",
-"frozen_at": "2026-12-16T17:38:31.665Z",
+"frozen_at": "2026-12-16T17:53:51.852Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -174,19 +174,18 @@
 "tier": "3-leg",
 "legs": [
 {
-"gid": "401910122",
-"start": "2026-12-17T00:30Z",
-"kind": "ast",
+"gid": "401910121",
+"start": "2026-12-17T00:00Z",
+"kind": "fg3m",
 "side": "o",
-"line": 3.5,
-"name": "trey murphy",
-"lab": "Trey Murphy III 4+ ast",
-"p": 0.2886,
-"price": 240,
-"book": "Kalshi",
+"line": 1.5,
+"name": "anthony black",
+"lab": "Anthony Black 2+ threes",
+"p": 0.4344,
+"price": 130,
+"book": "Hard Rock",
 "f": [
 "usage",
-"matchup",
 "rotation",
 "game"
 ]
@@ -227,15 +226,41 @@
 ]
 }
 ],
-"p": 0.04106,
-"d": 24.781,
-"first": "2026-12-17T00:30:00+00:00",
+"p": 0.0618,
+"d": 16.763,
+"first": "2026-12-17T00:00:00+00:00",
 "res": null
 },
 {
 "card": "Confluence parlays (experimental)",
-"tier": "3 legs",
+"tier": "2 legs",
 "legs": [
+{
+"gid": "401910120",
+"start": "2026-12-17T00:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "brandin podziemski",
+"lab": "Brandin Podziemski over 2.5 threes",
+"p": 0.4423,
+"price": 140,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"consensus up",
+"lc"
+],
+"sport": "nba",
+"edge": 0.0531
+},
 {
 "gid": "401910125",
 "start": "2026-12-17T01:00Z",
@@ -261,58 +286,10 @@
 ],
 "sport": "nba",
 "edge": 0.031
-},
-{
-"gid": "401910127",
-"start": "2026-12-17T01:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 1.5,
-"name": "alex caruso",
-"lab": "Alex Caruso over 1.5 threes",
-"p": 0.4376,
-"price": 130,
-"book": "Hard Rock",
-"f": [
-"matchup",
-"rotation"
-],
-"v": [
-"matchup",
-"rotation",
-"our model above fair",
-"consensus up"
-],
-"sport": "nba",
-"edge": 0.0129
-},
-{
-"gid": "401910119",
-"start": "2026-12-17T00:00Z",
-"kind": "ast",
-"side": "o",
-"line": 4.5,
-"name": "daniss jenkins",
-"lab": "Daniss Jenkins over 4.5 assists",
-"p": 0.5187,
-"price": -108,
-"book": "Novig",
-"f": [
-"usage",
-"rotation"
-],
-"v": [
-"usage",
-"rotation",
-"our model above fair",
-"consensus up"
-],
-"sport": "nba",
-"edge": 0.0024
 }
 ],
-"p": 0.12761,
-"d": 8.121,
+"p": 0.24866,
+"d": 4.4,
 "first": "2026-12-17T00:00:00+00:00",
 "res": null
 },
