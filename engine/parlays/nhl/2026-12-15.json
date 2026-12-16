@@ -2,7 +2,7 @@
 "sport": "nhl",
 "date": "2026-12-15",
 "lock": "2026-12-16T00:00:00+00:00",
-"frozen_at": "2026-12-16T01:56:43.246Z",
+"frozen_at": "2026-12-16T02:03:12.788Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -2162,7 +2162,8 @@
 "p": 0.25931,
 "d": 3.856,
 "first": "2026-12-16T02:00:00+00:00",
-"res": null
+"res": null,
+"locked": true
 },
 {
 "card": "Same-game combos (experimental)",
@@ -2196,7 +2197,8 @@
 "p": 0.23754,
 "d": 4.21,
 "first": "2026-12-16T02:00:00+00:00",
-"res": null
+"res": null,
+"locked": true
 },
 {
 "card": "Same-game combos (experimental)",
@@ -2230,7 +2232,8 @@
 "p": 0.229,
 "d": 4.367,
 "first": "2026-12-16T02:00:00+00:00",
-"res": null
+"res": null,
+"locked": true
 },
 {
 "card": "Same-game combos (experimental)",
@@ -2264,7 +2267,43 @@
 "p": 0.2109,
 "d": 4.742,
 "first": "2026-12-16T02:00:00+00:00",
-"res": null
+"res": null,
+"locked": true
+},
+{
+"card": "Parlays by payout (your books)",
+"tier": "+250 to +600",
+"legs": [
+{
+"gid": "2026020545",
+"start": "2026-12-16T02:00:00Z",
+"kind": "total",
+"side": "under",
+"line": 6.5,
+"name": null,
+"lab": "NYI-UTA under 6.5",
+"p": 0.5673,
+"price": -120,
+"book": "Hard Rock"
+},
+{
+"gid": "2026020546",
+"start": "2026-12-16T02:30:00Z",
+"kind": "sog",
+"side": "u",
+"line": 2.5,
+"name": "wyatt johnston",
+"lab": "Wyatt Johnston under 2.5 shots",
+"p": 0.5266,
+"price": 110,
+"book": "Hard Rock"
+}
+],
+"p": 0.29871,
+"d": 3.85,
+"first": "2026-12-16T02:00:00+00:00",
+"res": null,
+"locked": true
 },
 {
 "card": "Same-game combos (experimental)",
@@ -2290,13 +2329,13 @@
 "line": 2.5,
 "name": "jason robertson",
 "lab": "Jason Robertson 3+ shots",
-"p": 0.5667,
+"p": 0.5638,
 "price": -140,
 "book": "Caesars"
 }
 ],
-"p": 0.31182,
-"d": 3.207,
+"p": 0.31023,
+"d": 3.223,
 "first": "2026-12-16T02:30:00+00:00",
 "res": null
 },
@@ -2336,6 +2375,40 @@
 },
 {
 "card": "Same-game combos (experimental)",
+"tier": "3+ shots + goal",
+"legs": [
+{
+"gid": "2026020546",
+"start": "2026-12-16T02:30:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "wyatt johnston",
+"lab": "Wyatt Johnston to score",
+"p": 0.3697,
+"price": 165,
+"book": "Novig"
+},
+{
+"gid": "2026020546",
+"start": "2026-12-16T02:30:00Z",
+"kind": "sog",
+"side": "o",
+"line": 2.5,
+"name": "wyatt johnston",
+"lab": "Wyatt Johnston 3+ shots",
+"p": 0.4774,
+"price": -106,
+"book": "Novig"
+}
+],
+"p": 0.26615,
+"d": 3.757,
+"first": "2026-12-16T02:30:00+00:00",
+"res": null
+},
+{
+"card": "Same-game combos (experimental)",
 "tier": "Goal + over 5.5",
 "legs": [
 {
@@ -2366,74 +2439,6 @@
 "p": 0.26404,
 "d": 3.787,
 "first": "2026-12-16T02:30:00+00:00",
-"res": null
-},
-{
-"card": "Same-game combos (experimental)",
-"tier": "3+ shots + goal",
-"legs": [
-{
-"gid": "2026020546",
-"start": "2026-12-16T02:30:00Z",
-"kind": "goal",
-"side": "o",
-"line": 0.5,
-"name": "wyatt johnston",
-"lab": "Wyatt Johnston to score",
-"p": 0.3697,
-"price": 168,
-"book": "Novig"
-},
-{
-"gid": "2026020546",
-"start": "2026-12-16T02:30:00Z",
-"kind": "sog",
-"side": "o",
-"line": 2.5,
-"name": "wyatt johnston",
-"lab": "Wyatt Johnston 3+ shots",
-"p": 0.4735,
-"price": -106,
-"book": "Novig"
-}
-],
-"p": 0.26395,
-"d": 3.789,
-"first": "2026-12-16T02:30:00+00:00",
-"res": null
-},
-{
-"card": "Parlays by payout (your books)",
-"tier": "+250 to +600",
-"legs": [
-{
-"gid": "2026020545",
-"start": "2026-12-16T02:00:00Z",
-"kind": "total",
-"side": "under",
-"line": 6.5,
-"name": null,
-"lab": "NYI-UTA under 6.5",
-"p": 0.5673,
-"price": -120,
-"book": "Hard Rock"
-},
-{
-"gid": "2026020546",
-"start": "2026-12-16T02:30:00Z",
-"kind": "sog",
-"side": "u",
-"line": 2.5,
-"name": "wyatt johnston",
-"lab": "Wyatt Johnston under 2.5 shots",
-"p": 0.5266,
-"price": 110,
-"book": "Hard Rock"
-}
-],
-"p": 0.29871,
-"d": 3.85,
-"first": "2026-12-16T02:00:00+00:00",
 "res": null
 }
 ],
