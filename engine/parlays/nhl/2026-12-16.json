@@ -2,7 +2,7 @@
 "sport": "nhl",
 "date": "2026-12-16",
 "lock": "2026-12-17T00:30:00+00:00",
-"frozen_at": "2026-12-16T23:47:52.113Z",
+"frozen_at": "2026-12-16T23:51:26.770Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -275,13 +275,13 @@
 "line": 2.5,
 "name": "travis konecny",
 "lab": "Travis Konecny 3+ shots",
-"p": 0.3476,
+"p": 0.3495,
 "price": 158,
 "book": "Novig"
 }
 ],
-"p": 0.17412,
-"d": 5.743,
+"p": 0.17509,
+"d": 5.711,
 "first": "2026-12-17T00:30:00+00:00",
 "res": null
 },
@@ -355,6 +355,40 @@
 },
 {
 "card": "Same-game combos (experimental)",
+"tier": "3+ shots + goal",
+"legs": [
+{
+"gid": "2026020548",
+"start": "2026-12-17T02:00:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "martin necas",
+"lab": "Martin Necas to score",
+"p": 0.3499,
+"price": 176,
+"book": "Novig"
+},
+{
+"gid": "2026020548",
+"start": "2026-12-17T02:00:00Z",
+"kind": "sog",
+"side": "o",
+"line": 2.5,
+"name": "martin necas",
+"lab": "Martin Necas 3+ shots",
+"p": 0.458,
+"price": 121,
+"book": "Novig"
+}
+],
+"p": 0.2378,
+"d": 4.205,
+"first": "2026-12-17T02:00:00+00:00",
+"res": null
+},
+{
+"card": "Same-game combos (experimental)",
 "tier": "Goal + over 5.5",
 "legs": [
 {
@@ -384,40 +418,6 @@
 ],
 "p": 0.23762,
 "d": 4.208,
-"first": "2026-12-17T02:00:00+00:00",
-"res": null
-},
-{
-"card": "Same-game combos (experimental)",
-"tier": "3+ shots + goal",
-"legs": [
-{
-"gid": "2026020548",
-"start": "2026-12-17T02:00:00Z",
-"kind": "goal",
-"side": "o",
-"line": 0.5,
-"name": "martin necas",
-"lab": "Martin Necas to score",
-"p": 0.3499,
-"price": 176,
-"book": "Novig"
-},
-{
-"gid": "2026020548",
-"start": "2026-12-17T02:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 2.5,
-"name": "martin necas",
-"lab": "Martin Necas 3+ shots",
-"p": 0.4572,
-"price": 123,
-"book": "Novig"
-}
-],
-"p": 0.23742,
-"d": 4.212,
 "first": "2026-12-17T02:00:00+00:00",
 "res": null
 },
@@ -581,13 +581,13 @@
 "line": 2.5,
 "name": "jack eichel",
 "lab": "Jack Eichel 3+ shots",
-"p": 0.5916,
+"p": 0.5935,
 "price": -184,
 "book": "Novig"
 }
 ],
-"p": 0.31786,
-"d": 3.146,
+"p": 0.31886,
+"d": 3.136,
 "first": "2026-12-17T03:00:00+00:00",
 "res": null
 },
@@ -638,7 +638,7 @@
 "name": "macklin celebrini",
 "lab": "Macklin Celebrini to score",
 "p": 0.3712,
-"price": 148,
+"price": 145,
 "book": "Novig"
 },
 {
@@ -672,7 +672,7 @@
 "name": "mitch marner",
 "lab": "Mitch Marner to score",
 "p": 0.3149,
-"price": 206,
+"price": 211,
 "book": "Novig"
 },
 {
@@ -773,7 +773,7 @@
 "line": 1.5,
 "name": "tye kartye",
 "lab": "Tye Kartye under 1.5 shots",
-"p": 0.5296,
+"p": 0.5237,
 "price": 100,
 "book": "Hard Rock"
 },
@@ -797,12 +797,12 @@
 "line": 1.5,
 "name": "kiefer sherwood",
 "lab": "Kiefer Sherwood over 1.5 shots",
-"p": 0.5053,
+"p": 0.505,
 "price": 105,
 "book": "Hard Rock"
 }
 ],
-"p": 0.16413,
+"p": 0.16217,
 "d": 8.323,
 "first": "2026-12-17T00:30:00+00:00",
 "res": null
@@ -811,18 +811,6 @@
 "card": "Shots + moneyline parlays",
 "tier": "+250 to +600",
 "legs": [
-{
-"gid": "2026020548",
-"start": "2026-12-17T02:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 1.5,
-"name": "devon toews",
-"lab": "Devon Toews over 1.5 shots",
-"p": 0.5264,
-"price": -110,
-"book": "MGM"
-},
 {
 "gid": "2026020549",
 "start": "2026-12-17T02:00:00Z",
@@ -834,10 +822,22 @@
 "p": 0.3112,
 "price": 230,
 "book": "Bally Bet"
+},
+{
+"gid": "2026020550",
+"start": "2026-12-17T03:00:00Z",
+"kind": "sog",
+"side": "o",
+"line": 1.5,
+"name": "kiefer sherwood",
+"lab": "Kiefer Sherwood over 1.5 shots",
+"p": 0.505,
+"price": 105,
+"book": "Hard Rock"
 }
 ],
-"p": 0.16385,
-"d": 6.3,
+"p": 0.15719,
+"d": 6.765,
 "first": "2026-12-17T02:00:00+00:00",
 "res": null
 },
@@ -851,11 +851,11 @@
 "kind": "sog",
 "side": "o",
 "line": 1.5,
-"name": "denver barkey",
-"lab": "Denver Barkey over 1.5 shots",
-"p": 0.4698,
-"price": 150,
-"book": "MGM"
+"name": "travis sanheim",
+"lab": "Travis Sanheim over 1.5 shots",
+"p": 0.6895,
+"price": 130,
+"book": "theScore"
 },
 {
 "gid": "2026020550",
@@ -870,8 +870,8 @@
 "book": "Novig"
 }
 ],
-"p": 0.1557,
-"d": 7.775,
+"p": 0.22851,
+"d": 7.153,
 "first": "2026-12-17T00:30:00+00:00",
 "res": null
 },
@@ -879,6 +879,18 @@
 "card": "Shots + moneyline parlays",
 "tier": "+600 to +1500",
 "legs": [
+{
+"gid": "2026020547",
+"start": "2026-12-17T00:30:00Z",
+"kind": "sog",
+"side": "o",
+"line": 1.5,
+"name": "travis sanheim",
+"lab": "Travis Sanheim over 1.5 shots",
+"p": 0.6895,
+"price": 130,
+"book": "theScore"
+},
 {
 "gid": "2026020549",
 "start": "2026-12-17T02:00:00Z",
@@ -890,23 +902,11 @@
 "p": 0.3112,
 "price": 230,
 "book": "Bally Bet"
-},
-{
-"gid": "2026020550",
-"start": "2026-12-17T03:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 2.5,
-"name": "mitch marner",
-"lab": "Mitch Marner over 2.5 shots",
-"p": 0.4755,
-"price": 121,
-"book": "Novig"
 }
 ],
-"p": 0.148,
-"d": 7.293,
-"first": "2026-12-17T02:00:00+00:00",
+"p": 0.21459,
+"d": 7.59,
+"first": "2026-12-17T00:30:00+00:00",
 "res": null
 }
 ],
