@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-17",
 "lock": "2026-12-18T00:00:00+00:00",
-"frozen_at": "2026-12-17T21:49:57.302Z",
+"frozen_at": "2026-12-17T21:54:12.777Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -15,19 +15,65 @@
 "tier": "2-leg",
 "legs": [
 {
-"gid": "401910131",
+"gid": "401910130",
 "start": "2026-12-18T00:00Z",
 "kind": "reb",
 "side": "o",
-"line": 10.5,
-"name": "joel embiid",
-"lab": "Joel Embiid 11+ reb",
-"p": 0.2926,
-"price": 260,
-"book": "Hard Rock",
+"line": 5.5,
+"name": "toumani camara",
+"lab": "Toumani Camara 6+ reb",
+"p": 0.3508,
+"price": 182,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910132",
+"start": "2026-12-18T02:00Z",
+"kind": "reb",
+"side": "o",
+"line": 8.5,
+"name": "onyeka okongwu",
+"lab": "Onyeka Okongwu 9+ reb",
+"p": 0.4276,
+"price": 147,
+"book": "Novig",
 "f": [
 "usage",
 "rotation",
+"game",
+"price"
+]
+}
+],
+"p": 0.14997,
+"d": 6.965,
+"first": "2026-12-18T00:00:00+00:00",
+"res": null
+},
+{
+"card": "Path longshots",
+"tier": "2-leg",
+"legs": [
+{
+"gid": "401910130",
+"start": "2026-12-18T00:00Z",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "scoot henderson",
+"lab": "Scoot Henderson 4+ ast",
+"p": 0.3227,
+"price": 240,
+"book": "Hard Rock",
+"f": [
+"rotation",
+"game",
 "price"
 ]
 },
@@ -50,8 +96,8 @@
 ]
 }
 ],
-"p": 0.12512,
-"d": 8.892,
+"p": 0.13796,
+"d": 8.398,
 "first": "2026-12-18T00:00:00+00:00",
 "pick": "core",
 "res": null
@@ -81,18 +127,18 @@
 {
 "gid": "401910131",
 "start": "2026-12-18T00:00Z",
-"kind": "reb",
+"kind": "ast",
 "side": "o",
-"line": 10.5,
-"name": "joel embiid",
-"lab": "Joel Embiid 11+ reb",
-"p": 0.2926,
-"price": 260,
-"book": "Hard Rock",
+"line": 7.5,
+"name": "lebron james",
+"lab": "LeBron James 8+ ast",
+"p": 0.2931,
+"price": 239,
+"book": "Novig",
 "f": [
 "usage",
-"rotation",
-"price"
+"matchup",
+"rotation"
 ]
 },
 {
@@ -113,10 +159,9 @@
 ]
 }
 ],
-"p": 0.03658,
-"d": 29.035,
+"p": 0.03664,
+"d": 27.341,
 "first": "2026-12-18T00:00:00+00:00",
-"pick": "longshot",
 "res": null
 },
 {
@@ -126,18 +171,18 @@
 {
 "gid": "401910130",
 "start": "2026-12-18T00:00Z",
-"kind": "reb",
+"kind": "ast",
 "side": "o",
-"line": 14.5,
-"name": "donovan clingan",
-"lab": "Donovan Clingan 15+ reb",
-"p": 0.2712,
-"price": 275,
+"line": 3.5,
+"name": "scoot henderson",
+"lab": "Scoot Henderson 4+ ast",
+"p": 0.3227,
+"price": 240,
 "book": "Hard Rock",
 "f": [
-"usage",
 "rotation",
-"game"
+"game",
+"price"
 ]
 },
 {
@@ -145,11 +190,11 @@
 "start": "2026-12-18T00:00Z",
 "kind": "ast",
 "side": "o",
-"line": 6.5,
+"line": 7.5,
 "name": "lebron james",
-"lab": "LeBron James 7+ ast",
-"p": 0.4447,
-"price": 127,
+"lab": "LeBron James 8+ ast",
+"p": 0.2931,
+"price": 239,
 "book": "Novig",
 "f": [
 "usage",
@@ -175,9 +220,10 @@
 ]
 }
 ],
-"p": 0.04297,
-"d": 24.346,
+"p": 0.0337,
+"d": 32.964,
 "first": "2026-12-18T00:00:00+00:00",
+"pick": "longshot",
 "res": null
 },
 {
@@ -187,28 +233,26 @@
 {
 "gid": "401910130",
 "start": "2026-12-18T00:00Z",
-"kind": "reb",
+"kind": "ast",
 "side": "o",
-"line": 11.5,
-"name": "donovan clingan",
-"lab": "Donovan Clingan over 11.5 rebounds",
-"p": 0.5355,
-"price": -115,
-"book": "Novig",
+"line": 2.5,
+"name": "scoot henderson",
+"lab": "Scoot Henderson over 2.5 assists",
+"p": 0.4927,
+"price": 105,
+"book": "Hard Rock",
 "f": [
-"usage",
 "rotation",
 "game"
 ],
 "v": [
-"usage",
 "rotation",
 "game",
 "our model above fair",
 "consensus up"
 ],
 "sport": "nba",
-"edge": 0.0058
+"edge": 0.0118
 },
 {
 "gid": "401910131",
@@ -218,8 +262,8 @@
 "line": 5.5,
 "name": "vj edgecombe",
 "lab": "VJ Edgecombe over 5.5 rebounds",
-"p": 0.4275,
-"price": 135,
+"p": 0.4312,
+"price": 133,
 "book": "Novig",
 "f": [
 "usage",
@@ -233,11 +277,11 @@
 "consensus up"
 ],
 "sport": "nba",
-"edge": 0.001
+"edge": 0.0007
 }
 ],
-"p": 0.22893,
-"d": 4.393,
+"p": 0.21245,
+"d": 4.776,
 "first": "2026-12-18T00:00:00+00:00",
 "res": null
 },
@@ -253,12 +297,12 @@
 "line": 5.5,
 "name": "joel embiid",
 "lab": "Joel Embiid over 5.5 assists",
-"p": 0.2803,
-"fair": 0.2808,
+"p": 0.2836,
+"fair": 0.2843,
 "price": 260,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0091,
+"edge": 0.021,
 "v": [
 "consensus line up + odds drop",
 "one rung above the main line (4.5)"
@@ -284,117 +328,56 @@
 ]
 }
 ],
-"p": 0.0818,
+"p": 0.08282,
 "d": 10.8,
 "first": "2026-12-18T00:00:00+00:00",
 "res": null
 },
 {
-"card": "Sharp move parlays (experimental)",
-"tier": "3 legs",
+"card": "Study-pick parlays (experimental)",
+"tier": "2 legs",
 "legs": [
 {
 "gid": "401910131",
-"start": "2026-12-18T00:00Z",
+"start": "2026-12-18T00:00:00+00:00",
 "kind": "ast",
 "side": "o",
-"line": 5.5,
-"name": "joel embiid",
-"lab": "Joel Embiid over 5.5 assists",
-"p": 0.2803,
-"fair": 0.2808,
-"price": 260,
-"book": "Hard Rock",
+"line": 6.5,
+"name": "lebron james",
+"lab": "Lebron James over 6.5 assists",
+"p": 0.4234,
+"fair": 0.4234,
+"price": 127,
+"book": "Novig",
 "sport": "nba",
-"edge": 0.0091,
+"grp": "cs",
 "v": [
 "consensus line up + odds drop",
-"one rung above the main line (4.5)"
+"soft matchup (6%+) on this stat"
 ]
 },
-{
-"gid": "401910132",
-"start": "2026-12-18T02:00Z",
-"kind": "ast",
-"side": "o",
-"line": 8.5,
-"name": "dyson daniels",
-"lab": "Dyson Daniels over 8.5 assists",
-"p": 0.2864,
-"fair": 0.2913,
-"price": 200,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": -0.1408,
-"v": [
-"consensus line up + odds drop",
-"one rung above the main line (7.5)"
-]
-},
-{
-"gid": "401910130",
-"start": "2026-12-18T00:00Z",
-"kind": "ast",
-"side": "o",
-"line": 3.5,
-"name": "scoot henderson",
-"lab": "Scoot Henderson over 3.5 assists",
-"p": 0.2994,
-"fair": 0.2989,
-"price": 240,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.0179,
-"v": [
-"consensus odds drop",
-"one rung above the main line (2.5)"
-]
-}
-],
-"p": 0.02445,
-"d": 36.72,
-"first": "2026-12-18T00:00:00+00:00",
-"res": null
-},
-{
-"card": "Sweet-spot edge parlays (experimental)",
-"tier": "2 legs",
-"legs": [
 {
 "gid": "401910132",
 "start": "2026-12-18T02:00:00+00:00",
 "kind": "reb",
 "side": "o",
-"line": 8.5,
-"name": "onyeka okongwu",
-"lab": "Onyeka Okongwu over 8.5 rebounds",
-"p": 0.433,
-"price": 147,
+"line": 6.5,
+"name": "trevon brazile",
+"lab": "Trevon Brazile over 6.5 rebounds",
+"p": 0.4409,
+"fair": 0.4409,
+"price": 120,
 "book": "Novig",
 "sport": "nba",
-"edge": 0.0696,
-"fair": 0.4221,
-"main": false
-},
-{
-"gid": "401910131",
-"start": "2026-12-18T00:00:00+00:00",
-"kind": "reb",
-"side": "o",
-"line": 5.5,
-"name": "jaylen brown",
-"lab": "Jaylen Brown over 5.5 rebounds",
-"p": 0.418,
-"price": 153,
-"book": "Novig",
-"sport": "nba",
-"edge": 0.0575,
-"fair": 0.418,
-"main": false
+"grp": "cr",
+"v": [
+"consensus line up + odds drop",
+"Pinnacle higher-rung outlier"
+]
 }
 ],
-"p": 0.18099,
-"d": 6.249,
+"p": 0.18668,
+"d": 4.994,
 "first": "2026-12-18T00:00:00+00:00",
 "res": null
 }
