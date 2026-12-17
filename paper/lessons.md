@@ -70,3 +70,4 @@
 - **2026-12-15 evening:** skipped Tuesday. Same picture: Hard Rock alts after moves, NHL SOG with ours 4-6 pts under fair (paused), sub-25% goal longshots. Record unchanged, 2 of 27 settled parlays.
 - **2026-12-16:** Wednesday 11:30 run: no games before 6 PM ET (13 NBA, all 7 PM or later), so no bets. Record unchanged, 2 of 27 settled parlays.
 - **2026-12-16 evening:** skipped Wednesday. Same picture: Hard Rock alts after moves, one stale Kalshi off-market claim, NHL goal longshots under 25% with ours <= fair. Record unchanged, 2 of 27 settled parlays.
+- **2026-12-17:** Thursday 11:30 run: no games before 6 PM ET (3 NBA, 8 NHL, all 7 PM or later), so no bets. Record unchanged, 2 of 27 settled parlays.
