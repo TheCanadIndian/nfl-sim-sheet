@@ -2,7 +2,7 @@
 "sport": "nfl",
 "date": "2026-12-17",
 "lock": "2026-12-18T01:15:00+00:00",
-"frozen_at": "2026-12-17T20:25:03.600Z",
+"frozen_at": "2026-12-17T20:40:08.698Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -10,6 +10,41 @@
 ],
 "final_at": "2026-12-17T23:15:00+00:00",
 "parlays": [
+{
+"card": "Parlays by payout (your books)",
+"tier": "+250 to +600",
+"legs": [
+{
+"gid": "2026_15_DEN_LV",
+"start": "2026-12-20T16:25:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 7.5,
+"name": "jonah coleman",
+"lab": "Jonah Coleman over 7.5 rec yds",
+"p": 0.67,
+"price": -115,
+"book": "Hard Rock"
+},
+{
+"gid": "2026_15_SF_LAC",
+"start": "2026-12-17T20:15:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 8.5,
+"name": "charlie kolar",
+"lab": "Charlie Kolar over 8.5 rec yds",
+"p": 0.4747,
+"price": 123,
+"book": "Novig"
+}
+],
+"p": 0.31807,
+"d": 4.169,
+"first": "2026-12-18T01:15:00+00:00",
+"pick": "core",
+"res": null
+},
 {
 "card": "Same-game parlays",
 "tier": "Most likely \u00b7 5 legs",
@@ -2113,6 +2148,33 @@
 ],
 "p": 0.3972,
 "d": 2.65,
+"first": "2026-12-18T01:15:00+00:00",
+"pick": "straight",
+"res": null
+},
+{
+"card": "NFL edge straights (experimental)",
+"tier": "straight",
+"legs": [
+{
+"gid": "2026_15_SF_LAC",
+"start": "2026-12-18T01:15:00+00:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 8.5,
+"name": "charlie kolar",
+"lab": "Charlie Kolar over 8.5 rec yds",
+"p": 0.4712,
+"price": 123,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.0508,
+"fair": 0.4416,
+"main": true
+}
+],
+"p": 0.4712,
+"d": 2.23,
 "first": "2026-12-18T01:15:00+00:00",
 "pick": "straight",
 "res": null
