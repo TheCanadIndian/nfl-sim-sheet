@@ -601,9 +601,13 @@ function smWatch(sport, gid, glab, start, name, kinds){
 const SM_BK = {'Hard Rock': 'HR', Novig: 'NV', Kalshi: 'K'};
 function smStar(g, name){
   if (!g || !window.WATCH || !window.MKT || !MKT.propBest) return '';
-  const b = MKT.propBest(g.id, name, 'goal'); if (!b || b.k === 'Pinnacle') return '';
-  const it = {sport: 'nhl', gid: String(g.id), name: MKT.norm(name), kind: 'goal', line: null, book: b.k, o: b.o, fair: null, main: null, anyBook: 1,
+  if (g.start_utc && Date.parse(g.start_utc) <= Date.now()) return '';
+  let b = MKT.propBest(g.id, name, 'goal'); if (b && b.k === 'Pinnacle') b = null;
+  const it = {sport: 'nhl', gid: String(g.id), name: MKT.norm(name), kind: 'goal', line: null, book: b ? b.k : null, o: b ? b.o : null, fair: null, main: null, anyBook: 1,
     glab: `${g.away.team} @ ${g.home.team}`, start: g.start_utc || null, lab: `${name} to score`};
+  // no price posted yet (owner 2026-12-17: 'I want a star even without price'): the ☆ still saves him; the watchlist takes the
+  // best of your books once one posts
+  if (!b) return `<span class="smpst" title="${esc(`${name} to score: no book has posted his goal price yet. ☆ adds him to the watchlist anyway; it takes the best of your books once a price posts.`)}">Goal <i>no price</i>${WATCH.btn(it)}</span>`;
   const px = `${b.o > 0 ? '+' : ''}${b.o}`;
   return `<span class="smpst" title="${esc(`${name} to score: best of your books ${b.name} ${px}. ☆ adds it to the watchlist (price and fair tracked through the day; 📈 Chart there shows how every book’s price moved).`)}">Goal <b>${px}</b> ${esc(SM_BK[b.k] || b.name)}${WATCH.btn(it)}</span>`;
 }

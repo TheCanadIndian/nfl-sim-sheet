@@ -40,10 +40,14 @@
     const out = {main: e && e.l != null ? +e.l : null, o: null, fair: null};
     if (e){
       const at = (e.l == null && (it.line == null || +it.line === .5)) || (e.l != null && Math.abs(+e.l - +it.line) < 1e-9) ? e : (e.a || {})[String(it.line)] || (e.a || {})[(+it.line).toFixed(1)];
-      if (at && at.o && at.o[it.book] && at.o[it.book][0] != null) out.o = at.o[it.book][0];
+      if (at && at.o && it.book == null && it.anyBook){                // saved with no price yet (NHL shot map ☆, owner 2026-12-17): best of your books, else any but Pinnacle
+        const my = window.MKT && MKT.myBooks && MKT.myBooks().length ? MKT.myBooks() : ['Hard Rock', 'Novig', 'Kalshi'];
+        const all = Object.entries(at.o).filter(([b, v]) => b !== 'Pinnacle' && v && v[0] != null).sort((a, b) => dec(b[1][0]) - dec(a[1][0]));
+        const c = all.find(([b]) => my.includes(b)) || all[0]; if (c){ out.o = c[1][0]; out.book = c[0]; } }
+      else if (at && at.o && at.o[it.book] && at.o[it.book][0] != null) out.o = at.o[it.book][0];
       if (at === e && e.pin && e.pin.o != null && (e.l == null || Math.abs((e.pin.l ?? e.l) - e.l) < 1e-9)) out.fair = e.pin.o;   // no line: yes props (goal, double-double)
       else if (at === e && it.kind === 'goal' && e.f4 && e.f4.parts){   // NHL goal, no Pinnacle: the four-book fair without the book watched (mkt.js f4O)
-        const P = Object.entries(e.f4.parts).filter(([b]) => b !== it.book);
+        const P = Object.entries(e.f4.parts).filter(([b]) => b !== (it.book || out.book));
         if (P.length) out.fair = 1 / (1 + Math.exp(-P.reduce((s, [, q]) => s + Math.log(q / (1 - q)), 0) / P.length)); }
       else if (at && at !== e && at.pin != null) out.fair = at.pin;
     }
@@ -60,6 +64,7 @@
     for (const it of items){
       if (it.start && new Date(it.start) <= Date.now()){ it.done = true; continue; }       // started: keep the last pregame price
       const n = now(it); if (!n) continue;
+      if (it.book == null && n.book){ it.book = n.book; it.o = n.o; it.h = [{t: Date.now(), o: n.o, m: n.main}]; }   // no price when saved: the first one seen
       it.cur = n; it.seen = Date.now();
       if (it.fair == null && n.fair != null && (it.h || []).length <= 1) it.fair = n.fair;        // added without a fair: the first one seen
       const last = (it.h || [])[it.h.length - 1];
@@ -189,8 +194,8 @@
     const edge = c.fair != null && o != null ? c.fair * dec(o) - 1 : null;
     const hist = (it.h || []).length > 1 ? `<div class="hist">${it.h.map(x => `${tm(x.t)} ${am(x.o)}${x.m != null && x.m !== it.line ? ` (main ${x.m})` : ''}`).join(' → ')}</div>` : '';
     return `<div class="wi"><div class="wh"><b>${esc(it.lab)}</b><button class="x" data-watchdel="${esc(it.id)}" aria-label="Remove">✕</button></div>
-      <div class="wm">${esc(it.book)} · added ${tm(it.t)}${it.done ? ' · <b>started</b>' : ''}</div>
-      <div class="wp"><button class="wc" data-watchchart="${esc(it.id)}">${OPEN.has(it.id) ? 'Hide chart' : '📈 Chart'}</button><span>then <b>${am(it.o)}</b></span><span>now <b>${o == null ? (it.done ? am((it.h || []).slice(-1)[0]?.o) : 'not posted') : am(o)}</b></span>${moveO}${moveL}
+      <div class="wm">${esc(it.book || 'no price yet')} · added ${tm(it.t)}${it.done ? ' · <b>started</b>' : ''}</div>
+      <div class="wp"><button class="wc" data-watchchart="${esc(it.id)}">${OPEN.has(it.id) ? 'Hide chart' : '📈 Chart'}</button>${it.o != null || o != null ? `<span>then <b>${am(it.o)}</b></span>` : ''}<span>now <b>${o == null ? (it.done ? am((it.h || []).slice(-1)[0]?.o) : it.book == null ? 'not posted yet' : 'not posted') : am(o)}</b></span>${moveO}${moveL}
         ${c.fair != null ? `<span>fair ${pc(c.fair)}${it.fair != null && Math.abs(c.fair - it.fair) >= .01 ? ` <span class="${c.fair > it.fair ? 'up' : 'dn'}">(was ${pc(it.fair)})</span>` : ''}</span>` : ''}
         ${edge != null ? (edge > .6 ? `<span class="wm" title="A claimed edge over 60% is usually a stale or off-market quote (the screener hides these)">edge ? · check price</span>` : `<span class="${edge >= .03 ? 'up' : edge < 0 ? 'dn' : ''}">edge ${edge >= 0 ? '+' : '−'}${Math.abs(Math.round(edge * 100))}%</span>`) : ''}</div>${hist}${OPEN.has(it.id) ? `<div class="wch" data-wch="${esc(it.id)}"></div>` : ''}</div>`;
   }
@@ -210,7 +215,7 @@
       for (const it of xs){
         const c = it.cur || {}, o = c.o != null ? c.o : it.done ? (it.h || []).slice(-1)[0]?.o : null;
         const edge = c.fair != null && o != null ? c.fair * dec(o) - 1 : null;
-        out.push(`• ${it.lab} · ${it.book} ${o == null ? 'not posted' : am(o)}${o != null && it.o != null && o !== it.o ? ` (was ${am(it.o)})` : ''}`
+        out.push(`• ${it.lab} · ${it.book || 'no price yet'} ${o == null ? 'not posted' : am(o)}${o != null && it.o != null && o !== it.o ? ` (was ${am(it.o)})` : ''}`
           + (c.fair != null ? ` · fair ${pc(c.fair)}` : '') + (edge != null && edge <= .6 ? ` · edge ${edge >= 0 ? '+' : '−'}${Math.abs(Math.round(edge * 100))}%` : '')
           + (c.main != null && it.main0 != null && c.main !== it.main0 ? ` · main line ${it.main0} → ${c.main}` : ''));
       }
