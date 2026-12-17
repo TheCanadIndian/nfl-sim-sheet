@@ -2,7 +2,7 @@
 "sport": "nfl",
 "date": "2026-12-20",
 "lock": "2026-12-20T18:00:00+00:00",
-"frozen_at": "2026-12-17T23:16:49.664Z",
+"frozen_at": "2026-12-17T23:21:16.883Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -10,6 +10,39 @@
 ],
 "final_at": "2026-12-20T16:00:00+00:00",
 "parlays": [
+{
+"card": "Ladder longshots (experimental)",
+"tier": "2-leg",
+"legs": [
+{
+"gid": "2026_15_DEN_LV",
+"start": "2026-12-20T16:25:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 59.5,
+"name": "jaylen waddle",
+"lab": "Jaylen Waddle 60+ rec yds",
+"p": 0.33,
+"price": 181,
+"book": "Kalshi"
+},
+{
+"gid": "2026_15_DAL_LA",
+"start": "2026-12-20T16:25:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 24.5,
+"name": "kyren williams",
+"lab": "Kyren Williams 25+ rec yds",
+"p": 0.33,
+"price": 173,
+"book": "Kalshi"
+}
+],
+"p": 0.1089,
+"d": 7.683,
+"first": "2026-12-20T21:25:00+00:00"
+},
 {
 "card": "Ladder longshots (experimental)",
 "tier": "2-leg",
@@ -48,38 +81,17 @@
 "tier": "2-leg",
 "legs": [
 {
-"gid": "2026_15_DEN_LV",
+"gid": "2026_15_DAL_LA",
 "start": "2026-12-20T16:25:00",
 "kind": "rec_yds",
 "side": "o",
-"line": 59.5,
-"name": "jaylen waddle",
-"lab": "Jaylen Waddle 60+ rec yds",
+"line": 24.5,
+"name": "kyren williams",
+"lab": "Kyren Williams 25+ rec yds",
 "p": 0.33,
-"price": 181,
+"price": 173,
 "book": "Kalshi"
 },
-{
-"gid": "2026_15_BAL_PIT",
-"start": "2026-12-20T13:00:00",
-"kind": "rec_yds",
-"side": "o",
-"line": 39.5,
-"name": "germie bernard",
-"lab": "Germie Bernard 40+ rec yds",
-"p": 0.255,
-"price": 252,
-"book": "Kalshi"
-}
-],
-"p": 0.08415,
-"d": 9.906,
-"first": "2026-12-20T18:00:00+00:00"
-},
-{
-"card": "Ladder longshots (experimental)",
-"tier": "2-leg",
-"legs": [
 {
 "gid": "2026_15_CIN_CAR",
 "start": "2026-12-20T13:00:00",
@@ -91,22 +103,10 @@
 "p": 0.3,
 "price": 198,
 "book": "Kalshi"
-},
-{
-"gid": "2026_15_BAL_PIT",
-"start": "2026-12-20T13:00:00",
-"kind": "rec_yds",
-"side": "o",
-"line": 39.5,
-"name": "germie bernard",
-"lab": "Germie Bernard 40+ rec yds",
-"p": 0.255,
-"price": 252,
-"book": "Kalshi"
 }
 ],
-"p": 0.0765,
-"d": 10.511,
+"p": 0.099,
+"d": 8.152,
 "first": "2026-12-20T18:00:00+00:00"
 },
 {
@@ -133,13 +133,59 @@
 "line": 1.5,
 "name": "andrei iosivas",
 "lab": "Andrei Iosivas over 1.5 receptions",
-"p": 0.401,
+"p": 0.4003,
 "price": 168,
 "book": "Novig"
 }
 ],
-"p": 0.26868,
+"p": 0.26818,
 "d": 5.01,
+"first": "2026-12-20T18:00:00+00:00",
+"pick": "core"
+},
+{
+"card": "Parlays by payout (your books)",
+"tier": "+600 to +1500",
+"legs": [
+{
+"gid": "2026_15_DEN_LV",
+"start": "2026-12-20T16:25:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 7.5,
+"name": "jonah coleman",
+"lab": "Jonah Coleman over 7.5 rec yds",
+"p": 0.67,
+"price": -115,
+"book": "Hard Rock"
+},
+{
+"gid": "2026_15_JAX_HOU",
+"start": "2026-12-20T13:00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "kayshon boutte",
+"lab": "Kayshon Boutte over 1.5 receptions",
+"p": 0.4361,
+"price": 142,
+"book": "Novig"
+},
+{
+"gid": "2026_15_DAL_LA",
+"start": "2026-12-20T16:25:00",
+"kind": "rec",
+"side": "o",
+"line": 2.5,
+"name": "kyren williams",
+"lab": "Kyren Williams over 2.5 receptions",
+"p": 0.4824,
+"price": 118,
+"book": "Novig"
+}
+],
+"p": 0.14097,
+"d": 9.863,
 "first": "2026-12-20T18:00:00+00:00",
 "pick": "core"
 },
@@ -26391,6 +26437,47 @@
 "first": "2026-12-20T21:05:00+00:00"
 },
 {
+"card": "Sweet-spot edge parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "2026_15_DEN_LV",
+"start": "2026-12-20T21:25:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "jonah coleman",
+"lab": "Jonah Coleman over 1.5 receptions",
+"p": 0.4849,
+"price": 155,
+"book": "Hard Rock",
+"sport": "nfl",
+"edge": 0.2366,
+"fair": 0.4211,
+"main": true
+},
+{
+"gid": "2026_15_NE_KC",
+"start": "2026-12-22T01:15:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "xavier worthy",
+"lab": "Xavier Worthy over 1.5 receptions",
+"p": 0.4374,
+"price": 145,
+"book": "Hard Rock",
+"sport": "nfl",
+"edge": 0.0716,
+"fair": 0.3824,
+"main": true
+}
+],
+"p": 0.2121,
+"d": 6.247,
+"first": "2026-12-20T21:25:00+00:00"
+},
+{
 "card": "NFL edge straights (experimental)",
 "tier": "straight",
 "legs": [
@@ -26402,16 +26489,16 @@
 "line": 1.5,
 "name": "andrei iosivas",
 "lab": "Andrei Iosivas over 1.5 receptions",
-"p": 0.3998,
+"p": 0.399,
 "price": 168,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0714,
+"edge": 0.0694,
 "fair": 0.3567,
 "main": true
 }
 ],
-"p": 0.3998,
+"p": 0.399,
 "d": 2.68,
 "first": "2026-12-20T18:00:00+00:00",
 "pick": "straight"
@@ -26428,17 +26515,43 @@
 "line": 5.5,
 "name": "zay flowers",
 "lab": "Zay Flowers over 5.5 receptions",
-"p": 0.4854,
+"p": 0.4844,
 "price": 120,
 "book": "Hard Rock",
 "sport": "nfl",
-"edge": 0.0679,
+"edge": 0.0656,
 "fair": 0.5235,
 "main": true
 }
 ],
-"p": 0.4854,
+"p": 0.4844,
 "d": 2.2,
+"first": "2026-12-20T18:00:00+00:00",
+"pick": "straight"
+},
+{
+"card": "NFL edge straights (experimental)",
+"tier": "straight",
+"legs": [
+{
+"gid": "2026_15_JAX_HOU",
+"start": "2026-12-20T18:00:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "kayshon boutte",
+"lab": "Kayshon Boutte over 1.5 receptions",
+"p": 0.4355,
+"price": 142,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.0538,
+"fair": 0.3986,
+"main": true
+}
+],
+"p": 0.4355,
+"d": 2.42,
 "first": "2026-12-20T18:00:00+00:00",
 "pick": "straight"
 },
@@ -26454,16 +26567,16 @@
 "line": 1.5,
 "name": "jonah coleman",
 "lab": "Jonah Coleman over 1.5 receptions",
-"p": 0.4845,
+"p": 0.4849,
 "price": 155,
 "book": "Hard Rock",
 "sport": "nfl",
-"edge": 0.2356,
+"edge": 0.2366,
 "fair": 0.4211,
 "main": true
 }
 ],
-"p": 0.4845,
+"p": 0.4849,
 "d": 2.55,
 "first": "2026-12-20T21:25:00+00:00",
 "pick": "straight"
@@ -26480,17 +26593,17 @@
 "line": 2.5,
 "name": "kyren williams",
 "lab": "Kyren Williams over 2.5 receptions",
-"p": 0.4866,
-"price": 116,
+"p": 0.4845,
+"price": 118,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0511,
-"fair": 0.4444,
+"edge": 0.0563,
+"fair": 0.4432,
 "main": true
 }
 ],
-"p": 0.4866,
-"d": 2.16,
+"p": 0.4845,
+"d": 2.18,
 "first": "2026-12-20T21:25:00+00:00",
 "pick": "straight"
 }
