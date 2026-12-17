@@ -2,7 +2,7 @@
 "sport": "nfl",
 "date": "2026-12-20",
 "lock": "2026-12-20T18:00:00+00:00",
-"frozen_at": "2026-12-17T13:08:53.460Z",
+"frozen_at": "2026-12-17T13:27:39.565Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -15,33 +15,67 @@
 "tier": "2-leg",
 "legs": [
 {
+"gid": "2026_15_DEN_LV",
+"start": "2026-12-20T16:25:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 59.5,
+"name": "jaylen waddle",
+"lab": "Jaylen Waddle 60+ rec yds",
+"p": 0.3,
+"price": 198,
+"book": "Kalshi"
+},
+{
 "gid": "2026_15_CIN_CAR",
 "start": "2026-12-20T13:00:00",
 "kind": "rec_yds",
 "side": "o",
-"line": 109.5,
+"line": 119.5,
 "name": "jamarr chase",
-"lab": "Ja'Marr Chase 110+ rec yds",
-"p": 0.355,
-"price": 159,
+"lab": "Ja'Marr Chase 120+ rec yds",
+"p": 0.295,
+"price": 198,
 "book": "Kalshi"
+}
+],
+"p": 0.0885,
+"d": 8.898,
+"first": "2026-12-20T18:00:00+00:00"
+},
+{
+"card": "Parlays by payout (your books)",
+"tier": "+250 to +600",
+"legs": [
+{
+"gid": "2026_15_DEN_LV",
+"start": "2026-12-20T16:25:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 7.5,
+"name": "jonah coleman",
+"lab": "Jonah Coleman over 7.5 rec yds",
+"p": 0.67,
+"price": -115,
+"book": "Hard Rock"
 },
 {
 "gid": "2026_15_DAL_LA",
 "start": "2026-12-20T16:25:00",
-"kind": "rec_yds",
+"kind": "rec",
 "side": "o",
-"line": 29.5,
+"line": 2.5,
 "name": "kyren williams",
-"lab": "Kyren Williams 30+ rec yds",
-"p": 0.24,
-"price": 266,
-"book": "Kalshi"
+"lab": "Kyren Williams over 2.5 receptions",
+"p": 0.5045,
+"price": 109,
+"book": "Novig"
 }
 ],
-"p": 0.0852,
-"d": 9.466,
-"first": "2026-12-20T18:00:00+00:00"
+"p": 0.33803,
+"d": 3.907,
+"first": "2026-12-20T21:25:00+00:00",
+"pick": "core"
 },
 {
 "card": "Same-game parlays",
@@ -28179,73 +28213,6 @@
 "p": 0.0594,
 "d": null,
 "first": "2026-12-20T21:05:00+00:00"
-},
-{
-"card": "Sweet-spot edge parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "2026_15_NE_KC",
-"start": "2026-12-22T01:15:00+00:00",
-"kind": "rec",
-"side": "o",
-"line": 1.5,
-"name": "xavier worthy",
-"lab": "Xavier Worthy over 1.5 receptions",
-"p": 0.5236,
-"price": 145,
-"book": "Hard Rock",
-"sport": "nfl",
-"edge": 0.2829,
-"fair": 0.4987,
-"main": true
-},
-{
-"gid": "2026_15_DEN_LV",
-"start": "2026-12-20T21:25:00+00:00",
-"kind": "rec",
-"side": "o",
-"line": 1.5,
-"name": "jonah coleman",
-"lab": "Jonah Coleman over 1.5 receptions",
-"p": 0.4571,
-"price": 155,
-"book": "Hard Rock",
-"sport": "nfl",
-"edge": 0.1655,
-"fair": 0.3833,
-"main": true
-}
-],
-"p": 0.23934,
-"d": 6.247,
-"first": "2026-12-20T21:25:00+00:00"
-},
-{
-"card": "NFL edge straights (experimental)",
-"tier": "straight",
-"legs": [
-{
-"gid": "2026_15_DEN_LV",
-"start": "2026-12-20T21:25:00+00:00",
-"kind": "rec",
-"side": "o",
-"line": 1.5,
-"name": "jonah coleman",
-"lab": "Jonah Coleman over 1.5 receptions",
-"p": 0.4571,
-"price": 155,
-"book": "Hard Rock",
-"sport": "nfl",
-"edge": 0.1655,
-"fair": 0.3833,
-"main": true
-}
-],
-"p": 0.4571,
-"d": 2.55,
-"first": "2026-12-20T21:25:00+00:00",
-"pick": "straight"
 }
 ],
 "graded": false
