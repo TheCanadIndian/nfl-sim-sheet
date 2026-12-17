@@ -595,6 +595,18 @@ function smWatch(sport, gid, glab, start, name, kinds){
   }).filter(Boolean);
   return L.length ? `<span class="smwl"><span class="smwh">Watch</span>${L.join('')}</span>` : '';
 }
+// a goal-scorer star on each shooter beside the map (owner 2026-12-17: 'Let me add players to the wl from shot map for nhl'): his
+// 'to score' at the best of your books, the same watchlist item as the picked player's 'Watch' strip (anyBook, so it stays lit
+// when the best book changes); nothing once his game has started or the props file has no price for him
+const SM_BK = {'Hard Rock': 'HR', Novig: 'NV', Kalshi: 'K'};
+function smStar(g, name){
+  if (!g || !window.WATCH || !window.MKT || !MKT.propBest) return '';
+  const b = MKT.propBest(g.id, name, 'goal'); if (!b || b.k === 'Pinnacle') return '';
+  const it = {sport: 'nhl', gid: String(g.id), name: MKT.norm(name), kind: 'goal', line: null, book: b.k, o: b.o, fair: null, main: null, anyBook: 1,
+    glab: `${g.away.team} @ ${g.home.team}`, start: g.start_utc || null, lab: `${name} to score`};
+  const px = `${b.o > 0 ? '+' : ''}${b.o}`;
+  return `<span class="smpst" title="${esc(`${name} to score: best of your books ${b.name} ${px}. ☆ adds it to the watchlist (price and fair tracked through the day; 📈 Chart there shows how every book’s price moved).`)}">Goal <b>${px}</b> ${esc(SM_BK[b.k] || b.name)}${WATCH.btn(it)}</span>`;
+}
 function smBlock(off, def, g){
   const SM = D.shotmap, O = SM.teams[off.team], F = SM.teams[def.team];
   if (!O || !F) return `<div class="smb"><h3>${esc(off.team)} attack</h3><div class="empty">No shot data yet.</div></div>`;
@@ -632,13 +644,13 @@ function smBlock(off, def, g){
   const good = pl.filter(p => p._fit != null && p._fit >= 1.08).sort((a, b) => b._fit - a._fit);
   const fitTip = p => `${esc(def.team)} allows ${Math.round((p._fit - 1) * 100)}% more shots than average in the spots ${esc(p.name)} shoots from (his last ${SH[p.id].n} shots). Tested on 2024-26: this mostly reflects how many shots ${esc(def.team)} allows overall, which our shots projection already uses; the location part didn’t predict goals or extra shots.`;
   const srow = p => { const x = SH[p.id], a = (PZ[x.grp] || {}).inner || .25, d = (x.z.inner || 0) - a, gd = p._fit != null && p._fit >= 1.08;
-    return `<button type="button" class="smp${gd ? ' fit' : ''}" data-smp="${esc(off.team)}:${p.id}" aria-pressed="${p.id === selId}">
+    return `<div class="smpw"><button type="button" class="smp${gd ? ' fit' : ''}" data-smp="${esc(off.team)}:${p.id}" aria-pressed="${p.id === selId}">
       <span class="smpn"><b>${esc(p.name)}</b> <small>${esc(p.pos)}</small>${gd ? ` <span class="smfit" data-tip="${fitTip(p)}">fit +${Math.round((p._fit - 1) * 100)}%</span>` : ''}</span>${zb(x.z, x.grp)}
-      <span class="smps"><b class="${d >= .08 ? 'up' : d <= -.08 ? 'dn' : ''}">${Math.round((x.z.inner || 0) * 100)}%</b> in close · ${esc(tyl(x.ty[0][0]))} ${Math.round(x.ty[0][1] * 100)}%</span></button>`; };
+      <span class="smps"><b class="${d >= .08 ? 'up' : d <= -.08 ? 'dn' : ''}">${Math.round((x.z.inner || 0) * 100)}%</b> in close · ${esc(tyl(x.ty[0][0]))} ${Math.round(x.ty[0][1] * 100)}%</span></button>${smStar(g, p.name)}</div>`; };
   const goodLine = good.length ? `<div class="smgood"><span class="small muted">Shoots where ${esc(def.team)} is soft:</span>${good.slice(0, 4).map(p =>
       `<button type="button" class="smfit" data-smp="${esc(off.team)}:${p.id}" data-tip="${fitTip(p)}">${esc(p.name)} +${Math.round((p._fit - 1) * 100)}%</button>`).join('')}</div>` : '';
   // shooters beside the map, a swipe strip above it on phones (owner 2026-12-16: 'I think all shot maps should have player selection like nfl and nba')
-  const shooters = pl.length ? `<div class="smpc"><div class="smph">${esc(off.team)} shooters <small>tap one to see his last shots</small></div>${goodLine}
+  const shooters = pl.length ? `<div class="smpc"><div class="smph">${esc(off.team)} shooters <small>tap one to see his last shots · ☆ adds his goal to the watchlist</small></div>${goodLine}
       <div class="smzk"><span><i class="zi"></i>in close</span><span><i class="zh"></i>high slot</span><span><i class="zp"></i>outside</span><span class="muted">${esc(off.team)} forwards average ${Math.round(((PZ.F || {}).inner || 0) * 100)}% in close, D ${Math.round(((PZ.D || {}).inner || 0) * 100)}%</span></div>
       <div class="smpl">${pl.map(srow).join('')}</div></div>` : '';
   const selNote = S ? `<div class="smsel"><b>${esc(sel.name)}</b>: last ${S.n} shots, <i class="smd-k g"></i>${S.g} goal${S.g === 1 ? '' : 's'} · average ${S.dist} ft out · ${S.ty.map(t => `${esc(tyl(t[0]))} ${Math.round(t[1] * 100)}%`).join(', ')} <button type="button" class="smx" data-smp="${esc(off.team)}:0">clear</button>${g ? smWatch('nhl', g.id, `${g.away.team} @ ${g.home.team}`, g.start_utc, sel.name, [['goal', 'Goal', 'to score', 1]]) : ''}</div>` : '';

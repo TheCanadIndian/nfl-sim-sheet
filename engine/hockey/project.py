@@ -790,6 +790,8 @@ __CSS__
 .zi{background:#ff6347}.zh{background:#f2a65a}.zp{background:color-mix(in srgb,var(--muted) 55%,transparent)}
 .smpl{display:grid;gap:2px}.smp{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(60px,1fr) auto;gap:10px;align-items:center;text-align:left;background:none;border:1px solid transparent;border-radius:7px;padding:6px 8px;color:var(--ink);cursor:pointer;font:inherit;font-size:13px}
 .smp:hover{background:var(--sunk)}.smp.fit{background:color-mix(in srgb,#ff6347 9%,transparent)}
+.smpw{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:0 4px}.smpst{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;color:var(--muted);white-space:nowrap}.smpst b{color:var(--ink);font-weight:600}
+@media(max-width:759px){.smpc .smpw{flex:none;width:168px;grid-template-columns:minmax(0,1fr);align-items:start;scroll-snap-align:start}.smpc .smpw .smp{width:100%}.smpc .smpst{padding:0 8px 2px}}
 .smfit{display:inline-block;border:1px solid color-mix(in srgb,#ff6347 60%,transparent);color:#ff8a6e;border-radius:999px;padding:0 7px;font-size:11.5px;font-weight:600;background:none;font-family:inherit;cursor:pointer;white-space:nowrap}
 .smgood{display:flex;flex-wrap:wrap;gap:5px 6px;align-items:center;font-size:13px}.smgood .smfit{font-size:12.5px;padding:2px 9px}.smp[aria-pressed="true"]{border-color:var(--accent);background:var(--sunk)}
 .smpn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.smpn small{color:var(--muted)}
