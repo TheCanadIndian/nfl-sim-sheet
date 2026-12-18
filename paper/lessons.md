@@ -72,3 +72,4 @@
 - **2026-12-16 evening:** skipped Wednesday. Same picture: Hard Rock alts after moves, one stale Kalshi off-market claim, NHL goal longshots under 25% with ours <= fair. Record unchanged, 2 of 27 settled parlays.
 - **2026-12-17:** Thursday 11:30 run: no games before 6 PM ET (3 NBA, 8 NHL, all 7 PM or later), so no bets. Record unchanged, 2 of 27 settled parlays.
 - **2026-12-17 evening:** skipped Thursday. Account -73% on 27 settled (legs 10 of 36 vs 16.0 priced). Only Gadsden catches had a real gap, and a lone leg can't be paired cleanly; don't fill a ticket with ours = fair legs.
+- **2026-12-18:** Friday 11:30 run: no bet. Only CHI @ OTT starts before 6 PM ET, so no parlay is possible. Record unchanged, 2 of 27 parlays, legs 10 of 36 vs 16.0 priced.
