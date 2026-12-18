@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-18",
 "lock": "2026-12-19T00:00:00+00:00",
-"frozen_at": "2026-12-18T15:43:33.833Z",
+"frozen_at": "2026-12-18T15:50:03.400Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -328,10 +328,10 @@
 "lab": "Trae Young over 9.5 assists",
 "p": 0.3301,
 "fair": 0.3347,
-"price": 189,
-"book": "Kalshi",
+"price": 186,
+"book": "Novig",
 "sport": "nba",
-"edge": -0.0461,
+"edge": -0.056,
 "v": [
 "consensus line up + odds drop",
 "one rung above the main line (8.5)"
@@ -339,7 +339,7 @@
 }
 ],
 "p": 0.09536,
-"d": 9.797,
+"d": 9.695,
 "first": "2026-12-19T00:00:00+00:00",
 "res": null
 },
@@ -546,21 +546,21 @@
 {
 "gid": "401910134",
 "start": "2026-12-19T01:00:00+00:00",
-"kind": "ast",
+"kind": "reb",
 "side": "o",
-"line": 5.5,
+"line": 7.5,
 "name": "max strus",
-"lab": "Max Strus over 5.5 assists",
-"p": 0.09,
-"fair": 0.09,
-"ours": 0.1446,
-"price": 841,
+"lab": "Max Strus over 7.5 rebounds",
+"p": 0.175,
+"fair": 0.175,
+"ours": 0.2628,
+"price": 425,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.3603,
+"edge": 0.3807,
 "grp": "k15n",
 "v": [
-"Kalshi 6+ assists: our chance 14% vs 11% with the fee (+36%)",
+"Kalshi 8+ rebounds: our chance 26% vs 19% with the fee (+38%)",
 "game total 230.5",
 "projected 32 min"
 ]
@@ -588,8 +588,62 @@
 ]
 }
 ],
-"p": 0.0027,
-"d": 220.476,
+"p": 0.00525,
+"d": 123.007,
+"first": "2026-12-19T01:00:00+00:00",
+"res": null
+},
+{
+"card": "Study-pick parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910134",
+"start": "2026-12-19T01:00:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "max strus",
+"lab": "Max Strus over 5.5 assists",
+"p": 0.085,
+"fair": 0.085,
+"ours": 0.1446,
+"price": 841,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.3603,
+"grp": "k15n",
+"v": [
+"Kalshi 6+ assists: our chance 14% vs 11% with the fee (+36%)",
+"game total 230.5",
+"projected 32 min"
+]
+},
+{
+"gid": "401910143",
+"start": "2026-12-19T01:00:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 7.5,
+"name": "domantas sabonis",
+"lab": "Domantas Sabonis over 7.5 assists",
+"p": 0.065,
+"fair": 0.065,
+"ours": 0.0891,
+"price": 1241,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.1951,
+"grp": "k15n",
+"v": [
+"Kalshi 8+ assists: our chance 9% vs 7% with the fee (+20%)",
+"game total 232.5",
+"projected 27 min"
+]
+}
+],
+"p": 0.00553,
+"d": 126.188,
 "first": "2026-12-19T01:00:00+00:00",
 "res": null
 },
@@ -644,60 +698,6 @@
 ],
 "p": 0.00585,
 "d": 126.188,
-"first": "2026-12-19T01:00:00+00:00",
-"res": null
-},
-{
-"card": "Study-pick parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401910134",
-"start": "2026-12-19T01:00:00+00:00",
-"kind": "reb",
-"side": "o",
-"line": 7.5,
-"name": "max strus",
-"lab": "Max Strus over 7.5 rebounds",
-"p": 0.185,
-"fair": 0.185,
-"ours": 0.2628,
-"price": 398,
-"book": "Kalshi",
-"sport": "nba",
-"edge": 0.3089,
-"grp": "k15n",
-"v": [
-"Kalshi 8+ rebounds: our chance 26% vs 20% with the fee (+31%)",
-"game total 230.5",
-"projected 32 min"
-]
-},
-{
-"gid": "401910143",
-"start": "2026-12-19T01:00:00+00:00",
-"kind": "ast",
-"side": "o",
-"line": 7.5,
-"name": "domantas sabonis",
-"lab": "Domantas Sabonis over 7.5 assists",
-"p": 0.065,
-"fair": 0.065,
-"ours": 0.0891,
-"price": 1241,
-"book": "Kalshi",
-"sport": "nba",
-"edge": 0.1951,
-"grp": "k15n",
-"v": [
-"Kalshi 8+ assists: our chance 9% vs 7% with the fee (+20%)",
-"game total 232.5",
-"projected 27 min"
-]
-}
-],
-"p": 0.01203,
-"d": 66.782,
 "first": "2026-12-19T01:00:00+00:00",
 "res": null
 }
