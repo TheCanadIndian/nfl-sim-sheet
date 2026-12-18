@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-18",
 "lock": "2026-12-19T00:00:00+00:00",
-"frozen_at": "2026-12-18T06:52:44.065Z",
+"frozen_at": "2026-12-18T07:08:23.605Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -33,25 +33,25 @@
 ]
 },
 {
-"gid": "401910140",
+"gid": "401910141",
 "start": "2026-12-19T01:00Z",
-"kind": "ast",
+"kind": "reb",
 "side": "o",
-"line": 3.5,
-"name": "amen thompson",
-"lab": "Amen Thompson 4+ ast",
-"p": 0.4392,
-"price": 153,
+"line": 7.5,
+"name": "miles bridges",
+"lab": "Miles Bridges 8+ reb",
+"p": 0.3766,
+"price": 203,
 "book": "Novig",
 "f": [
 "usage",
-"game",
+"rotation",
 "price"
 ]
 }
 ],
-"p": 0.17903,
-"d": 6.199,
+"p": 0.15353,
+"d": 7.423,
 "first": "2026-12-19T00:00:00+00:00",
 "pick": "core",
 "res": null
@@ -61,32 +61,15 @@
 "tier": "2-leg",
 "legs": [
 {
-"gid": "401910140",
-"start": "2026-12-19T01:00Z",
-"kind": "ast",
+"gid": "401910133",
+"start": "2026-12-19T00:00Z",
+"kind": "fg3m",
 "side": "o",
-"line": 3.5,
-"name": "amen thompson",
-"lab": "Amen Thompson 4+ ast",
-"p": 0.4392,
-"price": 153,
-"book": "Novig",
-"f": [
-"usage",
-"game",
-"price"
-]
-},
-{
-"gid": "401910143",
-"start": "2026-12-19T01:00Z",
-"kind": "reb",
-"side": "o",
-"line": 5.5,
-"name": "deandre hunter",
-"lab": "De'Andre Hunter 6+ reb",
-"p": 0.3105,
-"price": 218,
+"line": 4.5,
+"name": "brandon miller",
+"lab": "Brandon Miller 5+ threes",
+"p": 0.2827,
+"price": 252,
 "book": "Kalshi",
 "f": [
 "usage",
@@ -94,12 +77,88 @@
 "rotation",
 "game"
 ]
+},
+{
+"gid": "401910141",
+"start": "2026-12-19T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 7.5,
+"name": "miles bridges",
+"lab": "Miles Bridges 8+ reb",
+"p": 0.3766,
+"price": 203,
+"book": "Novig",
+"f": [
+"usage",
+"rotation",
+"price"
+]
 }
 ],
-"p": 0.13637,
-"d": 8.045,
-"first": "2026-12-19T01:00:00+00:00",
+"p": 0.10647,
+"d": 10.666,
+"first": "2026-12-19T00:00:00+00:00",
 "pick": "core",
+"res": null
+},
+{
+"card": "Confluence parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910134",
+"start": "2026-12-19T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 4.5,
+"name": "brook lopez",
+"lab": "Brook Lopez over 4.5 rebounds",
+"p": 0.4655,
+"price": 113,
+"book": "Novig",
+"f": [
+"usage",
+"rotation"
+],
+"v": [
+"usage",
+"rotation",
+"our model above fair",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.0123
+},
+{
+"gid": "401910142",
+"start": "2026-12-19T01:00Z",
+"kind": "ast",
+"side": "o",
+"line": 1.5,
+"name": "rudy gobert",
+"lab": "Rudy Gobert over 1.5 assists",
+"p": 0.4631,
+"price": 115,
+"book": "Novig",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"our model above fair"
+],
+"sport": "nba",
+"edge": 0.0073
+}
+],
+"p": 0.21557,
+"d": 4.579,
+"first": "2026-12-19T01:00:00+00:00",
 "res": null
 },
 {
@@ -114,106 +173,40 @@
 "line": 1.5,
 "name": "kevin porter",
 "lab": "Kevin Porter Jr. over 1.5 threes",
-"p": 0.2795,
-"fair": 0.2832,
+"p": 0.2761,
+"fair": 0.2796,
 "price": 266,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.023,
+"edge": 0.0104,
 "v": [
 "consensus odds drop",
 "one rung above the main line (0.5)"
-]
-},
-{
-"gid": "401910134",
-"start": "2026-12-19T01:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "max strus",
-"lab": "Max Strus over 2.5 threes",
-"p": 0.3247,
-"fair": 0.3189,
-"price": 203,
-"book": "Novig",
-"sport": "nba",
-"edge": -0.0162,
-"v": [
-"consensus odds drop",
-"one rung above the main line (1.5)"
-]
-}
-],
-"p": 0.09031,
-"d": 11.09,
-"first": "2026-12-19T00:30:00+00:00",
-"res": null
-},
-{
-"card": "Sharp move parlays (experimental)",
-"tier": "3 legs",
-"legs": [
-{
-"gid": "401910137",
-"start": "2026-12-19T00:30Z",
-"kind": "fg3m",
-"side": "o",
-"line": 1.5,
-"name": "kevin porter",
-"lab": "Kevin Porter Jr. over 1.5 threes",
-"p": 0.2795,
-"fair": 0.2832,
-"price": 266,
-"book": "Kalshi",
-"sport": "nba",
-"edge": 0.023,
-"v": [
-"consensus odds drop",
-"one rung above the main line (0.5)"
-]
-},
-{
-"gid": "401910134",
-"start": "2026-12-19T01:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "max strus",
-"lab": "Max Strus over 2.5 threes",
-"p": 0.3247,
-"fair": 0.3189,
-"price": 203,
-"book": "Novig",
-"sport": "nba",
-"edge": -0.0162,
-"v": [
-"consensus odds drop",
-"one rung above the main line (1.5)"
 ]
 },
 {
 "gid": "401910133",
 "start": "2026-12-19T00:00Z",
-"kind": "ast",
+"kind": "fg3m",
 "side": "o",
-"line": 5.5,
-"name": "shai gilgeousalexander",
-"lab": "Shai Gilgeous-Alexander over 5.5 assists",
-"p": 0.4187,
-"fair": 0.419,
-"price": 133,
-"book": "Novig",
+"line": 4.5,
+"name": "brandon miller",
+"lab": "Brandon Miller over 4.5 threes",
+"p": 0.2827,
+"fair": 0.2823,
+"price": 252,
+"book": "Kalshi",
 "sport": "nba",
-"edge": -0.0243,
+"edge": -0.0049,
 "v": [
 "consensus odds drop",
-"one rung above the main line (4.5)"
+"one rung above the main line (3.5)",
+"soft matchup"
 ]
 }
 ],
-"p": 0.03784,
-"d": 25.839,
+"p": 0.07893,
+"d": 12.883,
 "first": "2026-12-19T00:00:00+00:00",
 "res": null
 },
@@ -222,22 +215,22 @@
 "tier": "2 legs",
 "legs": [
 {
-"gid": "401910133",
-"start": "2026-12-19T00:00Z",
+"gid": "401910134",
+"start": "2026-12-19T01:00Z",
 "kind": "ast",
 "side": "o",
-"line": 5.5,
-"name": "shai gilgeousalexander",
-"lab": "Shai Gilgeous-Alexander over 5.5 assists",
-"p": 0.4187,
-"fair": 0.419,
-"price": 133,
-"book": "Novig",
+"line": 3.5,
+"name": "max strus",
+"lab": "Max Strus over 3.5 assists",
+"p": 0.3333,
+"fair": 0.3285,
+"price": 198,
+"book": "Kalshi",
 "sport": "nba",
-"edge": -0.0243,
+"edge": -0.0068,
 "v": [
 "consensus odds drop",
-"one rung above the main line (4.5)"
+"one rung above the main line (2.5)"
 ]
 },
 {
@@ -250,19 +243,19 @@
 "lab": "Jabari Smith Jr. over 6.5 rebounds",
 "p": 0.4261,
 "fair": 0.428,
-"price": 127,
+"price": 133,
 "book": "Novig",
 "sport": "nba",
-"edge": -0.0328,
+"edge": -0.0073,
 "v": [
 "consensus odds drop",
 "one rung above the main line (5.5)"
 ]
 }
 ],
-"p": 0.17933,
-"d": 5.289,
-"first": "2026-12-19T00:00:00+00:00",
+"p": 0.1406,
+"d": 6.943,
+"first": "2026-12-19T01:00:00+00:00",
 "res": null
 }
 ],
