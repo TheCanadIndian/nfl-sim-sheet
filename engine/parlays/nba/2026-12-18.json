@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-18",
 "lock": "2026-12-19T00:00:00+00:00",
-"frozen_at": "2026-12-18T21:27:10.876Z",
+"frozen_at": "2026-12-18T21:31:21.143Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -62,21 +62,21 @@
 "tier": "2-leg",
 "legs": [
 {
-"gid": "401910133",
-"start": "2026-12-19T00:00Z",
+"gid": "401910134",
+"start": "2026-12-19T01:00Z",
 "kind": "reb",
 "side": "o",
-"line": 10.5,
-"name": "moussa diabate",
-"lab": "Moussa Diabate 11+ reb",
-"p": 0.4458,
-"price": 125,
-"book": "Novig",
+"line": 5.5,
+"name": "brook lopez",
+"lab": "Brook Lopez 6+ reb",
+"p": 0.3394,
+"price": 210,
+"book": "Hard Rock",
 "f": [
 "usage",
-"matchup",
 "rotation",
-"game"
+"game",
+"price"
 ]
 },
 {
@@ -98,9 +98,9 @@
 ]
 }
 ],
-"p": 0.13946,
-"d": 9,
-"first": "2026-12-19T00:00:00+00:00",
+"p": 0.10617,
+"d": 12.4,
+"first": "2026-12-19T01:00:00+00:00",
 "pick": "core",
 "res": null
 },
@@ -147,24 +147,24 @@
 {
 "gid": "401910134",
 "start": "2026-12-19T01:00Z",
-"kind": "fg3m",
+"kind": "reb",
 "side": "o",
-"line": 2.5,
-"name": "darius garland",
-"lab": "Darius Garland 3+ threes",
-"p": 0.4112,
-"price": 141,
-"book": "Novig",
+"line": 5.5,
+"name": "brook lopez",
+"lab": "Brook Lopez 6+ reb",
+"p": 0.3394,
+"price": 210,
+"book": "Hard Rock",
 "f": [
 "usage",
-"matchup",
 "rotation",
-"game"
+"game",
+"price"
 ]
 }
 ],
-"p": 0.05793,
-"d": 18.436,
+"p": 0.04782,
+"d": 23.715,
 "first": "2026-12-19T00:00:00+00:00",
 "pick": "longshot",
 "res": null
@@ -173,6 +173,24 @@
 "card": "Path longshots",
 "tier": "3-leg",
 "legs": [
+{
+"gid": "401910133",
+"start": "2026-12-19T00:00Z",
+"kind": "reb",
+"side": "o",
+"line": 10.5,
+"name": "moussa diabate",
+"lab": "Moussa Diabate 11+ reb",
+"p": 0.4458,
+"price": 125,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
 {
 "gid": "401910136",
 "start": "2026-12-19T00:30Z",
@@ -207,29 +225,12 @@
 "rotation",
 "game"
 ]
-},
-{
-"gid": "401910134",
-"start": "2026-12-19T01:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "darius garland",
-"lab": "Darius Garland 3+ threes",
-"p": 0.4112,
-"price": 141,
-"book": "Novig",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-]
 }
 ],
-"p": 0.07037,
-"d": 14.882,
-"first": "2026-12-19T00:30:00+00:00",
+"p": 0.0763,
+"d": 13.894,
+"first": "2026-12-19T00:00:00+00:00",
+"pick": "core",
 "res": null
 },
 {
@@ -256,26 +257,26 @@
 "edge": 0.2453
 },
 {
-"gid": "401910142",
+"gid": "401910134",
 "start": "2026-12-19T01:00Z",
 "kind": "ast",
 "side": "o",
-"line": 4.5,
-"name": "bones hyland",
-"lab": "Bones Hyland over 4.5 assists",
-"p": 0.398,
-"price": 185,
+"line": 2.5,
+"name": "klay thompson",
+"lab": "Klay Thompson over 2.5 assists",
+"p": 0.4599,
+"price": 155,
 "book": "Hard Rock",
 "f": [
-"rotation",
+"usage",
 "game"
 ],
 "sport": "nba",
-"edge": 0.1344
+"edge": 0.1727
 }
 ],
-"p": 0.22029,
-"d": 6.413,
+"p": 0.25455,
+"d": 5.737,
 "first": "2026-12-19T00:00:00+00:00",
 "res": null
 },
@@ -283,6 +284,24 @@
 "card": "Learning parlays (experimental)",
 "tier": "2 legs",
 "legs": [
+{
+"gid": "401910142",
+"start": "2026-12-19T01:00Z",
+"kind": "ast",
+"side": "o",
+"line": 4.5,
+"name": "bones hyland",
+"lab": "Bones Hyland over 4.5 assists",
+"p": 0.3882,
+"price": 185,
+"book": "Hard Rock",
+"f": [
+"rotation",
+"game"
+],
+"sport": "nba",
+"edge": 0.1062
+},
 {
 "gid": "401910137",
 "start": "2026-12-19T00:30Z",
@@ -300,28 +319,10 @@
 ],
 "sport": "nba",
 "edge": 0.1022
-},
-{
-"gid": "401910134",
-"start": "2026-12-19T01:00Z",
-"kind": "ast",
-"side": "o",
-"line": 2.5,
-"name": "klay thompson",
-"lab": "Klay Thompson over 2.5 assists",
-"p": 0.4264,
-"price": 155,
-"book": "Hard Rock",
-"f": [
-"usage",
-"game"
-],
-"sport": "nba",
-"edge": 0.0872
 }
 ],
-"p": 0.20433,
-"d": 5.865,
+"p": 0.18603,
+"d": 6.555,
 "first": "2026-12-19T00:30:00+00:00",
 "res": null
 },
@@ -337,7 +338,7 @@
 "line": 3.5,
 "name": "bam adebayo",
 "lab": "Bam Adebayo over 3.5 assists",
-"p": 0.5219,
+"p": 0.5239,
 "price": 105,
 "book": "Hard Rock",
 "f": [
@@ -354,7 +355,7 @@
 "pinnacle up"
 ],
 "sport": "nba",
-"edge": 0.0633
+"edge": 0.0672
 },
 {
 "gid": "401910142",
@@ -384,7 +385,7 @@
 "edge": 0.0786
 }
 ],
-"p": 0.28047,
+"p": 0.28154,
 "d": 4.1,
 "first": "2026-12-19T01:00:00+00:00",
 "res": null
@@ -486,7 +487,7 @@
 "line": 3.5,
 "name": "bam adebayo",
 "lab": "Bam Adebayo over 3.5 assists",
-"p": 0.5219,
+"p": 0.5239,
 "price": 105,
 "book": "Hard Rock",
 "f": [
@@ -503,7 +504,7 @@
 "pinnacle up"
 ],
 "sport": "nba",
-"edge": 0.0633
+"edge": 0.0672
 },
 {
 "gid": "401910142",
@@ -608,7 +609,7 @@
 "edge": 0.0187
 }
 ],
-"p": 0.03847,
+"p": 0.03862,
 "d": 33.9,
 "first": "2026-12-19T00:00:00+00:00",
 "res": null
@@ -638,6 +639,28 @@
 ]
 },
 {
+"gid": "401910134",
+"start": "2026-12-19T01:00Z",
+"kind": "ast",
+"side": "o",
+"line": 4.5,
+"name": "bam adebayo",
+"lab": "Bam Adebayo over 4.5 assists",
+"p": 0.3627,
+"fair": 0.3666,
+"price": 220,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.1607,
+"v": [
+"Pinnacle odds drop",
+"consensus odds drop",
+"one rung above the main line (3.5)",
+"soft matchup",
+"LC"
+]
+},
+{
 "gid": "401910137",
 "start": "2026-12-19T00:30Z",
 "kind": "reb",
@@ -656,31 +679,9 @@
 "consensus line up",
 "one rung above the main line (8.5)"
 ]
-},
-{
-"gid": "401910134",
-"start": "2026-12-19T01:00Z",
-"kind": "ast",
-"side": "o",
-"line": 4.5,
-"name": "bam adebayo",
-"lab": "Bam Adebayo over 4.5 assists",
-"p": 0.3415,
-"fair": 0.3443,
-"price": 220,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.0929,
-"v": [
-"Pinnacle odds drop",
-"consensus odds drop",
-"one rung above the main line (3.5)",
-"soft matchup",
-"LC"
-]
 }
 ],
-"p": 0.05388,
+"p": 0.05737,
 "d": 33.6,
 "first": "2026-12-19T00:00:00+00:00",
 "res": null
@@ -690,25 +691,23 @@
 "tier": "2 legs",
 "legs": [
 {
-"gid": "401910134",
-"start": "2026-12-19T01:00Z",
-"kind": "ast",
+"gid": "401910137",
+"start": "2026-12-19T00:30Z",
+"kind": "reb",
 "side": "o",
-"line": 4.5,
-"name": "bam adebayo",
-"lab": "Bam Adebayo over 4.5 assists",
-"p": 0.3415,
-"fair": 0.3443,
-"price": 220,
+"line": 9.5,
+"name": "goga bitadze",
+"lab": "Goga Bitadze over 9.5 rebounds",
+"p": 0.3855,
+"fair": 0.3884,
+"price": 200,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0929,
+"edge": 0.1566,
 "v": [
-"Pinnacle odds drop",
-"consensus odds drop",
-"one rung above the main line (3.5)",
-"soft matchup",
-"LC"
+"Pinnacle line up + odds drop",
+"consensus line up",
+"one rung above the main line (8.5)"
 ]
 },
 {
@@ -731,8 +730,8 @@
 ]
 }
 ],
-"p": 0.1329,
-"d": 8.48,
+"p": 0.14992,
+"d": 7.95,
 "first": "2026-12-19T00:00:00+00:00",
 "res": null
 },
@@ -759,38 +758,38 @@
 {
 "gid": "401910134",
 "start": "2026-12-19T01:00:00+00:00",
-"kind": "ast",
+"kind": "fg3m",
 "side": "o",
-"line": 3.5,
-"name": "pelle larsson",
-"lab": "Pelle Larsson over 3.5 assists",
-"p": 0.4705,
-"price": 180,
+"line": 2.5,
+"name": "ryan conwell",
+"lab": "Ryan Conwell over 2.5 threes",
+"p": 0.4457,
+"price": 200,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.3174,
-"fair": 0.4734,
+"edge": 0.3371,
+"fair": 0.4428,
 "main": true
 },
 {
-"gid": "401910142",
+"gid": "401910141",
 "start": "2026-12-19T01:00:00+00:00",
-"kind": "reb",
+"kind": "ast",
 "side": "o",
-"line": 3.5,
-"name": "bones hyland",
-"lab": "Bones Hyland over 3.5 rebounds",
-"p": 0.3057,
+"line": 4.5,
+"name": "jordan goodwin",
+"lab": "Jordan Goodwin over 4.5 assists",
+"p": 0.3246,
 "price": 300,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.2228,
-"fair": 0.3065,
+"edge": 0.2985,
+"fair": 0.3416,
 "main": false
 }
 ],
-"p": 0.05549,
-"d": 39.2,
+"p": 0.05582,
+"d": 42.0,
 "first": "2026-12-19T00:00:00+00:00",
 "res": null
 },
@@ -799,6 +798,22 @@
 "tier": "2 legs",
 "legs": [
 {
+"gid": "401910141",
+"start": "2026-12-19T01:00:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 4.5,
+"name": "jordan goodwin",
+"lab": "Jordan Goodwin over 4.5 assists",
+"p": 0.3246,
+"price": 300,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.2985,
+"fair": 0.3416,
+"main": false
+},
+{
 "gid": "401910142",
 "start": "2026-12-19T01:00:00+00:00",
 "kind": "reb",
@@ -806,34 +821,18 @@
 "line": 3.5,
 "name": "bones hyland",
 "lab": "Bones Hyland over 3.5 rebounds",
-"p": 0.3057,
+"p": 0.3088,
 "price": 300,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.2228,
-"fair": 0.3065,
-"main": false
-},
-{
-"gid": "401910137",
-"start": "2026-12-19T00:30:00+00:00",
-"kind": "reb",
-"side": "o",
-"line": 9.5,
-"name": "goga bitadze",
-"lab": "Goga Bitadze over 9.5 rebounds",
-"p": 0.3827,
-"price": 200,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.148,
-"fair": 0.3884,
+"edge": 0.2354,
+"fair": 0.31,
 "main": false
 }
 ],
-"p": 0.11699,
-"d": 12.0,
-"first": "2026-12-19T00:30:00+00:00",
+"p": 0.10024,
+"d": 16.0,
+"first": "2026-12-19T01:00:00+00:00",
 "res": null
 }
 ],
