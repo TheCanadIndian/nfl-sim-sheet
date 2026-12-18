@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-18",
 "lock": "2026-12-19T00:00:00+00:00",
-"frozen_at": "2026-12-18T20:38:12.987Z",
+"frozen_at": "2026-12-18T20:57:25.099Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -61,16 +61,16 @@
 "tier": "2-leg",
 "legs": [
 {
-"gid": "401910139",
-"start": "2026-12-19T00:00Z",
-"kind": "ast",
+"gid": "401910134",
+"start": "2026-12-19T01:00Z",
+"kind": "reb",
 "side": "o",
-"line": 2.5,
-"name": "jakobe walter",
-"lab": "Ja'Kobe Walter 3+ ast",
-"p": 0.3534,
-"price": 200,
-"book": "Hard Rock",
+"line": 5.5,
+"name": "max strus",
+"lab": "Max Strus 6+ reb",
+"p": 0.4389,
+"price": 141,
+"book": "Novig",
 "f": [
 "usage",
 "rotation",
@@ -97,9 +97,10 @@
 ]
 }
 ],
-"p": 0.11673,
-"d": 12,
-"first": "2026-12-19T00:00:00+00:00",
+"p": 0.145,
+"d": 9.64,
+"first": "2026-12-19T01:00:00+00:00",
+"pick": "core",
 "res": null
 },
 {
@@ -107,21 +108,21 @@
 "tier": "3-leg",
 "legs": [
 {
-"gid": "401910139",
+"gid": "401910133",
 "start": "2026-12-19T00:00Z",
-"kind": "ast",
+"kind": "fg3m",
 "side": "o",
-"line": 2.5,
-"name": "jakobe walter",
-"lab": "Ja'Kobe Walter 3+ ast",
-"p": 0.3534,
-"price": 200,
-"book": "Hard Rock",
+"line": 4.5,
+"name": "brandon miller",
+"lab": "Brandon Miller 5+ threes",
+"p": 0.2743,
+"price": 257,
+"book": "Novig",
 "f": [
 "usage",
+"matchup",
 "rotation",
-"game",
-"price"
+"game"
 ]
 },
 {
@@ -161,8 +162,8 @@
 ]
 }
 ],
-"p": 0.04943,
-"d": 24.582,
+"p": 0.03837,
+"d": 29.253,
 "first": "2026-12-19T00:00:00+00:00",
 "pick": "longshot",
 "res": null
@@ -177,14 +178,13 @@
 "kind": "ast",
 "side": "o",
 "line": 2.5,
-"name": "jakob poeltl",
-"lab": "Jakob Poeltl 3+ ast",
-"p": 0.3689,
-"price": 182,
-"book": "Novig",
+"name": "jakobe walter",
+"lab": "Ja'Kobe Walter 3+ ast",
+"p": 0.3488,
+"price": 200,
+"book": "Hard Rock",
 "f": [
 "usage",
-"matchup",
 "rotation",
 "game"
 ]
@@ -197,7 +197,7 @@
 "line": 3.5,
 "name": "duncan robinson",
 "lab": "Duncan Robinson 4+ threes",
-"p": 0.3963,
+"p": 0.3996,
 "price": 150,
 "book": "Novig",
 "f": [
@@ -210,26 +210,60 @@
 {
 "gid": "401910134",
 "start": "2026-12-19T01:00Z",
-"kind": "reb",
+"kind": "fg3m",
 "side": "o",
-"line": 5.5,
-"name": "max strus",
-"lab": "Max Strus 6+ reb",
-"p": 0.4389,
-"price": 141,
+"line": 2.5,
+"name": "darius garland",
+"lab": "Darius Garland 3+ threes",
+"p": 0.4086,
+"price": 144,
 "book": "Novig",
 "f": [
 "usage",
+"matchup",
 "rotation",
-"game",
-"price"
+"game"
 ]
 }
 ],
-"p": 0.06417,
-"d": 16.991,
+"p": 0.05696,
+"d": 18.3,
 "first": "2026-12-19T00:00:00+00:00",
-"pick": "longshot",
+"res": null
+},
+{
+"card": "Parlays by payout (your books)",
+"tier": "+250 to +600",
+"legs": [
+{
+"gid": "401910134",
+"start": "2026-12-19T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 4.5,
+"name": "brook lopez",
+"lab": "Brook Lopez over 4.5 rebounds",
+"p": 0.5266,
+"price": 110,
+"book": "Hard Rock"
+},
+{
+"gid": "401910142",
+"start": "2026-12-19T01:00Z",
+"kind": "ml",
+"side": "home",
+"line": null,
+"name": null,
+"lab": "MIN moneyline",
+"p": 0.5562,
+"price": -110,
+"book": "Novig"
+}
+],
+"p": 0.29287,
+"d": 4.009,
+"first": "2026-12-19T01:00:00+00:00",
+"pick": "core",
 "res": null
 },
 {
@@ -263,7 +297,7 @@
 "line": 8.5,
 "name": "goga bitadze",
 "lab": "Goga Bitadze over 8.5 rebounds",
-"p": 0.478,
+"p": 0.4748,
 "price": 130,
 "book": "Hard Rock",
 "f": [
@@ -271,10 +305,10 @@
 "game"
 ],
 "sport": "nba",
-"edge": 0.0995
+"edge": 0.092
 }
 ],
-"p": 0.26639,
+"p": 0.26461,
 "d": 4.6,
 "first": "2026-12-19T00:30:00+00:00",
 "res": null
@@ -345,7 +379,7 @@
 "line": 7.5,
 "name": "charles bassey",
 "lab": "Charles Bassey over 7.5 rebounds",
-"p": 0.4864,
+"p": 0.4945,
 "price": 120,
 "book": "Hard Rock",
 "f": [
@@ -358,7 +392,7 @@
 "pinnacle up"
 ],
 "sport": "nba",
-"edge": 0.064
+"edge": 0.0809
 },
 {
 "gid": "401910137",
@@ -368,7 +402,7 @@
 "line": 2.5,
 "name": "trey murphy",
 "lab": "Trey Murphy III over 2.5 assists",
-"p": 0.5094,
+"p": 0.5049,
 "price": 100,
 "book": "Hard Rock",
 "f": [
@@ -385,7 +419,7 @@
 "consensus up"
 ],
 "sport": "nba",
-"edge": 0.0158
+"edge": 0.0073
 },
 {
 "gid": "401910138",
@@ -414,7 +448,7 @@
 "edge": 0.0061
 }
 ],
-"p": 0.03896,
+"p": 0.03926,
 "d": 33.073,
 "first": "2026-12-19T00:00:00+00:00",
 "res": null
@@ -453,19 +487,19 @@
 "line": 12.5,
 "name": "anthony davis",
 "lab": "Anthony Davis over 12.5 rebounds",
-"p": 0.3736,
-"fair": 0.3799,
+"p": 0.3822,
+"fair": 0.389,
 "price": 165,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": -0.01,
+"edge": 0.0129,
 "v": [
 "consensus line up + odds drop",
 "one rung above the main line (11.5)"
 ]
 }
 ],
-"p": 0.12981,
+"p": 0.13292,
 "d": 8.48,
 "first": "2026-12-19T00:00:00+00:00",
 "res": null
@@ -498,16 +532,16 @@
 "line": 5.5,
 "name": "yaxel lendeborg",
 "lab": "Yaxel Lendeborg over 5.5 assists",
-"p": 0.375,
+"p": 0.3771,
 "price": 250,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.3125,
-"fair": 0.3911,
+"edge": 0.3198,
+"fair": 0.3934,
 "main": false
 }
 ],
-"p": 0.20074,
+"p": 0.20186,
 "d": 8.925,
 "first": "2026-12-19T00:00:00+00:00",
 "res": null
@@ -540,12 +574,12 @@
 "line": 5.5,
 "name": "yaxel lendeborg",
 "lab": "Yaxel Lendeborg over 5.5 assists",
-"p": 0.375,
+"p": 0.3771,
 "price": 250,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.3125,
-"fair": 0.3911,
+"edge": 0.3198,
+"fair": 0.3934,
 "main": false
 },
 {
@@ -565,7 +599,7 @@
 "main": false
 }
 ],
-"p": 0.0606,
+"p": 0.06094,
 "d": 35.7,
 "first": "2026-12-19T00:00:00+00:00",
 "res": null
@@ -598,16 +632,16 @@
 "line": 9.5,
 "name": "goga bitadze",
 "lab": "Goga Bitadze over 9.5 rebounds",
-"p": 0.3826,
+"p": 0.3792,
 "price": 200,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.1479,
-"fair": 0.3893,
+"edge": 0.1376,
+"fair": 0.3855,
 "main": false
 }
 ],
-"p": 0.11551,
+"p": 0.11448,
 "d": 12.0,
 "first": "2026-12-19T00:30:00+00:00",
 "res": null
@@ -624,8 +658,8 @@
 "line": 7.5,
 "name": "charles bassey",
 "lab": "Charles Bassey over 7.5 rebounds",
-"p": 0.4864,
-"fair": 0.4864,
+"p": 0.4945,
+"fair": 0.4945,
 "price": 120,
 "book": "Hard Rock",
 "sport": "nba",
@@ -655,7 +689,7 @@
 ]
 }
 ],
-"p": 0.24417,
+"p": 0.24824,
 "d": 4.51,
 "first": "2026-12-19T00:00:00+00:00",
 "res": null
