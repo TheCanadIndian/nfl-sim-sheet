@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-18",
 "lock": "2026-12-19T00:00:00+00:00",
-"frozen_at": "2026-12-18T08:53:00.839Z",
+"frozen_at": "2026-12-18T09:08:52.941Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -12,18 +12,65 @@
 "parlays": [
 {
 "card": "Path longshots",
-"tier": "3-leg",
+"tier": "2-leg",
+"legs": [
+{
+"gid": "401910133",
+"start": "2026-12-19T00:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 4.5,
+"name": "brandon miller",
+"lab": "Brandon Miller 5+ threes",
+"p": 0.278,
+"price": 252,
+"book": "Kalshi",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910139",
+"start": "2026-12-19T00:00Z",
+"kind": "reb",
+"side": "o",
+"line": 9.5,
+"name": "jakob poeltl",
+"lab": "Jakob Poeltl 10+ reb",
+"p": 0.3544,
+"price": 208,
+"book": "Kalshi",
+"f": [
+"usage",
+"rotation",
+"game",
+"price"
+]
+}
+],
+"p": 0.09854,
+"d": 10.842,
+"first": "2026-12-19T00:00:00+00:00",
+"pick": "core",
+"res": null
+},
+{
+"card": "Path longshots",
+"tier": "2-leg",
 "legs": [
 {
 "gid": "401910133",
 "start": "2026-12-19T00:00Z",
 "kind": "reb",
 "side": "o",
-"line": 10.5,
+"line": 11.5,
 "name": "moussa diabate",
-"lab": "Moussa Diabate 11+ reb",
-"p": 0.4328,
-"price": 130,
+"lab": "Moussa Diabate 12+ reb",
+"p": 0.3455,
+"price": 182,
 "book": "Novig",
 "f": [
 "usage",
@@ -35,142 +82,32 @@
 {
 "gid": "401910139",
 "start": "2026-12-19T00:00Z",
-"kind": "ast",
+"kind": "reb",
 "side": "o",
-"line": 2.5,
+"line": 9.5,
 "name": "jakob poeltl",
-"lab": "Jakob Poeltl 3+ ast",
-"p": 0.409,
-"price": 145,
-"book": "Hard Rock",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-]
-},
-{
-"gid": "401910134",
-"start": "2026-12-19T01:00Z",
-"kind": "ast",
-"side": "o",
-"line": 3.5,
-"name": "max strus",
-"lab": "Max Strus 4+ ast",
-"p": 0.378,
-"price": 198,
+"lab": "Jakob Poeltl 10+ reb",
+"p": 0.3544,
+"price": 208,
 "book": "Kalshi",
 "f": [
 "usage",
 "rotation",
+"game",
 "price"
 ]
 }
 ],
-"p": 0.06691,
-"d": 16.792,
+"p": 0.12246,
+"d": 8.686,
 "first": "2026-12-19T00:00:00+00:00",
-"pick": "longshot",
-"res": null
-},
-{
-"card": "Path longshots",
-"tier": "3-leg",
-"legs": [
-{
-"gid": "401910133",
-"start": "2026-12-19T00:00Z",
-"kind": "reb",
-"side": "o",
-"line": 10.5,
-"name": "moussa diabate",
-"lab": "Moussa Diabate 11+ reb",
-"p": 0.4328,
-"price": 130,
-"book": "Novig",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-]
-},
-{
-"gid": "401910134",
-"start": "2026-12-19T01:00Z",
-"kind": "ast",
-"side": "o",
-"line": 3.5,
-"name": "max strus",
-"lab": "Max Strus 4+ ast",
-"p": 0.378,
-"price": 198,
-"book": "Kalshi",
-"f": [
-"usage",
-"rotation",
-"price"
-]
-},
-{
-"gid": "401910143",
-"start": "2026-12-19T01:00Z",
-"kind": "reb",
-"side": "o",
-"line": 5.5,
-"name": "deandre hunter",
-"lab": "De'Andre Hunter 6+ reb",
-"p": 0.3109,
-"price": 218,
-"book": "Kalshi",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-]
-}
-],
-"p": 0.05086,
-"d": 21.796,
-"first": "2026-12-19T00:00:00+00:00",
-"pick": "longshot",
+"pick": "core",
 "res": null
 },
 {
 "card": "Confluence parlays (experimental)",
 "tier": "2 legs",
 "legs": [
-{
-"gid": "401910139",
-"start": "2026-12-19T00:00Z",
-"kind": "ast",
-"side": "o",
-"line": 2.5,
-"name": "jakob poeltl",
-"lab": "Jakob Poeltl over 2.5 assists",
-"p": 0.4063,
-"price": 145,
-"book": "Hard Rock",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-],
-"v": [
-"usage",
-"matchup",
-"rotation",
-"game",
-"our model above fair",
-"consensus up",
-"knee"
-],
-"sport": "nba",
-"edge": 0.002
-},
 {
 "gid": "401910134",
 "start": "2026-12-19T01:00Z",
@@ -194,10 +131,34 @@
 ],
 "sport": "nba",
 "edge": 0.0123
+},
+{
+"gid": "401910135",
+"start": "2026-12-19T00:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 1.5,
+"name": "karlanthony towns",
+"lab": "Karl-Anthony Towns over 1.5 threes",
+"p": 0.4655,
+"price": 115,
+"book": "Hard Rock",
+"f": [
+"usage",
+"matchup"
+],
+"v": [
+"usage",
+"matchup",
+"our model above fair",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.0053
 }
 ],
-"p": 0.18913,
-"d": 5.218,
+"p": 0.21669,
+"d": 4.579,
 "first": "2026-12-19T00:00:00+00:00",
 "res": null
 },
@@ -206,23 +167,22 @@
 "tier": "2 legs",
 "legs": [
 {
-"gid": "401910133",
+"gid": "401910135",
 "start": "2026-12-19T00:00Z",
-"kind": "fg3m",
+"kind": "ast",
 "side": "o",
-"line": 4.5,
-"name": "brandon miller",
-"lab": "Brandon Miller over 4.5 threes",
-"p": 0.2931,
-"fair": 0.2933,
-"price": 252,
+"line": 9.5,
+"name": "trae young",
+"lab": "Trae Young over 9.5 assists",
+"p": 0.3421,
+"fair": 0.3469,
+"price": 208,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.0319,
+"edge": 0.0537,
 "v": [
 "consensus odds drop",
-"one rung above the main line (3.5)",
-"soft matchup"
+"one rung above the main line (7.5)"
 ]
 },
 {
@@ -233,160 +193,27 @@
 "line": 5.5,
 "name": "brook lopez",
 "lab": "Brook Lopez over 5.5 rebounds",
-"p": 0.3217,
-"fair": 0.3112,
+"p": 0.3206,
+"fair": 0.31,
 "price": 208,
 "book": "Kalshi",
 "sport": "nba",
-"edge": -0.0091,
+"edge": -0.0126,
 "v": [
 "consensus odds drop",
 "one rung above the main line (4.5)"
 ]
 }
 ],
-"p": 0.09127,
-"d": 10.842,
+"p": 0.10754,
+"d": 9.486,
 "first": "2026-12-19T00:00:00+00:00",
-"res": null
-},
-{
-"card": "Sharp move parlays (experimental)",
-"tier": "3 legs",
-"legs": [
-{
-"gid": "401910133",
-"start": "2026-12-19T00:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 4.5,
-"name": "brandon miller",
-"lab": "Brandon Miller over 4.5 threes",
-"p": 0.2931,
-"fair": 0.2933,
-"price": 252,
-"book": "Kalshi",
-"sport": "nba",
-"edge": 0.0319,
-"v": [
-"consensus odds drop",
-"one rung above the main line (3.5)",
-"soft matchup"
-]
-},
-{
-"gid": "401910134",
-"start": "2026-12-19T01:00Z",
-"kind": "reb",
-"side": "o",
-"line": 5.5,
-"name": "brook lopez",
-"lab": "Brook Lopez over 5.5 rebounds",
-"p": 0.3217,
-"fair": 0.3112,
-"price": 208,
-"book": "Kalshi",
-"sport": "nba",
-"edge": -0.0091,
-"v": [
-"consensus odds drop",
-"one rung above the main line (4.5)"
-]
-},
-{
-"gid": "401910137",
-"start": "2026-12-19T00:30Z",
-"kind": "fg3m",
-"side": "o",
-"line": 1.5,
-"name": "kevin porter",
-"lab": "Kevin Porter Jr. over 1.5 threes",
-"p": 0.2691,
-"fair": 0.2723,
-"price": 266,
-"book": "Kalshi",
-"sport": "nba",
-"edge": -0.0149,
-"v": [
-"consensus odds drop",
-"one rung above the main line (0.5)"
-]
-}
-],
-"p": 0.02485,
-"d": 39.68,
-"first": "2026-12-19T00:00:00+00:00",
-"res": null
-},
-{
-"card": "Sharp move parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401910137",
-"start": "2026-12-19T00:30Z",
-"kind": "fg3m",
-"side": "o",
-"line": 1.5,
-"name": "kevin porter",
-"lab": "Kevin Porter Jr. over 1.5 threes",
-"p": 0.2691,
-"fair": 0.2723,
-"price": 266,
-"book": "Kalshi",
-"sport": "nba",
-"edge": -0.0149,
-"v": [
-"consensus odds drop",
-"one rung above the main line (0.5)"
-]
-},
-{
-"gid": "401910143",
-"start": "2026-12-19T01:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 4.5,
-"name": "darius acuff",
-"lab": "Darius Acuff Jr. over 4.5 threes",
-"p": 0.2688,
-"fair": 0.2744,
-"price": 266,
-"book": "Kalshi",
-"sport": "nba",
-"edge": -0.0161,
-"v": [
-"consensus odds drop",
-"one rung above the main line (3.5)",
-"soft matchup"
-]
-}
-],
-"p": 0.07472,
-"d": 13.396,
-"first": "2026-12-19T00:30:00+00:00",
 "res": null
 },
 {
 "card": "Sweet-spot edge parlays (experimental)",
 "tier": "2 legs",
 "legs": [
-{
-"gid": "401910135",
-"start": "2026-12-19T00:00:00+00:00",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "jalen brunson",
-"lab": "Jalen Brunson over 2.5 threes",
-"p": 0.3822,
-"price": 178,
-"book": "Novig",
-"sport": "nba",
-"edge": 0.0626,
-"fair": 0.3818,
-"main": false
-},
 {
 "gid": "401910138",
 "start": "2026-12-19T00:30:00+00:00",
@@ -402,10 +229,26 @@
 "edge": 0.0556,
 "fair": 0.4532,
 "main": false
+},
+{
+"gid": "401910133",
+"start": "2026-12-19T00:00:00+00:00",
+"kind": "reb",
+"side": "o",
+"line": 10.5,
+"name": "isaiah hartenstein",
+"lab": "Isaiah Hartenstein over 10.5 rebounds",
+"p": 0.4252,
+"price": 147,
+"book": "Novig",
+"sport": "nba",
+"edge": 0.0503,
+"fair": 0.4283,
+"main": false
 }
 ],
-"p": 0.17772,
-"d": 6.311,
+"p": 0.19772,
+"d": 5.607,
 "first": "2026-12-19T00:00:00+00:00",
 "res": null
 }
