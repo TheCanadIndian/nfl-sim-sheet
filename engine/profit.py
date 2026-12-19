@@ -2039,6 +2039,139 @@ def drate_data(days=30):
                 since=min(ds) if ds else None, days=len(ds))
 
 
+# ---------------------------------------------------------------- is our chance honest? (owner 2026-12-19: 'Yes do all three', after a stats guide:
+# 'log every forecast ... draw this diagram. It shows overconfidence long before your profit does'): every graded bet with our chance,
+# binned by what we said, against how often it hit and what the market's chance was on the same bets. Profit page Breakdowns #b-cal.
+CAL_BINS = (0, .05, .1, .15, .2, .3, .4, .5, .6, .7, .8, 1.0001)
+CAL_MIN, CAL_BIN_MIN = 100, 10                       # bets with our chance before a rule gets a chart; bets before a bin is shown
+CAL_TWIN = (" · pinnacle-anchored", " · consensus-anchored", " · liquidity consensus", " · old 50/50", " · market-anchored")
+
+
+def _cal_one(y):
+    """Calibration of one set of bets (a DataFrame with q = our chance, mk = the market's, y = won, date). With the market's chance on
+    80%+ of the bets, bets without it are dropped so both are read on the same bets."""
+    y = y[y.q.notna() & y.y.notna()]
+    q = pd.to_numeric(y.q, errors="coerce")
+    y = y[(q > 0) & (q < 1)]
+    mk = pd.to_numeric(y.mk, errors="coerce") if "mk" in y else pd.Series(np.nan, index=y.index)
+    hasm = mk.notna() & (mk > 0) & (mk < 1)
+    if len(y) and hasm.mean() >= .8:
+        y, mk = y[hasm], mk[hasm]
+    else:
+        mk = None
+    if len(y) < CAL_MIN:
+        return None
+    q = y.q.astype(float).values
+    o = y.y.astype(float).values
+    days = y.date.values
+    m = None if mk is None else mk.astype(float).values
+    b = np.digitize(q, CAL_BINS) - 1
+    bins = []
+    for i in range(len(CAL_BINS) - 1):
+        k = b == i
+        n = int(k.sum())
+        if n < CAL_BIN_MIN:
+            continue
+        se = _cl_se(o[k], days[k]) if n > 1 else None
+        bins.append([CAL_BINS[i], min(CAL_BINS[i + 1], 1.0), n, round(float(q[k].mean()), 4), round(float(o[k].mean()), 4),
+                     round(1.96 * se, 4) if se else None, None if m is None else round(float(m[k].mean()), 4)])
+    g = o - q
+    se = _cl_se(g, days)
+    out = dict(n=int(len(y)), q=round(float(q.sum()), 1), w=int(o.sum()), g=round(float(g.mean()), 4), gm=round(1.96 * se, 4) if se else None, b=bins)
+    if m is not None:
+        h = o - m
+        se2 = _cl_se(h, days)
+        out.update(m=round(float(m.sum()), 1), h=round(float(h.mean()), 4), hm=round(1.96 * se2, 4) if se2 else None,
+                   same=bool((np.abs(q - m) < 5e-4).mean() > .9))
+    return out
+
+
+def calib_data(df):
+    """{sport: {all: every bet with our own chance once (test twins and rules that use the market's chance left out), rules: [...]}}"""
+    if "q" not in df or "y" not in df:
+        return None
+    out = {}
+    d = df[df.q.notna() & ~df.nb]
+    for sp, x in d.groupby("sport"):
+        rules = [dict(c=c, **r) for c, y in x.groupby("cat") for r in [_cal_one(y)] if r]
+        if not rules:
+            continue
+        rules.sort(key=lambda r: -r["n"])
+        low = x.cat.str.lower()
+        e = x[~np.logical_or.reduce([low.str.contains(t, regex=False).values for t in CAL_TWIN])]
+        mkv = pd.to_numeric(e.mk, errors="coerce")
+        e = e[~((mkv - pd.to_numeric(e.q, errors="coerce")).abs() < 5e-4)].sort_values("cat").drop_duplicates("key")
+        out[sp] = dict(all=_cal_one(e), rules=rules)
+    return out
+
+
+# ---------------------------------------------------------------- droughts to expect (owner 2026-12-19, same request: the stats guide's 'resample your
+# past trades 10,000 times and read the spread of results and drawdowns ... what not to panic about'): each rule's own graded bets replayed as
+# random 30-bet-day months, whole days drawn with replacement (bets on one day win and lose together, so a bad day stays one bad day).
+# $10 a straight, $5 a parlay. It assumes the next month looks like the record so far. Profit page Breakdowns #b-dry.
+DRY_SIMS, DRY_H, DRY_MIN_N, DRY_MIN_D = 2000, 30, 30, 8
+
+
+def _dry_days(y):
+    """One row per bet day (bets in start order): n, day total, lowest and highest point inside the day, worst drop inside the day,
+    leading / trailing / longest losing runs, all lost -- enough to replay any order of whole days exactly."""
+    y = y.assign(_t=y.t0.map(lambda v: _tparse(v) or _T_MAX) if "t0" in y else _T_MAX).sort_values(["date", "_t"], kind="stable")
+    st = np.where(y.cat.str.contains("parlays:|Today's card", regex=True), PARLAY, STRAIGHT)
+    y = y.assign(_u=y.pnl.astype(float).values * st)
+    D = []
+    for _, g in y.groupby("date", sort=True):
+        a = g._u.values
+        c = np.cumsum(a)
+        pk = np.maximum.accumulate(np.concatenate(([0.0], c)))[1:]
+        L = a < 0
+        w = np.flatnonzero(~L)
+        run = best = 0
+        for v in L:
+            run = run + 1 if v else 0
+            best = max(best, run)
+        D.append((len(a), c[-1], c.min(), c.max(), (pk - c).max(), w[0] if len(w) else len(a), len(a) - 1 - w[-1] if len(w) else len(a), best, float(L.all())))
+    return np.array(D, dtype=float)
+
+
+def _dry_scan(A, idx):
+    """Replay day orders idx (sims x days) of the day rows A: longest losing run (bets), longest run of losing days, worst drawdown ($),
+    final result ($)."""
+    n, tot, lo, hi, idd, lead, trail, mx, al = A.T
+    S = idx.shape[0]
+    P, C, DD, cur, best, dcur, dbest = (np.zeros(S) for _ in range(7))
+    for h in range(idx.shape[1]):
+        j = idx[:, h]
+        DD = np.maximum(DD, np.maximum(P - C - lo[j], idd[j]))     # drop from the peak before the day, or inside the day
+        P = np.maximum(P, C + hi[j])
+        C = C + tot[j]
+        a = al[j] > 0
+        best = np.where(a, np.maximum(best, cur + n[j]), np.maximum(best, np.maximum(cur + lead[j], mx[j])))
+        cur = np.where(a, cur + n[j], trail[j])
+        dcur = np.where(tot[j] < 0, dcur + 1, 0)
+        dbest = np.maximum(dbest, dcur)
+    return best, dbest, DD, C
+
+
+def drought_data(df):
+    import zlib
+    x = df[~df.nb]
+    G = [(sp, c, y) for (sp, c), y in x.groupby(["sport", "cat"])]
+    out = []
+    for sp, c, y in G:
+        if len(y) < DRY_MIN_N or y.date.nunique() < DRY_MIN_D:
+            continue
+        A = _dry_days(y)
+        rng = np.random.default_rng(zlib.crc32(c.encode("utf-8")))             # fixed per rule: numbers move only with new results
+        best, dbest, DD, C = _dry_scan(A, rng.integers(0, len(A), size=(DRY_SIMS, DRY_H)))
+        b0, e0, d0, _ = _dry_scan(A, np.arange(len(A))[None, :])
+        out.append(dict(s=sp, c=c, n=int(len(y)), d=int(len(A)), roi=round(float(y.pnl.astype(float).mean()), 4),
+                        so=[int(b0[0]), int(round(float(d0[0]))), int(e0[0])], r=[int(np.median(best)), int(np.percentile(best, 95))],
+                        rd=[int(np.median(dbest)), int(np.percentile(dbest, 95))],
+                        dd=[int(round(float(np.median(DD)))), int(round(float(np.percentile(DD, 95))))],
+                        dn=round(float((C < 0).mean()), 3), mo=int(round(float(np.median(C)))), bm=int(round(len(y) / len(A) * DRY_H))))
+    return out
+
+
 def page_data():
     rows = []                                          # (sport, category, date, pnl, clv)
     for f in glob.glob(os.path.join(OUT, "profit_*.json")):
@@ -2162,7 +2295,8 @@ def page_data():
         thr = threes_data()
     except Exception as e:                                   # noqa: BLE001  (a display section: never take the page down)
         print(f"threes section: skipped ({type(e).__name__}: {e})"); thr = None
-    return dict(overall=dict(**o, roi30=o30["roi"] if o30 else None, n30=o30["n"] if o30 else 0), sports=sports, track=track, since=TRACK_SINCE, feed=feed_data(), edges=edge_bands(), thr=thr, drt=_safe(drate_data))
+    return dict(overall=dict(**o, roi30=o30["roi"] if o30 else None, n30=o30["n"] if o30 else 0), sports=sports, track=track, since=TRACK_SINCE, feed=feed_data(), edges=edge_bands(), thr=thr, drt=_safe(drate_data),
+                cal=_safe(lambda: calib_data(df)), dry=_safe(lambda: drought_data(df)))
 
 
 # ---------------------------------------------------------------- what actually worked (owner 2026-10-21)
@@ -2550,6 +2684,7 @@ PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=
 .sph{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}.sph h2{margin-right:auto}
 .pf small.holdm{display:none}
 @media (max-width:640px){.pf th:nth-child(3),.pf td:nth-child(3),.pf th:nth-child(5),.pf td:nth-child(5),.pf th:nth-child(8),.pf td:nth-child(8){display:none}.pf small.holdm{display:block;margin-top:3px;line-height:1.5}.holdm .hl{display:block}}
+.calw{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-start}.calc{flex:0 1 330px;width:100%;max-width:360px}.calsvg{width:100%;height:auto;display:block}.calsvg text{fill:var(--muted);font:11px var(--body)}.calsvg .calax{fill:var(--ink);font-size:12px}.calkey{display:flex;flex-wrap:wrap;gap:4px 12px;margin:0 0 6px}.calk{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}.calk i{display:inline-block;width:10px;height:10px;border-radius:50%;box-sizing:border-box}.calk i.o{background:#60A5FA}.calk i.m{border:2px solid #95A6B0}.calk i.d{width:16px;height:0;border-radius:0;border-top:2px dashed var(--muted)}.cals{flex:1 1 260px;min-width:0}.calh3{font-size:15px;margin:0 0 6px}.calnum summary{cursor:pointer;color:var(--muted);font-size:13px}.calr{background:none;border:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer;padding:0}.calr:hover{text-decoration:underline}tr.calon td{background:color-mix(in srgb,#60A5FA 13%,transparent)}.calt td:not(.l),.dryt td:not(.l){white-space:nowrap}.calt td small,.dryt td small{display:block;color:var(--muted);font-size:11.5px}.calmore{margin-top:8px;border:1px solid var(--faint);background:none;color:var(--ink);border-radius:999px;padding:4px 12px;font:600 13px var(--body);cursor:pointer}.dryt th.dryg{text-align:center;border-bottom:1px solid var(--faint)}.dryt td small.drym,.calt td small.calbm{display:none}@media (max-width:640px){.dryt td small.drym,.calt td small.calbm{display:block}.calb{display:none}.dryx,.calx{display:none}}
 .bnav{position:sticky;top:var(--tbh,0px);z-index:5;display:flex;gap:6px;overflow-x:auto;padding:8px 0;margin:0 0 12px;background:var(--bg);scrollbar-width:none;align-items:center}.bnav::-webkit-scrollbar{display:none}.bnav .small{flex:none;margin-right:2px}.bnav a{flex:none;border:1px solid var(--faint);border-radius:999px;padding:5px 12px;font:600 13px var(--body);color:var(--ink);text-decoration:none;white-space:nowrap}.bnav a:hover,.bnav a:focus-visible{border-color:var(--ink)}.bnav a.ext{color:var(--muted)}
 .bsec{scroll-margin-top:calc(var(--tbh,0px) + 60px)}.drs .dr1 td{text-align:right}.drs .dr1 td.l{text-align:left}.drs .dr1 td.l small{display:block;color:var(--muted);font-size:11px}.drs .dr1 td.wp{white-space:nowrap}.drt{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;border:1px solid}.drt-tough{color:#fff;background:var(--bad);border-color:var(--bad)}.drt-stough{color:var(--bad)}.drt-neutral{color:var(--muted);border-color:var(--faint)}.drt-ssoft{color:var(--good)}.drt-soft{color:#0b2e17;background:var(--good);border-color:var(--good)}@media (max-width:560px){.drs .wp{display:none}}.thr .thr1 td.l small{display:block;font-weight:400;color:var(--muted);font-size:11px}.thr .thr1 tr.own td.l{box-shadow:inset 3px 0 0 #F2C14E;padding-left:9px}.thr .thr1 td{text-align:right}.thr .thr1 td.l,.thr .thr1 td.hold{text-align:left}.thr .thr1 td small{display:block}.t3r{display:inline-block;font-size:10.5px;font-weight:600;color:#F2C14E;border:1px solid #F2C14E;border-radius:999px;padding:0 6px;margin-left:4px;vertical-align:1px}.thr .thr1 td.wp{white-space:nowrap}.thrmore{margin:6px 0 4px;background:none;border:1px solid var(--line,#2a2f36);color:var(--muted);border-radius:999px;padding:5px 12px;font:inherit;font-size:12.5px;cursor:pointer}.thr h3 small{font-weight:400;font-size:12px}@media (max-width:560px){.thr .wp{display:none}}.fgm table{width:100%;border-collapse:separate;border-spacing:3px;font-size:13px}.fgm th{font-size:12px;color:var(--muted);font-weight:600;text-align:center;padding:2px 4px;vertical-align:bottom}.fgm th small{display:block;font-weight:400;font-size:11px}.fgm td.l,.fgm th.l{text-align:left;padding:4px 6px 4px 0}.fgm td.fgc{text-align:center;border-radius:6px;padding:5px 4px;background:var(--sunk);min-width:64px}.fgm td.fgc b{display:block;font-weight:800;font-size:14px}.fgm td.fgc small{display:block;font-size:11px;color:var(--muted)}.fgm td.up{background:color-mix(in srgb,var(--good) 24%,transparent)}.fgm td.up b{color:var(--good)}.fgm td.dn b{color:var(--bad)}.fgm td.few{opacity:.5}.fgm td.na{background:transparent;color:var(--muted)}.fgm tr.all td{border-bottom:1px solid var(--faint)}.fgm tr.all td.l{font-weight:700}.fgm .upnow{border-left:3px solid var(--good);background:var(--sunk);border-radius:6px;padding:8px 12px;font-size:13.5px;margin:4px 0 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.fgm .upnow .h{font-weight:700;margin-right:4px}.fgm .upnow .h small{font-weight:400;color:var(--muted)}.fgm .upc{border:1px solid color-mix(in srgb,var(--good) 45%,transparent);border-radius:999px;padding:3px 10px;white-space:nowrap}.fgm .upc b{color:var(--good)}.fgm .upc small{color:var(--muted)}.fgm .upnow .more{color:var(--muted);font-size:12.5px}@media (max-width:560px){.fgm .upc{white-space:normal}}.fgm h3{margin:14px 0 4px}@media (max-width:560px){.fgm td.fgc{min-width:0;padding:4px 2px}.fgm td.fgc b{font-size:13px}.fgm td.l{font-size:12px}}.bq{display:block;font-size:12.5px;color:var(--muted);margin:2px 0 8px}
 .crit .crcall{border-left:3px solid var(--good);background:var(--sunk);border-radius:6px;padding:9px 12px;font-size:13.5px;margin:6px 0 10px}.crit .crcall small{display:block;color:var(--muted);margin-top:4px;font-size:12px}
@@ -2937,6 +3072,99 @@ function drSec(){
     <p class="note" style="margin:0 0 6px">Each NBA over gets a grade from tonight’s defense: DvP, the defense’s rest, back-to-back and travel, and its usual rim protector or 3-and-D starter being out (the market over-adjusts for those). The grade is how far that moves the over away from the market price. Built on Kalshi Jan–Apr 2026 and tested on data it never saw: tough matchups ran 3–5 pts under the price; no grade beat the price after the vig. Chips on the NBA page, ladder cards and screener. ${empty ? '<b>First results after tonight’s games.</b>' : ''}</p>
     <div class="tw"><table class="dr1"><thead><tr><th class="l">Grade</th><th>Main lines</th><th class="wp">Won vs priced</th><th title="Over hit rate minus the sharp fair at the last price (points)">Hit vs fair</th><th>Alt lines</th><th title="The study’s unseen tests: hit minus the price on Kalshi (playoffs + 2026-27) / books’ main lines (Oct 24 - Nov 13), in points">Study test</th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
 }
+// ---- Is our chance honest? (owner 2026-12-19: 'Yes do all three', after a stats guide: 'draw this diagram ... it shows overconfidence long
+// before your profit does'): profit.calib_data -> D.cal {sport: {all, rules: [{c, n, q, w, g, gm, m, h, hm, same, b: [[lo, hi, n, said, hit, ±, market]]}]}}
+const CAL = {s: '', r: '', all: 0};
+try { Object.assign(CAL, JSON.parse(localStorage.getItem('profit-cal') || '{}')); } catch (e) {}
+const CAL_SP = ['nfl', 'nhl', 'nba', 'mlb'], CAL_OURS = '#60A5FA', CAL_MKT = '#95A6B0';
+const calP = v => v == null ? '–' : `${Math.round(v * 1000) / 10}%`;
+const calPts = (v, m) => { if (v == null) return '–'; const r = Math.round(v * 1000) / 10, sig = m != null && Math.abs(v) > m;
+  return `<span class="${sig ? (v < 0 ? 'rn' : 'rp') : 'muted'}" title="${m != null ? `95% range ±${(m * 100).toFixed(1)} pts${sig ? '' : ': within noise of honest'}` : ''}">${r > 0 ? '+' : r < 0 ? '−' : ''}${Math.abs(r).toFixed(1)} pts</span>`; };
+function calChart(R){
+  const B = R.b; if (!B.length) return '';
+  const mx = Math.max(...B.map(b => Math.max(b[3], b[4] + (b[5] || 0), b[6] || 0)));
+  const top = Math.min(1, Math.max(.3, Math.ceil(mx * 10 + .2) / 10)), step = top <= .4 ? .05 : .1;
+  const L = 44, T = 10, S = 250, Bm = 40, W = L + S + 14, H = T + S + Bm;
+  const X = v => L + Math.min(v, top) / top * S, Y = v => T + S - Math.min(Math.max(v, 0), top) / top * S;
+  let g = '';
+  const nT = Math.round(top / step) + 1, ev = nT > 6 ? 2 : 1;
+  for (let i = 0; i < nT; i++){ const v = i * step, r = Math.round(v * 100), lab = i % ev === 0;
+    g += `<line x1="${L}" x2="${L + S}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--faint)" stroke-width="1"/><line x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${T + S}" stroke="var(--faint)" stroke-width="1"/>`
+       + (lab ? `<text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${r}%</text><text x="${X(v)}" y="${T + S + 15}" text-anchor="middle">${r}%</text>` : ''); }
+  const diag = `<line x1="${X(0)}" y1="${Y(0)}" x2="${X(top)}" y2="${Y(top)}" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+  const rng = B.filter(b => b[5] != null).map(b => `<line x1="${X(b[3])}" x2="${X(b[3])}" y1="${Y(b[4] - b[5])}" y2="${Y(b[4] + b[5])}" stroke="${CAL_OURS}" stroke-opacity=".5" stroke-width="2"/>`).join('');
+  const mk = B.filter(b => b[6] != null).map(b => `<circle cx="${X(b[6])}" cy="${Y(b[4])}" r="4.5" fill="none" stroke="${CAL_MKT}" stroke-width="2"/>`).join('');
+  const line = `<polyline fill="none" stroke="${CAL_OURS}" stroke-width="2" points="${B.map(b => X(b[3]) + ',' + Y(b[4])).join(' ')}"/>`;
+  const dots = B.map(b => `<circle cx="${X(b[3])}" cy="${Y(b[4])}" r="5" fill="${CAL_OURS}" stroke="var(--bg)" stroke-width="2"/>`).join('');
+  const hit = B.map(b => `<circle class="calh" cx="${X(b[3])}" cy="${Y(b[4])}" r="14" fill="transparent"><title>${b[2]} bets where we said ${calP(b[0])}–${calP(b[1])} (${calP(b[3])} on average): ${calP(b[4])} hit${b[5] != null ? ` (95% range ±${(b[5] * 100).toFixed(1)} pts)` : ''}${b[6] != null ? `; the market said ${calP(b[6])}` : ''}</title></circle>`).join('');
+  return `<svg class="calsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="How often bets hit against the chance we gave them">${g}${diag}${rng}${mk}${line}${dots}${hit}
+    <text x="${L + S / 2}" y="${H - 6}" text-anchor="middle" class="calax">What we said</text><text transform="translate(12 ${T + S / 2}) rotate(-90)" text-anchor="middle" class="calax">How often it hit</text></svg>`;
+}
+function calRead(R){
+  const ran = (g, m) => g == null ? '' : m != null && Math.abs(g) <= m ? 'within noise of honest' : g < 0 ? `ran ${Math.abs(g * 100).toFixed(1)} pts high (claimed too much)` : `ran ${Math.abs(g * 100).toFixed(1)} pts low (claimed too little)`;
+  return `On ${R.n.toLocaleString()} bets we said ${Math.round(R.q).toLocaleString()} would win and <b>${R.w.toLocaleString()}</b> did${R.m != null ? `; the market’s chance said ${Math.round(R.m).toLocaleString()}` : ''}. Our chance ${ran(R.g, R.gm)}${R.m != null && !R.same ? `; the market’s ${ran(R.h, R.hm)}` : ''}.${R.same ? ' This rule bets at the market’s own fair chance, so the two read the same.' : ''}`;
+}
+function calSec(){
+  const C = D.cal; if (!C) return '';
+  const sps = CAL_SP.filter(s => C[s]); if (!sps.length) return '';
+  if (!C[CAL.s]) CAL.s = sps.includes('nba') ? 'nba' : sps[0];
+  const X = C[CAL.s], rules = X.rules;
+  let R = CAL.r ? rules.find(r => r.c === CAL.r) : null; if (CAL.r && !R) CAL.r = '';
+  if (!R) R = X.all || rules[0];
+  const title = CAL.r ? CAL.r : `Every ${CAL.s.toUpperCase()} bet with our own chance, each once`;
+  const btn = (k, v, lab) => `<button type="button" data-calk="${k}" data-calv="${esc(v)}" aria-pressed="${String(CAL[k]) === String(v)}">${lab}</button>`;
+  const bins = `<details class="calnum"><summary>The numbers</summary><div class="aqw"><table class="wt"><thead><tr><th>We said</th><th>Bets</th><th>Average said</th><th>Hit</th><th class="calx">95% range</th><th>Market said</th></tr></thead><tbody>${R.b.map(b => `<tr><td>${calP(b[0])}–${calP(b[1])}</td><td>${b[2].toLocaleString()}</td><td>${calP(b[3])}</td><td><b>${calP(b[4])}</b></td><td class="calx">${b[5] != null ? '±' + (b[5] * 100).toFixed(1) + ' pts' : '–'}</td><td>${calP(b[6])}</td></tr>`).join('')}</tbody></table></div></details>`;
+  const L = CAL.all ? rules : rules.slice(0, 12);
+  const rrow = (c, lab, r, sm) => `<tr class="${(CAL.r || '') === c ? 'calon' : ''}"><td class="l"><button type="button" class="calr" data-calr="${esc(c)}">${lab}</button>${sm ? `<small>${sm}</small>` : ''}<small class="calbm">${r.n.toLocaleString()} bets</small></td><td class="calb">${r.n.toLocaleString()}</td><td>${Math.round(r.q).toLocaleString()} <span class="muted">→</span> <b>${r.w.toLocaleString()}</b></td><td>${calPts(r.g, r.gm)}</td><td class="calx">${r.m != null ? (r.same ? '<span class="muted">same chance</span>' : calPts(r.h, r.hm)) : '<span class="muted">–</span>'}</td></tr>`;
+  const list = `<div class="aqw"><table class="wt calt"><thead><tr><th class="l">Rule</th><th class="calb">Bets</th><th title="Wins our chance added up to → wins that came in">Said → won</th><th title="Hit rate minus our average chance, in points. Red = we claimed too much (the 95% range clears 0); grey = within noise">Ours off by</th><th class="calx" title="Hit rate minus the market’s average chance on the same bets">Market off by</th></tr></thead><tbody>
+    ${X.all ? rrow('', `<b>Every bet with our own chance</b>`, X.all, 'each once; test twins and rules that bet at the market’s chance left out') : ''}${L.map(r => rrow(r.c, esc(r.c), r, r.same ? 'uses the market’s own chance' : '')).join('')}</tbody></table></div>
+    ${rules.length > 12 ? `<button type="button" class="calmore" data-calk="all" data-calv="${CAL.all ? 0 : 1}">${CAL.all ? 'Show fewer rules' : `Show all ${rules.length} rules`}</button>` : ''}`;
+  return `<section class="panel lt" id="calsec"><div class="phead"><h2>Is our chance honest?</h2><span class="small muted">every graded bet with our chance · 100+ bets a rule</span></div>
+    <p class="note" style="margin:0 0 8px">Bets grouped by the chance we gave them, against how often they actually hit. Honest chances sit on the dashed line; points under it mean we claimed too much. The grey rings are the market’s chance on the same bets: when they sit nearer the line than our dots, the market knew more. Read it before the profit: overconfidence shows here long before it shows in the money. Our chance is the one each rule shows (most mix our model with the sharp price); the market’s is the vig-free sharp price (Kalshi: the price paid, fee taken out).</p>
+    <div class="fsw">${sps.map(s => btn('s', s, s.toUpperCase())).join('')}</div>
+    <div class="calw"><div class="calc"><div class="calkey"><span class="calk"><i class="o"></i>Our chance</span><span class="calk"><i class="m"></i>Market’s chance, same bets</span><span class="calk"><i class="d"></i>Honest</span></div>${calChart(R)}</div>
+    <div class="cals"><h3 class="calh3">${esc(title)}</h3><p class="note" style="margin:0 0 8px">${calRead(R)}</p>${bins}</div></div>
+    <h3 class="calh3" style="margin-top:14px">Each rule <small class="muted">tap one to chart it</small></h3>${list}</section>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-calk],[data-calr]'); if (!b) return;
+  if (b.dataset.calr != null){ CAL.r = b.dataset.calr; }
+  else { const k = b.dataset.calk; CAL[k] = k === 'all' ? +b.dataset.calv : b.dataset.calv; if (k === 's'){ CAL.r = ''; CAL.all = 0; } }
+  try { localStorage.setItem('profit-cal', JSON.stringify(CAL)); } catch (x) {}
+  const el = document.getElementById('calsec'); if (el) el.outerHTML = calSec(); });
+// ---- Droughts to expect (owner 2026-12-19, same request: 'resample your past trades ... read the spread of results and drawdowns'):
+// profit.drought_data -> D.dry [{s, c, n, d, roi, so: [run, drawdown, losing days], r: [usual, 1 in 20], rd: [...], dd: [...], dn, mo, bm}]
+const DRY = {s: 'all', up: 1, o: 'n', all: 0};
+try { Object.assign(DRY, JSON.parse(localStorage.getItem('profit-dry') || '{}')); } catch (e) {}
+const dUsd = v => `$${Math.round(Math.abs(v)).toLocaleString()}`;
+const dMon = v => `<span class="${v >= 0 ? 'rp' : 'rn'}">${v >= 0 ? '+' : '−'}${dUsd(v)}</span>`;
+function drySec(){
+  const A = D.dry || []; if (!A.length) return '';
+  const sps = CAL_SP.filter(s => A.some(r => r.s === s));
+  let R = A.filter(r => (DRY.s === 'all' || r.s === DRY.s) && (!DRY.up || r.roi > 0));
+  R.sort(DRY.o === 'roi' ? (a, b) => b.roi - a.roi : DRY.o === 'run' ? (a, b) => b.dd[1] - a.dd[1] : (a, b) => b.n - a.n);
+  const tot = R.length; if (!DRY.all) R = R.slice(0, 15);
+  const btn = (k, v, lab) => `<button type="button" data-dryk="${k}" data-dryv="${v}" aria-pressed="${String(DRY[k]) === String(v)}">${lab}</button>`;
+  const cold = (b, d) => `${b} bet${b === 1 ? '' : 's'} <span class="muted">·</span> ${d} day${d === 1 ? '' : 's'}`;
+  const coldC = (b, d) => `${b} bet${b === 1 ? '' : 's'}<small>${d} day${d === 1 ? '' : 's'}</small>`;
+  const row = r => `<tr><td class="l"><b>${esc(r.c)}</b><small>${r.n.toLocaleString()} bets over ${r.d} bet days · about ${r.bm.toLocaleString()} a month</small>
+      <small class="drym">Cold spell in a month: usual ${cold(r.r[0], r.rd[0])}, 1 in 20 ${cold(r.r[1], r.rd[1])} · drawdown usual ${dUsd(r.dd[0])}, 1 in 20 ${dUsd(r.dd[1])} · a month ends down ${Math.round(r.dn * 100)}%</small></td>
+    <td>${pc(r.roi, 0)}</td><td class="dryx">${coldC(r.so[0], r.so[2])}</td><td class="dryx">${coldC(r.r[0], r.rd[0])}</td><td class="dryx">${coldC(r.r[1], r.rd[1])}</td>
+    <td class="dryx">${dUsd(r.so[1])}</td><td class="dryx">${dUsd(r.dd[0])}</td><td class="dryx"><b>${dUsd(r.dd[1])}</b></td><td class="dryx">${Math.round(r.dn * 100)}%</td><td class="dryx">${dMon(r.mo)}</td></tr>`;
+  return `<section class="panel lt" id="drysec"><div class="phead"><h2>Droughts to expect</h2><span class="small muted">each rule’s own record replayed 2,000 times · $${FE.stake.straight} a straight, $${FE.stake.parlay} a parlay</span></div>
+    <p class="note" style="margin:0 0 8px">How cold each rule can run before it is unusual. Each rule’s graded bets are replayed as 2,000 random months of 30 bet days, drawing whole days at random (bets on one day win and lose together, so a bad day stays one bad day). <b>Cold spell</b> = the most losing bets in a row and the most losing days in a row; <b>drawdown</b> = the biggest drop from a high; <b>usual</b> = the middle month, <b>1 in 20</b> = the worst month in 20. A cold spell inside its 1-in-20 range is normal for that rule, not a sign it broke. It assumes the next month looks like the record so far: a rule with no real edge, or one with a lucky record, will do worse than this. Rules with 30+ bets on 8+ days.</p>
+    <div class="fsw">${btn('s', 'all', 'All sports')}${sps.map(s => btn('s', s, s.toUpperCase())).join('')}</div>
+    <div class="fsw"><span class="small muted">Show</span>${btn('up', 1, 'Up so far')}${btn('up', 0, 'Every rule')}<span class="small muted">Sort</span>${btn('o', 'n', 'Most bets')}${btn('o', 'roi', 'Best return')}${btn('o', 'run', 'Deepest drawdown')}</div>
+    ${tot ? `<div class="aqw"><table class="wt dryt"><thead><tr><th class="l" rowspan="2">Rule</th><th rowspan="2">Return</th><th class="dryx dryg" colspan="3">Cold spell (losing bets / days in a row)</th><th class="dryx dryg" colspan="3">Drawdown</th><th class="dryx" rowspan="2" title="Share of replayed months that end below where they started">A month ends down</th><th class="dryx" rowspan="2" title="The middle month’s result">Usual month</th></tr>
+      <tr><th class="dryx">So far</th><th class="dryx">Usual month</th><th class="dryx">1 in 20</th><th class="dryx">So far</th><th class="dryx">Usual month</th><th class="dryx">1 in 20</th></tr></thead><tbody>${R.map(row).join('')}</tbody></table></div>
+      ${tot > 15 ? `<button type="button" class="calmore" data-dryk="all" data-dryv="${DRY.all ? 0 : 1}">${DRY.all ? 'Show fewer' : `Show all ${tot} rules`}</button>` : ''}` : '<p class="note">No rule fits these filters.</p>'}
+    <p class="note" style="margin:8px 0 0">So far = over the rule’s whole record (its bet days above), so it can run longer than one month.</p></section>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-dryk]'); if (!b) return;
+  const k = b.dataset.dryk; DRY[k] = k === 'up' || k === 'all' ? +b.dataset.dryv : b.dataset.dryv; if (k !== 'all') DRY.all = 0;
+  try { localStorage.setItem('profit-dry', JSON.stringify(DRY)); } catch (x) {}
+  const el = document.getElementById('drysec'); if (el) el.outerHTML = drySec(); });
 const BSEC = [
   ['b-odds', 'Results by odds', 'Which odds ranges have made money?', () => oddsTable()],
   ['b-arch', 'NBA by archetype', 'Which NBA player types, stats and odds win?', () => archOdds()],
@@ -2944,6 +3172,8 @@ const BSEC = [
   ['b-win', 'Winning odds ranges', 'Which NBA archetype and NFL role odds ranges are up? (PDF download)', () => winSec()],
   ['b-crit', 'NBA over criteria', 'Which criteria or mixes beat the price, at the books and at Kalshi?', () => critSec()],
   ['b-edge', 'By claimed edge', 'Do bigger claimed edges hit more often?', () => edgeTable()],
+  ['b-cal', 'Is our chance honest?', 'When we say 20%, does it hit 20% of the time?', () => calSec()],
+  ['b-dry', 'Droughts to expect', 'How cold can each rule run before it is unusual?', () => drySec()],
   ['b-legs', 'Parlay legs', 'Which kinds of parlay legs hit more than expected?', () => legTable()],
   ['b-fg', 'NHL first goal & 2+', 'Which NHL first-goal and 2+ goal bets are up right now?', () => fgSec()],
   ['b-3pt', 'NBA threes', 'Which NBA threes bets are making money?', () => thrSec()],
@@ -2956,7 +3186,7 @@ function breakdowns(){
   return nav + S.map(([id, lab, q, html]) => `<div class="bsec" id="${id}"><span class="bq">${esc(q)}</span>${html}</div>`).join('');
 }
 function bnote(){
-  return `<section class="panel"><p class="note" style="margin:0">Results sliced by odds, NBA archetype, NFL role (and every archetype / role odds range that’s up, with a PDF), NBA criteria (books and Kalshi), claimed edge, parlay legs, every NHL first-goal / 2+ goal version side by side (which are up now) and every NBA threes rule are on the <a href="#breakdowns" data-ptab-go="breakdowns">Breakdowns</a> tab.</p></section>`;
+  return `<section class="panel"><p class="note" style="margin:0">Results sliced by odds, NBA archetype, NFL role (and every archetype / role odds range that’s up, with a PDF), NBA criteria (books and Kalshi), claimed edge, parlay legs, every NHL first-goal / 2+ goal version side by side (which are up now), every NBA threes rule, how honest our chances are and the droughts each rule can have are on the <a href="#breakdowns" data-ptab-go="breakdowns">Breakdowns</a> tab.</p></section>`;
 }
 function render(){
   const O = D.overall;
