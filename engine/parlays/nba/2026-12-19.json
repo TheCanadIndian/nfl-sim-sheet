@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-19",
 "lock": "2026-12-19T23:00:00+00:00",
-"frozen_at": "2026-12-19T22:36:13.334Z",
+"frozen_at": "2026-12-19T22:40:31.737Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -15,54 +15,6 @@
 "tier": "2-leg",
 "legs": [
 {
-"gid": "401910146",
-"start": "2026-12-20T00:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "luguentz dort",
-"lab": "Luguentz Dort 3+ threes",
-"p": 0.3804,
-"price": 178,
-"book": "Novig",
-"f": [
-"usage",
-"rotation",
-"game",
-"price"
-]
-},
-{
-"gid": "401910148",
-"start": "2026-12-20T02:00Z",
-"kind": "ast",
-"side": "o",
-"line": 2.5,
-"name": "walker kessler",
-"lab": "Walker Kessler 3+ ast",
-"p": 0.427,
-"price": 170,
-"book": "Hard Rock",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game",
-"price"
-]
-}
-],
-"p": 0.16243,
-"d": 7.506,
-"first": "2026-12-20T00:00:00+00:00",
-"pick": "core",
-"res": null
-},
-{
-"card": "Path longshots",
-"tier": "2-leg",
-"legs": [
-{
 "gid": "401910145",
 "start": "2026-12-19T23:00Z",
 "kind": "ast",
@@ -70,8 +22,8 @@
 "line": 2.5,
 "name": "naz reid",
 "lab": "Naz Reid 3+ ast",
-"p": 0.3784,
-"price": 163,
+"p": 0.3732,
+"price": 167,
 "book": "Novig",
 "f": [
 "usage",
@@ -100,9 +52,57 @@
 ]
 }
 ],
-"p": 0.16158,
-"d": 7.101,
+"p": 0.15935,
+"d": 7.209,
 "first": "2026-12-19T23:00:00+00:00",
+"pick": "core",
+"res": null
+},
+{
+"card": "Path longshots",
+"tier": "2-leg",
+"legs": [
+{
+"gid": "401910146",
+"start": "2026-12-20T00:00Z",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "onyeka okongwu",
+"lab": "Onyeka Okongwu 4+ ast",
+"p": 0.3518,
+"price": 178,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910148",
+"start": "2026-12-20T02:00Z",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "walker kessler",
+"lab": "Walker Kessler 3+ ast",
+"p": 0.427,
+"price": 170,
+"book": "Hard Rock",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game",
+"price"
+]
+}
+],
+"p": 0.15021,
+"d": 7.506,
+"first": "2026-12-20T00:00:00+00:00",
 "pick": "core",
 "res": null
 },
@@ -118,8 +118,8 @@
 "line": 2.5,
 "name": "naz reid",
 "lab": "Naz Reid 3+ ast",
-"p": 0.3784,
-"price": 163,
+"p": 0.3732,
+"price": 167,
 "book": "Novig",
 "f": [
 "usage",
@@ -136,14 +136,13 @@
 "line": 2.5,
 "name": "luguentz dort",
 "lab": "Luguentz Dort 3+ threes",
-"p": 0.3804,
+"p": 0.37,
 "price": 178,
 "book": "Novig",
 "f": [
 "usage",
 "rotation",
-"game",
-"price"
+"game"
 ]
 },
 {
@@ -165,10 +164,9 @@
 ]
 }
 ],
-"p": 0.04587,
-"d": 23.177,
+"p": 0.044,
+"d": 23.53,
 "first": "2026-12-19T23:00:00+00:00",
-"pick": "longshot",
 "res": null
 },
 {
@@ -210,7 +208,7 @@
 "line": 5.5,
 "name": "matas buzelis",
 "lab": "Matas Buzelis over 5.5 rebounds",
-"p": 0.4251,
+"p": 0.4269,
 "price": 155,
 "book": "Hard Rock",
 "f": [
@@ -225,125 +223,136 @@
 "pinnacle up"
 ],
 "sport": "nba",
-"edge": 0.0751
+"edge": 0.0795
 }
 ],
-"p": 0.2321,
+"p": 0.23309,
 "d": 4.868,
 "first": "2026-12-20T01:00:00+00:00",
 "res": null
 },
 {
-"card": "Confluence parlays (experimental)",
-"tier": "4-leg longshot",
+"card": "Sharp move parlays (experimental)",
+"tier": "2 legs",
 "legs": [
-{
-"gid": "401910148",
-"start": "2026-12-20T02:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "austin reaves",
-"lab": "Austin Reaves over 2.5 threes",
-"p": 0.546,
-"price": -110,
-"book": "Hard Rock",
-"f": [
-"usage",
-"rotation",
-"game"
-],
-"v": [
-"usage",
-"rotation",
-"game",
-"our model above fair",
-"consensus up",
-"pinnacle up"
-],
-"sport": "nba",
-"edge": 0.0446
-},
 {
 "gid": "401910147",
 "start": "2026-12-20T01:00Z",
 "kind": "reb",
 "side": "o",
-"line": 5.5,
+"line": 6.5,
 "name": "matas buzelis",
-"lab": "Matas Buzelis over 5.5 rebounds",
-"p": 0.4251,
-"price": 155,
+"lab": "Matas Buzelis over 6.5 rebounds",
+"p": 0.2897,
+"fair": 0.2926,
+"price": 275,
 "book": "Hard Rock",
-"f": [
-"usage",
-"rotation"
-],
-"v": [
-"usage",
-"rotation",
-"consensus up",
-"lc",
-"pinnacle up"
-],
 "sport": "nba",
-"edge": 0.0751
+"edge": 0.0863,
+"v": [
+"Pinnacle line up",
+"consensus line up",
+"one rung above the main line (5.5)",
+"LC"
+]
+},
+{
+"gid": "401910148",
+"start": "2026-12-20T02:00Z",
+"kind": "ast",
+"side": "o",
+"line": 6.5,
+"name": "jamal murray",
+"lab": "Jamal Murray over 6.5 assists",
+"p": 0.4331,
+"fair": 0.4425,
+"price": 140,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.0394,
+"v": [
+"Pinnacle odds drop",
+"consensus odds drop",
+"one rung above the main line (5.5)",
+"soft matchup"
+]
+}
+],
+"p": 0.12948,
+"d": 9.0,
+"first": "2026-12-20T01:00:00+00:00",
+"res": null
+},
+{
+"card": "Sharp move parlays (experimental)",
+"tier": "3 legs",
+"legs": [
+{
+"gid": "401910147",
+"start": "2026-12-20T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 6.5,
+"name": "matas buzelis",
+"lab": "Matas Buzelis over 6.5 rebounds",
+"p": 0.2897,
+"fair": 0.2926,
+"price": 275,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.0863,
+"v": [
+"Pinnacle line up",
+"consensus line up",
+"one rung above the main line (5.5)",
+"LC"
+]
+},
+{
+"gid": "401910148",
+"start": "2026-12-20T02:00Z",
+"kind": "ast",
+"side": "o",
+"line": 6.5,
+"name": "jamal murray",
+"lab": "Jamal Murray over 6.5 assists",
+"p": 0.4331,
+"fair": 0.4425,
+"price": 140,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.0394,
+"v": [
+"Pinnacle odds drop",
+"consensus odds drop",
+"one rung above the main line (5.5)",
+"soft matchup"
+]
 },
 {
 "gid": "401910146",
 "start": "2026-12-20T00:00Z",
-"kind": "reb",
+"kind": "fg3m",
 "side": "o",
-"line": 7.5,
-"name": "onyeka okongwu",
-"lab": "Onyeka Okongwu over 7.5 rebounds",
-"p": 0.4693,
-"price": 111,
+"line": 2.5,
+"name": "luguentz dort",
+"lab": "Luguentz Dort over 2.5 threes",
+"p": 0.37,
+"fair": 0.3688,
+"price": 178,
 "book": "Novig",
-"f": [
-"usage",
-"rotation",
-"game"
-],
-"v": [
-"usage",
-"rotation",
-"game",
-"our model above fair",
-"consensus up"
-],
 "sport": "nba",
-"edge": 0.0006
-},
-{
-"gid": "401910145",
-"start": "2026-12-19T23:00Z",
-"kind": "reb",
-"side": "o",
-"line": 3.5,
-"name": "coby white",
-"lab": "Coby White over 3.5 rebounds",
-"p": 0.4105,
-"price": 147,
-"book": "Novig",
-"f": [
-"usage",
-"rotation",
-"game"
-],
+"edge": 0.0287,
 "v": [
-"usage",
-"rotation",
-"game",
-"lc"
-],
-"sport": "nba",
-"edge": 0.0097
+"Pinnacle line up + odds drop",
+"consensus odds drop",
+"one rung above the main line (1.5)"
+]
 }
 ],
-"p": 0.04471,
-"d": 25.372,
-"first": "2026-12-19T23:00:00+00:00",
+"p": 0.04775,
+"d": 25.02,
+"first": "2026-12-20T00:00:00+00:00",
 "res": null
 },
 {
@@ -367,25 +376,25 @@
 "main": true
 },
 {
-"gid": "401910145",
-"start": "2026-12-19T23:00:00+00:00",
-"kind": "reb",
+"gid": "401910147",
+"start": "2026-12-20T01:00:00+00:00",
+"kind": "ast",
 "side": "o",
-"line": 3.5,
-"name": "sidy cissoko",
-"lab": "Sidy Cissoko over 3.5 rebounds",
-"p": 0.4082,
-"price": 167,
-"book": "Novig",
+"line": 5.5,
+"name": "tre jones",
+"lab": "Tre Jones over 5.5 assists",
+"p": 0.2986,
+"price": 275,
+"book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0899,
-"fair": 0.4165,
+"edge": 0.1197,
+"fair": 0.3088,
 "main": false
 }
 ],
-"p": 0.17259,
-"d": 8.277,
-"first": "2026-12-19T23:00:00+00:00",
+"p": 0.12625,
+"d": 11.625,
+"first": "2026-12-20T01:00:00+00:00",
 "res": null
 },
 {
@@ -409,6 +418,22 @@
 "main": true
 },
 {
+"gid": "401910147",
+"start": "2026-12-20T01:00:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "tre jones",
+"lab": "Tre Jones over 5.5 assists",
+"p": 0.2986,
+"price": 275,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.1197,
+"fair": 0.3088,
+"main": false
+},
+{
 "gid": "401910145",
 "start": "2026-12-19T23:00:00+00:00",
 "kind": "reb",
@@ -423,26 +448,10 @@
 "edge": 0.0899,
 "fair": 0.4165,
 "main": false
-},
-{
-"gid": "401910147",
-"start": "2026-12-20T01:00:00+00:00",
-"kind": "ast",
-"side": "o",
-"line": 3.5,
-"name": "naji marshall",
-"lab": "Naji Marshall over 3.5 assists",
-"p": 0.3946,
-"price": 174,
-"book": "Novig",
-"sport": "nba",
-"edge": 0.0813,
-"fair": 0.4015,
-"main": false
 }
 ],
-"p": 0.0681,
-"d": 22.679,
+"p": 0.05153,
+"d": 31.039,
 "first": "2026-12-19T23:00:00+00:00",
 "res": null
 }
