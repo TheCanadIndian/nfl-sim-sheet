@@ -106,6 +106,17 @@ jobs:
         run: |
           set +e; python nba/should_run.py; rc=$?; set -e
           if [ $rc -eq 0 ]; then gh workflow run nba.yml || true; fi
+      # NHL rolls to the next day as soon as the night is over (owner 2026-12-19: 'I need games rolled over to the next day as
+      # soon as the last games for the night are done'): hockey/should_run.py --roll says run when every game of last night /
+      # today is final and no full update ran since the last puck drop; the Worker's 30-min NHL check can be up to 30 min late
+      - name: NHL roll check (start an NHL run when the night's last game is final)
+        working-directory: engine
+        run: |
+          set +e; python hockey/should_run.py --roll; rc=$?; set -e
+          if [ $rc -eq 0 ]; then
+            busy=$(gh run list -w nhl.yml -L 5 --json status --jq '[.[] | select(.status=="queued" or .status=="in_progress" or .status=="waiting")] | length' || echo 0)
+            if [ "$busy" = "0" ]; then gh workflow run nhl.yml -f "mode=nhl --auto" || true; else echo "an NHL run is already queued or running"; fi
+          fi
       # NFL news trigger (owner 2026-11-16, Emmett Johnson / Kenneth Walker wk 10: the books moved Friday 2:40 PM, no NFL run
       # Friday 6 PM - Sunday 1 AM): nfl_news.py starts nfl.yml when a projected regular's ESPN status changes, a player's
       # anytime TD / main line jumps since the last NFL run, or Thu-Sat with a game within 48 h and the last run 6+ h old

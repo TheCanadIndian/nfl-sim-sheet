@@ -8,6 +8,9 @@ Runs a full update when:
   - a game tips within the next SOON minutes and hasn't started (late scratches, starters)
   - there's a game later today and the last full update is older than REFRESH_HOURS
   - it's after 10 AM, there were games yesterday, and today's grading hasn't run yet
+  - every game of last night (or today) is over and no full update ran since the last tip: the page rolls to the next
+    day right away (owner 2026-12-19: 'I need games rolled over to the next day as soon as the last games for the night
+    are done'; project.py takes the first day with a game not started)
 """
 
 import datetime as dt
@@ -41,6 +44,12 @@ def main():
     except Exception as e:                                            # noqa: BLE001
         print(f"run: schedule check failed ({type(e).__name__}); running to be safe")
         return 0
+    for day, gs in ((now - pd.Timedelta(days=1), yday), (now, today)):   # ESPN's state 'post' = final or postponed
+        if gs and all(((e.get("status") or {}).get("type") or {}).get("state") == "post" for e in gs):
+            t = max(pd.Timestamp(e["date"]).tz_convert("America/New_York") for e in gs)
+            if last is None or last < t:
+                print(f"run: every {day:%b %d} game is over (last tip {t:%I:%M %p}); rolling the page to the next day")
+                return 0
     upcoming = [pd.Timestamp(e["date"]).tz_convert("America/New_York") for e in today
                 if ((e.get("status") or {}).get("type") or {}).get("state") == "pre"]
     upcoming = [t for t in upcoming if t > now]
