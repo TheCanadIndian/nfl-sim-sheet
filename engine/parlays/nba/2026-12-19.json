@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-19",
 "lock": "2026-12-19T23:00:00+00:00",
-"frozen_at": "2026-12-19T09:23:37.376Z",
+"frozen_at": "2026-12-19T09:37:57.722Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -15,6 +15,52 @@
 "tier": "2-leg",
 "legs": [
 {
+"gid": "401910146",
+"start": "2026-12-20T00:00Z",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "onyeka okongwu",
+"lab": "Onyeka Okongwu 4+ ast",
+"p": 0.3405,
+"price": 189,
+"book": "Kalshi",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910147",
+"start": "2026-12-20T01:00Z",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "santi aldama",
+"lab": "Santi Aldama 4+ ast",
+"p": 0.263,
+"price": 296,
+"book": "Kalshi",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+}
+],
+"p": 0.08956,
+"d": 11.444,
+"first": "2026-12-20T00:00:00+00:00",
+"res": null
+},
+{
+"card": "Path longshots",
+"tier": "2-leg",
+"legs": [
+{
 "gid": "401910145",
 "start": "2026-12-19T23:00Z",
 "kind": "reb",
@@ -22,7 +68,7 @@
 "line": 11.5,
 "name": "donovan clingan",
 "lab": "Donovan Clingan 12+ reb",
-"p": 0.4127,
+"p": 0.4144,
 "price": 144,
 "book": "Novig",
 "f": [
@@ -50,60 +96,41 @@
 ]
 }
 ],
-"p": 0.10857,
+"p": 0.10899,
 "d": 9.662,
 "first": "2026-12-19T23:00:00+00:00",
-"res": null
-},
-{
-"card": "Path longshots",
-"tier": "2-leg",
-"legs": [
-{
-"gid": "401910146",
-"start": "2026-12-20T00:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 3.5,
-"name": "nickeil alexanderwalker",
-"lab": "Nickeil Alexander-Walker 4+ threes",
-"p": 0.4244,
-"price": 130,
-"book": "Novig",
-"f": [
-"usage",
-"rotation",
-"game"
-]
-},
-{
-"gid": "401910147",
-"start": "2026-12-20T01:00Z",
-"kind": "ast",
-"side": "o",
-"line": 3.5,
-"name": "santi aldama",
-"lab": "Santi Aldama 4+ ast",
-"p": 0.263,
-"price": 296,
-"book": "Kalshi",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-]
-}
-],
-"p": 0.11164,
-"d": 9.108,
-"first": "2026-12-20T00:00:00+00:00",
+"pick": "core",
 "res": null
 },
 {
 "card": "Confluence parlays (experimental)",
 "tier": "2 legs",
 "legs": [
+{
+"gid": "401910146",
+"start": "2026-12-20T00:00Z",
+"kind": "ast",
+"side": "o",
+"line": 7.5,
+"name": "dyson daniels",
+"lab": "Dyson Daniels over 7.5 assists",
+"p": 0.4086,
+"price": 147,
+"book": "Novig",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"lc"
+],
+"sport": "nba",
+"edge": 0.0009
+},
 {
 "gid": "401910145",
 "start": "2026-12-19T23:00Z",
@@ -112,7 +139,7 @@
 "line": 11.5,
 "name": "donovan clingan",
 "lab": "Donovan Clingan over 11.5 rebounds",
-"p": 0.4106,
+"p": 0.4123,
 "price": 144,
 "book": "Novig",
 "f": [
@@ -127,37 +154,11 @@
 "our model above fair"
 ],
 "sport": "nba",
-"edge": 0.0071
-},
-{
-"gid": "401910147",
-"start": "2026-12-20T01:00Z",
-"kind": "ast",
-"side": "o",
-"line": 8.5,
-"name": "cooper flagg",
-"lab": "Cooper Flagg over 8.5 assists",
-"p": 0.4765,
-"price": 111,
-"book": "Novig",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-],
-"v": [
-"usage",
-"matchup",
-"rotation",
-"game"
-],
-"sport": "nba",
-"edge": 0.0012
+"edge": 0.011
 }
 ],
-"p": 0.19565,
-"d": 5.148,
+"p": 0.16847,
+"d": 6.027,
 "first": "2026-12-19T23:00:00+00:00",
 "res": null
 },
@@ -185,29 +186,28 @@
 ]
 },
 {
-"gid": "401910147",
-"start": "2026-12-20T01:00Z",
-"kind": "ast",
+"gid": "401910145",
+"start": "2026-12-19T23:00Z",
+"kind": "fg3m",
 "side": "o",
 "line": 3.5,
-"name": "caleb martin",
-"lab": "Caleb Martin over 3.5 assists",
-"p": 0.3805,
-"fair": 0.3782,
-"price": 147,
+"name": "toumani camara",
+"lab": "Toumani Camara over 3.5 threes",
+"p": 0.295,
+"fair": 0.2949,
+"price": 223,
 "book": "Novig",
 "sport": "nba",
-"edge": -0.0603,
+"edge": -0.0472,
 "v": [
 "consensus odds drop",
-"one rung above the main line (2.5)",
-"soft matchup"
+"one rung above the main line (2.5)"
 ]
 }
 ],
-"p": 0.11104,
-"d": 8.126,
-"first": "2026-12-20T00:00:00+00:00",
+"p": 0.08658,
+"d": 10.627,
+"first": "2026-12-19T23:00:00+00:00",
 "res": null
 },
 {
@@ -234,48 +234,47 @@
 ]
 },
 {
-"gid": "401910147",
-"start": "2026-12-20T01:00Z",
-"kind": "ast",
+"gid": "401910145",
+"start": "2026-12-19T23:00Z",
+"kind": "fg3m",
 "side": "o",
 "line": 3.5,
-"name": "caleb martin",
-"lab": "Caleb Martin over 3.5 assists",
-"p": 0.3805,
-"fair": 0.3782,
-"price": 147,
+"name": "toumani camara",
+"lab": "Toumani Camara over 3.5 threes",
+"p": 0.295,
+"fair": 0.2949,
+"price": 223,
 "book": "Novig",
 "sport": "nba",
-"edge": -0.0603,
+"edge": -0.0472,
 "v": [
 "consensus odds drop",
-"one rung above the main line (2.5)",
-"soft matchup"
+"one rung above the main line (2.5)"
 ]
 },
 {
 "gid": "401910148",
 "start": "2026-12-20T02:00Z",
-"kind": "ast",
+"kind": "fg3m",
 "side": "o",
-"line": 9.5,
-"name": "nikola jokic",
-"lab": "Nikola Jokic over 9.5 assists",
-"p": 0.4368,
-"fair": 0.4459,
-"price": 111,
+"line": 3.5,
+"name": "jamal murray",
+"lab": "Jamal Murray over 3.5 threes",
+"p": 0.2853,
+"fair": 0.2886,
+"price": 233,
 "book": "Novig",
 "sport": "nba",
-"edge": -0.0784,
+"edge": -0.0501,
 "v": [
 "consensus odds drop",
-"one rung above the main line (8.5)"
+"one rung above the main line (2.5)"
 ]
 }
 ],
-"p": 0.04951,
-"d": 17.146,
-"first": "2026-12-20T00:00:00+00:00",
+"p": 0.02499,
+"d": 35.387,
+"first": "2026-12-19T23:00:00+00:00",
 "res": null
 }
 ],
