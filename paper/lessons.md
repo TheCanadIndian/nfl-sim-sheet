@@ -74,3 +74,4 @@
 - **2026-12-17 evening:** skipped Thursday. Account -73% on 27 settled (legs 10 of 36 vs 16.0 priced). Only Gadsden catches had a real gap, and a lone leg can't be paired cleanly; don't fill a ticket with ours = fair legs.
 - **2026-12-18:** Friday 11:30 run: no bet. Only CHI @ OTT starts before 6 PM ET, so no parlay is possible. Record unchanged, 2 of 27 parlays, legs 10 of 36 vs 16.0 priced.
 - **2026-12-18 evening:** skipped Friday. NBA edges are Hard Rock alts after moves; the only filtered legs with ours above fair are paused SOG (Dahlin, Marner) and weekend NFL catches / rushing for the Sunday run. Record unchanged, 2 of 27 settled parlays.
+- **2026-12-19:** Saturday 11:30: one $2 Novig 2-leg (Lemon catches 3.5 + Huberdeau SOG 1.5), the only cross-game pair with ours 8+ pts over fair. Unpausing SOG only for the shots rule's own pick; record 2 of 27 settled.
