@@ -1,8 +1,8 @@
 {
 "sport": "nba",
 "date": "2026-12-20",
-"lock": "2026-12-20T20:30:00+00:00",
-"frozen_at": "2026-12-20T09:40:40.270Z",
+"lock": "2026-12-20T23:00:00+00:00",
+"frozen_at": "2026-12-20T09:57:30.476Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -10,6 +10,98 @@
 ],
 "final_at": "2026-12-20T19:30:00+00:00",
 "parlays": [
+{
+"card": "Path longshots",
+"tier": "2-leg",
+"legs": [
+{
+"gid": "401910156",
+"start": "2026-12-21T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 7.5,
+"name": "jalen duren",
+"lab": "Jalen Duren 8+ reb",
+"p": 0.3527,
+"price": 208,
+"book": "Kalshi",
+"f": [
+"usage",
+"rotation",
+"price"
+]
+},
+{
+"gid": "401910158",
+"start": "2026-12-21T03:00Z",
+"kind": "reb",
+"side": "o",
+"line": 7.5,
+"name": "pascal siakam",
+"lab": "Pascal Siakam 8+ reb",
+"p": 0.2528,
+"price": 296,
+"book": "Kalshi",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+}
+],
+"p": 0.08918,
+"d": 12.197,
+"first": "2026-12-21T01:00:00+00:00",
+"pick": "core",
+"res": null
+},
+{
+"card": "Path longshots",
+"tier": "2-leg",
+"legs": [
+{
+"gid": "401910153",
+"start": "2026-12-20T23:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 3.5,
+"name": "zach lavine",
+"lab": "Zach LaVine 4+ threes",
+"p": 0.2593,
+"price": 280,
+"book": "Kalshi",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910156",
+"start": "2026-12-21T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 7.5,
+"name": "jalen duren",
+"lab": "Jalen Duren 8+ reb",
+"p": 0.3527,
+"price": 208,
+"book": "Kalshi",
+"f": [
+"usage",
+"rotation",
+"price"
+]
+}
+],
+"p": 0.09147,
+"d": 11.704,
+"first": "2026-12-20T23:00:00+00:00",
+"pick": "core",
+"res": null
+},
 {
 "card": "Confluence parlays (experimental)",
 "tier": "2 legs",
@@ -79,163 +171,48 @@
 "tier": "2 legs",
 "legs": [
 {
-"gid": "401910156",
-"start": "2026-12-21T01:00Z",
+"gid": "401910158",
+"start": "2026-12-21T03:00Z",
 "kind": "reb",
 "side": "o",
-"line": 3.5,
-"name": "isaiah joe",
-"lab": "Isaiah Joe over 3.5 rebounds",
-"p": 0.4207,
-"fair": 0.4245,
-"price": 173,
+"line": 7.5,
+"name": "pascal siakam",
+"lab": "Pascal Siakam over 7.5 rebounds",
+"p": 0.2528,
+"fair": 0.2537,
+"price": 296,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.1486,
+"edge": 0.0012,
 "v": [
 "consensus odds drop",
-"one rung above the main line (2.5)"
-]
-},
-{
-"gid": "401910150",
-"start": "2026-12-20T20:30Z",
-"kind": "reb",
-"side": "o",
-"line": 5.5,
-"name": "kevin durant",
-"lab": "Kevin Durant over 5.5 rebounds",
-"p": 0.4019,
-"fair": 0.4079,
-"price": 153,
-"book": "Novig",
-"sport": "nba",
-"edge": 0.0169,
-"v": [
-"consensus odds drop",
-"one rung above the main line (4.5)"
-]
-}
-],
-"p": 0.17315,
-"d": 6.907,
-"first": "2026-12-20T20:30:00+00:00",
-"res": null
-},
-{
-"card": "Sharp move parlays (experimental)",
-"tier": "3 legs",
-"legs": [
-{
-"gid": "401910156",
-"start": "2026-12-21T01:00Z",
-"kind": "reb",
-"side": "o",
-"line": 3.5,
-"name": "isaiah joe",
-"lab": "Isaiah Joe over 3.5 rebounds",
-"p": 0.4207,
-"fair": 0.4245,
-"price": 173,
-"book": "Kalshi",
-"sport": "nba",
-"edge": 0.1486,
-"v": [
-"consensus odds drop",
-"one rung above the main line (2.5)"
-]
-},
-{
-"gid": "401910150",
-"start": "2026-12-20T20:30Z",
-"kind": "reb",
-"side": "o",
-"line": 5.5,
-"name": "kevin durant",
-"lab": "Kevin Durant over 5.5 rebounds",
-"p": 0.4019,
-"fair": 0.4079,
-"price": 153,
-"book": "Novig",
-"sport": "nba",
-"edge": 0.0169,
-"v": [
-"consensus odds drop",
-"one rung above the main line (4.5)"
-]
-},
-{
-"gid": "401910155",
-"start": "2026-12-21T00:00Z",
-"kind": "ast",
-"side": "o",
-"line": 5.5,
-"name": "dylan harper",
-"lab": "Dylan Harper over 5.5 assists",
-"p": 0.4085,
-"fair": 0.4119,
-"price": 144,
-"book": "Novig",
-"sport": "nba",
-"edge": -0.0033,
-"v": [
-"consensus odds drop",
-"one rung above the main line (4.5)"
-]
-}
-],
-"p": 0.07132,
-"d": 16.853,
-"first": "2026-12-20T20:30:00+00:00",
-"res": null
-},
-{
-"card": "Sharp move parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401910155",
-"start": "2026-12-21T00:00Z",
-"kind": "ast",
-"side": "o",
-"line": 5.5,
-"name": "dylan harper",
-"lab": "Dylan Harper over 5.5 assists",
-"p": 0.4085,
-"fair": 0.4119,
-"price": 144,
-"book": "Novig",
-"sport": "nba",
-"edge": -0.0033,
-"v": [
-"consensus odds drop",
-"one rung above the main line (4.5)"
-]
-},
-{
-"gid": "401910153",
-"start": "2026-12-20T23:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 3.5,
-"name": "zach lavine",
-"lab": "Zach LaVine over 3.5 threes",
-"p": 0.2593,
-"fair": 0.2593,
-"price": 280,
-"book": "Kalshi",
-"sport": "nba",
-"edge": -0.0146,
-"v": [
-"consensus odds drop",
-"one rung above the main line (2.5)",
+"one rung above the main line (5.5)",
 "soft matchup"
 ]
+},
+{
+"gid": "401910155",
+"start": "2026-12-21T00:00Z",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "dylan harper",
+"lab": "Dylan Harper over 5.5 assists",
+"p": 0.4085,
+"fair": 0.4119,
+"price": 144,
+"book": "Novig",
+"sport": "nba",
+"edge": -0.0033,
+"v": [
+"consensus odds drop",
+"one rung above the main line (4.5)"
+]
 }
 ],
-"p": 0.10681,
-"d": 9.272,
-"first": "2026-12-20T23:00:00+00:00",
+"p": 0.1045,
+"d": 9.662,
+"first": "2026-12-21T00:00:00+00:00",
 "res": null
 }
 ],
