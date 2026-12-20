@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-20",
 "lock": "2026-12-20T20:00:00+00:00",
-"frozen_at": "2026-12-20T18:14:57.904Z",
+"frozen_at": "2026-12-20T18:22:32.947Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -10,6 +10,52 @@
 ],
 "final_at": "2026-12-20T19:00:00+00:00",
 "parlays": [
+{
+"card": "Path longshots",
+"tier": "2-leg",
+"legs": [
+{
+"gid": "401910149",
+"start": "2026-12-20T20:00Z",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "trey murphy",
+"lab": "Trey Murphy III 4+ ast",
+"p": 0.3273,
+"price": 198,
+"book": "Kalshi",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910154",
+"start": "2026-12-21T00:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 4.5,
+"name": "nickeil alexanderwalker",
+"lab": "Nickeil Alexander-Walker 5+ threes",
+"p": 0.3073,
+"price": 240,
+"book": "Kalshi",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+}
+],
+"p": 0.1006,
+"d": 10.132,
+"first": "2026-12-20T20:00:00+00:00",
+"res": null
+},
 {
 "card": "Path longshots",
 "tier": "2-leg",
@@ -58,19 +104,19 @@
 },
 {
 "card": "Path longshots",
-"tier": "2-leg",
+"tier": "3-leg",
 "legs": [
 {
-"gid": "401910153",
-"start": "2026-12-20T23:00Z",
-"kind": "reb",
+"gid": "401910149",
+"start": "2026-12-20T20:00Z",
+"kind": "ast",
 "side": "o",
-"line": 4.5,
-"name": "deandre hunter",
-"lab": "De'Andre Hunter 5+ reb",
-"p": 0.4447,
-"price": 117,
-"book": "Novig",
+"line": 3.5,
+"name": "trey murphy",
+"lab": "Trey Murphy III 4+ ast",
+"p": 0.3273,
+"price": 198,
+"book": "Kalshi",
 "f": [
 "usage",
 "matchup",
@@ -81,25 +127,43 @@
 {
 "gid": "401910154",
 "start": "2026-12-21T00:00Z",
-"kind": "fg3m",
+"kind": "ast",
 "side": "o",
 "line": 4.5,
-"name": "nickeil alexanderwalker",
-"lab": "Nickeil Alexander-Walker 5+ threes",
-"p": 0.3073,
-"price": 240,
-"book": "Kalshi",
+"name": "isaiah hartenstein",
+"lab": "Isaiah Hartenstein 5+ ast",
+"p": 0.4173,
+"price": 140,
+"book": "Hard Rock",
 "f": [
 "usage",
 "matchup",
 "rotation",
 "game"
 ]
+},
+{
+"gid": "401910156",
+"start": "2026-12-21T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 8.5,
+"name": "jalen duren",
+"lab": "Jalen Duren 9+ reb",
+"p": 0.2839,
+"price": 300,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"price"
+]
 }
 ],
-"p": 0.13668,
-"d": 7.378,
-"first": "2026-12-20T23:00:00+00:00",
+"p": 0.03879,
+"d": 28.608,
+"first": "2026-12-20T20:00:00+00:00",
+"pick": "longshot",
 "res": null
 },
 {
@@ -162,70 +226,6 @@
 ],
 "p": 0.03134,
 "d": 35.136,
-"first": "2026-12-20T23:00:00+00:00",
-"pick": "longshot",
-"res": null
-},
-{
-"card": "Path longshots",
-"tier": "3-leg",
-"legs": [
-{
-"gid": "401910153",
-"start": "2026-12-20T23:00Z",
-"kind": "reb",
-"side": "o",
-"line": 4.5,
-"name": "deandre hunter",
-"lab": "De'Andre Hunter 5+ reb",
-"p": 0.4447,
-"price": 117,
-"book": "Novig",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-]
-},
-{
-"gid": "401910154",
-"start": "2026-12-21T00:00Z",
-"kind": "ast",
-"side": "o",
-"line": 4.5,
-"name": "isaiah hartenstein",
-"lab": "Isaiah Hartenstein 5+ ast",
-"p": 0.4173,
-"price": 140,
-"book": "Hard Rock",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-]
-},
-{
-"gid": "401910156",
-"start": "2026-12-21T01:00Z",
-"kind": "reb",
-"side": "o",
-"line": 8.5,
-"name": "jalen duren",
-"lab": "Jalen Duren 9+ reb",
-"p": 0.2839,
-"price": 300,
-"book": "Hard Rock",
-"f": [
-"usage",
-"rotation",
-"price"
-]
-}
-],
-"p": 0.0527,
-"d": 20.832,
 "first": "2026-12-20T23:00:00+00:00",
 "pick": "longshot",
 "res": null
@@ -388,24 +388,24 @@
 "start": "2026-12-20T20:00Z",
 "kind": "ast",
 "side": "o",
-"line": 5.5,
-"name": "kyshawn george",
-"lab": "Kyshawn George over 5.5 assists",
-"p": 0.2656,
-"fair": 0.266,
-"price": 245,
-"book": "Novig",
+"line": 9.5,
+"name": "trae young",
+"lab": "Trae Young over 9.5 assists",
+"p": 0.382,
+"fair": 0.3826,
+"price": 150,
+"book": "Hard Rock",
 "sport": "nba",
-"edge": -0.0836,
+"edge": -0.045,
 "v": [
 "Pinnacle odds drop",
-"one rung above the main line (4.5)",
-"soft matchup"
+"consensus odds drop",
+"one rung above the main line (8.5)"
 ]
 }
 ],
-"p": 0.03654,
-"d": 27.7,
+"p": 0.05256,
+"d": 20.072,
 "first": "2026-12-20T20:00:00+00:00",
 "res": null
 },
@@ -418,19 +418,19 @@
 "start": "2026-12-20T20:00Z",
 "kind": "ast",
 "side": "o",
-"line": 5.5,
-"name": "kyshawn george",
-"lab": "Kyshawn George over 5.5 assists",
-"p": 0.2656,
-"fair": 0.266,
-"price": 245,
-"book": "Novig",
+"line": 9.5,
+"name": "trae young",
+"lab": "Trae Young over 9.5 assists",
+"p": 0.382,
+"fair": 0.3826,
+"price": 150,
+"book": "Hard Rock",
 "sport": "nba",
-"edge": -0.0836,
+"edge": -0.045,
 "v": [
 "Pinnacle odds drop",
-"one rung above the main line (4.5)",
-"soft matchup"
+"consensus odds drop",
+"one rung above the main line (8.5)"
 ]
 },
 {
@@ -453,8 +453,8 @@
 ]
 }
 ],
-"p": 0.09249,
-"d": 9.833,
+"p": 0.13303,
+"d": 7.125,
 "first": "2026-12-20T20:00:00+00:00",
 "res": null
 },
