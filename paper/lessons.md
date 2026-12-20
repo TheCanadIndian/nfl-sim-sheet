@@ -77,3 +77,4 @@
 - **2026-12-19:** Saturday 11:30: one $2 Novig 2-leg (Lemon catches 3.5 + Huberdeau SOG 1.5), the only cross-game pair with ours 8+ pts over fair. Unpausing SOG only for the shots rule's own pick; record 2 of 27 settled.
 - **2026-12-19 evening:** skipped Saturday night. Same picture: Hard Rock alts after Pinnacle moves, sub-25% goal longshots, SOG gaps ~2 pts. Record 2 of 27 parlays (-73%); the Dec 19 catches + SOG 2-leg is pending.
 - **2026-12-20:** Sunday 11:30: two $2 Novig 2-legs of 1 PM main-line catches (gaps 12-19 pts). Recorded legs price 15-16% as parlays, so they pay >6x and take half a unit. Record 3 of 28 settled parlays.
+- **2026-12-20 evening:** skipped Sunday night. Same picture: Hard Rock alts after moves, LC-tag goal longshots under 25%, Novig main legs ours = fair. Record 3 of 30 settled parlays, legs 13 of 41 vs 18.0 priced (-65%).
