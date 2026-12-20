@@ -1,8 +1,8 @@
 {
 "sport": "nba",
 "date": "2026-12-20",
-"lock": "2026-12-20T20:00:00+00:00",
-"frozen_at": "2026-12-20T07:56:50.928Z",
+"lock": "2026-12-20T20:30:00+00:00",
+"frozen_at": "2026-12-20T08:10:22.837Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -14,32 +14,6 @@
 "card": "Confluence parlays (experimental)",
 "tier": "2 legs",
 "legs": [
-{
-"gid": "401910153",
-"start": "2026-12-20T23:00Z",
-"kind": "ast",
-"side": "o",
-"line": 3.5,
-"name": "domantas sabonis",
-"lab": "Domantas Sabonis over 3.5 assists",
-"p": 0.5473,
-"price": -122,
-"book": "Novig",
-"f": [
-"matchup",
-"rotation",
-"game"
-],
-"v": [
-"matchup",
-"rotation",
-"game",
-"our model above fair",
-"consensus up"
-],
-"sport": "nba",
-"edge": 0.0027
-},
 {
 "gid": "401910158",
 "start": "2026-12-21T03:00Z",
@@ -65,11 +39,36 @@
 ],
 "sport": "nba",
 "edge": 0.0006
+},
+{
+"gid": "401910154",
+"start": "2026-12-21T00:00Z",
+"kind": "reb",
+"side": "o",
+"line": 8.5,
+"name": "aday mara",
+"lab": "Aday Mara over 8.5 rebounds",
+"p": 0.4745,
+"price": 100,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"our model above fair"
+],
+"sport": "nba",
+"edge": 0.1127
 }
 ],
-"p": 0.24508,
-"d": 4.04,
-"first": "2026-12-20T23:00:00+00:00",
+"p": 0.21248,
+"d": 4.44,
+"first": "2026-12-21T00:00:00+00:00",
 "res": null
 },
 {
@@ -77,48 +76,47 @@
 "tier": "2 legs",
 "legs": [
 {
+"gid": "401910156",
+"start": "2026-12-21T01:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 3.5,
+"name": "jayson tatum",
+"lab": "Jayson Tatum over 3.5 threes",
+"p": 0.3828,
+"fair": 0.3881,
+"price": 181,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.0758,
+"v": [
+"consensus odds drop",
+"one rung above the main line (2.5)"
+]
+},
+{
 "gid": "401910150",
 "start": "2026-12-20T20:30Z",
 "kind": "ast",
 "side": "o",
-"line": 7.5,
-"name": "alperen sengun",
-"lab": "Alperen Sengun over 7.5 assists",
-"p": 0.4389,
-"fair": 0.4452,
-"price": 135,
-"book": "Novig",
-"sport": "nba",
-"edge": 0.0315,
-"v": [
-"consensus odds drop",
-"one rung above the main line (6.5)"
-]
-},
-{
-"gid": "401910149",
-"start": "2026-12-20T20:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 3.5,
-"name": "trey murphy",
-"lab": "Trey Murphy III over 3.5 threes",
-"p": 0.3199,
-"fair": 0.3209,
-"price": 218,
+"line": 5.5,
+"name": "fred vanvleet",
+"lab": "Fred VanVleet over 5.5 assists",
+"p": 0.3544,
+"fair": 0.353,
+"price": 189,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.0172,
+"edge": 0.0243,
 "v": [
 "consensus odds drop",
-"one rung above the main line (2.5)",
-"soft matchup"
+"one rung above the main line (4.5)"
 ]
 }
 ],
-"p": 0.14286,
-"d": 7.473,
-"first": "2026-12-20T20:00:00+00:00",
+"p": 0.137,
+"d": 8.121,
+"first": "2026-12-20T20:30:00+00:00",
 "res": null
 },
 {
@@ -126,45 +124,6 @@
 "tier": "3 legs",
 "legs": [
 {
-"gid": "401910150",
-"start": "2026-12-20T20:30Z",
-"kind": "ast",
-"side": "o",
-"line": 7.5,
-"name": "alperen sengun",
-"lab": "Alperen Sengun over 7.5 assists",
-"p": 0.4389,
-"fair": 0.4452,
-"price": 135,
-"book": "Novig",
-"sport": "nba",
-"edge": 0.0315,
-"v": [
-"consensus odds drop",
-"one rung above the main line (6.5)"
-]
-},
-{
-"gid": "401910149",
-"start": "2026-12-20T20:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 3.5,
-"name": "trey murphy",
-"lab": "Trey Murphy III over 3.5 threes",
-"p": 0.3199,
-"fair": 0.3209,
-"price": 218,
-"book": "Kalshi",
-"sport": "nba",
-"edge": 0.0172,
-"v": [
-"consensus odds drop",
-"one rung above the main line (2.5)",
-"soft matchup"
-]
-},
-{
 "gid": "401910156",
 "start": "2026-12-21T01:00Z",
 "kind": "fg3m",
@@ -174,19 +133,57 @@
 "lab": "Jayson Tatum over 3.5 threes",
 "p": 0.3828,
 "fair": 0.3881,
-"price": 163,
-"book": "Novig",
+"price": 181,
+"book": "Kalshi",
 "sport": "nba",
-"edge": 0.0069,
+"edge": 0.0758,
 "v": [
 "consensus odds drop",
 "one rung above the main line (2.5)"
 ]
+},
+{
+"gid": "401910150",
+"start": "2026-12-20T20:30Z",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "fred vanvleet",
+"lab": "Fred VanVleet over 5.5 assists",
+"p": 0.3544,
+"fair": 0.353,
+"price": 189,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.0243,
+"v": [
+"consensus odds drop",
+"one rung above the main line (4.5)"
+]
+},
+{
+"gid": "401910154",
+"start": "2026-12-21T00:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "kenrich williams",
+"lab": "Kenrich Williams over 2.5 threes",
+"p": 0.2682,
+"fair": 0.2672,
+"price": 280,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.0193,
+"v": [
+"consensus odds drop",
+"one rung above the main line (1.5)"
+]
 }
 ],
-"p": 0.05545,
-"d": 19.654,
-"first": "2026-12-20T20:00:00+00:00",
+"p": 0.03661,
+"d": 30.859,
+"first": "2026-12-20T20:30:00+00:00",
 "res": null
 },
 {
@@ -194,47 +191,47 @@
 "tier": "2 legs",
 "legs": [
 {
-"gid": "401910156",
-"start": "2026-12-21T01:00Z",
+"gid": "401910154",
+"start": "2026-12-21T00:00Z",
 "kind": "fg3m",
 "side": "o",
-"line": 3.5,
-"name": "jayson tatum",
-"lab": "Jayson Tatum over 3.5 threes",
-"p": 0.3828,
-"fair": 0.3881,
-"price": 163,
-"book": "Novig",
+"line": 2.5,
+"name": "kenrich williams",
+"lab": "Kenrich Williams over 2.5 threes",
+"p": 0.2682,
+"fair": 0.2672,
+"price": 280,
+"book": "Kalshi",
 "sport": "nba",
-"edge": 0.0069,
+"edge": 0.0193,
 "v": [
 "consensus odds drop",
-"one rung above the main line (2.5)"
+"one rung above the main line (1.5)"
 ]
 },
 {
-"gid": "401910153",
-"start": "2026-12-20T23:00Z",
+"gid": "401910155",
+"start": "2026-12-21T00:00Z",
 "kind": "ast",
 "side": "o",
-"line": 3.5,
-"name": "zach lavine",
-"lab": "Zach LaVine over 3.5 assists",
-"p": 0.2497,
-"fair": 0.249,
-"price": 296,
-"book": "Kalshi",
+"line": 5.5,
+"name": "dylan harper",
+"lab": "Dylan Harper over 5.5 assists",
+"p": 0.4085,
+"fair": 0.4119,
+"price": 144,
+"book": "Novig",
 "sport": "nba",
-"edge": -0.0113,
+"edge": -0.0033,
 "v": [
 "consensus odds drop",
-"one rung above the main line (2.5)"
+"one rung above the main line (4.5)"
 ]
 }
 ],
-"p": 0.09664,
-"d": 10.415,
-"first": "2026-12-20T23:00:00+00:00",
+"p": 0.11006,
+"d": 9.272,
+"first": "2026-12-21T00:00:00+00:00",
 "res": null
 }
 ],
