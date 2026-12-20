@@ -2,7 +2,7 @@
 "sport": "nfl",
 "date": "2026-12-20",
 "lock": "2026-12-20T18:00:00+00:00",
-"frozen_at": "2026-12-20T15:07:06.562Z",
+"frozen_at": "2026-12-20T15:14:18.030Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -114,18 +114,18 @@
 },
 {
 "card": "Parlays by payout (your books)",
-"tier": "+600 to +1500",
+"tier": "+250 to +600",
 "legs": [
 {
-"gid": "2026_15_CLE_NYG",
+"gid": "2026_15_IND_TEN",
 "start": "2026-12-20T13:00:00",
-"kind": "rec",
+"kind": "rec_yds",
 "side": "o",
-"line": 1.5,
-"name": "cam skattebo",
-"lab": "Cam Skattebo over 1.5 receptions",
-"p": 0.406,
-"price": 165,
+"line": 37.5,
+"name": "tyler warren",
+"lab": "Tyler Warren over 37.5 rec yds",
+"p": 0.5597,
+"price": -114,
 "book": "Novig"
 },
 {
@@ -134,29 +134,16 @@
 "kind": "rec",
 "side": "o",
 "line": 2.5,
-"name": "germie bernard",
-"lab": "Germie Bernard over 2.5 receptions",
-"p": 0.4596,
-"price": 134,
-"book": "Novig"
-},
-{
-"gid": "2026_15_IND_TEN",
-"start": "2026-12-20T13:00:00",
-"kind": "rec",
-"side": "o",
-"line": 4.5,
-"name": "tyler warren",
-"lab": "Tyler Warren over 4.5 receptions",
-"p": 0.4812,
-"price": 123,
+"name": "mark andrews",
+"lab": "Mark Andrews over 2.5 receptions",
+"p": 0.4837,
+"price": 118,
 "book": "Novig"
 }
 ],
-"p": 0.08979,
-"d": 13.828,
+"p": 0.27075,
+"d": 4.092,
 "first": "2026-12-20T18:00:00+00:00",
-"pick": "core",
 "res": null
 },
 {
@@ -176,32 +163,67 @@
 "book": "Novig"
 },
 {
+"gid": "2026_15_CLE_NYG",
+"start": "2026-12-20T13:00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "cam skattebo",
+"lab": "Cam Skattebo over 1.5 receptions",
+"p": 0.4046,
+"price": 165,
+"book": "Novig"
+}
+],
+"p": 0.16149,
+"d": 7.526,
+"first": "2026-12-20T18:00:00+00:00",
+"pick": "core",
+"res": null
+},
+{
+"card": "Parlays by payout (your books)",
+"tier": "+600 to +1500",
+"legs": [
+{
+"gid": "2026_15_IND_TEN",
+"start": "2026-12-20T13:00:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 37.5,
+"name": "tyler warren",
+"lab": "Tyler Warren over 37.5 rec yds",
+"p": 0.5597,
+"price": -114,
+"book": "Novig"
+},
+{
 "gid": "2026_15_BAL_PIT",
 "start": "2026-12-20T13:00:00",
 "kind": "rec",
 "side": "o",
-"line": 2.5,
-"name": "germie bernard",
-"lab": "Germie Bernard over 2.5 receptions",
-"p": 0.4596,
-"price": 134,
-"book": "Novig"
+"line": 1.5,
+"name": "michael pittman",
+"lab": "Michael Pittman over 1.5 receptions",
+"p": 0.4526,
+"price": 135,
+"book": "Hard Rock"
 },
 {
-"gid": "2026_15_IND_TEN",
-"start": "2026-12-20T13:00:00",
+"gid": "2026_15_DAL_LA",
+"start": "2026-12-20T16:25:00",
 "kind": "rec",
 "side": "o",
-"line": 4.5,
-"name": "tyler warren",
-"lab": "Tyler Warren over 4.5 receptions",
-"p": 0.4812,
+"line": 1.5,
+"name": "tutu atwell",
+"lab": "Tutu Atwell over 1.5 receptions",
+"p": 0.4721,
 "price": 123,
 "book": "Novig"
 }
 ],
-"p": 0.08827,
-"d": 14.82,
+"p": 0.1196,
+"d": 9.837,
 "first": "2026-12-20T18:00:00+00:00",
 "pick": "core",
 "res": null
@@ -211,18 +233,6 @@
 "tier": "+300 to +1000",
 "legs": [
 {
-"gid": "2026_15_DET_MIN",
-"start": "2026-12-20T20:20:00",
-"kind": "rec",
-"side": "u",
-"line": 6.5,
-"name": "amonra st brown",
-"lab": "Amonra St Brown under 6.5 receptions",
-"p": 0.5528,
-"price": 139,
-"book": "Novig"
-},
-{
 "gid": "2026_15_NYJ_ARI",
 "start": "2026-12-20T16:05:00",
 "kind": "rec",
@@ -230,20 +240,10 @@
 "line": 1.5,
 "name": "reggie virgil",
 "lab": "Reggie Virgil under 1.5 receptions",
-"p": 0.5344,
+"p": 0.5336,
 "price": 103,
 "book": "Novig"
-}
-],
-"p": 0.29544,
-"d": 4.852,
-"first": "2026-12-20T21:05:00+00:00",
-"res": null
 },
-{
-"card": "Value-tag parlays (higher odds)",
-"tier": "+300 to +1000",
-"legs": [
 {
 "gid": "2026_15_DET_MIN",
 "start": "2026-12-20T20:20:00",
@@ -255,7 +255,17 @@
 "p": 0.5528,
 "price": 139,
 "book": "Novig"
+}
+],
+"p": 0.29499,
+"d": 4.852,
+"first": "2026-12-20T21:05:00+00:00",
+"res": null
 },
+{
+"card": "Value-tag parlays (higher odds)",
+"tier": "+1000 to +3000",
+"legs": [
 {
 "gid": "2026_15_NYJ_ARI",
 "start": "2026-12-20T16:05:00",
@@ -264,13 +274,37 @@
 "line": 4.5,
 "name": "garrett wilson",
 "lab": "Garrett Wilson under 4.5 receptions",
-"p": 0.5103,
+"p": 0.5096,
 "price": 109,
+"book": "Novig"
+},
+{
+"gid": "2026_15_DET_MIN",
+"start": "2026-12-20T20:20:00",
+"kind": "rec",
+"side": "u",
+"line": 6.5,
+"name": "amonra st brown",
+"lab": "Amonra St Brown under 6.5 receptions",
+"p": 0.5528,
+"price": 139,
+"book": "Novig"
+},
+{
+"gid": "2026_15_DAL_LA",
+"start": "2026-12-20T16:25:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "tutu atwell",
+"lab": "Tutu Atwell over 1.5 receptions",
+"p": 0.4721,
+"price": 123,
 "book": "Novig"
 }
 ],
-"p": 0.28212,
-"d": 4.995,
+"p": 0.13301,
+"d": 11.139,
 "first": "2026-12-20T21:05:00+00:00",
 "res": null
 },
@@ -29205,24 +29239,24 @@
 "main": false
 },
 {
-"gid": "2026_15_NE_KC",
-"start": "2026-12-22T01:15:00+00:00",
+"gid": "2026_15_JAX_HOU",
+"start": "2026-12-20T18:00:00+00:00",
 "kind": "rec",
 "side": "o",
 "line": 1.5,
-"name": "xavier worthy",
-"lab": "Xavier Worthy over 1.5 receptions",
-"p": 0.442,
-"price": 148,
+"name": "kayshon boutte",
+"lab": "Kayshon Boutte over 1.5 receptions",
+"p": 0.4181,
+"price": 165,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0961,
-"fair": 0.3882,
+"edge": 0.1078,
+"fair": 0.3704,
 "main": true
 }
 ],
-"p": 0.15108,
-"d": 8.06,
+"p": 0.14291,
+"d": 8.612,
 "first": "2026-12-20T18:00:00+00:00",
 "res": null
 },
@@ -29238,16 +29272,16 @@
 "line": 1.5,
 "name": "andrei iosivas",
 "lab": "Andrei Iosivas over 1.5 receptions",
-"p": 0.395,
+"p": 0.3943,
 "price": 184,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.1218,
-"fair": 0.3492,
+"edge": 0.1199,
+"fair": 0.3483,
 "main": true
 }
 ],
-"p": 0.395,
+"p": 0.3943,
 "d": 2.84,
 "first": "2026-12-20T18:00:00+00:00",
 "pick": "straight",
@@ -29265,98 +29299,17 @@
 "line": 1.5,
 "name": "kayshon boutte",
 "lab": "Kayshon Boutte over 1.5 receptions",
-"p": 0.419,
-"price": 161,
-"book": "Novig",
-"sport": "nfl",
-"edge": 0.0935,
-"fair": 0.3716,
-"main": true
-}
-],
-"p": 0.419,
-"d": 2.61,
-"first": "2026-12-20T18:00:00+00:00",
-"pick": "straight",
-"res": null
-},
-{
-"card": "NFL edge straights (experimental)",
-"tier": "straight",
-"legs": [
-{
-"gid": "2026_15_IND_TEN",
-"start": "2026-12-20T18:00:00+00:00",
-"kind": "rec",
-"side": "o",
-"line": 1.5,
-"name": "ashton dulin",
-"lab": "Ashton Dulin over 1.5 receptions",
-"p": 0.3847,
-"price": 180,
-"book": "Novig",
-"sport": "nfl",
-"edge": 0.0772,
-"fair": 0.3585,
-"main": true
-}
-],
-"p": 0.3847,
-"d": 2.8,
-"first": "2026-12-20T18:00:00+00:00",
-"pick": "straight",
-"res": null
-},
-{
-"card": "NFL edge straights (experimental)",
-"tier": "straight",
-"legs": [
-{
-"gid": "2026_15_CLE_NYG",
-"start": "2026-12-20T18:00:00+00:00",
-"kind": "rec",
-"side": "o",
-"line": 1.5,
-"name": "cam skattebo",
-"lab": "Cam Skattebo over 1.5 receptions",
-"p": 0.4063,
+"p": 0.4181,
 "price": 165,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0766,
-"fair": 0.3624,
+"edge": 0.1078,
+"fair": 0.3704,
 "main": true
 }
 ],
-"p": 0.4063,
+"p": 0.4181,
 "d": 2.65,
-"first": "2026-12-20T18:00:00+00:00",
-"pick": "straight",
-"res": null
-},
-{
-"card": "NFL edge straights (experimental)",
-"tier": "straight",
-"legs": [
-{
-"gid": "2026_15_BAL_PIT",
-"start": "2026-12-20T18:00:00+00:00",
-"kind": "rec",
-"side": "o",
-"line": 2.5,
-"name": "germie bernard",
-"lab": "Germie Bernard over 2.5 receptions",
-"p": 0.4586,
-"price": 134,
-"book": "Novig",
-"sport": "nfl",
-"edge": 0.0732,
-"fair": 0.419,
-"main": true
-}
-],
-"p": 0.4586,
-"d": 2.34,
 "first": "2026-12-20T18:00:00+00:00",
 "pick": "straight",
 "res": null
@@ -29373,17 +29326,71 @@
 "line": 4.5,
 "name": "tyler warren",
 "lab": "Tyler Warren over 4.5 receptions",
-"p": 0.4793,
-"price": 123,
+"p": 0.4802,
+"price": 126,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0689,
-"fair": 0.4376,
+"edge": 0.0851,
+"fair": 0.4387,
 "main": true
 }
 ],
-"p": 0.4793,
-"d": 2.23,
+"p": 0.4802,
+"d": 2.26,
+"first": "2026-12-20T18:00:00+00:00",
+"pick": "straight",
+"res": null
+},
+{
+"card": "NFL edge straights (experimental)",
+"tier": "straight",
+"legs": [
+{
+"gid": "2026_15_IND_TEN",
+"start": "2026-12-20T18:00:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "ashton dulin",
+"lab": "Ashton Dulin over 1.5 receptions",
+"p": 0.3818,
+"price": 184,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.0843,
+"fair": 0.3546,
+"main": true
+}
+],
+"p": 0.3818,
+"d": 2.84,
+"first": "2026-12-20T18:00:00+00:00",
+"pick": "straight",
+"res": null
+},
+{
+"card": "NFL edge straights (experimental)",
+"tier": "straight",
+"legs": [
+{
+"gid": "2026_15_CLE_NYG",
+"start": "2026-12-20T18:00:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "cam skattebo",
+"lab": "Cam Skattebo over 1.5 receptions",
+"p": 0.4048,
+"price": 165,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.0729,
+"fair": 0.3605,
+"main": true
+}
+],
+"p": 0.4048,
+"d": 2.65,
 "first": "2026-12-20T18:00:00+00:00",
 "pick": "straight",
 "res": null
@@ -29400,17 +29407,44 @@
 "line": 1.5,
 "name": "michael pittman",
 "lab": "Michael Pittman over 1.5 receptions",
-"p": 0.4488,
+"p": 0.4526,
 "price": 135,
 "book": "Hard Rock",
 "sport": "nfl",
-"edge": 0.0547,
-"fair": 0.4173,
+"edge": 0.0636,
+"fair": 0.4223,
 "main": true
 }
 ],
-"p": 0.4488,
+"p": 0.4526,
 "d": 2.35,
+"first": "2026-12-20T18:00:00+00:00",
+"pick": "straight",
+"res": null
+},
+{
+"card": "NFL edge straights (experimental)",
+"tier": "straight",
+"legs": [
+{
+"gid": "2026_15_BAL_PIT",
+"start": "2026-12-20T18:00:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 2.5,
+"name": "mark andrews",
+"lab": "Mark Andrews over 2.5 receptions",
+"p": 0.4845,
+"price": 118,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.0562,
+"fair": 0.4444,
+"main": true
+}
+],
+"p": 0.4845,
+"d": 2.18,
 "first": "2026-12-20T18:00:00+00:00",
 "res": null
 },
@@ -29426,16 +29460,16 @@
 "line": 1.5,
 "name": "jonah coleman",
 "lab": "Jonah Coleman over 1.5 receptions",
-"p": 0.4976,
+"p": 0.498,
 "price": 121,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0996,
-"fair": 0.4357,
+"edge": 0.1005,
+"fair": 0.4362,
 "main": true
 }
 ],
-"p": 0.4976,
+"p": 0.498,
 "d": 2.21,
 "first": "2026-12-20T21:25:00+00:00",
 "res": null
