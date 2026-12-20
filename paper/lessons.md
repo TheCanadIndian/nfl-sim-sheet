@@ -76,3 +76,4 @@
 - **2026-12-18 evening:** skipped Friday. NBA edges are Hard Rock alts after moves; the only filtered legs with ours above fair are paused SOG (Dahlin, Marner) and weekend NFL catches / rushing for the Sunday run. Record unchanged, 2 of 27 settled parlays.
 - **2026-12-19:** Saturday 11:30: one $2 Novig 2-leg (Lemon catches 3.5 + Huberdeau SOG 1.5), the only cross-game pair with ours 8+ pts over fair. Unpausing SOG only for the shots rule's own pick; record 2 of 27 settled.
 - **2026-12-19 evening:** skipped Saturday night. Same picture: Hard Rock alts after Pinnacle moves, sub-25% goal longshots, SOG gaps ~2 pts. Record 2 of 27 parlays (-73%); the Dec 19 catches + SOG 2-leg is pending.
+- **2026-12-20:** Sunday 11:30: two $2 Novig 2-legs of 1 PM main-line catches (gaps 12-19 pts). Recorded legs price 15-16% as parlays, so they pay >6x and take half a unit. Record 3 of 28 settled parlays.
