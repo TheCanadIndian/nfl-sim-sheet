@@ -2,7 +2,7 @@
 "sport": "nfl",
 "date": "2026-12-20",
 "lock": "2026-12-20T18:00:00+00:00",
-"frozen_at": "2026-12-20T00:08:29.277Z",
+"frozen_at": "2026-12-20T00:11:33.814Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -10,6 +10,51 @@
 ],
 "final_at": "2026-12-20T16:00:00+00:00",
 "parlays": [
+{
+"card": "Path longshots",
+"tier": "2-leg",
+"legs": [
+{
+"gid": "2026_15_CIN_CAR",
+"start": "2026-12-20T13:00:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 129.5,
+"name": "jamarr chase",
+"lab": "Ja'Marr Chase 130+ rec yds",
+"p": 0.2595,
+"price": 266,
+"book": "Kalshi",
+"sc": "Shootout",
+"f": [
+"usage",
+"matchup",
+"script"
+]
+},
+{
+"gid": "2026_15_NYJ_ARI",
+"start": "2026-12-20T16:05:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 89.5,
+"name": "trey mcbride",
+"lab": "Trey McBride 90+ rec yds",
+"p": 0.2882,
+"price": 266,
+"book": "Kalshi",
+"sc": "Shootout",
+"f": [
+"usage",
+"script",
+"price"
+]
+}
+],
+"p": 0.07478,
+"d": 13.396,
+"first": "2026-12-20T18:00:00+00:00"
+},
 {
 "card": "Primetime ladders (experimental)",
 "tier": "2-leg",
@@ -147,18 +192,6 @@
 "tier": "+600 to +1500",
 "legs": [
 {
-"gid": "2026_15_JAX_HOU",
-"start": "2026-12-20T13:00:00",
-"kind": "rec",
-"side": "o",
-"line": 1.5,
-"name": "kayshon boutte",
-"lab": "Kayshon Boutte over 1.5 receptions",
-"p": 0.4288,
-"price": 161,
-"book": "Novig"
-},
-{
 "gid": "2026_15_CIN_CAR",
 "start": "2026-12-20T13:00:00",
 "kind": "rec",
@@ -169,10 +202,22 @@
 "p": 0.402,
 "price": 176,
 "book": "Novig"
+},
+{
+"gid": "2026_15_CLE_NYG",
+"start": "2026-12-20T13:00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "cam skattebo",
+"lab": "Cam Skattebo over 1.5 receptions",
+"p": 0.408,
+"price": 165,
+"book": "Novig"
 }
 ],
-"p": 0.17238,
-"d": 7.204,
+"p": 0.164,
+"d": 7.314,
 "first": "2026-12-20T18:00:00+00:00",
 "pick": "core"
 },
@@ -180,18 +225,6 @@
 "card": "Parlays by payout (your books)",
 "tier": "+600 to +1500",
 "legs": [
-{
-"gid": "2026_15_CLE_NYG",
-"start": "2026-12-20T13:00:00",
-"kind": "rec",
-"side": "o",
-"line": 2.5,
-"name": "malachi fields",
-"lab": "Malachi Fields over 2.5 receptions",
-"p": 0.4513,
-"price": 134,
-"book": "Novig"
-},
 {
 "gid": "2026_15_BAL_PIT",
 "start": "2026-12-20T13:00:00",
@@ -213,12 +246,24 @@
 "name": "tyler warren",
 "lab": "Tyler Warren over 4.5 receptions",
 "p": 0.4834,
-"price": 121,
+"price": 118,
+"book": "Novig"
+},
+{
+"gid": "2026_15_DAL_LA",
+"start": "2026-12-20T16:25:00",
+"kind": "rec",
+"side": "o",
+"line": 2.5,
+"name": "kyren williams",
+"lab": "Kyren Williams over 2.5 receptions",
+"p": 0.5082,
+"price": 107,
 "book": "Novig"
 }
 ],
-"p": 0.10129,
-"d": 11.946,
+"p": 0.11405,
+"d": 10.424,
 "first": "2026-12-20T18:00:00+00:00",
 "pick": "core"
 },
@@ -234,7 +279,7 @@
 "line": 1.5,
 "name": "reggie virgil",
 "lab": "Reggie Virgil under 1.5 receptions",
-"p": 0.5369,
+"p": 0.5356,
 "price": 103,
 "book": "Novig"
 },
@@ -251,26 +296,14 @@
 "book": "Novig"
 }
 ],
-"p": 0.27136,
+"p": 0.27072,
 "d": 4.852,
 "first": "2026-12-20T21:05:00+00:00"
 },
 {
 "card": "Value-tag parlays (higher odds)",
-"tier": "+1000 to +3000",
+"tier": "+300 to +1000",
 "legs": [
-{
-"gid": "2026_15_NYJ_ARI",
-"start": "2026-12-20T16:05:00",
-"kind": "rec",
-"side": "u",
-"line": 1.5,
-"name": "reggie virgil",
-"lab": "Reggie Virgil under 1.5 receptions",
-"p": 0.5369,
-"price": 103,
-"book": "Novig"
-},
 {
 "gid": "2026_15_DET_MIN",
 "start": "2026-12-20T20:20:00",
@@ -284,21 +317,21 @@
 "book": "Novig"
 },
 {
-"gid": "2026_15_CLE_NYG",
-"start": "2026-12-20T13:00:00",
+"gid": "2026_15_DAL_LA",
+"start": "2026-12-20T16:25:00",
 "kind": "rec",
 "side": "o",
-"line": 1.5,
-"name": "cam skattebo",
-"lab": "Cam Skattebo over 1.5 receptions",
-"p": 0.4076,
-"price": 165,
+"line": 2.5,
+"name": "kyren williams",
+"lab": "Kyren Williams over 2.5 receptions",
+"p": 0.5083,
+"price": 107,
 "book": "Novig"
 }
 ],
-"p": 0.11061,
-"d": 12.857,
-"first": "2026-12-20T18:00:00+00:00"
+"p": 0.25691,
+"d": 4.947,
+"first": "2026-12-20T21:25:00+00:00"
 },
 {
 "card": "Same-game parlays",
@@ -27198,43 +27231,17 @@
 "line": 5.5,
 "name": "zay flowers",
 "lab": "Zay Flowers over 5.5 receptions",
-"p": 0.513,
+"p": 0.5126,
 "price": 120,
 "book": "Hard Rock",
 "sport": "nfl",
-"edge": 0.1285,
-"fair": 0.5475,
+"edge": 0.1277,
+"fair": 0.547,
 "main": true
 }
 ],
-"p": 0.513,
+"p": 0.5126,
 "d": 2.2,
-"first": "2026-12-20T18:00:00+00:00",
-"pick": "straight"
-},
-{
-"card": "NFL edge straights (experimental)",
-"tier": "straight",
-"legs": [
-{
-"gid": "2026_15_JAX_HOU",
-"start": "2026-12-20T18:00:00+00:00",
-"kind": "rec",
-"side": "o",
-"line": 1.5,
-"name": "kayshon boutte",
-"lab": "Kayshon Boutte over 1.5 receptions",
-"p": 0.4258,
-"price": 161,
-"book": "Novig",
-"sport": "nfl",
-"edge": 0.1113,
-"fair": 0.3794,
-"main": true
-}
-],
-"p": 0.4258,
-"d": 2.61,
 "first": "2026-12-20T18:00:00+00:00",
 "pick": "straight"
 },
@@ -27276,17 +27283,43 @@
 "line": 1.5,
 "name": "cam skattebo",
 "lab": "Cam Skattebo over 1.5 receptions",
-"p": 0.4076,
+"p": 0.408,
 "price": 165,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0801,
-"fair": 0.364,
+"edge": 0.0811,
+"fair": 0.3645,
 "main": true
 }
 ],
-"p": 0.4076,
+"p": 0.408,
 "d": 2.65,
+"first": "2026-12-20T18:00:00+00:00",
+"pick": "straight"
+},
+{
+"card": "NFL edge straights (experimental)",
+"tier": "straight",
+"legs": [
+{
+"gid": "2026_15_JAX_HOU",
+"start": "2026-12-20T18:00:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "kayshon boutte",
+"lab": "Kayshon Boutte over 1.5 receptions",
+"p": 0.4281,
+"price": 151,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.0746,
+"fair": 0.3825,
+"main": true
+}
+],
+"p": 0.4281,
+"d": 2.51,
 "first": "2026-12-20T18:00:00+00:00",
 "pick": "straight"
 },
@@ -27323,22 +27356,22 @@
 {
 "gid": "2026_15_IND_TEN",
 "start": "2026-12-20T18:00:00+00:00",
-"kind": "rec",
+"kind": "rec_yds",
 "side": "o",
-"line": 4.5,
+"line": 37.5,
 "name": "tyler warren",
-"lab": "Tyler Warren over 4.5 receptions",
-"p": 0.4823,
-"price": 121,
+"lab": "Tyler Warren over 37.5 rec yds",
+"p": 0.561,
+"price": -112,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0658,
-"fair": 0.4421,
+"edge": 0.0618,
+"fair": 0.5113,
 "main": true
 }
 ],
-"p": 0.4823,
-"d": 2.21,
+"p": 0.561,
+"d": 1.893,
 "first": "2026-12-20T18:00:00+00:00",
 "pick": "straight"
 },
