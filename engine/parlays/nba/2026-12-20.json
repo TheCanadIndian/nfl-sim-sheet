@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-20",
 "lock": "2026-12-20T20:00:00+00:00",
-"frozen_at": "2026-12-20T12:56:48.905Z",
+"frozen_at": "2026-12-20T13:05:04.561Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -15,14 +15,14 @@
 "tier": "2-leg",
 "legs": [
 {
-"gid": "401910153",
-"start": "2026-12-20T23:00Z",
-"kind": "fg3m",
+"gid": "401910149",
+"start": "2026-12-20T20:00Z",
+"kind": "ast",
 "side": "o",
 "line": 3.5,
-"name": "zach lavine",
-"lab": "Zach LaVine 4+ threes",
-"p": 0.2538,
+"name": "anthony davis",
+"lab": "Anthony Davis 4+ ast",
+"p": 0.2605,
 "price": 280,
 "book": "Kalshi",
 "f": [
@@ -35,25 +35,26 @@
 {
 "gid": "401910154",
 "start": "2026-12-21T00:00Z",
-"kind": "reb",
+"kind": "ast",
 "side": "o",
-"line": 9.5,
+"line": 2.5,
 "name": "aday mara",
-"lab": "Aday Mara 10+ reb",
-"p": 0.4347,
-"price": 178,
-"book": "Novig",
+"lab": "Aday Mara 3+ ast",
+"p": 0.4061,
+"price": 170,
+"book": "Hard Rock",
 "f": [
 "usage",
+"matchup",
 "rotation",
 "game",
 "price"
 ]
 }
 ],
-"p": 0.11031,
-"d": 10.564,
-"first": "2026-12-20T23:00:00+00:00",
+"p": 0.1058,
+"d": 10.26,
+"first": "2026-12-20T20:00:00+00:00",
 "pick": "core",
 "res": null
 },
@@ -70,8 +71,8 @@
 "name": "trey murphy",
 "lab": "Trey Murphy III 4+ ast",
 "p": 0.3228,
-"price": 198,
-"book": "Kalshi",
+"price": 200,
+"book": "Hard Rock",
 "f": [
 "usage",
 "matchup",
@@ -82,26 +83,90 @@
 {
 "gid": "401910154",
 "start": "2026-12-21T00:00Z",
-"kind": "reb",
+"kind": "ast",
 "side": "o",
-"line": 9.5,
+"line": 2.5,
 "name": "aday mara",
-"lab": "Aday Mara 10+ reb",
-"p": 0.4347,
-"price": 178,
-"book": "Novig",
+"lab": "Aday Mara 3+ ast",
+"p": 0.4061,
+"price": 170,
+"book": "Hard Rock",
 "f": [
 "usage",
+"matchup",
 "rotation",
 "game",
 "price"
 ]
 }
 ],
-"p": 0.14034,
-"d": 8.284,
+"p": 0.13109,
+"d": 8.1,
 "first": "2026-12-20T20:00:00+00:00",
 "pick": "core",
+"res": null
+},
+{
+"card": "Path longshots",
+"tier": "3-leg",
+"legs": [
+{
+"gid": "401910149",
+"start": "2026-12-20T20:00Z",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "anthony davis",
+"lab": "Anthony Davis 4+ ast",
+"p": 0.2605,
+"price": 280,
+"book": "Kalshi",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910153",
+"start": "2026-12-20T23:00Z",
+"kind": "ast",
+"side": "o",
+"line": 4.5,
+"name": "domantas sabonis",
+"lab": "Domantas Sabonis 5+ ast",
+"p": 0.3875,
+"price": 170,
+"book": "Hard Rock",
+"f": [
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910154",
+"start": "2026-12-21T00:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 4.5,
+"name": "nickeil alexanderwalker",
+"lab": "Nickeil Alexander-Walker 5+ threes",
+"p": 0.2817,
+"price": 252,
+"book": "Kalshi",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+}
+],
+"p": 0.02843,
+"d": 36.115,
+"first": "2026-12-20T20:00:00+00:00",
 "res": null
 },
 {
@@ -172,164 +237,48 @@
 "tier": "2 legs",
 "legs": [
 {
-"gid": "401910150",
-"start": "2026-12-20T20:30Z",
+"gid": "401910153",
+"start": "2026-12-20T23:00Z",
 "kind": "ast",
 "side": "o",
-"line": 5.5,
-"name": "fred vanvleet",
-"lab": "Fred VanVleet over 5.5 assists",
-"p": 0.3598,
-"fair": 0.3586,
-"price": 167,
-"book": "Novig",
+"line": 4.5,
+"name": "domantas sabonis",
+"lab": "Domantas Sabonis over 4.5 assists",
+"p": 0.3875,
+"fair": 0.3837,
+"price": 170,
+"book": "Hard Rock",
 "sport": "nba",
-"edge": -0.0393,
-"v": [
-"Pinnacle odds drop",
-"consensus odds drop",
-"one rung above the main line (4.5)"
-]
-},
-{
-"gid": "401910156",
-"start": "2026-12-21T01:00Z",
-"kind": "reb",
-"side": "o",
-"line": 7.5,
-"name": "jalen duren",
-"lab": "Jalen Duren over 7.5 rebounds",
-"p": 0.3297,
-"fair": 0.3209,
-"price": 208,
-"book": "Kalshi",
-"sport": "nba",
-"edge": 0.0155,
-"v": [
-"consensus line up",
-"one rung above the main line (6.5)"
-]
-}
-],
-"p": 0.11507,
-"d": 8.224,
-"first": "2026-12-20T20:30:00+00:00",
-"res": null
-},
-{
-"card": "Sharp move parlays (experimental)",
-"tier": "3 legs",
-"legs": [
-{
-"gid": "401910150",
-"start": "2026-12-20T20:30Z",
-"kind": "ast",
-"side": "o",
-"line": 5.5,
-"name": "fred vanvleet",
-"lab": "Fred VanVleet over 5.5 assists",
-"p": 0.3598,
-"fair": 0.3586,
-"price": 167,
-"book": "Novig",
-"sport": "nba",
-"edge": -0.0393,
-"v": [
-"Pinnacle odds drop",
-"consensus odds drop",
-"one rung above the main line (4.5)"
-]
-},
-{
-"gid": "401910156",
-"start": "2026-12-21T01:00Z",
-"kind": "reb",
-"side": "o",
-"line": 7.5,
-"name": "jalen duren",
-"lab": "Jalen Duren over 7.5 rebounds",
-"p": 0.3297,
-"fair": 0.3209,
-"price": 208,
-"book": "Kalshi",
-"sport": "nba",
-"edge": 0.0155,
-"v": [
-"consensus line up",
-"one rung above the main line (6.5)"
-]
-},
-{
-"gid": "401910154",
-"start": "2026-12-21T00:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "bennett stirtz",
-"lab": "Bennett Stirtz over 2.5 threes",
-"p": 0.3793,
-"fair": 0.3811,
-"price": 166,
-"book": "Kalshi",
-"sport": "nba",
-"edge": 0.0089,
+"edge": 0.0461,
 "v": [
 "consensus odds drop",
-"one rung above the main line (1.5)"
-]
-}
-],
-"p": 0.04385,
-"d": 21.875,
-"first": "2026-12-20T20:30:00+00:00",
-"res": null
-},
-{
-"card": "Sharp move parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401910154",
-"start": "2026-12-21T00:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "bennett stirtz",
-"lab": "Bennett Stirtz over 2.5 threes",
-"p": 0.3793,
-"fair": 0.3811,
-"price": 166,
-"book": "Kalshi",
-"sport": "nba",
-"edge": 0.0089,
-"v": [
-"consensus odds drop",
-"one rung above the main line (1.5)"
+"one rung above the main line (3.5)",
+"soft matchup"
 ]
 },
 {
 "gid": "401910155",
 "start": "2026-12-21T00:00Z",
-"kind": "fg3m",
+"kind": "ast",
 "side": "o",
-"line": 2.5,
-"name": "victor wembanyama",
-"lab": "Victor Wembanyama over 2.5 threes",
-"p": 0.3628,
-"fair": 0.3621,
-"price": 173,
-"book": "Kalshi",
+"line": 5.5,
+"name": "jeremiah fears",
+"lab": "Jeremiah Fears over 5.5 assists",
+"p": 0.3301,
+"fair": 0.3301,
+"price": 210,
+"book": "Hard Rock",
 "sport": "nba",
-"edge": -0.0094,
+"edge": 0.0233,
 "v": [
 "consensus odds drop",
-"one rung above the main line (1.5)"
+"one rung above the main line (4.5)"
 ]
 }
 ],
-"p": 0.138,
-"d": 7.262,
-"first": "2026-12-21T00:00:00+00:00",
+"p": 0.12666,
+"d": 8.37,
+"first": "2026-12-20T23:00:00+00:00",
 "res": null
 }
 ],
