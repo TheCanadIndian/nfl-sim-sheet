@@ -1,19 +1,36 @@
 {
 "sport": "nba",
 "date": "2026-12-20",
-"lock": "2026-12-21T00:00:00+00:00",
-"frozen_at": "2026-12-20T10:46:57.660Z",
+"lock": "2026-12-20T20:30:00+00:00",
+"frozen_at": "2026-12-20T10:52:41.698Z",
 "books": [
 "Novig",
 "Kalshi",
 "Hard Rock"
 ],
-"final_at": "2026-12-20T19:00:00+00:00",
+"final_at": "2026-12-20T19:30:00+00:00",
 "parlays": [
 {
 "card": "Path longshots",
 "tier": "2-leg",
 "legs": [
+{
+"gid": "401910151",
+"start": "2026-12-20T21:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "jaylen wells",
+"lab": "Jaylen Wells 3+ threes",
+"p": 0.2761,
+"price": 266,
+"book": "Kalshi",
+"f": [
+"usage",
+"rotation",
+"game"
+]
+},
 {
 "gid": "401910154",
 "start": "2026-12-21T00:00Z",
@@ -31,29 +48,11 @@
 "rotation",
 "game"
 ]
-},
-{
-"gid": "401910156",
-"start": "2026-12-21T01:00Z",
-"kind": "reb",
-"side": "o",
-"line": 7.5,
-"name": "jalen duren",
-"lab": "Jalen Duren 8+ reb",
-"p": 0.3522,
-"price": 208,
-"book": "Kalshi",
-"f": [
-"usage",
-"rotation",
-"price"
-]
 }
 ],
-"p": 0.0992,
-"d": 10.842,
-"first": "2026-12-21T00:00:00+00:00",
-"pick": "core",
+"p": 0.07777,
+"d": 12.883,
+"first": "2026-12-20T21:00:00+00:00",
 "res": null
 },
 {
@@ -61,45 +60,160 @@
 "tier": "2-leg",
 "legs": [
 {
+"gid": "401910151",
+"start": "2026-12-20T21:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "jaylen wells",
+"lab": "Jaylen Wells 3+ threes",
+"p": 0.2761,
+"price": 266,
+"book": "Kalshi",
+"f": [
+"usage",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910152",
+"start": "2026-12-20T23:00Z",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "evan mobley",
+"lab": "Evan Mobley 4+ ast",
+"p": 0.4238,
+"price": 135,
+"book": "Hard Rock",
+"f": [
+"usage",
+"matchup",
+"game"
+]
+}
+],
+"p": 0.11702,
+"d": 8.601,
+"first": "2026-12-20T21:00:00+00:00",
+"res": null
+},
+{
+"card": "Sharp move parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910150",
+"start": "2026-12-20T20:30Z",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "fred vanvleet",
+"lab": "Fred VanVleet over 5.5 assists",
+"p": 0.3567,
+"fair": 0.3553,
+"price": 167,
+"book": "Novig",
+"sport": "nba",
+"edge": -0.0476,
+"v": [
+"Pinnacle odds drop",
+"consensus odds drop",
+"one rung above the main line (4.5)"
+]
+},
+{
 "gid": "401910156",
 "start": "2026-12-21T01:00Z",
 "kind": "reb",
 "side": "o",
 "line": 7.5,
 "name": "jalen duren",
-"lab": "Jalen Duren 8+ reb",
-"p": 0.3522,
+"lab": "Jalen Duren over 7.5 rebounds",
+"p": 0.3297,
+"fair": 0.3209,
 "price": 208,
 "book": "Kalshi",
-"f": [
-"usage",
-"rotation",
-"price"
-]
-},
-{
-"gid": "401910158",
-"start": "2026-12-21T03:00Z",
-"kind": "reb",
-"side": "o",
-"line": 7.5,
-"name": "pascal siakam",
-"lab": "Pascal Siakam 8+ reb",
-"p": 0.2481,
-"price": 296,
-"book": "Kalshi",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
+"sport": "nba",
+"edge": 0.0155,
+"v": [
+"consensus line up",
+"one rung above the main line (6.5)"
 ]
 }
 ],
-"p": 0.0874,
-"d": 12.197,
-"first": "2026-12-21T01:00:00+00:00",
-"pick": "core",
+"p": 0.11402,
+"d": 8.224,
+"first": "2026-12-20T20:30:00+00:00",
+"res": null
+},
+{
+"card": "Sharp move parlays (experimental)",
+"tier": "3 legs",
+"legs": [
+{
+"gid": "401910150",
+"start": "2026-12-20T20:30Z",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "fred vanvleet",
+"lab": "Fred VanVleet over 5.5 assists",
+"p": 0.3567,
+"fair": 0.3553,
+"price": 167,
+"book": "Novig",
+"sport": "nba",
+"edge": -0.0476,
+"v": [
+"Pinnacle odds drop",
+"consensus odds drop",
+"one rung above the main line (4.5)"
+]
+},
+{
+"gid": "401910156",
+"start": "2026-12-21T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 7.5,
+"name": "jalen duren",
+"lab": "Jalen Duren over 7.5 rebounds",
+"p": 0.3297,
+"fair": 0.3209,
+"price": 208,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.0155,
+"v": [
+"consensus line up",
+"one rung above the main line (6.5)"
+]
+},
+{
+"gid": "401910155",
+"start": "2026-12-21T00:00Z",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "dylan harper",
+"lab": "Dylan Harper over 5.5 assists",
+"p": 0.4209,
+"fair": 0.425,
+"price": 138,
+"book": "Novig",
+"sport": "nba",
+"edge": 0.0017,
+"v": [
+"consensus odds drop",
+"one rung above the main line (4.5)"
+]
+}
+],
+"p": 0.04846,
+"d": 19.572,
+"first": "2026-12-20T20:30:00+00:00",
 "res": null
 },
 {
