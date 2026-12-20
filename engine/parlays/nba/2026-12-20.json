@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-20",
 "lock": "2026-12-20T20:00:00+00:00",
-"frozen_at": "2026-12-20T18:44:38.367Z",
+"frozen_at": "2026-12-20T18:49:34.822Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -10,6 +10,52 @@
 ],
 "final_at": "2026-12-20T19:00:00+00:00",
 "parlays": [
+{
+"card": "Path longshots",
+"tier": "2-leg",
+"legs": [
+{
+"gid": "401910149",
+"start": "2026-12-20T20:00Z",
+"kind": "ast",
+"side": "o",
+"line": 4.5,
+"name": "kyshawn george",
+"lab": "Kyshawn George 5+ ast",
+"p": 0.4265,
+"price": 130,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910154",
+"start": "2026-12-21T00:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 4.5,
+"name": "nickeil alexanderwalker",
+"lab": "Nickeil Alexander-Walker 5+ threes",
+"p": 0.3073,
+"price": 240,
+"book": "Kalshi",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+}
+],
+"p": 0.13108,
+"d": 7.82,
+"first": "2026-12-20T20:00:00+00:00",
+"res": null
+},
 {
 "card": "Path longshots",
 "tier": "2-leg",
@@ -58,19 +104,19 @@
 },
 {
 "card": "Path longshots",
-"tier": "2-leg",
+"tier": "3-leg",
 "legs": [
 {
-"gid": "401910153",
-"start": "2026-12-20T23:00Z",
-"kind": "fg3m",
+"gid": "401910149",
+"start": "2026-12-20T20:00Z",
+"kind": "ast",
 "side": "o",
-"line": 3.5,
-"name": "zach lavine",
-"lab": "Zach LaVine 4+ threes",
-"p": 0.2645,
-"price": 266,
-"book": "Kalshi",
+"line": 4.5,
+"name": "kyshawn george",
+"lab": "Kyshawn George 5+ ast",
+"p": 0.4265,
+"price": 130,
+"book": "Novig",
 "f": [
 "usage",
 "matchup",
@@ -81,25 +127,43 @@
 {
 "gid": "401910154",
 "start": "2026-12-21T00:00Z",
-"kind": "fg3m",
+"kind": "ast",
 "side": "o",
 "line": 4.5,
-"name": "nickeil alexanderwalker",
-"lab": "Nickeil Alexander-Walker 5+ threes",
-"p": 0.3073,
-"price": 240,
-"book": "Kalshi",
+"name": "isaiah hartenstein",
+"lab": "Isaiah Hartenstein 5+ ast",
+"p": 0.4173,
+"price": 140,
+"book": "Hard Rock",
 "f": [
 "usage",
 "matchup",
 "rotation",
 "game"
 ]
+},
+{
+"gid": "401910156",
+"start": "2026-12-21T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 8.5,
+"name": "jalen duren",
+"lab": "Jalen Duren 9+ reb",
+"p": 0.2839,
+"price": 300,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"price"
+]
 }
 ],
-"p": 0.08128,
-"d": 12.444,
-"first": "2026-12-20T23:00:00+00:00",
+"p": 0.05054,
+"d": 22.08,
+"first": "2026-12-20T20:00:00+00:00",
+"pick": "longshot",
 "res": null
 },
 {
@@ -164,105 +228,6 @@
 "d": 28.608,
 "first": "2026-12-20T20:00:00+00:00",
 "pick": "longshot",
-"res": null
-},
-{
-"card": "Path longshots",
-"tier": "3-leg",
-"legs": [
-{
-"gid": "401910153",
-"start": "2026-12-20T23:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 3.5,
-"name": "zach lavine",
-"lab": "Zach LaVine 4+ threes",
-"p": 0.2645,
-"price": 266,
-"book": "Kalshi",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-]
-},
-{
-"gid": "401910154",
-"start": "2026-12-21T00:00Z",
-"kind": "ast",
-"side": "o",
-"line": 4.5,
-"name": "isaiah hartenstein",
-"lab": "Isaiah Hartenstein 5+ ast",
-"p": 0.4173,
-"price": 140,
-"book": "Hard Rock",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-]
-},
-{
-"gid": "401910156",
-"start": "2026-12-21T01:00Z",
-"kind": "reb",
-"side": "o",
-"line": 8.5,
-"name": "jalen duren",
-"lab": "Jalen Duren 9+ reb",
-"p": 0.2839,
-"price": 300,
-"book": "Hard Rock",
-"f": [
-"usage",
-"rotation",
-"price"
-]
-}
-],
-"p": 0.03134,
-"d": 35.136,
-"first": "2026-12-20T23:00:00+00:00",
-"pick": "longshot",
-"res": null
-},
-{
-"card": "Parlays by payout (your books)",
-"tier": "+250 to +600",
-"legs": [
-{
-"gid": "401910156",
-"start": "2026-12-21T01:00Z",
-"kind": "reb",
-"side": "o",
-"line": 7.5,
-"name": "jalen duren",
-"lab": "Jalen Duren 8+ rebounds",
-"p": 0.433,
-"price": 159,
-"book": "Kalshi"
-},
-{
-"gid": "401910158",
-"start": "2026-12-21T03:00Z",
-"kind": "reb",
-"side": "o",
-"line": 5.5,
-"name": "brook lopez",
-"lab": "Brook Lopez 6+ rebounds",
-"p": 0.4084,
-"price": 159,
-"book": "Kalshi"
-}
-],
-"p": 0.17684,
-"d": 6.708,
-"first": "2026-12-21T01:00:00+00:00",
-"pick": "core",
 "res": null
 },
 {
@@ -520,114 +485,6 @@
 ],
 "p": 0.04317,
 "d": 30.69,
-"first": "2026-12-20T23:00:00+00:00",
-"res": null
-},
-{
-"card": "Study-pick parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401910153",
-"start": "2026-12-20T23:00:00+00:00",
-"kind": "ast",
-"side": "o",
-"line": 7.5,
-"name": "domantas sabonis",
-"lab": "Domantas Sabonis over 7.5 assists",
-"p": 0.06,
-"fair": 0.06,
-"ours": 0.0984,
-"price": 1241,
-"book": "Kalshi",
-"sport": "nba",
-"edge": 0.3198,
-"grp": "k15n",
-"v": [
-"Kalshi 8+ assists: our chance 10% vs 7% with the fee (+32%)",
-"game total 232.5",
-"projected 29 min"
-]
-},
-{
-"gid": "401910157",
-"start": "2026-12-21T01:00:00+00:00",
-"kind": "fg3m",
-"side": "o",
-"line": 3.5,
-"name": "kelel ware",
-"lab": "Kel'el Ware over 3.5 threes",
-"p": 0.035,
-"fair": 0.035,
-"ours": 0.05,
-"price": 2243,
-"book": "Kalshi",
-"sport": "nba",
-"edge": 0.1713,
-"grp": "k15n",
-"v": [
-"Kalshi 4+ threes: our chance 5% vs 4% with the fee (+17%)",
-"game total 231.5",
-"projected 26 min"
-]
-}
-],
-"p": 0.0021,
-"d": 314.196,
-"first": "2026-12-20T23:00:00+00:00",
-"res": null
-},
-{
-"card": "Study-pick parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401910153",
-"start": "2026-12-20T23:00:00+00:00",
-"kind": "reb",
-"side": "o",
-"line": 3.5,
-"name": "klay thompson",
-"lab": "Klay Thompson over 3.5 rebounds",
-"p": 0.175,
-"fair": 0.175,
-"ours": 0.2339,
-"price": 425,
-"book": "Kalshi",
-"sport": "nba",
-"edge": 0.2289,
-"grp": "k15n",
-"v": [
-"Kalshi 4+ rebounds: our chance 23% vs 19% with the fee (+23%)",
-"game total 232.5",
-"projected 25 min"
-]
-},
-{
-"gid": "401910157",
-"start": "2026-12-21T01:00:00+00:00",
-"kind": "fg3m",
-"side": "o",
-"line": 3.5,
-"name": "kelel ware",
-"lab": "Kel'el Ware over 3.5 threes",
-"p": 0.035,
-"fair": 0.035,
-"ours": 0.05,
-"price": 2243,
-"book": "Kalshi",
-"sport": "nba",
-"edge": 0.1713,
-"grp": "k15n",
-"v": [
-"Kalshi 4+ threes: our chance 5% vs 4% with the fee (+17%)",
-"game total 231.5",
-"projected 26 min"
-]
-}
-],
-"p": 0.00613,
-"d": 123.007,
 "first": "2026-12-20T23:00:00+00:00",
 "res": null
 }
