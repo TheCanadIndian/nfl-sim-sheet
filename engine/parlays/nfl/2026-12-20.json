@@ -2,7 +2,7 @@
 "sport": "nfl",
 "date": "2026-12-20",
 "lock": "2026-12-20T18:00:00+00:00",
-"frozen_at": "2026-12-20T14:31:10.150Z",
+"frozen_at": "2026-12-20T14:41:33.006Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -39,8 +39,42 @@
 "book": "Kalshi"
 }
 ],
-"p": 0.08408,
+"p": 0.08683,
 "d": 10.109,
+"first": "2026-12-21T01:20:00+00:00",
+"res": null
+},
+{
+"card": "Primetime ladders (experimental)",
+"tier": "2-leg",
+"legs": [
+{
+"gid": "2026_15_DET_MIN",
+"start": "2026-12-20T20:20:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 59.5,
+"name": "tj hockenson",
+"lab": "T.J. Hockenson 60+ rec yds",
+"p": 0.295,
+"price": 208,
+"book": "Kalshi"
+},
+{
+"gid": "2026_15_DET_MIN",
+"start": "2026-12-20T20:20:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 99.5,
+"name": "amonra st brown",
+"lab": "Amon-Ra St. Brown 100+ rec yds",
+"p": 0.285,
+"price": 218,
+"book": "Kalshi"
+}
+],
+"p": 0.08662,
+"d": 9.778,
 "first": "2026-12-21T01:20:00+00:00",
 "res": null
 },
@@ -61,55 +95,21 @@
 "book": "Kalshi"
 },
 {
-"gid": "2026_15_DEN_LV",
-"start": "2026-12-20T16:25:00",
+"gid": "2026_15_IND_TEN",
+"start": "2026-12-20T13:00:00",
 "kind": "rec_yds",
 "side": "o",
-"line": 39.5,
-"name": "michael mayer",
-"lab": "Michael Mayer 40+ rec yds",
-"p": 0.265,
+"line": 49.5,
+"name": "laquon treadwell",
+"lab": "Laquon Treadwell 50+ rec yds",
+"p": 0.255,
 "price": 252,
 "book": "Kalshi"
 }
 ],
-"p": 0.0848,
+"p": 0.0816,
 "d": 10.199,
 "first": "2026-12-20T18:00:00+00:00",
-"res": null
-},
-{
-"card": "Ladder longshots (experimental)",
-"tier": "2-leg",
-"legs": [
-{
-"gid": "2026_15_DET_MIN",
-"start": "2026-12-20T20:20:00",
-"kind": "rec_yds",
-"side": "o",
-"line": 59.5,
-"name": "tj hockenson",
-"lab": "T.J. Hockenson 60+ rec yds",
-"p": 0.295,
-"price": 208,
-"book": "Kalshi"
-},
-{
-"gid": "2026_15_DEN_LV",
-"start": "2026-12-20T16:25:00",
-"kind": "rec_yds",
-"side": "o",
-"line": 39.5,
-"name": "michael mayer",
-"lab": "Michael Mayer 40+ rec yds",
-"p": 0.265,
-"price": 252,
-"book": "Kalshi"
-}
-],
-"p": 0.07818,
-"d": 10.843,
-"first": "2026-12-20T21:25:00+00:00",
 "res": null
 },
 {
@@ -153,7 +153,7 @@
 "book": "Novig"
 }
 ],
-"p": 0.11003,
+"p": 0.11004,
 "d": 11.048,
 "first": "2026-12-20T18:00:00+00:00",
 "pick": "core",
@@ -195,12 +195,12 @@
 "line": 1.5,
 "name": "andrei iosivas",
 "lab": "Andrei Iosivas over 1.5 receptions",
-"p": 0.3744,
+"p": 0.3743,
 "price": 184,
 "book": "Novig"
 }
 ],
-"p": 0.10149,
+"p": 0.10145,
 "d": 11.84,
 "first": "2026-12-20T18:00:00+00:00",
 "pick": "core",
@@ -29196,12 +29196,70 @@
 "line": 3.5,
 "name": "germie bernard",
 "lab": "Germie Bernard over 3.5 receptions",
-"p": 0.284,
+"p": 0.2882,
 "price": 300,
 "book": "Hard Rock",
 "sport": "nfl",
-"edge": 0.1359,
-"fair": 0.254,
+"edge": 0.1527,
+"fair": 0.2596,
+"main": false
+},
+{
+"gid": "2026_15_IND_TEN",
+"start": "2026-12-20T18:00:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 5.5,
+"name": "tyler warren",
+"lab": "Tyler Warren over 5.5 receptions",
+"p": 0.3418,
+"price": 225,
+"book": "Hard Rock",
+"sport": "nfl",
+"edge": 0.111,
+"fair": 0.3074,
+"main": false
+}
+],
+"p": 0.09851,
+"d": 13.0,
+"first": "2026-12-20T18:00:00+00:00",
+"res": null
+},
+{
+"card": "Sweet-spot edge parlays (experimental)",
+"tier": "3 legs",
+"legs": [
+{
+"gid": "2026_15_BAL_PIT",
+"start": "2026-12-20T18:00:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 3.5,
+"name": "germie bernard",
+"lab": "Germie Bernard over 3.5 receptions",
+"p": 0.2882,
+"price": 300,
+"book": "Hard Rock",
+"sport": "nfl",
+"edge": 0.1527,
+"fair": 0.2596,
+"main": false
+},
+{
+"gid": "2026_15_IND_TEN",
+"start": "2026-12-20T18:00:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 5.5,
+"name": "tyler warren",
+"lab": "Tyler Warren over 5.5 receptions",
+"p": 0.3418,
+"price": 225,
+"book": "Hard Rock",
+"sport": "nfl",
+"edge": 0.111,
+"fair": 0.3074,
 "main": false
 },
 {
@@ -29221,31 +29279,15 @@
 "main": true
 }
 ],
-"p": 0.12553,
-"d": 9.92,
+"p": 0.04354,
+"d": 32.24,
 "first": "2026-12-20T18:00:00+00:00",
 "res": null
 },
 {
 "card": "Sweet-spot edge parlays (experimental)",
-"tier": "3 legs",
+"tier": "2 legs",
 "legs": [
-{
-"gid": "2026_15_BAL_PIT",
-"start": "2026-12-20T18:00:00+00:00",
-"kind": "rec",
-"side": "o",
-"line": 3.5,
-"name": "germie bernard",
-"lab": "Germie Bernard over 3.5 receptions",
-"p": 0.284,
-"price": 300,
-"book": "Hard Rock",
-"sport": "nfl",
-"edge": 0.1359,
-"fair": 0.254,
-"main": false
-},
 {
 "gid": "2026_15_NE_KC",
 "start": "2026-12-22T01:15:00+00:00",
@@ -29279,8 +29321,8 @@
 "main": true
 }
 ],
-"p": 0.05258,
-"d": 25.891,
+"p": 0.18515,
+"d": 6.473,
 "first": "2026-12-20T18:00:00+00:00",
 "res": null
 },
@@ -29327,8 +29369,8 @@
 "price": 184,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0867,
-"fair": 0.3327,
+"edge": 0.0864,
+"fair": 0.3326,
 "main": true
 }
 ],
@@ -29377,16 +29419,16 @@
 "line": 1.5,
 "name": "cam skattebo",
 "lab": "Cam Skattebo over 1.5 receptions",
-"p": 0.4062,
+"p": 0.4063,
 "price": 165,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0764,
-"fair": 0.3623,
+"edge": 0.0766,
+"fair": 0.3624,
 "main": true
 }
 ],
-"p": 0.4062,
+"p": 0.4063,
 "d": 2.65,
 "first": "2026-12-20T18:00:00+00:00",
 "pick": "straight",
