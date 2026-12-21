@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-21",
 "lock": "2026-12-22T00:00:00+00:00",
-"frozen_at": "2026-12-21T09:52:40.462Z",
+"frozen_at": "2026-12-21T10:07:32.077Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -259,33 +259,33 @@
 "edge": 0.0076
 },
 {
-"gid": "401910159",
+"gid": "401910161",
 "start": "2026-12-22T00:00Z",
 "kind": "ast",
 "side": "o",
-"line": 4.5,
-"name": "tyrese maxey",
-"lab": "Tyrese Maxey over 4.5 assists",
-"p": 0.5334,
-"price": -110,
+"line": 1.5,
+"name": "deandre hunter",
+"lab": "De'Andre Hunter over 1.5 assists",
+"p": 0.4678,
+"price": 115,
 "book": "Hard Rock",
 "f": [
 "usage",
-"rotation",
-"game"
+"matchup",
+"rotation"
 ],
 "v": [
 "usage",
+"matchup",
 "rotation",
-"game",
-"consensus up"
+"our model above fair"
 ],
 "sport": "nba",
-"edge": 0.0104
+"edge": 0.0153
 }
 ],
-"p": 0.2443,
-"d": 4.143,
+"p": 0.21425,
+"d": 4.665,
 "first": "2026-12-22T00:00:00+00:00",
 "res": null
 },
@@ -313,28 +313,28 @@
 ]
 },
 {
-"gid": "401910165",
-"start": "2026-12-22T01:00Z",
+"gid": "401910163",
+"start": "2026-12-22T00:30Z",
 "kind": "fg3m",
 "side": "o",
-"line": 2.5,
-"name": "jalen green",
-"lab": "Jalen Green over 2.5 threes",
-"p": 0.2459,
-"fair": 0.244,
-"price": 300,
+"line": 1.5,
+"name": "pelle larsson",
+"lab": "Pelle Larsson over 1.5 threes",
+"p": 0.3296,
+"fair": 0.3318,
+"price": 208,
 "book": "Novig",
 "sport": "nba",
-"edge": -0.0165,
+"edge": 0.0152,
 "v": [
 "consensus odds drop",
-"one rung above the main line (1.5)"
+"one rung above the main line (0.5)"
 ]
 }
 ],
-"p": 0.11178,
-"d": 9.16,
-"first": "2026-12-22T01:00:00+00:00",
+"p": 0.152,
+"d": 7.053,
+"first": "2026-12-22T00:30:00+00:00",
 "res": null
 },
 {
@@ -361,6 +361,25 @@
 ]
 },
 {
+"gid": "401910163",
+"start": "2026-12-22T00:30Z",
+"kind": "fg3m",
+"side": "o",
+"line": 1.5,
+"name": "pelle larsson",
+"lab": "Pelle Larsson over 1.5 threes",
+"p": 0.3296,
+"fair": 0.3318,
+"price": 208,
+"book": "Novig",
+"sport": "nba",
+"edge": 0.0152,
+"v": [
+"consensus odds drop",
+"one rung above the main line (0.5)"
+]
+},
+{
 "gid": "401910165",
 "start": "2026-12-22T01:00Z",
 "kind": "fg3m",
@@ -378,29 +397,10 @@
 "consensus odds drop",
 "one rung above the main line (1.5)"
 ]
-},
-{
-"gid": "401910163",
-"start": "2026-12-22T00:30Z",
-"kind": "reb",
-"side": "o",
-"line": 3.5,
-"name": "norman powell",
-"lab": "Norman Powell over 3.5 rebounds",
-"p": 0.3618,
-"fair": 0.3621,
-"price": 167,
-"book": "Novig",
-"sport": "nba",
-"edge": -0.0341,
-"v": [
-"consensus odds drop",
-"one rung above the main line (2.5)"
-]
 }
 ],
-"p": 0.04047,
-"d": 24.457,
+"p": 0.03709,
+"d": 28.213,
 "first": "2026-12-22T00:30:00+00:00",
 "res": null
 },
@@ -409,22 +409,22 @@
 "tier": "2 legs",
 "legs": [
 {
-"gid": "401910163",
-"start": "2026-12-22T00:30Z",
-"kind": "reb",
+"gid": "401910165",
+"start": "2026-12-22T01:00Z",
+"kind": "fg3m",
 "side": "o",
-"line": 3.5,
-"name": "norman powell",
-"lab": "Norman Powell over 3.5 rebounds",
-"p": 0.3618,
-"fair": 0.3621,
-"price": 167,
+"line": 2.5,
+"name": "jalen green",
+"lab": "Jalen Green over 2.5 threes",
+"p": 0.2459,
+"fair": 0.244,
+"price": 300,
 "book": "Novig",
 "sport": "nba",
-"edge": -0.0341,
+"edge": -0.0165,
 "v": [
 "consensus odds drop",
-"one rung above the main line (2.5)"
+"one rung above the main line (1.5)"
 ]
 },
 {
@@ -447,8 +447,8 @@
 ]
 }
 ],
-"p": 0.14422,
-"d": 6.515,
+"p": 0.09719,
+"d": 9.76,
 "first": "2026-12-22T00:00:00+00:00",
 "res": null
 }
