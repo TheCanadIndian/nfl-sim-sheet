@@ -2,7 +2,7 @@
 "sport": "multi",
 "date": "2026-12-21",
 "lock": "2026-12-22T00:00:00+00:00",
-"frozen_at": "2026-12-21T19:40:28.758981+00:00",
+"frozen_at": "2026-12-21T19:53:30.140749+00:00",
 "books": [
 "Hard Rock",
 "Kalshi",
@@ -15,6 +15,26 @@
 "tier": "3 legs \u00b7 NBA + NHL",
 "legs": [
 {
+"gid": "401910165",
+"start": "2026-12-22T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 9.5,
+"name": "cedric coward",
+"lab": "Cedric Coward 10+ reb",
+"p": 0.3114,
+"price": 240,
+"book": "Kalshi",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game",
+"price"
+],
+"sport": "nba"
+},
+{
 "gid": "401910163",
 "start": "2026-12-22T00:30Z",
 "kind": "reb",
@@ -22,11 +42,54 @@
 "line": 8.5,
 "name": "josh giddey",
 "lab": "Josh Giddey 9+ reb",
-"p": 0.3139,
+"p": 0.3118,
 "price": 260,
 "book": "Hard Rock",
 "f": [
 "usage",
+"rotation",
+"game",
+"price"
+],
+"sport": "nba"
+},
+{
+"gid": "2026020587",
+"start": "2026-12-22T00:00:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "tyson foerster",
+"lab": "Tyson Foerster to score",
+"p": 0.2763,
+"price": 283,
+"book": "Novig",
+"sport": "nhl"
+}
+],
+"p": 0.02683,
+"d": 46.879,
+"first": "2026-12-22T00:00:00+00:00",
+"res": null
+},
+{
+"card": "Multisport longshots",
+"tier": "3 legs \u00b7 NBA + NHL",
+"legs": [
+{
+"gid": "401910165",
+"start": "2026-12-22T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 9.5,
+"name": "cedric coward",
+"lab": "Cedric Coward 10+ reb",
+"p": 0.3114,
+"price": 240,
+"book": "Kalshi",
+"f": [
+"usage",
+"matchup",
 "rotation",
 "game",
 "price"
@@ -41,7 +104,7 @@
 "line": 2.5,
 "name": "mikal bridges",
 "lab": "Mikal Bridges 3+ threes",
-"p": 0.4108,
+"p": 0.4049,
 "price": 173,
 "book": "Kalshi",
 "f": [
@@ -66,14 +129,14 @@
 "sport": "nhl"
 }
 ],
-"p": 0.03563,
-"d": 37.641,
+"p": 0.03484,
+"d": 35.55,
 "first": "2026-12-22T00:00:00+00:00",
 "res": null
 },
 {
 "card": "Multisport longshots",
-"tier": "3 legs \u00b7 NBA + NHL",
+"tier": "4 legs \u00b7 NBA + NHL",
 "legs": [
 {
 "gid": "401910163",
@@ -83,7 +146,7 @@
 "line": 8.5,
 "name": "josh giddey",
 "lab": "Josh Giddey 9+ reb",
-"p": 0.3139,
+"p": 0.3118,
 "price": 260,
 "book": "Hard Rock",
 "f": [
@@ -102,13 +165,32 @@
 "line": 2.5,
 "name": "mikal bridges",
 "lab": "Mikal Bridges 3+ threes",
-"p": 0.4108,
+"p": 0.4049,
 "price": 173,
 "book": "Kalshi",
 "f": [
 "usage",
 "rotation",
 "game",
+"price"
+],
+"sport": "nba"
+},
+{
+"gid": "401910166",
+"start": "2026-12-22T01:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 1.5,
+"name": "kelel ware",
+"lab": "Kel'el Ware 2+ threes",
+"p": 0.3962,
+"price": 170,
+"book": "Hard Rock",
+"f": [
+"usage",
+"matchup",
+"rotation",
 "price"
 ],
 "sport": "nba"
@@ -127,88 +209,8 @@
 "sport": "nhl"
 }
 ],
-"p": 0.04353,
-"d": 30.074,
-"first": "2026-12-22T00:00:00+00:00",
-"res": null
-},
-{
-"card": "Multisport longshots",
-"tier": "4 legs \u00b7 NBA + NHL",
-"legs": [
-{
-"gid": "401910165",
-"start": "2026-12-22T01:00Z",
-"kind": "reb",
-"side": "o",
-"line": 5.5,
-"name": "kris murray",
-"lab": "Kris Murray 6+ reb",
-"p": 0.2855,
-"price": 280,
-"book": "Kalshi",
-"f": [
-"matchup",
-"rotation",
-"game",
-"price"
-],
-"sport": "nba"
-},
-{
-"gid": "401910168",
-"start": "2026-12-22T03:30Z",
-"kind": "reb",
-"side": "o",
-"line": 3.5,
-"name": "darius garland",
-"lab": "Darius Garland 4+ reb",
-"p": 0.2677,
-"price": 296,
-"book": "Kalshi",
-"f": [
-"usage",
-"rotation",
-"game",
-"price"
-],
-"sport": "nba"
-},
-{
-"gid": "401910159",
-"start": "2026-12-22T00:00Z",
-"kind": "ast",
-"side": "o",
-"line": 3.5,
-"name": "jaylen brown",
-"lab": "Jaylen Brown 4+ ast",
-"p": 0.3525,
-"price": 200,
-"book": "Hard Rock",
-"f": [
-"usage",
-"rotation",
-"game",
-"price"
-],
-"sport": "nba"
-},
-{
-"gid": "2026020587",
-"start": "2026-12-22T00:00:00Z",
-"kind": "goal",
-"side": "o",
-"line": 0.5,
-"name": "tyson foerster",
-"lab": "Tyson Foerster to score",
-"p": 0.2763,
-"price": 283,
-"book": "Novig",
-"sport": "nhl"
-}
-],
-"p": 0.00744,
-"d": 172.902,
+"p": 0.01689,
+"d": 81.199,
 "first": "2026-12-22T00:00:00+00:00",
 "res": null
 }
