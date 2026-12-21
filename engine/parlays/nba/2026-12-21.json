@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-21",
 "lock": "2026-12-22T00:00:00+00:00",
-"frozen_at": "2026-12-21T20:10:12.171Z",
+"frozen_at": "2026-12-21T20:24:05.966Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -70,7 +70,7 @@
 "line": 4.5,
 "name": "domantas sabonis",
 "lab": "Domantas Sabonis 5+ ast",
-"p": 0.376,
+"p": 0.3777,
 "price": 195,
 "book": "Hard Rock",
 "f": [
@@ -100,7 +100,7 @@
 ]
 }
 ],
-"p": 0.1171,
+"p": 0.11763,
 "d": 10.03,
 "first": "2026-12-22T00:00:00+00:00",
 "pick": "core",
@@ -111,24 +111,6 @@
 "tier": "3-leg",
 "legs": [
 {
-"gid": "401910160",
-"start": "2026-12-22T00:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "mikal bridges",
-"lab": "Mikal Bridges 3+ threes",
-"p": 0.4049,
-"price": 173,
-"book": "Kalshi",
-"f": [
-"usage",
-"rotation",
-"game",
-"price"
-]
-},
-{
 "gid": "401910161",
 "start": "2026-12-22T00:00Z",
 "kind": "ast",
@@ -136,7 +118,7 @@
 "line": 4.5,
 "name": "domantas sabonis",
 "lab": "Domantas Sabonis 5+ ast",
-"p": 0.376,
+"p": 0.3777,
 "price": 195,
 "book": "Hard Rock",
 "f": [
@@ -163,10 +145,28 @@
 "game",
 "price"
 ]
+},
+{
+"gid": "401910165",
+"start": "2026-12-22T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 5.5,
+"name": "kris murray",
+"lab": "Kris Murray 6+ reb",
+"p": 0.2792,
+"price": 296,
+"book": "Kalshi",
+"f": [
+"matchup",
+"rotation",
+"game",
+"price"
+]
 }
 ],
-"p": 0.04748,
-"d": 28.993,
+"p": 0.03289,
+"d": 42.055,
 "first": "2026-12-22T00:00:00+00:00",
 "pick": "longshot",
 "res": null
@@ -175,24 +175,6 @@
 "card": "Path longshots",
 "tier": "3-leg",
 "legs": [
-{
-"gid": "401910159",
-"start": "2026-12-22T00:00Z",
-"kind": "ast",
-"side": "o",
-"line": 3.5,
-"name": "jaylen brown",
-"lab": "Jaylen Brown 4+ ast",
-"p": 0.3509,
-"price": 200,
-"book": "Hard Rock",
-"f": [
-"usage",
-"rotation",
-"game",
-"price"
-]
-},
 {
 "gid": "401910160",
 "start": "2026-12-22T00:00Z",
@@ -212,6 +194,24 @@
 ]
 },
 {
+"gid": "401910165",
+"start": "2026-12-22T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 5.5,
+"name": "kris murray",
+"lab": "Kris Murray 6+ reb",
+"p": 0.2792,
+"price": 296,
+"book": "Kalshi",
+"f": [
+"matchup",
+"rotation",
+"game",
+"price"
+]
+},
+{
 "gid": "401910166",
 "start": "2026-12-22T01:00Z",
 "kind": "fg3m",
@@ -219,7 +219,7 @@
 "line": 1.5,
 "name": "kelel ware",
 "lab": "Kel'el Ware 2+ threes",
-"p": 0.3962,
+"p": 0.3938,
 "price": 170,
 "book": "Hard Rock",
 "f": [
@@ -230,8 +230,8 @@
 ]
 }
 ],
-"p": 0.0563,
-"d": 22.113,
+"p": 0.04453,
+"d": 29.189,
 "first": "2026-12-22T00:00:00+00:00",
 "res": null
 },
@@ -347,7 +347,7 @@
 "line": 3.5,
 "name": "mikal bridges",
 "lab": "Mikal Bridges over 3.5 assists",
-"p": 0.5283,
+"p": 0.5257,
 "price": 115,
 "book": "Hard Rock",
 "f": [
@@ -356,10 +356,10 @@
 "game"
 ],
 "sport": "nba",
-"edge": 0.1358
+"edge": 0.1302
 }
 ],
-"p": 0.24888,
+"p": 0.24766,
 "d": 5.375,
 "first": "2026-12-22T00:00:00+00:00",
 "res": null
@@ -415,6 +415,33 @@
 "tier": "2 legs",
 "legs": [
 {
+"gid": "401910160",
+"start": "2026-12-22T00:00Z",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "karlanthony towns",
+"lab": "Karl-Anthony Towns over 3.5 assists",
+"p": 0.553,
+"price": -120,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"our model above fair",
+"consensus up",
+"pinnacle up"
+],
+"sport": "nba",
+"edge": 0.0278
+},
+{
 "gid": "401910159",
 "start": "2026-12-22T00:00Z",
 "kind": "ast",
@@ -440,34 +467,10 @@
 ],
 "sport": "nba",
 "edge": 0.0193
-},
-{
-"gid": "401910162",
-"start": "2026-12-22T00:30Z",
-"kind": "reb",
-"side": "o",
-"line": 5.5,
-"name": "danny wolf",
-"lab": "Danny Wolf over 5.5 rebounds",
-"p": 0.4858,
-"price": 120,
-"book": "Hard Rock",
-"f": [
-"rotation"
-],
-"v": [
-"rotation",
-"our model above fair",
-"consensus up",
-"lc",
-"pinnacle up"
-],
-"sport": "nba",
-"edge": 0.0737
 }
 ],
-"p": 0.26418,
-"d": 4.113,
+"p": 0.30072,
+"d": 3.428,
 "first": "2026-12-22T00:00:00+00:00",
 "res": null
 },
@@ -476,6 +479,30 @@
 "tier": "3 legs",
 "legs": [
 {
+"gid": "401910162",
+"start": "2026-12-22T00:30Z",
+"kind": "reb",
+"side": "o",
+"line": 5.5,
+"name": "danny wolf",
+"lab": "Danny Wolf over 5.5 rebounds",
+"p": 0.4858,
+"price": 120,
+"book": "Hard Rock",
+"f": [
+"rotation"
+],
+"v": [
+"rotation",
+"our model above fair",
+"consensus up",
+"lc",
+"pinnacle up"
+],
+"sport": "nba",
+"edge": 0.0737
+},
+{
 "gid": "401910166",
 "start": "2026-12-22T01:00Z",
 "kind": "reb",
@@ -524,43 +551,44 @@
 ],
 "sport": "nba",
 "edge": 0.0386
-},
-{
-"gid": "401910161",
-"start": "2026-12-22T00:00Z",
-"kind": "ast",
-"side": "o",
-"line": 3.5,
-"name": "domantas sabonis",
-"lab": "Domantas Sabonis over 3.5 assists",
-"p": 0.5419,
-"price": -110,
-"book": "Hard Rock",
-"f": [
-"usage",
-"matchup",
-"rotation"
-],
-"v": [
-"usage",
-"matchup",
-"rotation",
-"our model above fair",
-"consensus up"
-],
-"sport": "nba",
-"edge": 0.0392
 }
 ],
-"p": 0.10194,
-"d": 10.953,
-"first": "2026-12-22T00:00:00+00:00",
+"p": 0.09139,
+"d": 12.622,
+"first": "2026-12-22T00:30:00+00:00",
 "res": null
 },
 {
 "card": "Confluence parlays (experimental)",
-"tier": "4-leg longshot",
+"tier": "5-leg longshot",
 "legs": [
+{
+"gid": "401910160",
+"start": "2026-12-22T00:00Z",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "karlanthony towns",
+"lab": "Karl-Anthony Towns over 3.5 assists",
+"p": 0.553,
+"price": -120,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"our model above fair",
+"consensus up",
+"pinnacle up"
+],
+"sport": "nba",
+"edge": 0.0278
+},
 {
 "gid": "401910159",
 "start": "2026-12-22T00:00Z",
@@ -663,8 +691,8 @@
 "edge": 0.0386
 }
 ],
-"p": 0.0497,
-"d": 23.599,
+"p": 0.02748,
+"d": 43.264,
 "first": "2026-12-22T00:00:00+00:00",
 "res": null
 },
