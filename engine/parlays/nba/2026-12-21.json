@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-21",
 "lock": "2026-12-22T00:00:00+00:00",
-"frozen_at": "2026-12-21T12:52:56.559Z",
+"frozen_at": "2026-12-21T13:08:47.429Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -15,15 +15,33 @@
 "tier": "2-leg",
 "legs": [
 {
-"gid": "401910160",
+"gid": "401910161",
 "start": "2026-12-22T00:00Z",
-"kind": "fg3m",
+"kind": "ast",
 "side": "o",
 "line": 2.5,
-"name": "og anunoby",
-"lab": "OG Anunoby 3+ threes",
-"p": 0.4301,
-"price": 130,
+"name": "deandre hunter",
+"lab": "De'Andre Hunter 3+ ast",
+"p": 0.2681,
+"price": 300,
+"book": "Hard Rock",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"price"
+]
+},
+{
+"gid": "401910163",
+"start": "2026-12-22T00:30Z",
+"kind": "reb",
+"side": "o",
+"line": 5.5,
+"name": "matas buzelis",
+"lab": "Matas Buzelis 6+ reb",
+"p": 0.4264,
+"price": 135,
 "book": "Novig",
 "f": [
 "usage",
@@ -31,28 +49,12 @@
 "rotation",
 "game"
 ]
-},
-{
-"gid": "401910164",
-"start": "2026-12-22T01:00Z",
-"kind": "ast",
-"side": "o",
-"line": 7.5,
-"name": "lamelo ball",
-"lab": "LaMelo Ball 8+ ast",
-"p": 0.419,
-"price": 153,
-"book": "Novig",
-"f": [
-"usage",
-"rotation",
-"price"
-]
 }
 ],
-"p": 0.1802,
-"d": 5.819,
+"p": 0.11432,
+"d": 9.4,
 "first": "2026-12-22T00:00:00+00:00",
+"pick": "core",
 "res": null
 },
 {
@@ -65,10 +67,75 @@
 "kind": "fg3m",
 "side": "o",
 "line": 2.5,
-"name": "karlanthony towns",
-"lab": "Karl-Anthony Towns 3+ threes",
-"p": 0.2997,
-"price": 228,
+"name": "og anunoby",
+"lab": "OG Anunoby 3+ threes",
+"p": 0.441,
+"price": 127,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910161",
+"start": "2026-12-22T00:00Z",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "deandre hunter",
+"lab": "De'Andre Hunter 3+ ast",
+"p": 0.2681,
+"price": 300,
+"book": "Hard Rock",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"price"
+]
+}
+],
+"p": 0.11823,
+"d": 9.08,
+"first": "2026-12-22T00:00:00+00:00",
+"pick": "core",
+"res": null
+},
+{
+"card": "Path longshots",
+"tier": "3-leg",
+"legs": [
+{
+"gid": "401910160",
+"start": "2026-12-22T00:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "og anunoby",
+"lab": "OG Anunoby 3+ threes",
+"p": 0.441,
+"price": 127,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910163",
+"start": "2026-12-22T00:30Z",
+"kind": "reb",
+"side": "o",
+"line": 5.5,
+"name": "matas buzelis",
+"lab": "Matas Buzelis 6+ reb",
+"p": 0.4264,
+"price": 135,
 "book": "Novig",
 "f": [
 "usage",
@@ -85,7 +152,7 @@
 "line": 7.5,
 "name": "lamelo ball",
 "lab": "LaMelo Ball 8+ ast",
-"p": 0.419,
+"p": 0.4153,
 "price": 153,
 "book": "Novig",
 "f": [
@@ -95,184 +162,121 @@
 ]
 }
 ],
-"p": 0.12558,
-"d": 8.298,
+"p": 0.07809,
+"d": 13.496,
 "first": "2026-12-22T00:00:00+00:00",
+"pick": "core",
 "res": null
 },
 {
-"card": "Confluence parlays (experimental)",
-"tier": "2 legs",
+"card": "Path longshots",
+"tier": "3-leg",
 "legs": [
 {
 "gid": "401910160",
 "start": "2026-12-22T00:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "karlanthony towns",
+"lab": "Karl-Anthony Towns 3+ threes",
+"p": 0.3028,
+"price": 223,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910164",
+"start": "2026-12-22T01:00Z",
 "kind": "ast",
 "side": "o",
-"line": 3.5,
-"name": "mikal bridges",
-"lab": "Mikal Bridges over 3.5 assists",
-"p": 0.4527,
-"price": 120,
+"line": 7.5,
+"name": "lamelo ball",
+"lab": "LaMelo Ball 8+ ast",
+"p": 0.4153,
+"price": 153,
 "book": "Novig",
 "f": [
 "usage",
 "rotation",
-"game"
-],
-"v": [
-"usage",
-"rotation",
-"game",
-"our model above fair",
-"consensus up"
-],
-"sport": "nba",
-"edge": 0.0132
+"price"
+]
 },
 {
 "gid": "401910168",
 "start": "2026-12-22T03:30Z",
-"kind": "fg3m",
+"kind": "ast",
 "side": "o",
-"line": 2.5,
-"name": "max strus",
-"lab": "Max Strus over 2.5 threes",
-"p": 0.418,
-"price": 145,
-"book": "Hard Rock",
+"line": 1.5,
+"name": "brook lopez",
+"lab": "Brook Lopez 2+ ast",
+"p": 0.4459,
+"price": 119,
+"book": "Kalshi",
 "f": [
+"usage",
+"matchup",
 "rotation",
 "game"
-],
-"v": [
-"rotation",
-"game",
-"our model above fair",
-"consensus up"
-],
-"sport": "nba",
-"edge": 0.0249
+]
 }
 ],
-"p": 0.18923,
-"d": 5.39,
+"p": 0.05606,
+"d": 17.896,
 "first": "2026-12-22T00:00:00+00:00",
 "res": null
 },
 {
 "card": "Sharp move parlays (experimental)",
-"tier": "3 legs",
+"tier": "2 legs",
 "legs": [
 {
 "gid": "401910164",
 "start": "2026-12-22T01:00Z",
 "kind": "reb",
 "side": "o",
-"line": 7.5,
-"name": "khaman maluach",
-"lab": "Khaman Maluach over 7.5 rebounds",
-"p": 0.4401,
-"fair": 0.4365,
-"price": 144,
-"book": "Novig",
+"line": 4.5,
+"name": "devin booker",
+"lab": "Devin Booker over 4.5 rebounds",
+"p": 0.2864,
+"fair": 0.2865,
+"price": 250,
+"book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0739,
+"edge": 0.0023,
 "v": [
-"consensus odds drop",
-"one rung above the main line (6.5)"
+"consensus line up + odds drop",
+"one rung above the main line (3.5)"
 ]
 },
 {
-"gid": "401910163",
-"start": "2026-12-22T00:30Z",
-"kind": "fg3m",
+"gid": "401910167",
+"start": "2026-12-22T03:00Z",
+"kind": "ast",
 "side": "o",
-"line": 1.5,
-"name": "pelle larsson",
-"lab": "Pelle Larsson over 1.5 threes",
-"p": 0.3212,
-"fair": 0.3221,
-"price": 218,
-"book": "Kalshi",
+"line": 8.5,
+"name": "luka doncic",
+"lab": "Luka Doncic over 8.5 assists",
+"p": 0.306,
+"fair": 0.3077,
+"price": 200,
+"book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0216,
+"edge": -0.0819,
 "v": [
-"consensus odds drop",
-"one rung above the main line (0.5)"
-]
-},
-{
-"gid": "401910161",
-"start": "2026-12-22T00:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 3.5,
-"name": "tristan da silva",
-"lab": "Tristan da Silva over 3.5 threes",
-"p": 0.4019,
-"fair": 0.4056,
-"price": 147,
-"book": "Novig",
-"sport": "nba",
-"edge": -0.0072,
-"v": [
-"consensus odds drop",
-"one rung above the main line (2.5)"
+"consensus line up + odds drop",
+"one rung above the main line (7.5)"
 ]
 }
 ],
-"p": 0.05703,
-"d": 19.165,
-"first": "2026-12-22T00:00:00+00:00",
-"res": null
-},
-{
-"card": "Sharp move parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401910161",
-"start": "2026-12-22T00:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 3.5,
-"name": "tristan da silva",
-"lab": "Tristan da Silva over 3.5 threes",
-"p": 0.4019,
-"fair": 0.4056,
-"price": 147,
-"book": "Novig",
-"sport": "nba",
-"edge": -0.0072,
-"v": [
-"consensus odds drop",
-"one rung above the main line (2.5)"
-]
-},
-{
-"gid": "401910160",
-"start": "2026-12-22T00:00Z",
-"kind": "reb",
-"side": "o",
-"line": 15.5,
-"name": "karlanthony towns",
-"lab": "Karl-Anthony Towns over 15.5 rebounds",
-"p": 0.2459,
-"fair": 0.244,
-"price": 300,
-"book": "Novig",
-"sport": "nba",
-"edge": -0.0164,
-"v": [
-"consensus odds drop",
-"one rung above the main line (13.5)"
-]
-}
-],
-"p": 0.09897,
-"d": 9.88,
-"first": "2026-12-22T00:00:00+00:00",
+"p": 0.08816,
+"d": 10.5,
+"first": "2026-12-22T01:00:00+00:00",
 "res": null
 },
 {
@@ -296,6 +300,64 @@
 "main": true
 },
 {
+"gid": "401910163",
+"start": "2026-12-22T00:30:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "nic claxton",
+"lab": "Nic Claxton over 2.5 assists",
+"p": 0.3663,
+"price": 225,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.1904,
+"fair": 0.3741,
+"main": false
+}
+],
+"p": 0.18344,
+"d": 8.612,
+"first": "2026-12-22T00:00:00+00:00",
+"res": null
+},
+{
+"card": "Sweet-spot edge parlays (experimental)",
+"tier": "3 legs",
+"legs": [
+{
+"gid": "401910161",
+"start": "2026-12-22T00:00:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 1.5,
+"name": "keegan murray",
+"lab": "Keegan Murray over 1.5 assists",
+"p": 0.5008,
+"price": 165,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.3271,
+"fair": 0.5008,
+"main": true
+},
+{
+"gid": "401910163",
+"start": "2026-12-22T00:30:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "nic claxton",
+"lab": "Nic Claxton over 2.5 assists",
+"p": 0.3663,
+"price": 225,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.1904,
+"fair": 0.3741,
+"main": false
+},
+{
 "gid": "401910164",
 "start": "2026-12-22T01:00:00+00:00",
 "kind": "reb",
@@ -304,16 +366,16 @@
 "name": "khaman maluach",
 "lab": "Khaman Maluach over 7.5 rebounds",
 "p": 0.4437,
-"price": 144,
+"price": 147,
 "book": "Novig",
 "sport": "nba",
-"edge": 0.0827,
+"edge": 0.096,
 "fair": 0.4365,
 "main": false
 }
 ],
-"p": 0.2222,
-"d": 6.466,
+"p": 0.08139,
+"d": 21.273,
 "first": "2026-12-22T00:00:00+00:00",
 "res": null
 },
