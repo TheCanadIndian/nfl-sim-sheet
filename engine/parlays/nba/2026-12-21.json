@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-21",
 "lock": "2026-12-22T00:00:00+00:00",
-"frozen_at": "2026-12-21T07:22:36.584Z",
+"frozen_at": "2026-12-21T07:37:14.925Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -10,6 +10,52 @@
 ],
 "final_at": "2026-12-21T23:00:00+00:00",
 "parlays": [
+{
+"card": "Path longshots",
+"tier": "2-leg",
+"legs": [
+{
+"gid": "401910160",
+"start": "2026-12-22T00:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "og anunoby",
+"lab": "OG Anunoby 3+ threes",
+"p": 0.4493,
+"price": 130,
+"book": "Hard Rock",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910161",
+"start": "2026-12-22T00:00Z",
+"kind": "reb",
+"side": "o",
+"line": 4.5,
+"name": "tristan da silva",
+"lab": "Tristan da Silva 5+ reb",
+"p": 0.4488,
+"price": 144,
+"book": "Novig",
+"f": [
+"usage",
+"rotation",
+"price"
+]
+}
+],
+"p": 0.20165,
+"d": 5.612,
+"first": "2026-12-22T00:00:00+00:00",
+"pick": "core",
+"res": null
+},
 {
 "card": "Path longshots",
 "tier": "2-leg",
@@ -57,8 +103,8 @@
 "res": null
 },
 {
-"card": "Confluence parlays (experimental)",
-"tier": "2 legs",
+"card": "Path longshots",
+"tier": "3-leg",
 "legs": [
 {
 "gid": "401910160",
@@ -66,364 +112,247 @@
 "kind": "fg3m",
 "side": "o",
 "line": 2.5,
-"name": "og anunoby",
-"lab": "OG Anunoby over 2.5 threes",
-"p": 0.4402,
-"price": 130,
-"book": "Hard Rock",
+"name": "karlanthony towns",
+"lab": "Karl-Anthony Towns 3+ threes",
+"p": 0.3406,
+"price": 182,
+"book": "Novig",
 "f": [
 "usage",
 "matchup",
 "rotation",
 "game"
-],
-"v": [
-"usage",
-"matchup",
-"rotation",
-"game",
-"our model above fair",
-"consensus up"
-],
-"sport": "nba",
-"edge": 0.0335
+]
 },
 {
-"gid": "401910166",
-"start": "2026-12-22T01:00Z",
-"kind": "fg3m",
+"gid": "401910161",
+"start": "2026-12-22T00:00Z",
+"kind": "ast",
 "side": "o",
-"line": 1.5,
-"name": "kelel ware",
-"lab": "Kel'el Ware over 1.5 threes",
-"p": 0.34,
-"price": 175,
-"book": "Hard Rock",
+"line": 3.5,
+"name": "domantas sabonis",
+"lab": "Domantas Sabonis 4+ ast",
+"p": 0.4389,
+"price": 125,
+"book": "Novig",
 "f": [
 "usage",
 "matchup",
 "rotation"
-],
-"v": [
-"usage",
-"matchup",
-"rotation",
-"our model above fair"
-],
-"sport": "nba",
-"edge": 0.0139
-}
-],
-"p": 0.14967,
-"d": 6.325,
-"first": "2026-12-22T00:00:00+00:00",
-"res": null
-},
-{
-"card": "Sharp move parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401910167",
-"start": "2026-12-22T03:00Z",
-"kind": "reb",
-"side": "o",
-"line": 13.5,
-"name": "walker kessler",
-"lab": "Walker Kessler over 13.5 rebounds",
-"p": 0.238,
-"fair": 0.2359,
-"price": 300,
-"book": "Novig",
-"sport": "nba",
-"edge": -0.0479,
-"v": [
-"consensus line up + odds drop",
-"one rung above the main line (11.5)"
 ]
 },
 {
 "gid": "401910164",
 "start": "2026-12-22T01:00Z",
-"kind": "reb",
-"side": "o",
-"line": 7.5,
-"name": "khaman maluach",
-"lab": "Khaman Maluach over 7.5 rebounds",
-"p": 0.4609,
-"fair": 0.4581,
-"price": 125,
-"book": "Novig",
-"sport": "nba",
-"edge": 0.0369,
-"v": [
-"consensus odds drop",
-"one rung above the main line (6.5)"
-]
-}
-],
-"p": 0.10807,
-"d": 9.0,
-"first": "2026-12-22T01:00:00+00:00",
-"res": null
-},
-{
-"card": "Sharp move parlays (experimental)",
-"tier": "3 legs",
-"legs": [
-{
-"gid": "401910167",
-"start": "2026-12-22T03:00Z",
-"kind": "reb",
-"side": "o",
-"line": 13.5,
-"name": "walker kessler",
-"lab": "Walker Kessler over 13.5 rebounds",
-"p": 0.238,
-"fair": 0.2359,
-"price": 300,
-"book": "Novig",
-"sport": "nba",
-"edge": -0.0479,
-"v": [
-"consensus line up + odds drop",
-"one rung above the main line (11.5)"
-]
-},
-{
-"gid": "401910164",
-"start": "2026-12-22T01:00Z",
-"kind": "reb",
-"side": "o",
-"line": 7.5,
-"name": "khaman maluach",
-"lab": "Khaman Maluach over 7.5 rebounds",
-"p": 0.4609,
-"fair": 0.4581,
-"price": 125,
-"book": "Novig",
-"sport": "nba",
-"edge": 0.0369,
-"v": [
-"consensus odds drop",
-"one rung above the main line (6.5)"
-]
-},
-{
-"gid": "401910160",
-"start": "2026-12-22T00:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "karlanthony towns",
-"lab": "Karl-Anthony Towns over 2.5 threes",
-"p": 0.3406,
-"fair": 0.3362,
-"price": 182,
-"book": "Novig",
-"sport": "nba",
-"edge": -0.0395,
-"v": [
-"consensus odds drop",
-"one rung above the main line (1.5)",
-"soft matchup"
-]
-}
-],
-"p": 0.03633,
-"d": 25.38,
-"first": "2026-12-22T00:00:00+00:00",
-"res": null
-},
-{
-"card": "Sharp move parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401910160",
-"start": "2026-12-22T00:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "karlanthony towns",
-"lab": "Karl-Anthony Towns over 2.5 threes",
-"p": 0.3406,
-"fair": 0.3362,
-"price": 182,
-"book": "Novig",
-"sport": "nba",
-"edge": -0.0395,
-"v": [
-"consensus odds drop",
-"one rung above the main line (1.5)",
-"soft matchup"
-]
-},
-{
-"gid": "401910163",
-"start": "2026-12-22T00:30Z",
-"kind": "reb",
-"side": "o",
-"line": 7.5,
-"name": "josh giddey",
-"lab": "Josh Giddey over 7.5 rebounds",
-"p": 0.3749,
-"fair": 0.3735,
-"price": 156,
-"book": "Novig",
-"sport": "nba",
-"edge": -0.0404,
-"v": [
-"consensus odds drop",
-"one rung above the main line (6.5)"
-]
-}
-],
-"p": 0.12557,
-"d": 7.219,
-"first": "2026-12-22T00:00:00+00:00",
-"res": null
-},
-{
-"card": "Sweet-spot edge parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401910168",
-"start": "2026-12-22T03:30:00+00:00",
-"kind": "ast",
-"side": "o",
-"line": 5.5,
-"name": "brandon ingram",
-"lab": "Brandon Ingram over 5.5 assists",
-"p": 0.3576,
-"price": 285,
-"book": "Novig",
-"sport": "nba",
-"edge": 0.3767,
-"fair": 0.3693,
-"main": false
-},
-{
-"gid": "401910166",
-"start": "2026-12-22T01:00:00+00:00",
-"kind": "fg3m",
-"side": "o",
-"line": 1.5,
-"name": "kyle kuzma",
-"lab": "Kyle Kuzma over 1.5 threes",
-"p": 0.5257,
-"price": 160,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.3669,
-"fair": 0.5306,
-"main": true
-}
-],
-"p": 0.18799,
-"d": 10.01,
-"first": "2026-12-22T01:00:00+00:00",
-"res": null
-},
-{
-"card": "Sweet-spot edge parlays (experimental)",
-"tier": "3 legs",
-"legs": [
-{
-"gid": "401910168",
-"start": "2026-12-22T03:30:00+00:00",
-"kind": "ast",
-"side": "o",
-"line": 5.5,
-"name": "brandon ingram",
-"lab": "Brandon Ingram over 5.5 assists",
-"p": 0.3576,
-"price": 285,
-"book": "Novig",
-"sport": "nba",
-"edge": 0.3767,
-"fair": 0.3693,
-"main": false
-},
-{
-"gid": "401910166",
-"start": "2026-12-22T01:00:00+00:00",
-"kind": "fg3m",
-"side": "o",
-"line": 1.5,
-"name": "kyle kuzma",
-"lab": "Kyle Kuzma over 1.5 threes",
-"p": 0.5257,
-"price": 160,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.3669,
-"fair": 0.5306,
-"main": true
-},
-{
-"gid": "401910165",
-"start": "2026-12-22T01:00:00+00:00",
-"kind": "ast",
-"side": "o",
-"line": 5.5,
-"name": "cedric coward",
-"lab": "Cedric Coward over 5.5 assists",
-"p": 0.3569,
-"price": 264,
-"book": "Novig",
-"sport": "nba",
-"edge": 0.2993,
-"fair": 0.374,
-"main": false
-}
-],
-"p": 0.06709,
-"d": 36.436,
-"first": "2026-12-22T01:00:00+00:00",
-"res": null
-},
-{
-"card": "Sweet-spot edge parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401910165",
-"start": "2026-12-22T01:00:00+00:00",
-"kind": "ast",
-"side": "o",
-"line": 5.5,
-"name": "cedric coward",
-"lab": "Cedric Coward over 5.5 assists",
-"p": 0.3569,
-"price": 264,
-"book": "Novig",
-"sport": "nba",
-"edge": 0.2993,
-"fair": 0.374,
-"main": false
-},
-{
-"gid": "401910164",
-"start": "2026-12-22T01:00:00+00:00",
 "kind": "ast",
 "side": "o",
 "line": 7.5,
 "name": "lamelo ball",
-"lab": "LaMelo Ball over 7.5 assists",
-"p": 0.414,
+"lab": "LaMelo Ball 8+ ast",
+"p": 0.4127,
 "price": 156,
 "book": "Novig",
+"f": [
+"usage",
+"rotation",
+"price"
+]
+}
+],
+"p": 0.0617,
+"d": 16.243,
+"first": "2026-12-22T00:00:00+00:00",
+"res": null
+},
+{
+"card": "Sharp move parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910164",
+"start": "2026-12-22T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 7.5,
+"name": "khaman maluach",
+"lab": "Khaman Maluach over 7.5 rebounds",
+"p": 0.4609,
+"fair": 0.4581,
+"price": 125,
+"book": "Novig",
 "sport": "nba",
-"edge": 0.0597,
-"fair": 0.4115,
+"edge": 0.0369,
+"v": [
+"consensus odds drop",
+"one rung above the main line (6.5)"
+]
+},
+{
+"gid": "401910160",
+"start": "2026-12-22T00:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "karlanthony towns",
+"lab": "Karl-Anthony Towns over 2.5 threes",
+"p": 0.3406,
+"fair": 0.3362,
+"price": 182,
+"book": "Novig",
+"sport": "nba",
+"edge": -0.0395,
+"v": [
+"consensus odds drop",
+"one rung above the main line (1.5)",
+"soft matchup"
+]
+}
+],
+"p": 0.15401,
+"d": 6.345,
+"first": "2026-12-22T00:00:00+00:00",
+"res": null
+},
+{
+"card": "Sweet-spot edge parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910168",
+"start": "2026-12-22T03:30:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "brandon ingram",
+"lab": "Brandon Ingram over 5.5 assists",
+"p": 0.3576,
+"price": 285,
+"book": "Novig",
+"sport": "nba",
+"edge": 0.3767,
+"fair": 0.3693,
+"main": false
+},
+{
+"gid": "401910165",
+"start": "2026-12-22T01:00:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "cedric coward",
+"lab": "Cedric Coward over 5.5 assists",
+"p": 0.3569,
+"price": 264,
+"book": "Novig",
+"sport": "nba",
+"edge": 0.2993,
+"fair": 0.374,
 "main": false
 }
 ],
-"p": 0.14776,
-"d": 9.318,
+"p": 0.12763,
+"d": 14.014,
 "first": "2026-12-22T01:00:00+00:00",
+"res": null
+},
+{
+"card": "Sweet-spot edge parlays (experimental)",
+"tier": "3 legs",
+"legs": [
+{
+"gid": "401910168",
+"start": "2026-12-22T03:30:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "brandon ingram",
+"lab": "Brandon Ingram over 5.5 assists",
+"p": 0.3576,
+"price": 285,
+"book": "Novig",
+"sport": "nba",
+"edge": 0.3767,
+"fair": 0.3693,
+"main": false
+},
+{
+"gid": "401910165",
+"start": "2026-12-22T01:00:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "cedric coward",
+"lab": "Cedric Coward over 5.5 assists",
+"p": 0.3569,
+"price": 264,
+"book": "Novig",
+"sport": "nba",
+"edge": 0.2993,
+"fair": 0.374,
+"main": false
+},
+{
+"gid": "401910166",
+"start": "2026-12-22T01:00:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "brayden burries",
+"lab": "Brayden Burries over 5.5 assists",
+"p": 0.3824,
+"price": 199,
+"book": "Novig",
+"sport": "nba",
+"edge": 0.1435,
+"fair": 0.4121,
+"main": false
+}
+],
+"p": 0.0488,
+"d": 41.902,
+"first": "2026-12-22T01:00:00+00:00",
+"res": null
+},
+{
+"card": "Sweet-spot edge parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910166",
+"start": "2026-12-22T01:00:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "brayden burries",
+"lab": "Brayden Burries over 5.5 assists",
+"p": 0.3824,
+"price": 199,
+"book": "Novig",
+"sport": "nba",
+"edge": 0.1435,
+"fair": 0.4121,
+"main": false
+},
+{
+"gid": "401910161",
+"start": "2026-12-22T00:00:00+00:00",
+"kind": "fg3m",
+"side": "o",
+"line": 3.5,
+"name": "tristan da silva",
+"lab": "Tristan da Silva over 3.5 threes",
+"p": 0.4775,
+"price": 135,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.1222,
+"fair": 0.4936,
+"main": true
+}
+],
+"p": 0.1826,
+"d": 7.027,
+"first": "2026-12-22T00:00:00+00:00",
 "res": null
 }
 ],
