@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-21",
 "lock": "2026-12-22T00:00:00+00:00",
-"frozen_at": "2026-12-21T16:29:17.370Z",
+"frozen_at": "2026-12-21T16:33:41.270Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -127,24 +127,6 @@
 ]
 },
 {
-"gid": "401910160",
-"start": "2026-12-22T00:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "og anunoby",
-"lab": "OG Anunoby 3+ threes",
-"p": 0.4419,
-"price": 127,
-"book": "Novig",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-]
-},
-{
 "gid": "401910161",
 "start": "2026-12-22T00:00Z",
 "kind": "ast",
@@ -161,10 +143,28 @@
 "rotation",
 "price"
 ]
+},
+{
+"gid": "401910163",
+"start": "2026-12-22T00:30Z",
+"kind": "ast",
+"side": "o",
+"line": 8.5,
+"name": "josh giddey",
+"lab": "Josh Giddey 9+ ast",
+"p": 0.4328,
+"price": 145,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game",
+"price"
+]
 }
 ],
-"p": 0.0543,
-"d": 21.156,
+"p": 0.05318,
+"d": 22.834,
 "first": "2026-12-22T00:00:00+00:00",
 "pick": "longshot",
 "res": null
@@ -206,7 +206,72 @@
 },
 {
 "card": "Confluence parlays (experimental)",
-"tier": "4-leg longshot",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910161",
+"start": "2026-12-22T00:00Z",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "domantas sabonis",
+"lab": "Domantas Sabonis over 3.5 assists",
+"p": 0.5506,
+"price": -110,
+"book": "Hard Rock",
+"f": [
+"usage",
+"matchup",
+"rotation"
+],
+"v": [
+"usage",
+"matchup",
+"rotation",
+"our model above fair",
+"consensus up",
+"lc"
+],
+"sport": "nba",
+"edge": 0.0546
+},
+{
+"gid": "401910160",
+"start": "2026-12-22T00:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "og anunoby",
+"lab": "OG Anunoby over 2.5 threes",
+"p": 0.4325,
+"price": 127,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"matchup",
+"rotation",
+"game",
+"our model above fair",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.0031
+}
+],
+"p": 0.23813,
+"d": 4.334,
+"first": "2026-12-22T00:00:00+00:00",
+"res": null
+},
+{
+"card": "Confluence parlays (experimental)",
+"tier": "5-leg longshot",
 "legs": [
 {
 "gid": "401910161",
@@ -264,6 +329,56 @@
 "edge": 0.0031
 },
 {
+"gid": "401910163",
+"start": "2026-12-22T00:30Z",
+"kind": "reb",
+"side": "o",
+"line": 6.5,
+"name": "josh giddey",
+"lab": "Josh Giddey over 6.5 rebounds",
+"p": 0.5295,
+"price": -110,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"our model above fair",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.0119
+},
+{
+"gid": "401910162",
+"start": "2026-12-22T00:30Z",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "dayron sharpe",
+"lab": "Day'Ron Sharpe over 3.5 assists",
+"p": 0.5683,
+"price": -115,
+"book": "Hard Rock",
+"f": [
+"matchup",
+"rotation"
+],
+"v": [
+"matchup",
+"rotation",
+"consensus up",
+"lc"
+],
+"sport": "nba",
+"edge": 0.0481
+},
+{
 "gid": "401910159",
 "start": "2026-12-22T00:00Z",
 "kind": "ast",
@@ -289,34 +404,10 @@
 ],
 "sport": "nba",
 "edge": 0.0057
-},
-{
-"gid": "401910168",
-"start": "2026-12-22T03:30Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "max strus",
-"lab": "Max Strus over 2.5 threes",
-"p": 0.418,
-"price": 145,
-"book": "Hard Rock",
-"f": [
-"rotation",
-"game"
-],
-"v": [
-"rotation",
-"game",
-"our model above fair",
-"consensus up"
-],
-"sport": "nba",
-"edge": 0.025
 }
 ],
-"p": 0.04277,
-"d": 24.739,
+"p": 0.03079,
+"d": 36.039,
 "first": "2026-12-22T00:00:00+00:00",
 "res": null
 },
@@ -373,6 +464,22 @@
 "tier": "2 legs",
 "legs": [
 {
+"gid": "401910163",
+"start": "2026-12-22T00:30:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "nic claxton",
+"lab": "Nic Claxton over 2.5 assists",
+"p": 0.4202,
+"price": 225,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.3657,
+"fair": 0.4354,
+"main": false
+},
+{
 "gid": "401910161",
 "start": "2026-12-22T00:00:00+00:00",
 "kind": "ast",
@@ -387,25 +494,9 @@
 "edge": 0.3181,
 "fair": 0.4974,
 "main": true
-},
-{
-"gid": "401910163",
-"start": "2026-12-22T00:30:00+00:00",
-"kind": "ast",
-"side": "o",
-"line": 2.5,
-"name": "nic claxton",
-"lab": "Nic Claxton over 2.5 assists",
-"p": 0.3651,
-"price": 225,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.1864,
-"fair": 0.3741,
-"main": false
 }
 ],
-"p": 0.1816,
+"p": 0.20901,
 "d": 8.612,
 "first": "2026-12-22T00:00:00+00:00",
 "res": null
@@ -415,6 +506,22 @@
 "tier": "3 legs",
 "legs": [
 {
+"gid": "401910163",
+"start": "2026-12-22T00:30:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "nic claxton",
+"lab": "Nic Claxton over 2.5 assists",
+"p": 0.4202,
+"price": 225,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.3657,
+"fair": 0.4354,
+"main": false
+},
+{
 "gid": "401910161",
 "start": "2026-12-22T00:00:00+00:00",
 "kind": "ast",
@@ -429,22 +536,6 @@
 "edge": 0.3181,
 "fair": 0.4974,
 "main": true
-},
-{
-"gid": "401910163",
-"start": "2026-12-22T00:30:00+00:00",
-"kind": "ast",
-"side": "o",
-"line": 2.5,
-"name": "nic claxton",
-"lab": "Nic Claxton over 2.5 assists",
-"p": 0.3651,
-"price": 225,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.1864,
-"fair": 0.3741,
-"main": false
 },
 {
 "gid": "401910160",
@@ -463,8 +554,50 @@
 "main": true
 }
 ],
-"p": 0.08711,
+"p": 0.10026,
 "d": 21.101,
+"first": "2026-12-22T00:00:00+00:00",
+"res": null
+},
+{
+"card": "Sweet-spot edge parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910160",
+"start": "2026-12-22T00:00:00+00:00",
+"kind": "fg3m",
+"side": "o",
+"line": 1.5,
+"name": "jose alvarado",
+"lab": "Jose Alvarado over 1.5 threes",
+"p": 0.4797,
+"price": 145,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.1752,
+"fair": 0.4906,
+"main": true
+},
+{
+"gid": "401910162",
+"start": "2026-12-22T00:30:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 4.5,
+"name": "dayron sharpe",
+"lab": "Day'Ron Sharpe over 4.5 assists",
+"p": 0.4052,
+"price": 185,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.1548,
+"fair": 0.422,
+"main": false
+}
+],
+"p": 0.19437,
+"d": 6.983,
 "first": "2026-12-22T00:00:00+00:00",
 "res": null
 },
