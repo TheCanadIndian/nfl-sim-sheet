@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-21",
 "lock": "2026-12-22T00:00:00+00:00",
-"frozen_at": "2026-12-21T17:28:36.606Z",
+"frozen_at": "2026-12-21T17:35:50.635Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -103,6 +103,7 @@
 "p": 0.11945,
 "d": 10.03,
 "first": "2026-12-22T00:00:00+00:00",
+"pick": "core",
 "res": null
 },
 {
@@ -270,21 +271,9 @@
 "res": null
 },
 {
-"card": "Parlays by payout (your books)",
-"tier": "+250 to +600",
+"card": "Learning parlays (experimental)",
+"tier": "2 legs",
 "legs": [
-{
-"gid": "401910161",
-"start": "2026-12-22T00:00Z",
-"kind": "reb",
-"side": "o",
-"line": 5.5,
-"name": "anthony black",
-"lab": "Anthony Black 6+ rebounds",
-"p": 0.3859,
-"price": 173,
-"book": "Kalshi"
-},
 {
 "gid": "401910166",
 "start": "2026-12-22T01:00Z",
@@ -293,48 +282,37 @@
 "line": 2.5,
 "name": "kyle kuzma",
 "lab": "Kyle Kuzma over 2.5 assists",
-"p": 0.5089,
+"p": 0.4489,
 "price": 145,
-"book": "Hard Rock"
-}
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation"
 ],
-"p": 0.19638,
-"d": 6.689,
-"first": "2026-12-22T00:00:00+00:00",
-"pick": "core",
-"res": null
+"sport": "nba",
+"edge": 0.0998
 },
-{
-"card": "Parlays by payout (your books)",
-"tier": "+600 to +1500",
-"legs": [
 {
 "gid": "401910161",
 "start": "2026-12-22T00:00Z",
-"kind": "reb",
+"kind": "ast",
 "side": "o",
 "line": 5.5,
-"name": "anthony black",
-"lab": "Anthony Black 6+ rebounds",
-"p": 0.3859,
-"price": 173,
-"book": "Kalshi"
-},
-{
-"gid": "401910168",
-"start": "2026-12-22T03:30Z",
-"kind": "reb",
-"side": "o",
-"line": 5.5,
-"name": "brook lopez",
-"lab": "Brook Lopez 6+ rebounds",
-"p": 0.4102,
-"price": 166,
-"book": "Kalshi"
+"name": "jalen suggs",
+"lab": "Jalen Suggs over 5.5 assists",
+"p": 0.4929,
+"price": 115,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation"
+],
+"sport": "nba",
+"edge": 0.0597
 }
 ],
-"p": 0.15831,
-"d": 7.262,
+"p": 0.22126,
+"d": 5.268,
 "first": "2026-12-22T00:00:00+00:00",
 "res": null
 },
@@ -893,60 +871,6 @@
 "tier": "2 legs",
 "legs": [
 {
-"gid": "401910168",
-"start": "2026-12-22T03:30:00+00:00",
-"kind": "reb",
-"side": "o",
-"line": 5.5,
-"name": "max strus",
-"lab": "Max Strus over 5.5 rebounds",
-"p": 0.325,
-"fair": 0.325,
-"ours": 0.4258,
-"price": 189,
-"book": "Kalshi",
-"sport": "nba",
-"edge": 0.2325,
-"grp": "k15n",
-"v": [
-"Kalshi 6+ rebounds: our chance 43% vs 35% with the fee (+23%)",
-"game total 230.5",
-"projected 29 min"
-]
-},
-{
-"gid": "401910163",
-"start": "2026-12-22T00:30:00+00:00",
-"kind": "reb",
-"side": "o",
-"line": 5.5,
-"name": "pelle larsson",
-"lab": "Pelle Larsson over 5.5 rebounds",
-"p": 0.135,
-"fair": 0.135,
-"ours": 0.1819,
-"price": 574,
-"book": "Kalshi",
-"sport": "nba",
-"edge": 0.2255,
-"grp": "k15n",
-"v": [
-"Kalshi 6+ rebounds: our chance 18% vs 15% with the fee (+23%)",
-"game total 235.5",
-"projected 29 min"
-]
-}
-],
-"p": 0.04388,
-"d": 19.479,
-"first": "2026-12-22T00:30:00+00:00",
-"res": null
-},
-{
-"card": "Study-pick parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
 "gid": "401910163",
 "start": "2026-12-22T00:30:00+00:00",
 "kind": "reb",
@@ -1047,6 +971,60 @@
 ],
 "p": 0.00245,
 "d": 275.068,
+"first": "2026-12-22T00:30:00+00:00",
+"res": null
+},
+{
+"card": "Study-pick parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910168",
+"start": "2026-12-22T03:30:00+00:00",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "brook lopez",
+"lab": "Brook Lopez over 2.5 threes",
+"p": 0.235,
+"fair": 0.235,
+"ours": 0.3069,
+"price": 296,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.2142,
+"grp": "k15n",
+"v": [
+"Kalshi 3+ threes: our chance 31% vs 25% with the fee (+21%)",
+"game total 230.5",
+"projected 30 min"
+]
+},
+{
+"gid": "401910163",
+"start": "2026-12-22T00:30:00+00:00",
+"kind": "reb",
+"side": "o",
+"line": 5.5,
+"name": "pelle larsson",
+"lab": "Pelle Larsson over 5.5 rebounds",
+"p": 0.135,
+"fair": 0.135,
+"ours": 0.1819,
+"price": 574,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.2255,
+"grp": "k15n",
+"v": [
+"Kalshi 6+ rebounds: our chance 18% vs 15% with the fee (+23%)",
+"game total 235.5",
+"projected 29 min"
+]
+}
+],
+"p": 0.03173,
+"d": 26.69,
 "first": "2026-12-22T00:30:00+00:00",
 "res": null
 }
