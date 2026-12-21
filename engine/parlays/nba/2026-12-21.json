@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-21",
 "lock": "2026-12-22T00:00:00+00:00",
-"frozen_at": "2026-12-21T09:37:19.922Z",
+"frozen_at": "2026-12-21T09:52:40.462Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -107,22 +107,68 @@
 "tier": "3-leg",
 "legs": [
 {
-"gid": "401910163",
-"start": "2026-12-22T00:30Z",
+"gid": "401910164",
+"start": "2026-12-22T01:00Z",
 "kind": "ast",
 "side": "o",
-"line": 9.5,
-"name": "josh giddey",
-"lab": "Josh Giddey 10+ ast",
-"p": 0.2701,
-"price": 264,
+"line": 7.5,
+"name": "lamelo ball",
+"lab": "LaMelo Ball 8+ ast",
+"p": 0.4179,
+"price": 153,
 "book": "Novig",
 "f": [
 "usage",
 "rotation",
+"price"
+]
+},
+{
+"gid": "401910165",
+"start": "2026-12-22T01:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 3.5,
+"name": "cam spencer",
+"lab": "Cam Spencer 4+ threes",
+"p": 0.2696,
+"price": 264,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
 "game"
 ]
 },
+{
+"gid": "401910168",
+"start": "2026-12-22T03:30Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "brook lopez",
+"lab": "Brook Lopez 3+ threes",
+"p": 0.2608,
+"price": 277,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+}
+],
+"p": 0.02938,
+"d": 34.719,
+"first": "2026-12-22T01:00:00+00:00",
+"res": null
+},
+{
+"card": "Path longshots",
+"tier": "3-leg",
+"legs": [
 {
 "gid": "401910164",
 "start": "2026-12-22T01:00Z",
@@ -148,8 +194,26 @@
 "line": 3.5,
 "name": "cam spencer",
 "lab": "Cam Spencer 4+ threes",
-"p": 0.272,
-"price": 257,
+"p": 0.2696,
+"price": 264,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910168",
+"start": "2026-12-22T03:30Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "brook lopez",
+"lab": "Brook Lopez 3+ threes",
+"p": 0.2608,
+"price": 277,
 "book": "Novig",
 "f": [
 "usage",
@@ -159,9 +223,9 @@
 ]
 }
 ],
-"p": 0.0244,
-"d": 41.323,
-"first": "2026-12-22T00:30:00+00:00",
+"p": 0.02335,
+"d": 43.639,
+"first": "2026-12-22T01:00:00+00:00",
 "res": null
 },
 {
@@ -251,25 +315,25 @@
 {
 "gid": "401910165",
 "start": "2026-12-22T01:00Z",
-"kind": "ast",
+"kind": "fg3m",
 "side": "o",
-"line": 9.5,
-"name": "cam spencer",
-"lab": "Cam Spencer over 9.5 assists",
-"p": 0.2796,
-"fair": 0.2811,
-"price": 251,
+"line": 2.5,
+"name": "jalen green",
+"lab": "Jalen Green over 2.5 threes",
+"p": 0.2459,
+"fair": 0.244,
+"price": 300,
 "book": "Novig",
 "sport": "nba",
-"edge": -0.0185,
+"edge": -0.0165,
 "v": [
 "consensus odds drop",
-"one rung above the main line (7.5)"
+"one rung above the main line (1.5)"
 ]
 }
 ],
-"p": 0.12877,
-"d": 8.038,
+"p": 0.11178,
+"d": 9.16,
 "first": "2026-12-22T01:00:00+00:00",
 "res": null
 },
@@ -299,68 +363,20 @@
 {
 "gid": "401910165",
 "start": "2026-12-22T01:00Z",
-"kind": "ast",
+"kind": "fg3m",
 "side": "o",
-"line": 9.5,
-"name": "cam spencer",
-"lab": "Cam Spencer over 9.5 assists",
-"p": 0.2796,
-"fair": 0.2811,
-"price": 251,
+"line": 2.5,
+"name": "jalen green",
+"lab": "Jalen Green over 2.5 threes",
+"p": 0.2459,
+"fair": 0.244,
+"price": 300,
 "book": "Novig",
 "sport": "nba",
-"edge": -0.0185,
+"edge": -0.0165,
 "v": [
 "consensus odds drop",
-"one rung above the main line (7.5)"
-]
-},
-{
-"gid": "401910168",
-"start": "2026-12-22T03:30Z",
-"kind": "ast",
-"side": "o",
-"line": 3.5,
-"name": "keaton wagler",
-"lab": "Keaton Wagler over 3.5 assists",
-"p": 0.296,
-"fair": 0.296,
-"price": 228,
-"book": "Novig",
-"sport": "nba",
-"edge": -0.0292,
-"v": [
-"consensus odds drop",
-"one rung above the main line (2.5)"
-]
-}
-],
-"p": 0.03812,
-"d": 26.364,
-"first": "2026-12-22T01:00:00+00:00",
-"res": null
-},
-{
-"card": "Sharp move parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401910168",
-"start": "2026-12-22T03:30Z",
-"kind": "ast",
-"side": "o",
-"line": 3.5,
-"name": "keaton wagler",
-"lab": "Keaton Wagler over 3.5 assists",
-"p": 0.296,
-"fair": 0.296,
-"price": 228,
-"book": "Novig",
-"sport": "nba",
-"edge": -0.0292,
-"v": [
-"consensus odds drop",
-"one rung above the main line (2.5)"
+"one rung above the main line (1.5)"
 ]
 },
 {
@@ -383,51 +399,57 @@
 ]
 }
 ],
-"p": 0.10718,
-"d": 8.758,
+"p": 0.04047,
+"d": 24.457,
 "first": "2026-12-22T00:30:00+00:00",
 "res": null
 },
 {
-"card": "Sweet-spot edge parlays (experimental)",
+"card": "Sharp move parlays (experimental)",
 "tier": "2 legs",
 "legs": [
 {
-"gid": "401910168",
-"start": "2026-12-22T03:30:00+00:00",
-"kind": "ast",
+"gid": "401910163",
+"start": "2026-12-22T00:30Z",
+"kind": "reb",
 "side": "o",
-"line": 5.5,
-"name": "brandon ingram",
-"lab": "Brandon Ingram over 5.5 assists",
-"p": 0.3508,
-"price": 270,
+"line": 3.5,
+"name": "norman powell",
+"lab": "Norman Powell over 3.5 rebounds",
+"p": 0.3618,
+"fair": 0.3621,
+"price": 167,
 "book": "Novig",
 "sport": "nba",
-"edge": 0.2978,
-"fair": 0.3661,
-"main": false
+"edge": -0.0341,
+"v": [
+"consensus odds drop",
+"one rung above the main line (2.5)"
+]
 },
 {
-"gid": "401910164",
-"start": "2026-12-22T01:00:00+00:00",
-"kind": "ast",
+"gid": "401910161",
+"start": "2026-12-22T00:00Z",
+"kind": "fg3m",
 "side": "o",
-"line": 7.5,
-"name": "lamelo ball",
-"lab": "LaMelo Ball over 7.5 assists",
-"p": 0.419,
-"price": 153,
+"line": 3.5,
+"name": "tristan da silva",
+"lab": "Tristan da Silva over 3.5 threes",
+"p": 0.3953,
+"fair": 0.3983,
+"price": 144,
 "book": "Novig",
 "sport": "nba",
-"edge": 0.0601,
-"fair": 0.4168,
-"main": false
+"edge": -0.0354,
+"v": [
+"consensus odds drop",
+"one rung above the main line (2.5)"
+]
 }
 ],
-"p": 0.14699,
-"d": 9.361,
-"first": "2026-12-22T01:00:00+00:00",
+"p": 0.14422,
+"d": 6.515,
+"first": "2026-12-22T00:00:00+00:00",
 "res": null
 }
 ],
