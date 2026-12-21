@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-21",
 "lock": "2026-12-22T00:00:00+00:00",
-"frozen_at": "2026-12-21T15:24:51.729Z",
+"frozen_at": "2026-12-21T15:39:08.972Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -10,6 +10,53 @@
 ],
 "final_at": "2026-12-21T23:00:00+00:00",
 "parlays": [
+{
+"card": "Path longshots",
+"tier": "2-leg",
+"legs": [
+{
+"gid": "401910159",
+"start": "2026-12-22T00:00Z",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "naz reid",
+"lab": "Naz Reid 4+ ast",
+"p": 0.2638,
+"price": 296,
+"book": "Kalshi",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910161",
+"start": "2026-12-22T00:00Z",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "deandre hunter",
+"lab": "De'Andre Hunter 3+ ast",
+"p": 0.2719,
+"price": 300,
+"book": "Hard Rock",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"price"
+]
+}
+],
+"p": 0.07171,
+"d": 15.84,
+"first": "2026-12-22T00:00:00+00:00",
+"pick": "longshot",
+"res": null
+},
 {
 "card": "Path longshots",
 "tier": "2-leg",
@@ -59,53 +106,6 @@
 },
 {
 "card": "Path longshots",
-"tier": "2-leg",
-"legs": [
-{
-"gid": "401910159",
-"start": "2026-12-22T00:00Z",
-"kind": "ast",
-"side": "o",
-"line": 3.5,
-"name": "naz reid",
-"lab": "Naz Reid 4+ ast",
-"p": 0.2638,
-"price": 280,
-"book": "Kalshi",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-]
-},
-{
-"gid": "401910161",
-"start": "2026-12-22T00:00Z",
-"kind": "ast",
-"side": "o",
-"line": 2.5,
-"name": "deandre hunter",
-"lab": "De'Andre Hunter 3+ ast",
-"p": 0.2719,
-"price": 300,
-"book": "Hard Rock",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"price"
-]
-}
-],
-"p": 0.07171,
-"d": 15.2,
-"first": "2026-12-22T00:00:00+00:00",
-"pick": "longshot",
-"res": null
-},
-{
-"card": "Path longshots",
 "tier": "3-leg",
 "legs": [
 {
@@ -117,7 +117,7 @@
 "name": "naz reid",
 "lab": "Naz Reid 4+ ast",
 "p": 0.2638,
-"price": 280,
+"price": 296,
 "book": "Kalshi",
 "f": [
 "usage",
@@ -164,7 +164,7 @@
 }
 ],
 "p": 0.03428,
-"d": 29.38,
+"d": 30.617,
 "first": "2026-12-22T00:00:00+00:00",
 "res": null
 },
@@ -449,23 +449,23 @@
 {
 "gid": "401910168",
 "start": "2026-12-22T03:30:00+00:00",
-"kind": "fg3m",
+"kind": "reb",
 "side": "o",
-"line": 4.5,
-"name": "brook lopez",
-"lab": "Brook Lopez over 4.5 threes",
-"p": 0.03,
-"fair": 0.03,
-"ours": 0.058,
-"price": 2243,
+"line": 7.5,
+"name": "max strus",
+"lab": "Max Strus over 7.5 rebounds",
+"p": 0.125,
+"fair": 0.125,
+"ours": 0.1973,
+"price": 574,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.3587,
+"edge": 0.3293,
 "grp": "k15n",
 "v": [
-"Kalshi 5+ threes: our chance 6% vs 4% with the fee (+36%)",
+"Kalshi 8+ rebounds: our chance 20% vs 15% with the fee (+33%)",
 "game total 230.5",
-"projected 30 min"
+"projected 29 min"
 ]
 },
 {
@@ -491,8 +491,8 @@
 ]
 }
 ],
-"p": 0.00405,
-"d": 157.918,
+"p": 0.01688,
+"d": 45.428,
 "first": "2026-12-22T00:30:00+00:00",
 "res": null
 },
@@ -609,28 +609,6 @@
 "tier": "2 legs",
 "legs": [
 {
-"gid": "401910168",
-"start": "2026-12-22T03:30:00+00:00",
-"kind": "reb",
-"side": "o",
-"line": 5.5,
-"name": "max strus",
-"lab": "Max Strus over 5.5 rebounds",
-"p": 0.325,
-"fair": 0.325,
-"ours": 0.4258,
-"price": 189,
-"book": "Kalshi",
-"sport": "nba",
-"edge": 0.2325,
-"grp": "k15n",
-"v": [
-"Kalshi 6+ rebounds: our chance 43% vs 35% with the fee (+23%)",
-"game total 230.5",
-"projected 29 min"
-]
-},
-{
 "gid": "401910163",
 "start": "2026-12-22T00:30:00+00:00",
 "kind": "ast",
@@ -651,10 +629,32 @@
 "game total 235.5",
 "projected 27 min"
 ]
+},
+{
+"gid": "401910168",
+"start": "2026-12-22T03:30:00+00:00",
+"kind": "reb",
+"side": "o",
+"line": 7.5,
+"name": "max strus",
+"lab": "Max Strus over 7.5 rebounds",
+"p": 0.125,
+"fair": 0.125,
+"ours": 0.1973,
+"price": 574,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.3293,
+"grp": "k15n",
+"v": [
+"Kalshi 8+ rebounds: our chance 20% vs 15% with the fee (+33%)",
+"game total 230.5",
+"projected 29 min"
+]
 }
 ],
-"p": 0.01138,
-"d": 67.713,
+"p": 0.00438,
+"d": 157.918,
 "first": "2026-12-22T00:30:00+00:00",
 "res": null
 },
@@ -665,21 +665,21 @@
 {
 "gid": "401910168",
 "start": "2026-12-22T03:30:00+00:00",
-"kind": "reb",
+"kind": "fg3m",
 "side": "o",
-"line": 3.5,
+"line": 2.5,
 "name": "brook lopez",
-"lab": "Brook Lopez over 3.5 rebounds",
-"p": 0.66,
-"fair": 0.66,
-"ours": 0.8239,
-"price": -218,
+"lab": "Brook Lopez over 2.5 threes",
+"p": 0.225,
+"fair": 0.225,
+"ours": 0.3069,
+"price": 296,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.2019,
+"edge": 0.2142,
 "grp": "k15n",
 "v": [
-"Kalshi 4+ rebounds: our chance 82% vs 69% with the fee (+20%)",
+"Kalshi 3+ threes: our chance 31% vs 25% with the fee (+21%)",
 "game total 230.5",
 "projected 30 min"
 ]
@@ -687,28 +687,28 @@
 {
 "gid": "401910163",
 "start": "2026-12-22T00:30:00+00:00",
-"kind": "ast",
+"kind": "reb",
 "side": "o",
-"line": 5.5,
-"name": "pelle larsson",
-"lab": "Pelle Larsson over 5.5 assists",
-"p": 0.115,
-"fair": 0.115,
-"ours": 0.1605,
-"price": 625,
+"line": 3.5,
+"name": "klay thompson",
+"lab": "Klay Thompson over 3.5 rebounds",
+"p": 0.205,
+"fair": 0.205,
+"ours": 0.2593,
+"price": 351,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.1637,
+"edge": 0.1701,
 "grp": "k15n",
 "v": [
-"Kalshi 6+ assists: our chance 16% vs 14% with the fee (+16%)",
+"Kalshi 4+ rebounds: our chance 26% vs 22% with the fee (+17%)",
 "game total 235.5",
-"projected 29 min"
+"projected 27 min"
 ]
 }
 ],
-"p": 0.0759,
-"d": 10.576,
+"p": 0.04612,
+"d": 17.86,
 "first": "2026-12-22T00:30:00+00:00",
 "res": null
 }
