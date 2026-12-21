@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-21",
 "lock": "2026-12-22T00:00:00+00:00",
-"frozen_at": "2026-12-21T11:37:27.038Z",
+"frozen_at": "2026-12-21T11:52:36.430Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -78,15 +78,15 @@
 ]
 },
 {
-"gid": "401910165",
-"start": "2026-12-22T01:00Z",
-"kind": "fg3m",
+"gid": "401910168",
+"start": "2026-12-22T03:30Z",
+"kind": "ast",
 "side": "o",
-"line": 3.5,
-"name": "cam spencer",
-"lab": "Cam Spencer 4+ threes",
-"p": 0.2671,
-"price": 264,
+"line": 1.5,
+"name": "brook lopez",
+"lab": "Brook Lopez 2+ ast",
+"p": 0.4446,
+"price": 122,
 "book": "Novig",
 "f": [
 "usage",
@@ -96,9 +96,73 @@
 ]
 }
 ],
-"p": 0.11689,
-"d": 8.954,
+"p": 0.19455,
+"d": 5.461,
 "first": "2026-12-22T01:00:00+00:00",
+"pick": "core",
+"res": null
+},
+{
+"card": "Path longshots",
+"tier": "3-leg",
+"legs": [
+{
+"gid": "401910160",
+"start": "2026-12-22T00:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "og anunoby",
+"lab": "OG Anunoby 3+ threes",
+"p": 0.4303,
+"price": 130,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910164",
+"start": "2026-12-22T01:00Z",
+"kind": "ast",
+"side": "o",
+"line": 7.5,
+"name": "lamelo ball",
+"lab": "LaMelo Ball 8+ ast",
+"p": 0.4131,
+"price": 156,
+"book": "Novig",
+"f": [
+"usage",
+"rotation",
+"price"
+]
+},
+{
+"gid": "401910168",
+"start": "2026-12-22T03:30Z",
+"kind": "ast",
+"side": "o",
+"line": 1.5,
+"name": "brook lopez",
+"lab": "Brook Lopez 2+ ast",
+"p": 0.4446,
+"price": 122,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+}
+],
+"p": 0.07902,
+"d": 13.071,
+"first": "2026-12-22T00:00:00+00:00",
 "res": null
 },
 {
@@ -143,14 +207,14 @@
 {
 "gid": "401910168",
 "start": "2026-12-22T03:30Z",
-"kind": "reb",
+"kind": "fg3m",
 "side": "o",
-"line": 5.5,
+"line": 2.5,
 "name": "max strus",
-"lab": "Max Strus 6+ reb",
-"p": 0.3284,
-"price": 208,
-"book": "Novig",
+"lab": "Max Strus 3+ threes",
+"p": 0.423,
+"price": 145,
+"book": "Hard Rock",
 "f": [
 "usage",
 "rotation",
@@ -158,15 +222,42 @@
 ]
 }
 ],
-"p": 0.05007,
-"d": 20.737,
+"p": 0.06449,
+"d": 16.495,
 "first": "2026-12-22T00:00:00+00:00",
+"pick": "longshot",
 "res": null
 },
 {
 "card": "Confluence parlays (experimental)",
 "tier": "2 legs",
 "legs": [
+{
+"gid": "401910168",
+"start": "2026-12-22T03:30Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "max strus",
+"lab": "Max Strus over 2.5 threes",
+"p": 0.418,
+"price": 145,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"our model above fair",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.0363
+},
 {
 "gid": "401910160",
 "start": "2026-12-22T00:00Z",
@@ -192,36 +283,10 @@
 ],
 "sport": "nba",
 "edge": 0.0076
-},
-{
-"gid": "401910161",
-"start": "2026-12-22T00:00Z",
-"kind": "ast",
-"side": "o",
-"line": 3.5,
-"name": "domantas sabonis",
-"lab": "Domantas Sabonis over 3.5 assists",
-"p": 0.5025,
-"price": -102,
-"book": "Novig",
-"f": [
-"usage",
-"matchup",
-"rotation"
-],
-"v": [
-"usage",
-"matchup",
-"rotation",
-"our model above fair",
-"consensus up"
-],
-"sport": "nba",
-"edge": 0.0039
 }
 ],
-"p": 0.23014,
-"d": 4.297,
+"p": 0.19144,
+"d": 5.317,
 "first": "2026-12-22T00:00:00+00:00",
 "res": null
 },
@@ -364,70 +429,28 @@
 ]
 },
 {
-"gid": "401910167",
-"start": "2026-12-22T03:00Z",
-"kind": "ast",
+"gid": "401910165",
+"start": "2026-12-22T01:00Z",
+"kind": "fg3m",
 "side": "o",
-"line": 7.5,
-"name": "luka doncic",
-"lab": "Luka Doncic over 7.5 assists",
-"p": 0.435,
-"fair": 0.4365,
-"price": 125,
-"book": "Novig",
-"sport": "nba",
-"edge": -0.0211,
-"v": [
-"consensus odds drop",
-"one rung above the main line (6.5)"
-]
-}
-],
-"p": 0.17696,
-"d": 5.625,
-"first": "2026-12-22T00:00:00+00:00",
-"res": null
-},
-{
-"card": "Sweet-spot edge parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401910164",
-"start": "2026-12-22T01:00:00+00:00",
-"kind": "ast",
-"side": "o",
-"line": 7.5,
-"name": "lamelo ball",
-"lab": "LaMelo Ball over 7.5 assists",
-"p": 0.4144,
-"price": 156,
-"book": "Novig",
-"sport": "nba",
-"edge": 0.061,
-"fair": 0.4117,
-"main": false
-},
-{
-"gid": "401910168",
-"start": "2026-12-22T03:30:00+00:00",
-"kind": "reb",
-"side": "o",
-"line": 5.5,
-"name": "max strus",
-"lab": "Max Strus over 5.5 rebounds",
-"p": 0.3415,
+"line": 1.5,
+"name": "jeremiah fears",
+"lab": "Jeremiah Fears over 1.5 threes",
+"p": 0.3214,
+"fair": 0.3185,
 "price": 208,
 "book": "Novig",
 "sport": "nba",
-"edge": 0.0519,
-"fair": 0.3153,
-"main": false
+"edge": -0.01,
+"v": [
+"consensus odds drop",
+"one rung above the main line (0.5)"
+]
 }
 ],
-"p": 0.14152,
-"d": 7.885,
-"first": "2026-12-22T01:00:00+00:00",
+"p": 0.12912,
+"d": 7.7,
+"first": "2026-12-22T00:00:00+00:00",
 "res": null
 }
 ],
