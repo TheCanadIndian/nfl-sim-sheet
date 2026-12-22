@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-21",
 "lock": "2026-12-22T00:00:00+00:00",
-"frozen_at": "2026-12-22T02:43:08.672Z",
+"frozen_at": "2026-12-22T02:46:19.137Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -895,52 +895,6 @@
 "start": "2026-12-22T03:00Z",
 "kind": "ast",
 "side": "o",
-"line": 2.5,
-"name": "aaron nesmith",
-"lab": "Aaron Nesmith 3+ ast",
-"p": 0.4099,
-"price": 141,
-"book": "Novig",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-]
-},
-{
-"gid": "401910168",
-"start": "2026-12-22T03:30Z",
-"kind": "reb",
-"side": "o",
-"line": 5.5,
-"name": "brook lopez",
-"lab": "Brook Lopez 6+ reb",
-"p": 0.3784,
-"price": 198,
-"book": "Kalshi",
-"f": [
-"usage",
-"rotation",
-"game",
-"price"
-]
-}
-],
-"p": 0.15511,
-"d": 7.182,
-"first": "2026-12-22T03:00:00+00:00",
-"res": null
-},
-{
-"card": "Path longshots",
-"tier": "2-leg",
-"legs": [
-{
-"gid": "401910167",
-"start": "2026-12-22T03:00Z",
-"kind": "ast",
-"side": "o",
 "line": 4.5,
 "name": "pascal siakam",
 "lab": "Pascal Siakam 5+ ast",
@@ -976,7 +930,9 @@
 "d": 9.536,
 "first": "2026-12-22T03:00:00+00:00",
 "pick": "core",
-"res": null
+"res": null,
+"locked": true,
+"final": true
 },
 {
 "card": "Sharp move parlays (experimental)",
@@ -1026,6 +982,53 @@
 ],
 "p": 0.08667,
 "d": 11.2,
+"first": "2026-12-22T03:00:00+00:00",
+"res": null,
+"locked": true
+},
+{
+"card": "Path longshots",
+"tier": "2-leg",
+"legs": [
+{
+"gid": "401910167",
+"start": "2026-12-22T03:00Z",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "aaron nesmith",
+"lab": "Aaron Nesmith 3+ ast",
+"p": 0.4099,
+"price": 141,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910168",
+"start": "2026-12-22T03:30Z",
+"kind": "reb",
+"side": "o",
+"line": 5.5,
+"name": "brook lopez",
+"lab": "Brook Lopez 6+ reb",
+"p": 0.3784,
+"price": 198,
+"book": "Kalshi",
+"f": [
+"usage",
+"rotation",
+"game",
+"price"
+]
+}
+],
+"p": 0.15511,
+"d": 7.182,
 "first": "2026-12-22T03:00:00+00:00",
 "res": null
 }
