@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-22",
 "lock": "2026-12-23T00:00:00+00:00",
-"frozen_at": "2026-12-22T20:08:53.781Z",
+"frozen_at": "2026-12-22T20:24:19.798Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -70,7 +70,7 @@
 "line": 9.5,
 "name": "jakob poeltl",
 "lab": "Jakob Poeltl 10+ reb",
-"p": 0.3107,
+"p": 0.3073,
 "price": 230,
 "book": "Hard Rock",
 "f": [
@@ -100,7 +100,7 @@
 ]
 }
 ],
-"p": 0.10765,
+"p": 0.10646,
 "d": 11.55,
 "first": "2026-12-23T00:00:00+00:00",
 "pick": "core",
@@ -118,7 +118,7 @@
 "line": 9.5,
 "name": "jakob poeltl",
 "lab": "Jakob Poeltl 10+ reb",
-"p": 0.3107,
+"p": 0.3073,
 "price": 230,
 "book": "Hard Rock",
 "f": [
@@ -165,7 +165,7 @@
 ]
 }
 ],
-"p": 0.04483,
+"p": 0.04434,
 "d": 25.74,
 "first": "2026-12-23T00:00:00+00:00",
 "pick": "longshot",
@@ -236,6 +236,53 @@
 "res": null
 },
 {
+"card": "Learning parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910171",
+"start": "2026-12-23T03:30Z",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "draymond green",
+"lab": "Draymond Green over 5.5 assists",
+"p": 0.5524,
+"price": 135,
+"book": "Hard Rock",
+"f": [
+"matchup",
+"rotation",
+"game"
+],
+"sport": "nba",
+"edge": 0.2981
+},
+{
+"gid": "401910170",
+"start": "2026-12-23T01:00Z",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "bennett stirtz",
+"lab": "Bennett Stirtz over 2.5 assists",
+"p": 0.455,
+"price": 145,
+"book": "Hard Rock",
+"f": [
+"rotation",
+"game"
+],
+"sport": "nba",
+"edge": 0.1147
+}
+],
+"p": 0.25134,
+"d": 5.758,
+"first": "2026-12-23T01:00:00+00:00",
+"res": null
+},
+{
 "card": "Confluence parlays (experimental)",
 "tier": "2 legs",
 "legs": [
@@ -302,6 +349,26 @@
 "tier": "2 legs",
 "legs": [
 {
+"gid": "401910170",
+"start": "2026-12-23T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 9.5,
+"name": "ausar thompson",
+"lab": "Ausar Thompson over 9.5 rebounds",
+"p": 0.3465,
+"fair": 0.3511,
+"price": 181,
+"book": "Kalshi",
+"sport": "nba",
+"edge": -0.0263,
+"v": [
+"Pinnacle odds drop",
+"consensus odds drop",
+"one rung above the main line (8.5)"
+]
+},
+{
 "gid": "401910169",
 "start": "2026-12-23T00:00Z",
 "kind": "reb",
@@ -321,30 +388,10 @@
 "one rung above the main line (7.5)",
 "soft matchup"
 ]
-},
-{
-"gid": "401910170",
-"start": "2026-12-23T01:00Z",
-"kind": "reb",
-"side": "o",
-"line": 9.5,
-"name": "ausar thompson",
-"lab": "Ausar Thompson over 9.5 rebounds",
-"p": 0.3465,
-"fair": 0.3511,
-"price": 173,
-"book": "Kalshi",
-"sport": "nba",
-"edge": -0.0541,
-"v": [
-"Pinnacle odds drop",
-"consensus odds drop",
-"one rung above the main line (8.5)"
-]
 }
 ],
 "p": 0.1389,
-"d": 6.689,
+"d": 6.885,
 "first": "2026-12-23T00:00:00+00:00",
 "res": null
 },
@@ -388,64 +435,6 @@
 "p": 0.18166,
 "d": 9.4,
 "first": "2026-12-23T01:00:00+00:00",
-"res": null
-},
-{
-"card": "Sweet-spot edge parlays (experimental)",
-"tier": "3 legs",
-"legs": [
-{
-"gid": "401910170",
-"start": "2026-12-23T01:00:00+00:00",
-"kind": "reb",
-"side": "o",
-"line": 7.5,
-"name": "paul reed",
-"lab": "Paul Reed over 7.5 rebounds",
-"p": 0.3329,
-"price": 300,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.3316,
-"fair": 0.3425,
-"main": false
-},
-{
-"gid": "401910171",
-"start": "2026-12-23T03:30:00+00:00",
-"kind": "ast",
-"side": "o",
-"line": 5.5,
-"name": "draymond green",
-"lab": "Draymond Green over 5.5 assists",
-"p": 0.5457,
-"price": 135,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.2825,
-"fair": 0.559,
-"main": true
-},
-{
-"gid": "401910169",
-"start": "2026-12-23T00:00:00+00:00",
-"kind": "fg3m",
-"side": "o",
-"line": 1.5,
-"name": "allen graves",
-"lab": "Allen Graves over 1.5 threes",
-"p": 0.3522,
-"price": 199,
-"book": "Novig",
-"sport": "nba",
-"edge": 0.0531,
-"fair": 0.3586,
-"main": false
-}
-],
-"p": 0.06398,
-"d": 28.106,
-"first": "2026-12-23T00:00:00+00:00",
 "res": null
 }
 ],
