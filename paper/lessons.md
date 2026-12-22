@@ -80,3 +80,4 @@
 - **2026-12-20 evening:** skipped Sunday night. Same picture: Hard Rock alts after moves, LC-tag goal longshots under 25%, Novig main legs ours = fair. Record 3 of 30 settled parlays, legs 13 of 41 vs 18.0 priced (-65%).
 - **2026-12-21:** Monday 11:30 run: no bet. Only WSH @ TOR starts before 6 PM ET, so no parlay is possible. Record 3 of 30 settled parlays, legs 13 of 41 vs 18.0 priced.
 - **2026-12-21 evening:** skipped Monday. Same as before: big NBA edges are Hard Rock alts / post-Pinnacle-move claims with ours = fair; NHL goal edges are price-vs-fair with ours at or under fair. Record 3 of 30 parlays (-65%), legs 13 of 41 vs 18.0 priced.
+- **2026-12-22:** Tuesday 11:30 run: no games before 6 PM ET (3 NBA, 11 NHL, all 7 PM or later), so no bets. Record unchanged, 3 of 30 settled parlays.
