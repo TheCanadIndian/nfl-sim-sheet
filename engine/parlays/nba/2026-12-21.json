@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-21",
 "lock": "2026-12-22T00:00:00+00:00",
-"frozen_at": "2026-12-22T01:52:22.240Z",
+"frozen_at": "2026-12-22T01:57:17.114Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -889,16 +889,17 @@
 {
 "gid": "401910167",
 "start": "2026-12-22T03:00Z",
-"kind": "reb",
+"kind": "ast",
 "side": "o",
-"line": 5.5,
-"name": "pascal siakam",
-"lab": "Pascal Siakam 6+ reb",
-"p": 0.4366,
-"price": 127,
+"line": 2.5,
+"name": "aaron nesmith",
+"lab": "Aaron Nesmith 3+ ast",
+"p": 0.4056,
+"price": 141,
 "book": "Novig",
 "f": [
 "usage",
+"matchup",
 "rotation",
 "game"
 ]
@@ -911,9 +912,9 @@
 "line": 5.5,
 "name": "brook lopez",
 "lab": "Brook Lopez 6+ reb",
-"p": 0.3929,
-"price": 181,
-"book": "Kalshi",
+"p": 0.3751,
+"price": 208,
+"book": "Novig",
 "f": [
 "usage",
 "rotation",
@@ -922,8 +923,8 @@
 ]
 }
 ],
-"p": 0.17153,
-"d": 6.379,
+"p": 0.15214,
+"d": 7.423,
 "first": "2026-12-22T03:00:00+00:00",
 "pick": "core",
 "res": null
@@ -933,6 +934,27 @@
 "tier": "2 legs",
 "legs": [
 {
+"gid": "401910167",
+"start": "2026-12-22T03:00Z",
+"kind": "ast",
+"side": "o",
+"line": 8.5,
+"name": "andrew nembhard",
+"lab": "Andrew Nembhard over 8.5 assists",
+"p": 0.4214,
+"fair": 0.4228,
+"price": 141,
+"book": "Novig",
+"sport": "nba",
+"edge": 0.0155,
+"v": [
+"Pinnacle odds drop",
+"consensus odds drop",
+"one rung above the main line (7.5)",
+"soft matchup"
+]
+},
+{
 "gid": "401910168",
 "start": "2026-12-22T03:30Z",
 "kind": "reb",
@@ -940,42 +962,20 @@
 "line": 5.5,
 "name": "brook lopez",
 "lab": "Brook Lopez over 5.5 rebounds",
-"p": 0.3929,
-"fair": 0.3857,
-"price": 163,
+"p": 0.3751,
+"fair": 0.3672,
+"price": 208,
 "book": "Novig",
 "sport": "nba",
-"edge": 0.0334,
+"edge": 0.1553,
 "v": [
-"Pinnacle line up",
 "consensus odds drop",
 "one rung above the main line (4.5)"
 ]
-},
-{
-"gid": "401910167",
-"start": "2026-12-22T03:00Z",
-"kind": "ast",
-"side": "o",
-"line": 9.5,
-"name": "andrew nembhard",
-"lab": "Andrew Nembhard over 9.5 assists",
-"p": 0.3281,
-"fair": 0.3301,
-"price": 198,
-"book": "Kalshi",
-"sport": "nba",
-"edge": -0.0222,
-"v": [
-"Pinnacle odds drop",
-"consensus line up",
-"one rung above the main line (8.5)",
-"soft matchup"
-]
 }
 ],
-"p": 0.12732,
-"d": 7.837,
+"p": 0.15525,
+"d": 7.423,
 "first": "2026-12-22T03:00:00+00:00",
 "res": null
 }
