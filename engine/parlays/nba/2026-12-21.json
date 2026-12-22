@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-21",
 "lock": "2026-12-22T00:00:00+00:00",
-"frozen_at": "2026-12-22T02:35:28.097Z",
+"frozen_at": "2026-12-22T02:37:53.396Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -898,7 +898,7 @@
 "line": 2.5,
 "name": "aaron nesmith",
 "lab": "Aaron Nesmith 3+ ast",
-"p": 0.4079,
+"p": 0.4096,
 "price": 141,
 "book": "Novig",
 "f": [
@@ -916,7 +916,7 @@
 "line": 5.5,
 "name": "brook lopez",
 "lab": "Brook Lopez 6+ reb",
-"p": 0.3806,
+"p": 0.3791,
 "price": 198,
 "book": "Kalshi",
 "f": [
@@ -927,7 +927,7 @@
 ]
 }
 ],
-"p": 0.15524,
+"p": 0.15527,
 "d": 7.182,
 "first": "2026-12-22T03:00:00+00:00",
 "res": null
@@ -939,14 +939,14 @@
 {
 "gid": "401910167",
 "start": "2026-12-22T03:00Z",
-"kind": "reb",
+"kind": "ast",
 "side": "o",
-"line": 5.5,
+"line": 4.5,
 "name": "pascal siakam",
-"lab": "Pascal Siakam 6+ reb",
-"p": 0.4469,
-"price": 122,
-"book": "Novig",
+"lab": "Pascal Siakam 5+ ast",
+"p": 0.3127,
+"price": 220,
+"book": "Hard Rock",
 "f": [
 "usage",
 "rotation",
@@ -961,7 +961,7 @@
 "line": 5.5,
 "name": "brook lopez",
 "lab": "Brook Lopez 6+ reb",
-"p": 0.3806,
+"p": 0.3791,
 "price": 198,
 "book": "Kalshi",
 "f": [
@@ -972,10 +972,61 @@
 ]
 }
 ],
-"p": 0.17011,
-"d": 6.616,
+"p": 0.11855,
+"d": 9.536,
 "first": "2026-12-22T03:00:00+00:00",
 "pick": "core",
+"res": null
+},
+{
+"card": "Sharp move parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910168",
+"start": "2026-12-22T03:30Z",
+"kind": "fg3m",
+"side": "o",
+"line": 3.5,
+"name": "max strus",
+"lab": "Max Strus over 3.5 threes",
+"p": 0.245,
+"fair": 0.2451,
+"price": 300,
+"book": "Novig",
+"sport": "nba",
+"edge": -0.0201,
+"v": [
+"Pinnacle odds drop",
+"consensus odds drop",
+"one rung above the main line (2.5)"
+]
+},
+{
+"gid": "401910167",
+"start": "2026-12-22T03:00Z",
+"kind": "ast",
+"side": "o",
+"line": 9.5,
+"name": "andrew nembhard",
+"lab": "Andrew Nembhard over 9.5 assists",
+"p": 0.3495,
+"fair": 0.3536,
+"price": 180,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": -0.0213,
+"v": [
+"Pinnacle line up",
+"consensus line up + odds drop",
+"one rung above the main line (8.5)",
+"soft matchup"
+]
+}
+],
+"p": 0.08667,
+"d": 11.2,
+"first": "2026-12-22T03:00:00+00:00",
 "res": null
 }
 ],
