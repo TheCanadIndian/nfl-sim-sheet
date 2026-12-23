@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-23",
 "lock": "2026-12-24T00:00:00+00:00",
-"frozen_at": "2026-12-23T16:43:29.602Z",
+"frozen_at": "2026-12-23T16:52:05.434Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -10,6 +10,52 @@
 ],
 "final_at": "2026-12-23T23:00:00+00:00",
 "parlays": [
+{
+"card": "Path longshots",
+"tier": "2-leg",
+"legs": [
+{
+"gid": "401910177",
+"start": "2026-12-24T00:30Z",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "matas buzelis",
+"lab": "Matas Buzelis 3+ ast",
+"p": 0.3129,
+"price": 230,
+"book": "Hard Rock",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910183",
+"start": "2026-12-24T02:00Z",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "miles bridges",
+"lab": "Miles Bridges 4+ ast",
+"p": 0.3001,
+"price": 229,
+"book": "Kalshi",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+}
+],
+"p": 0.09391,
+"d": 10.857,
+"first": "2026-12-24T00:30:00+00:00",
+"res": null
+},
 {
 "card": "Path longshots",
 "tier": "2-leg",
@@ -58,70 +104,23 @@
 },
 {
 "card": "Path longshots",
-"tier": "2-leg",
-"legs": [
-{
-"gid": "401910177",
-"start": "2026-12-24T00:30Z",
-"kind": "ast",
-"side": "o",
-"line": 2.5,
-"name": "matas buzelis",
-"lab": "Matas Buzelis 3+ ast",
-"p": 0.3129,
-"price": 230,
-"book": "Hard Rock",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-]
-},
-{
-"gid": "401910181",
-"start": "2026-12-24T01:00Z",
-"kind": "ast",
-"side": "o",
-"line": 2.5,
-"name": "rudy gobert",
-"lab": "Rudy Gobert 3+ ast",
-"p": 0.3562,
-"price": 175,
-"book": "Hard Rock",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-]
-}
-],
-"p": 0.11147,
-"d": 9.075,
-"first": "2026-12-24T00:30:00+00:00",
-"res": null
-},
-{
-"card": "Path longshots",
 "tier": "3-leg",
 "legs": [
 {
 "gid": "401910177",
 "start": "2026-12-24T00:30Z",
-"kind": "fg3m",
+"kind": "ast",
 "side": "o",
-"line": 1.5,
-"name": "josh giddey",
-"lab": "Josh Giddey 2+ threes",
-"p": 0.4394,
-"price": 125,
+"line": 3.5,
+"name": "bam adebayo",
+"lab": "Bam Adebayo 4+ ast",
+"p": 0.4071,
+"price": 160,
 "book": "Novig",
 "f": [
 "usage",
-"matchup",
-"rotation",
-"game"
+"game",
+"price"
 ]
 },
 {
@@ -143,25 +142,26 @@
 ]
 },
 {
-"gid": "401910185",
-"start": "2026-12-24T03:00Z",
-"kind": "reb",
+"gid": "401910183",
+"start": "2026-12-24T02:00Z",
+"kind": "ast",
 "side": "o",
-"line": 8.5,
-"name": "daniel gafford",
-"lab": "Daniel Gafford 9+ reb",
-"p": 0.375,
-"price": 180,
-"book": "Hard Rock",
+"line": 3.5,
+"name": "miles bridges",
+"lab": "Miles Bridges 4+ ast",
+"p": 0.3001,
+"price": 229,
+"book": "Kalshi",
 "f": [
 "usage",
+"matchup",
 "rotation",
-"price"
+"game"
 ]
 }
 ],
-"p": 0.06599,
-"d": 15.435,
+"p": 0.04893,
+"d": 20.957,
 "first": "2026-12-24T00:30:00+00:00",
 "res": null
 },
@@ -561,60 +561,6 @@
 "kind": "reb",
 "side": "o",
 "line": 5.5,
-"name": "isaac okoro",
-"lab": "Isaac Okoro over 5.5 rebounds",
-"p": 0.11,
-"fair": 0.11,
-"ours": 0.1772,
-"price": 685,
-"book": "Kalshi",
-"sport": "nba",
-"edge": 0.391,
-"grp": "k15n",
-"v": [
-"Kalshi 6+ rebounds: our chance 18% vs 13% with the fee (+39%)",
-"game total 237.5",
-"projected 28 min"
-]
-},
-{
-"gid": "401910184",
-"start": "2026-12-24T03:00:00+00:00",
-"kind": "ast",
-"side": "o",
-"line": 3.5,
-"name": "quentin grimes",
-"lab": "Quentin Grimes over 3.5 assists",
-"p": 0.225,
-"fair": 0.225,
-"ours": 0.338,
-"price": 296,
-"book": "Kalshi",
-"sport": "nba",
-"edge": 0.3372,
-"grp": "k15n",
-"v": [
-"Kalshi 4+ assists: our chance 34% vs 25% with the fee (+34%)",
-"game total 232.5",
-"projected 26 min"
-]
-}
-],
-"p": 0.02475,
-"d": 31.086,
-"first": "2026-12-24T00:30:00+00:00",
-"res": null
-},
-{
-"card": "Study-pick parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401910177",
-"start": "2026-12-24T00:30:00+00:00",
-"kind": "reb",
-"side": "o",
-"line": 5.5,
 "name": "klay thompson",
 "lab": "Klay Thompson over 5.5 rebounds",
 "p": 0.035,
@@ -666,6 +612,60 @@
 {
 "gid": "401910184",
 "start": "2026-12-24T03:00:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "quentin grimes",
+"lab": "Quentin Grimes over 3.5 assists",
+"p": 0.225,
+"fair": 0.225,
+"ours": 0.338,
+"price": 296,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.3372,
+"grp": "k15n",
+"v": [
+"Kalshi 4+ assists: our chance 34% vs 25% with the fee (+34%)",
+"game total 232.5",
+"projected 26 min"
+]
+},
+{
+"gid": "401910177",
+"start": "2026-12-24T00:30:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "pelle larsson",
+"lab": "Pelle Larsson over 5.5 assists",
+"p": 0.09,
+"fair": 0.09,
+"ours": 0.1346,
+"price": 841,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.2662,
+"grp": "k15n",
+"v": [
+"Kalshi 6+ assists: our chance 13% vs 11% with the fee (+27%)",
+"game total 237.5",
+"projected 29 min"
+]
+}
+],
+"p": 0.02025,
+"d": 37.264,
+"first": "2026-12-24T00:30:00+00:00",
+"res": null
+},
+{
+"card": "Study-pick parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910184",
+"start": "2026-12-24T03:00:00+00:00",
 "kind": "reb",
 "side": "o",
 "line": 5.5,
@@ -691,25 +691,25 @@
 "kind": "reb",
 "side": "o",
 "line": 5.5,
-"name": "isaac okoro",
-"lab": "Isaac Okoro over 5.5 rebounds",
-"p": 0.11,
-"fair": 0.11,
-"ours": 0.1772,
-"price": 685,
+"name": "klay thompson",
+"lab": "Klay Thompson over 5.5 rebounds",
+"p": 0.035,
+"fair": 0.035,
+"ours": 0.0719,
+"price": 1775,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.391,
+"edge": 0.3483,
 "grp": "k15n",
 "v": [
-"Kalshi 6+ rebounds: our chance 18% vs 13% with the fee (+39%)",
+"Kalshi 6+ rebounds: our chance 7% vs 5% with the fee (+35%)",
 "game total 237.5",
-"projected 28 min"
+"projected 27 min"
 ]
 }
 ],
-"p": 0.00935,
-"d": 82.032,
+"p": 0.00298,
+"d": 195.938,
 "first": "2026-12-24T00:30:00+00:00",
 "res": null
 },
@@ -725,8 +725,8 @@
 "line": 5.5,
 "name": "pelle larsson",
 "lab": "Pelle Larsson over 5.5 assists",
-"p": 0.095,
-"fair": 0.095,
+"p": 0.09,
+"fair": 0.09,
 "ours": 0.1346,
 "price": 841,
 "book": "Kalshi",
@@ -762,7 +762,7 @@
 ]
 }
 ],
-"p": 0.00808,
+"p": 0.00765,
 "d": 98.334,
 "first": "2026-12-24T00:30:00+00:00",
 "res": null
