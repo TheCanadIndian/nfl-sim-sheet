@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-22",
 "lock": "2026-12-23T00:00:00+00:00",
-"frozen_at": "2026-12-23T00:25:01.287Z",
+"frozen_at": "2026-12-23T00:28:14.502Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -230,8 +230,8 @@
 "line": 3.5,
 "name": "duncan robinson",
 "lab": "Duncan Robinson 4+ threes",
-"p": 0.3589,
-"price": 174,
+"p": 0.3557,
+"price": 178,
 "book": "Novig",
 "f": [
 "usage",
@@ -248,7 +248,7 @@
 "line": 3.5,
 "name": "gui santos",
 "lab": "Gui Santos 4+ ast",
-"p": 0.4152,
+"p": 0.4087,
 "price": 260,
 "book": "Hard Rock",
 "f": [
@@ -260,8 +260,8 @@
 ]
 }
 ],
-"p": 0.14903,
-"d": 9.864,
+"p": 0.14536,
+"d": 10.008,
 "first": "2026-12-23T01:00:00+00:00",
 "res": null
 },
@@ -277,8 +277,8 @@
 "line": 3.5,
 "name": "duncan robinson",
 "lab": "Duncan Robinson 4+ threes",
-"p": 0.3589,
-"price": 174,
+"p": 0.3557,
+"price": 178,
 "book": "Novig",
 "f": [
 "usage",
@@ -307,10 +307,76 @@
 ]
 }
 ],
-"p": 0.14081,
-"d": 9.59,
+"p": 0.13954,
+"d": 9.73,
 "first": "2026-12-23T01:00:00+00:00",
 "pick": "core",
+"res": null
+},
+{
+"card": "Confluence parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910171",
+"start": "2026-12-23T03:30Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "brandin podziemski",
+"lab": "Brandin Podziemski over 2.5 threes",
+"p": 0.5229,
+"price": 100,
+"book": "Hard Rock",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"matchup",
+"rotation",
+"game",
+"our model above fair",
+"consensus up",
+"lc",
+"pinnacle up"
+],
+"sport": "nba",
+"edge": 0.054
+},
+{
+"gid": "401910170",
+"start": "2026-12-23T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 8.5,
+"name": "aday mara",
+"lab": "Aday Mara over 8.5 rebounds",
+"p": 0.4751,
+"price": 111,
+"book": "Novig",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"our model above fair",
+"pinnacle up"
+],
+"sport": "nba",
+"edge": 0.0052
+}
+],
+"p": 0.24843,
+"d": 4.22,
+"first": "2026-12-23T01:00:00+00:00",
 "res": null
 }
 ],
