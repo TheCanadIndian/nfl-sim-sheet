@@ -2,7 +2,7 @@
 "sport": "nhl",
 "date": "2026-12-22",
 "lock": "2026-12-23T00:00:00+00:00",
-"frozen_at": "2026-12-23T02:17:46.112Z",
+"frozen_at": "2026-12-23T02:22:18.588Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -2169,7 +2169,7 @@
 "line": 0.5,
 "name": "cutter gauthier",
 "lab": "Cutter Gauthier to score",
-"p": 0.4571,
+"p": 0.4574,
 "price": 107,
 "book": "Novig"
 },
@@ -2181,13 +2181,13 @@
 "line": null,
 "name": null,
 "lab": "ANA moneyline",
-"p": 0.4829,
+"p": 0.498,
 "price": -102,
 "book": "Novig"
 }
 ],
-"p": 0.28298,
-"d": 3.534,
+"p": 0.29114,
+"d": 3.435,
 "first": "2026-12-23T02:30:00+00:00",
 "res": null
 },
@@ -2203,7 +2203,7 @@
 "line": 0.5,
 "name": "beckett sennecke",
 "lab": "Beckett Sennecke to score",
-"p": 0.3428,
+"p": 0.343,
 "price": 180,
 "book": "Novig"
 },
@@ -2220,8 +2220,8 @@
 "book": "Novig"
 }
 ],
-"p": 0.24105,
-"d": 4.149,
+"p": 0.24982,
+"d": 4.003,
 "first": "2026-12-23T02:30:00+00:00",
 "res": null
 },
@@ -2237,7 +2237,7 @@
 "line": 0.5,
 "name": "beckett sennecke",
 "lab": "Beckett Sennecke to score",
-"p": 0.3428,
+"p": 0.343,
 "price": 180,
 "book": "Novig"
 },
@@ -2249,19 +2249,19 @@
 "line": null,
 "name": null,
 "lab": "ANA moneyline",
-"p": 0.4829,
+"p": 0.498,
 "price": -102,
 "book": "Novig"
 }
 ],
-"p": 0.21767,
-"d": 4.594,
+"p": 0.22278,
+"d": 4.489,
 "first": "2026-12-23T02:30:00+00:00",
 "res": null
 },
 {
 "card": "Same-game combos (experimental)",
-"tier": "3+ shots + goal",
+"tier": "Goal + win",
 "legs": [
 {
 "gid": "2026020600",
@@ -2271,25 +2271,25 @@
 "line": 0.5,
 "name": "mitch marner",
 "lab": "Mitch Marner to score",
-"p": 0.3047,
+"p": 0.3055,
 "price": 231,
 "book": "Novig"
 },
 {
 "gid": "2026020600",
 "start": "2026-12-23T02:30:00Z",
-"kind": "sog",
-"side": "o",
-"line": 2.5,
-"name": "mitch marner",
-"lab": "Mitch Marner 3+ shots",
-"p": 0.4153,
-"price": 136,
+"kind": "ml",
+"side": "away",
+"line": null,
+"name": null,
+"lab": "VGK moneyline",
+"p": 0.502,
+"price": -108,
 "book": "Novig"
 }
 ],
-"p": 0.19751,
-"d": 5.063,
+"p": 0.19429,
+"d": 5.147,
 "first": "2026-12-23T02:30:00+00:00",
 "res": null
 },
@@ -2322,8 +2322,8 @@
 "book": "Novig"
 }
 ],
-"p": 0.27725,
-"d": 3.607,
+"p": 0.27194,
+"d": 3.677,
 "first": "2026-12-23T02:40:00+00:00",
 "res": null
 },
@@ -2356,8 +2356,8 @@
 "book": "Novig"
 }
 ],
-"p": 0.22175,
-"d": 4.51,
+"p": 0.22595,
+"d": 4.426,
 "first": "2026-12-23T02:40:00+00:00",
 "res": null
 },
@@ -2390,8 +2390,8 @@
 "book": "Novig"
 }
 ],
-"p": 0.22155,
-"d": 4.514,
+"p": 0.22256,
+"d": 4.493,
 "first": "2026-12-23T02:40:00+00:00",
 "res": null
 },
@@ -2424,8 +2424,8 @@
 "book": "Novig"
 }
 ],
-"p": 0.18901,
-"d": 5.291,
+"p": 0.19489,
+"d": 5.131,
 "first": "2026-12-23T02:40:00+00:00",
 "res": null
 },
@@ -2441,7 +2441,7 @@
 "line": 1.5,
 "name": "matthew wood",
 "lab": "Matthew Wood under 1.5 shots",
-"p": 0.5517,
+"p": 0.5509,
 "price": -112,
 "book": "Novig"
 },
@@ -2458,8 +2458,42 @@
 "book": "Hard Rock"
 }
 ],
-"p": 0.28652,
+"p": 0.28607,
 "d": 4.07,
+"first": "2026-12-23T02:30:00+00:00",
+"res": null
+},
+{
+"card": "Shots + moneyline parlays",
+"tier": "+250 to +600",
+"legs": [
+{
+"gid": "2026020599",
+"start": "2026-12-23T02:40:00Z",
+"kind": "sog",
+"side": "o",
+"line": 2.5,
+"name": "brandon montour",
+"lab": "Brandon Montour over 2.5 shots",
+"p": 0.4069,
+"price": 148,
+"book": "Novig"
+},
+{
+"gid": "2026020600",
+"start": "2026-12-23T02:30:00Z",
+"kind": "ml",
+"side": "home",
+"line": null,
+"name": null,
+"lab": "ANA moneyline",
+"p": 0.498,
+"price": 102,
+"book": "ProphetX"
+}
+],
+"p": 0.20262,
+"d": 5.01,
 "first": "2026-12-23T02:30:00+00:00",
 "res": null
 }
