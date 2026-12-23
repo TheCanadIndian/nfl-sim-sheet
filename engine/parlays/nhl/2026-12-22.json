@@ -2,7 +2,7 @@
 "sport": "nhl",
 "date": "2026-12-22",
 "lock": "2026-12-23T00:00:00+00:00",
-"frozen_at": "2026-12-23T01:07:44.638Z",
+"frozen_at": "2026-12-23T01:12:23.447Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -2169,7 +2169,7 @@
 "line": 0.5,
 "name": "cutter gauthier",
 "lab": "Cutter Gauthier to score",
-"p": 0.4567,
+"p": 0.4571,
 "price": 109,
 "book": "Novig"
 },
@@ -2181,13 +2181,13 @@
 "line": null,
 "name": null,
 "lab": "ANA moneyline",
-"p": 0.476,
+"p": 0.4829,
 "price": -104,
 "book": "Novig"
 }
 ],
-"p": 0.28128,
-"d": 3.555,
+"p": 0.28298,
+"d": 3.534,
 "first": "2026-12-23T02:30:00+00:00",
 "res": null
 },
@@ -2203,7 +2203,7 @@
 "line": 0.5,
 "name": "beckett sennecke",
 "lab": "Beckett Sennecke to score",
-"p": 0.3424,
+"p": 0.3428,
 "price": 176,
 "book": "Novig"
 },
@@ -2220,8 +2220,8 @@
 "book": "Novig"
 }
 ],
-"p": 0.24633,
-"d": 4.06,
+"p": 0.2413,
+"d": 4.144,
 "first": "2026-12-23T02:30:00+00:00",
 "res": null
 },
@@ -2237,7 +2237,7 @@
 "line": 0.5,
 "name": "beckett sennecke",
 "lab": "Beckett Sennecke to score",
-"p": 0.3424,
+"p": 0.3428,
 "price": 176,
 "book": "Novig"
 },
@@ -2249,19 +2249,19 @@
 "line": null,
 "name": null,
 "lab": "ANA moneyline",
-"p": 0.476,
+"p": 0.4829,
 "price": -104,
 "book": "Novig"
 }
 ],
-"p": 0.21286,
-"d": 4.698,
+"p": 0.21767,
+"d": 4.594,
 "first": "2026-12-23T02:30:00+00:00",
 "res": null
 },
 {
 "card": "Same-game combos (experimental)",
-"tier": "Goal + win",
+"tier": "3+ shots + goal",
 "legs": [
 {
 "gid": "2026020600",
@@ -2271,25 +2271,25 @@
 "line": 0.5,
 "name": "mitch marner",
 "lab": "Mitch Marner to score",
-"p": 0.3046,
+"p": 0.3047,
 "price": 231,
 "book": "Novig"
 },
 {
 "gid": "2026020600",
 "start": "2026-12-23T02:30:00Z",
-"kind": "ml",
-"side": "away",
-"line": null,
-"name": null,
-"lab": "VGK moneyline",
-"p": 0.524,
-"price": -106,
+"kind": "sog",
+"side": "o",
+"line": 2.5,
+"name": "mitch marner",
+"lab": "Mitch Marner 3+ shots",
+"p": 0.4129,
+"price": 139,
 "book": "Novig"
 }
 ],
-"p": 0.19441,
-"d": 5.144,
+"p": 0.19641,
+"d": 5.091,
 "first": "2026-12-23T02:30:00+00:00",
 "res": null
 },
@@ -2305,7 +2305,7 @@
 "line": 0.5,
 "name": "macklin celebrini",
 "lab": "Macklin Celebrini to score",
-"p": 0.418,
+"p": 0.4181,
 "price": 116,
 "book": "Novig"
 },
@@ -2317,47 +2317,13 @@
 "line": null,
 "name": null,
 "lab": "SJS moneyline",
-"p": 0.5042,
+"p": 0.5052,
 "price": -119,
 "book": "Novig"
 }
 ],
-"p": 0.27565,
-"d": 3.628,
-"first": "2026-12-23T02:40:00+00:00",
-"res": null
-},
-{
-"card": "Same-game combos (experimental)",
-"tier": "Goal + win",
-"legs": [
-{
-"gid": "2026020599",
-"start": "2026-12-23T02:40:00Z",
-"kind": "goal",
-"side": "o",
-"line": 0.5,
-"name": "will smith",
-"lab": "Will Smith to score",
-"p": 0.3315,
-"price": 192,
-"book": "Novig"
-},
-{
-"gid": "2026020599",
-"start": "2026-12-23T02:40:00Z",
-"kind": "ml",
-"side": "away",
-"line": null,
-"name": null,
-"lab": "SJS moneyline",
-"p": 0.5042,
-"price": -119,
-"book": "Novig"
-}
-],
-"p": 0.21961,
-"d": 4.554,
+"p": 0.27585,
+"d": 3.625,
 "first": "2026-12-23T02:40:00+00:00",
 "res": null
 },
@@ -2373,7 +2339,7 @@
 "line": 0.5,
 "name": "will smith",
 "lab": "Will Smith to score",
-"p": 0.3315,
+"p": 0.3316,
 "price": 192,
 "book": "Novig"
 },
@@ -2390,8 +2356,42 @@
 "book": "Novig"
 }
 ],
-"p": 0.21778,
-"d": 4.592,
+"p": 0.22175,
+"d": 4.51,
+"first": "2026-12-23T02:40:00+00:00",
+"res": null
+},
+{
+"card": "Same-game combos (experimental)",
+"tier": "Goal + win",
+"legs": [
+{
+"gid": "2026020599",
+"start": "2026-12-23T02:40:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "will smith",
+"lab": "Will Smith to score",
+"p": 0.3316,
+"price": 192,
+"book": "Novig"
+},
+{
+"gid": "2026020599",
+"start": "2026-12-23T02:40:00Z",
+"kind": "ml",
+"side": "away",
+"line": null,
+"name": null,
+"lab": "SJS moneyline",
+"p": 0.5052,
+"price": -119,
+"book": "Novig"
+}
+],
+"p": 0.22044,
+"d": 4.536,
 "first": "2026-12-23T02:40:00+00:00",
 "res": null
 },
@@ -2407,7 +2407,7 @@
 "line": 0.5,
 "name": "jared mccann",
 "lab": "Jared McCann to score",
-"p": 0.2933,
+"p": 0.2937,
 "price": 243,
 "book": "Novig"
 },
@@ -2424,8 +2424,8 @@
 "book": "Novig"
 }
 ],
-"p": 0.19063,
-"d": 5.246,
+"p": 0.18783,
+"d": 5.324,
 "first": "2026-12-23T02:40:00+00:00",
 "res": null
 },
@@ -2441,7 +2441,7 @@
 "line": 1.5,
 "name": "matthew wood",
 "lab": "Matthew Wood under 1.5 shots",
-"p": 0.5558,
+"p": 0.5539,
 "price": -112,
 "book": "Novig"
 },
@@ -2458,7 +2458,7 @@
 "book": "Hard Rock"
 }
 ],
-"p": 0.28835,
+"p": 0.28738,
 "d": 3.975,
 "first": "2026-12-23T02:30:00+00:00",
 "res": null
