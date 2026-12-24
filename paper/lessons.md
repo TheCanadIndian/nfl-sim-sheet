@@ -84,3 +84,4 @@
 - **2026-12-22 evening:** skipped Tuesday. Only NJD @ NYR shots (Tarasenko, Rodrigues) had ours above fair, both one game, so no pair. Record 3 of 30 parlays (-65%), legs 13 of 41 vs 18.0 priced.
 - **2026-12-23:** Wednesday 11:30 run: no games before 6 PM ET (15 NBA from 7 PM, no NHL), so no bets. Record unchanged, 3 of 30 settled parlays.
 - **2026-12-23 evening:** skipped Wednesday. 15 NBA games, 0 Novig/Kalshi main legs (30-60%, non-points) with ours 5+ pts over fair; big edges are Hard Rock alts after moves. Record 3 of 30 settled parlays (-65%).
+- **2026-12-24:** Christmas Eve 11:30 run: no games before 6 PM ET (only HOU @ PHI at 8:15), so no bets. Record unchanged, 3 of 30 parlays.
