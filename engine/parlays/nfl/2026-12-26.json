@@ -2,7 +2,7 @@
 "sport": "nfl",
 "date": "2026-12-26",
 "lock": "2026-12-26T21:30:00+00:00",
-"frozen_at": "2026-12-24T15:37:41.271Z",
+"frozen_at": "2026-12-24T15:53:41.459Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -10,6 +10,39 @@
 ],
 "final_at": "2026-12-26T19:30:00+00:00",
 "parlays": [
+{
+"card": "Ladder longshots (experimental)",
+"tier": "2-leg",
+"legs": [
+{
+"gid": "2026_16_WAS_MIN",
+"start": "2026-12-26T20:00:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 99.5,
+"name": "justin jefferson",
+"lab": "Justin Jefferson 100+ rec yds",
+"p": 0.32,
+"price": 181,
+"book": "Kalshi"
+},
+{
+"gid": "2026_16_CAR_PIT",
+"start": "2026-12-27T13:00:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 49.5,
+"name": "germie bernard",
+"lab": "Germie Bernard 50+ rec yds",
+"p": 0.24,
+"price": 266,
+"book": "Kalshi"
+}
+],
+"p": 0.0768,
+"d": 10.28,
+"first": "2026-12-27T01:00:00+00:00"
+},
 {
 "card": "Same-game parlays",
 "tier": "Most likely \u00b7 5 legs",
@@ -3894,6 +3927,32 @@
 "p": 0.0362,
 "d": null,
 "first": "2026-12-27T01:00:00+00:00"
+},
+{
+"card": "NFL edge straights (experimental)",
+"tier": "straight",
+"legs": [
+{
+"gid": "2026_16_CIN_IND",
+"start": "2026-12-26T21:30:00+00:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 44.5,
+"name": "tyler warren",
+"lab": "Tyler Warren over 44.5 rec yds",
+"p": 0.55,
+"price": -110,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.05,
+"fair": 0.5,
+"main": true
+}
+],
+"p": 0.55,
+"d": 1.909,
+"first": "2026-12-26T21:30:00+00:00",
+"pick": "straight"
 }
 ],
 "graded": false
