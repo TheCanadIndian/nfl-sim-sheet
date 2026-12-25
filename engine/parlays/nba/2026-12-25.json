@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-25",
 "lock": "2026-12-25T17:00:00+00:00",
-"frozen_at": "2026-12-24T18:25:48.246Z",
+"frozen_at": "2026-12-25T05:08:40.323Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -15,21 +15,83 @@
 "tier": "2-leg",
 "legs": [
 {
-"gid": "401909097",
-"start": "2026-12-25T17:00Z",
+"gid": "401909099",
+"start": "2026-12-25T22:00Z",
 "kind": "ast",
 "side": "o",
 "line": 3.5,
-"name": "devin vassell",
-"lab": "Devin Vassell 4+ ast",
-"p": 0.3013,
-"price": 252,
-"book": "Kalshi",
+"name": "jaylen brown",
+"lab": "Jaylen Brown 4+ ast",
+"p": 0.435,
+"price": 130,
+"book": "Novig",
 "f": [
 "usage",
+"matchup",
 "rotation",
-"game",
-"price"
+"game"
+]
+},
+{
+"gid": "401909100",
+"start": "2026-12-26T01:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "ayo dosunmu",
+"lab": "Ayo Dosunmu 3+ threes",
+"p": 0.377,
+"price": 174,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation"
+]
+}
+],
+"p": 0.16398,
+"d": 6.302,
+"first": "2026-12-25T22:00:00+00:00",
+"res": null
+},
+{
+"card": "Path longshots",
+"tier": "3-leg",
+"legs": [
+{
+"gid": "401909099",
+"start": "2026-12-25T22:00Z",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "vj edgecombe",
+"lab": "VJ Edgecombe 6+ ast",
+"p": 0.2437,
+"price": 300,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401909100",
+"start": "2026-12-26T01:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "ayo dosunmu",
+"lab": "Ayo Dosunmu 3+ threes",
+"p": 0.377,
+"price": 174,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation"
 ]
 },
 {
@@ -37,22 +99,255 @@
 "start": "2026-12-26T03:30Z",
 "kind": "fg3m",
 "side": "o",
-"line": 4.5,
-"name": "stephen curry",
-"lab": "Stephen Curry 5+ threes",
-"p": 0.4376,
-"price": 117,
+"line": 1.5,
+"name": "gui santos",
+"lab": "Gui Santos 2+ threes",
+"p": 0.3308,
+"price": 208,
 "book": "Novig",
 "f": [
-"usage",
+"matchup",
 "rotation",
 "game"
 ]
 }
 ],
-"p": 0.13183,
-"d": 7.638,
-"first": "2026-12-25T17:00:00+00:00"
+"p": 0.03039,
+"d": 33.757,
+"first": "2026-12-25T22:00:00+00:00",
+"res": null
+},
+{
+"card": "Confluence parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401909099",
+"start": "2026-12-25T22:00Z",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "jaylen brown",
+"lab": "Jaylen Brown over 3.5 assists",
+"p": 0.4345,
+"price": 130,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"matchup",
+"rotation",
+"game",
+"our model above fair",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.0005
+},
+{
+"gid": "401909101",
+"start": "2026-12-26T03:30Z",
+"kind": "ast",
+"side": "o",
+"line": 4.5,
+"name": "stephen curry",
+"lab": "Stephen Curry over 4.5 assists",
+"p": 0.4657,
+"price": 115,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"our model above fair",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.0089
+}
+],
+"p": 0.20235,
+"d": 4.945,
+"first": "2026-12-25T22:00:00+00:00",
+"res": null
+},
+{
+"card": "Sharp move parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401909101",
+"start": "2026-12-26T03:30Z",
+"kind": "fg3m",
+"side": "o",
+"line": 1.5,
+"name": "derrick jones",
+"lab": "Derrick Jones Jr. over 1.5 threes",
+"p": 0.3232,
+"fair": 0.3268,
+"price": 217,
+"book": "Novig",
+"sport": "nba",
+"edge": 0.0245,
+"v": [
+"consensus odds drop",
+"one rung above the main line (0.5)",
+"soft matchup"
+]
+},
+{
+"gid": "401909097",
+"start": "2026-12-25T17:00Z",
+"kind": "reb",
+"side": "o",
+"line": 12.5,
+"name": "victor wembanyama",
+"lab": "Victor Wembanyama over 12.5 rebounds",
+"p": 0.4397,
+"fair": 0.446,
+"price": 130,
+"book": "Novig",
+"sport": "nba",
+"edge": 0.0114,
+"v": [
+"consensus odds drop",
+"one rung above the main line (11.5)"
+]
+}
+],
+"p": 0.14575,
+"d": 7.291,
+"first": "2026-12-25T17:00:00+00:00",
+"res": null
+},
+{
+"card": "Sharp move parlays (experimental)",
+"tier": "3 legs",
+"legs": [
+{
+"gid": "401909101",
+"start": "2026-12-26T03:30Z",
+"kind": "fg3m",
+"side": "o",
+"line": 1.5,
+"name": "derrick jones",
+"lab": "Derrick Jones Jr. over 1.5 threes",
+"p": 0.3232,
+"fair": 0.3268,
+"price": 217,
+"book": "Novig",
+"sport": "nba",
+"edge": 0.0245,
+"v": [
+"consensus odds drop",
+"one rung above the main line (0.5)",
+"soft matchup"
+]
+},
+{
+"gid": "401909097",
+"start": "2026-12-25T17:00Z",
+"kind": "reb",
+"side": "o",
+"line": 12.5,
+"name": "victor wembanyama",
+"lab": "Victor Wembanyama over 12.5 rebounds",
+"p": 0.4397,
+"fair": 0.446,
+"price": 130,
+"book": "Novig",
+"sport": "nba",
+"edge": 0.0114,
+"v": [
+"consensus odds drop",
+"one rung above the main line (11.5)"
+]
+},
+{
+"gid": "401909100",
+"start": "2026-12-26T01:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "jaden mcdaniels",
+"lab": "Jaden McDaniels over 2.5 threes",
+"p": 0.2536,
+"fair": 0.2526,
+"price": 292,
+"book": "Novig",
+"sport": "nba",
+"edge": -0.0059,
+"v": [
+"consensus odds drop",
+"one rung above the main line (1.5)",
+"soft matchup"
+]
+}
+],
+"p": 0.03682,
+"d": 28.581,
+"first": "2026-12-25T17:00:00+00:00",
+"res": null
+},
+{
+"card": "Sharp move parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401909100",
+"start": "2026-12-26T01:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "jaden mcdaniels",
+"lab": "Jaden McDaniels over 2.5 threes",
+"p": 0.2536,
+"fair": 0.2526,
+"price": 292,
+"book": "Novig",
+"sport": "nba",
+"edge": -0.0059,
+"v": [
+"consensus odds drop",
+"one rung above the main line (1.5)",
+"soft matchup"
+]
+},
+{
+"gid": "401909099",
+"start": "2026-12-25T22:00Z",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "tyrese maxey",
+"lab": "Tyrese Maxey over 5.5 assists",
+"p": 0.3788,
+"fair": 0.3803,
+"price": 160,
+"book": "Novig",
+"sport": "nba",
+"edge": -0.0152,
+"v": [
+"consensus odds drop",
+"one rung above the main line (4.5)",
+"soft matchup"
+]
+}
+],
+"p": 0.09606,
+"d": 10.192,
+"first": "2026-12-25T22:00:00+00:00",
+"res": null
 }
 ],
 "graded": false
