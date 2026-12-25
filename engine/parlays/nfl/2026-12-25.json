@@ -2,7 +2,7 @@
 "sport": "nfl",
 "date": "2026-12-25",
 "lock": "2026-12-25T18:00:00+00:00",
-"frozen_at": "2026-12-25T06:52:15.425Z",
+"frozen_at": "2026-12-25T07:10:19.170Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -22,7 +22,7 @@
 "line": 89.5,
 "name": "matthew golden",
 "lab": "Matthew Golden 90+ rec yds",
-"p": 0.33,
+"p": 0.325,
 "price": 181,
 "book": "Kalshi"
 },
@@ -39,7 +39,7 @@
 "book": "Kalshi"
 }
 ],
-"p": 0.09075,
+"p": 0.08938,
 "d": 9.235,
 "first": "2026-12-25T18:00:00+00:00",
 "res": null
@@ -56,7 +56,7 @@
 "line": 89.5,
 "name": "matthew golden",
 "lab": "Matthew Golden 90+ rec yds",
-"p": 0.33,
+"p": 0.325,
 "price": 181,
 "book": "Kalshi"
 },
@@ -73,62 +73,15 @@
 "book": "Kalshi"
 }
 ],
-"p": 0.0825,
+"p": 0.08125,
 "d": 9.906,
 "first": "2026-12-25T18:00:00+00:00",
-"res": null
-},
-{
-"card": "Parlays by payout (your books)",
-"tier": "+250 to +600",
-"legs": [
-{
-"gid": "2026_16_BUF_DEN",
-"start": "2026-12-25T16:30:00",
-"kind": "rec",
-"side": "o",
-"line": 1.5,
-"name": "jonah coleman",
-"lab": "Jonah Coleman over 1.5 receptions",
-"p": 0.5911,
-"price": -120,
-"book": "Hard Rock"
-},
-{
-"gid": "2026_16_CIN_IND",
-"start": "2026-12-26T16:30:00",
-"kind": "rec_yds",
-"side": "o",
-"line": 44.5,
-"name": "tyler warren",
-"lab": "Tyler Warren over 44.5 rec yds",
-"p": 0.5535,
-"price": -108,
-"book": "Novig"
-}
-],
-"p": 0.32721,
-"d": 3.531,
-"first": "2026-12-25T21:30:00+00:00",
-"pick": "core",
 "res": null
 },
 {
 "card": "Value-tag parlays (higher odds)",
 "tier": "+300 to +1000",
 "legs": [
-{
-"gid": "2026_16_GB_CHI",
-"start": "2026-12-25T13:00:00",
-"kind": "rec",
-"side": "u",
-"line": 2.5,
-"name": "savion williams",
-"lab": "Savion Williams under 2.5 receptions",
-"p": 0.4544,
-"price": 142,
-"book": "Novig"
-},
 {
 "gid": "2026_16_BUF_DEN",
 "start": "2026-12-25T16:30:00",
@@ -140,27 +93,39 @@
 "p": 0.4636,
 "price": 148,
 "book": "Novig"
+},
+{
+"gid": "2026_16_LA_SEA",
+"start": "2026-12-25T20:15:00",
+"kind": "rec",
+"side": "u",
+"line": 3.5,
+"name": "konata mumpfield",
+"lab": "Konata Mumpfield under 3.5 receptions",
+"p": 0.5446,
+"price": -106,
+"book": "Novig"
 }
 ],
-"p": 0.21067,
-"d": 6.002,
-"first": "2026-12-25T18:00:00+00:00",
+"p": 0.2525,
+"d": 4.82,
+"first": "2026-12-25T21:30:00+00:00",
 "res": null
 },
 {
 "card": "Value-tag parlays (higher odds)",
-"tier": "+1000 to +3000",
+"tier": "+300 to +1000",
 "legs": [
 {
-"gid": "2026_16_GB_CHI",
-"start": "2026-12-25T13:00:00",
+"gid": "2026_16_TB_ATL",
+"start": "2026-12-27T13:00:00",
 "kind": "rec",
 "side": "u",
 "line": 2.5,
-"name": "savion williams",
-"lab": "Savion Williams under 2.5 receptions",
-"p": 0.4544,
-"price": 142,
+"name": "josh williams",
+"lab": "Josh Williams under 2.5 receptions",
+"p": 0.5314,
+"price": -102,
 "book": "Novig"
 },
 {
@@ -188,9 +153,9 @@
 "book": "Novig"
 }
 ],
-"p": 0.11474,
-"d": 11.663,
-"first": "2026-12-25T18:00:00+00:00",
+"p": 0.13418,
+"d": 9.545,
+"first": "2026-12-25T21:30:00+00:00",
 "res": null
 },
 {
@@ -7652,6 +7617,64 @@
 ],
 "p": 0.0244,
 "d": null,
+"first": "2026-12-26T01:15:00+00:00",
+"res": null
+},
+{
+"card": "Sweet-spot edge parlays (experimental)",
+"tier": "3 legs",
+"legs": [
+{
+"gid": "2026_16_SF_KC",
+"start": "2026-12-27T21:25:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "xavier worthy",
+"lab": "Xavier Worthy over 1.5 receptions",
+"p": 0.469,
+"price": 134,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.0975,
+"fair": 0.4152,
+"main": true
+},
+{
+"gid": "2026_16_CIN_IND",
+"start": "2026-12-26T21:30:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "andrei iosivas",
+"lab": "Andrei Iosivas over 1.5 receptions",
+"p": 0.385,
+"price": 176,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.0626,
+"fair": 0.3519,
+"main": true
+},
+{
+"gid": "2026_16_LA_SEA",
+"start": "2026-12-26T01:15:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "tutu atwell",
+"lab": "Tutu Atwell over 1.5 receptions",
+"p": 0.3344,
+"price": 216,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.0568,
+"fair": 0.3078,
+"main": false
+}
+],
+"p": 0.06038,
+"d": 20.409,
 "first": "2026-12-26T01:15:00+00:00",
 "res": null
 },
