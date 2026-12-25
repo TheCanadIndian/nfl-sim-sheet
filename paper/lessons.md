@@ -86,3 +86,4 @@
 - **2026-12-23 evening:** skipped Wednesday. 15 NBA games, 0 Novig/Kalshi main legs (30-60%, non-points) with ours 5+ pts over fair; big edges are Hard Rock alts after moves. Record 3 of 30 settled parlays (-65%).
 - **2026-12-24:** Christmas Eve 11:30 run: no games before 6 PM ET (only HOU @ PHI at 8:15), so no bets. Record unchanged, 3 of 30 parlays.
 - **2026-12-24 evening:** skipped Christmas Eve. One game (HOU @ PHI) so no cross-game parlay is possible. Record unchanged, 3 of 30 parlays.
+- **2026-12-25:** Christmas 11:30: one $4 Novig 2-leg of NFL receiving main lines (gaps 10-11 pts). Record 3 of 30 settled parlays (-65%); judge on legs vs price.
