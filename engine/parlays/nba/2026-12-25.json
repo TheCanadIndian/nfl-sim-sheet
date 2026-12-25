@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-25",
 "lock": "2026-12-25T17:00:00+00:00",
-"frozen_at": "2026-12-25T19:30:04.124Z",
+"frozen_at": "2026-12-25T19:33:43.052Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -262,6 +262,49 @@
 "locked": true
 },
 {
+"card": "Sweet-spot edge parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401909099",
+"start": "2026-12-25T22:00:00+00:00",
+"kind": "reb",
+"side": "o",
+"line": 12.5,
+"name": "walker kessler",
+"lab": "Walker Kessler over 12.5 rebounds",
+"p": 0.4572,
+"price": 135,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.0743,
+"fair": 0.4613,
+"main": false
+},
+{
+"gid": "401909098",
+"start": "2026-12-25T19:30:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 7.5,
+"name": "jayson tatum",
+"lab": "Jayson Tatum over 7.5 assists",
+"p": 0.4167,
+"price": 153,
+"book": "Novig",
+"sport": "nba",
+"edge": 0.0543,
+"fair": 0.4278,
+"main": false
+}
+],
+"p": 0.19052,
+"d": 5.946,
+"first": "2026-12-25T19:30:00+00:00",
+"res": null,
+"locked": true
+},
+{
 "card": "Path longshots",
 "tier": "2-leg",
 "legs": [
@@ -403,7 +446,7 @@
 "line": 5.5,
 "name": "yaxel lendeborg",
 "lab": "Yaxel Lendeborg 6+ ast",
-"p": 0.2848,
+"p": 0.2939,
 "price": 250,
 "book": "Hard Rock",
 "f": [
@@ -414,52 +457,75 @@
 ]
 }
 ],
-"p": 0.03326,
+"p": 0.03433,
 "d": 31.85,
 "first": "2026-12-25T22:00:00+00:00",
 "pick": "longshot",
 "res": null
 },
 {
-"card": "Sweet-spot edge parlays (experimental)",
-"tier": "2 legs",
+"card": "Path longshots",
+"tier": "3-leg",
 "legs": [
 {
 "gid": "401909099",
-"start": "2026-12-25T22:00:00+00:00",
-"kind": "reb",
+"start": "2026-12-25T22:00Z",
+"kind": "ast",
 "side": "o",
-"line": 12.5,
-"name": "walker kessler",
-"lab": "Walker Kessler over 12.5 rebounds",
-"p": 0.4591,
-"price": 135,
+"line": 4.5,
+"name": "jaylen brown",
+"lab": "Jaylen Brown 5+ ast",
+"p": 0.2862,
+"price": 250,
 "book": "Hard Rock",
-"sport": "nba",
-"edge": 0.0789,
-"fair": 0.4613,
-"main": false
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
 },
 {
 "gid": "401909100",
-"start": "2026-12-26T01:00:00+00:00",
+"start": "2026-12-26T01:00Z",
 "kind": "ast",
 "side": "o",
-"line": 9.5,
-"name": "lamelo ball",
-"lab": "LaMelo Ball over 9.5 assists",
-"p": 0.2811,
-"price": 275,
+"line": 4.5,
+"name": "isaiah hartenstein",
+"lab": "Isaiah Hartenstein 5+ ast",
+"p": 0.3842,
+"price": 170,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401909101",
+"start": "2026-12-26T03:30Z",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "yaxel lendeborg",
+"lab": "Yaxel Lendeborg 6+ ast",
+"p": 0.2939,
+"price": 250,
 "book": "Hard Rock",
-"sport": "nba",
-"edge": 0.054,
-"fair": 0.261,
-"main": false
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
 }
 ],
-"p": 0.12905,
-"d": 8.812,
+"p": 0.03232,
+"d": 33.075,
 "first": "2026-12-25T22:00:00+00:00",
+"pick": "longshot",
 "res": null
 }
 ],
