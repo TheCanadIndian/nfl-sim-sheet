@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-25",
 "lock": "2026-12-25T17:00:00+00:00",
-"frozen_at": "2026-12-25T19:13:12.805Z",
+"frozen_at": "2026-12-25T19:19:03.087Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -266,6 +266,24 @@
 "tier": "2-leg",
 "legs": [
 {
+"gid": "401909099",
+"start": "2026-12-25T22:00Z",
+"kind": "reb",
+"side": "o",
+"line": 14.5,
+"name": "walker kessler",
+"lab": "Walker Kessler 15+ reb",
+"p": 0.2643,
+"price": 300,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game",
+"price"
+]
+},
+{
 "gid": "401909100",
 "start": "2026-12-26T01:00Z",
 "kind": "ast",
@@ -282,17 +300,46 @@
 "rotation",
 "game"
 ]
+}
+],
+"p": 0.10145,
+"d": 10.8,
+"first": "2026-12-25T22:00:00+00:00",
+"pick": "core",
+"res": null
 },
 {
-"gid": "401909101",
-"start": "2026-12-26T03:30Z",
+"card": "Path longshots",
+"tier": "2-leg",
+"legs": [
+{
+"gid": "401909099",
+"start": "2026-12-25T22:00Z",
+"kind": "reb",
+"side": "o",
+"line": 14.5,
+"name": "walker kessler",
+"lab": "Walker Kessler 15+ reb",
+"p": 0.2643,
+"price": 300,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game",
+"price"
+]
+},
+{
+"gid": "401909100",
+"start": "2026-12-26T01:00Z",
 "kind": "ast",
 "side": "o",
-"line": 5.5,
-"name": "yaxel lendeborg",
-"lab": "Yaxel Lendeborg 6+ ast",
-"p": 0.2847,
-"price": 250,
+"line": 3.5,
+"name": "aday mara",
+"lab": "Aday Mara 4+ ast",
+"p": 0.2721,
+"price": 275,
 "book": "Hard Rock",
 "f": [
 "usage",
@@ -302,14 +349,15 @@
 ]
 }
 ],
-"p": 0.10929,
-"d": 9.45,
-"first": "2026-12-26T01:00:00+00:00",
+"p": 0.07193,
+"d": 15,
+"first": "2026-12-25T22:00:00+00:00",
+"pick": "core",
 "res": null
 },
 {
 "card": "Path longshots",
-"tier": "2-leg",
+"tier": "3-leg",
 "legs": [
 {
 "gid": "401909099",
@@ -346,45 +394,17 @@
 "rotation",
 "game"
 ]
-}
-],
-"p": 0.10916,
-"d": 9.45,
-"first": "2026-12-25T22:00:00+00:00",
-"res": null
 },
 {
-"card": "Path longshots",
-"tier": "3-leg",
-"legs": [
-{
-"gid": "401909099",
-"start": "2026-12-25T22:00Z",
+"gid": "401909101",
+"start": "2026-12-26T03:30Z",
 "kind": "ast",
 "side": "o",
-"line": 4.5,
-"name": "vj edgecombe",
-"lab": "VJ Edgecombe 5+ ast",
-"p": 0.4128,
-"price": 138,
-"book": "Novig",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-]
-},
-{
-"gid": "401909100",
-"start": "2026-12-26T01:00Z",
-"kind": "ast",
-"side": "o",
-"line": 3.5,
-"name": "aday mara",
-"lab": "Aday Mara 4+ ast",
-"p": 0.2721,
-"price": 275,
+"line": 5.5,
+"name": "yaxel lendeborg",
+"lab": "Yaxel Lendeborg 6+ ast",
+"p": 0.2847,
+"price": 250,
 "book": "Hard Rock",
 "f": [
 "usage",
@@ -392,27 +412,10 @@
 "rotation",
 "game"
 ]
-},
-{
-"gid": "401909101",
-"start": "2026-12-26T03:30Z",
-"kind": "fg3m",
-"side": "o",
-"line": 1.5,
-"name": "gui santos",
-"lab": "Gui Santos 2+ threes",
-"p": 0.3326,
-"price": 208,
-"book": "Novig",
-"f": [
-"matchup",
-"rotation",
-"game"
-]
 }
 ],
-"p": 0.03736,
-"d": 27.489,
+"p": 0.03108,
+"d": 33.075,
 "first": "2026-12-25T22:00:00+00:00",
 "res": null
 },
@@ -428,11 +431,11 @@
 "line": 12.5,
 "name": "walker kessler",
 "lab": "Walker Kessler over 12.5 rebounds",
-"p": 0.4577,
+"p": 0.4572,
 "price": 135,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0756,
+"edge": 0.0743,
 "fair": 0.4613,
 "main": false
 },
@@ -444,16 +447,16 @@
 "line": 7.5,
 "name": "jayson tatum",
 "lab": "Jayson Tatum over 7.5 assists",
-"p": 0.4158,
+"p": 0.4167,
 "price": 153,
 "book": "Novig",
 "sport": "nba",
-"edge": 0.0521,
+"edge": 0.0543,
 "fair": 0.4278,
 "main": false
 }
 ],
-"p": 0.19031,
+"p": 0.19052,
 "d": 5.946,
 "first": "2026-12-25T19:30:00+00:00",
 "res": null
