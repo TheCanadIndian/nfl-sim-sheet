@@ -2,7 +2,7 @@
 "sport": "nfl",
 "date": "2026-12-25",
 "lock": "2026-12-25T18:00:00+00:00",
-"frozen_at": "2026-12-25T12:53:25.965Z",
+"frozen_at": "2026-12-25T13:10:19.302Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -15,18 +15,6 @@
 "tier": "2-leg",
 "legs": [
 {
-"gid": "2026_16_CAR_PIT",
-"start": "2026-12-27T13:00:00",
-"kind": "rec_yds",
-"side": "o",
-"line": 59.5,
-"name": "dk metcalf",
-"lab": "DK Metcalf 60+ rec yds",
-"p": 0.335,
-"price": 166,
-"book": "Kalshi"
-},
-{
 "gid": "2026_16_GB_CHI",
 "start": "2026-12-25T13:00:00",
 "kind": "rec_yds",
@@ -34,13 +22,25 @@
 "line": 89.5,
 "name": "matthew golden",
 "lab": "Matthew Golden 90+ rec yds",
+"p": 0.34,
+"price": 173,
+"book": "Kalshi"
+},
+{
+"gid": "2026_16_CAR_PIT",
+"start": "2026-12-27T13:00:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 59.5,
+"name": "dk metcalf",
+"lab": "DK Metcalf 60+ rec yds",
 "p": 0.33,
-"price": 181,
+"price": 173,
 "book": "Kalshi"
 }
 ],
-"p": 0.11055,
-"d": 7.474,
+"p": 0.1122,
+"d": 7.468,
 "first": "2026-12-25T18:00:00+00:00",
 "res": null
 },
@@ -56,8 +56,8 @@
 "line": 89.5,
 "name": "matthew golden",
 "lab": "Matthew Golden 90+ rec yds",
-"p": 0.33,
-"price": 181,
+"p": 0.34,
+"price": 173,
 "book": "Kalshi"
 },
 {
@@ -68,13 +68,13 @@
 "line": 49.5,
 "name": "tre tucker",
 "lab": "Tre Tucker 50+ rec yds",
-"p": 0.28,
-"price": 229,
+"p": 0.275,
+"price": 240,
 "book": "Kalshi"
 }
 ],
-"p": 0.0924,
-"d": 9.235,
+"p": 0.0935,
+"d": 9.292,
 "first": "2026-12-25T18:00:00+00:00",
 "res": null
 },
@@ -90,8 +90,8 @@
 "line": 2.5,
 "name": "savion williams",
 "lab": "Savion Williams under 2.5 receptions",
-"p": 0.4541,
-"price": 139,
+"p": 0.4537,
+"price": 142,
 "book": "Novig"
 },
 {
@@ -102,13 +102,13 @@
 "line": 3.5,
 "name": "konata mumpfield",
 "lab": "Konata Mumpfield under 3.5 receptions",
-"p": 0.5429,
+"p": 0.5438,
 "price": -106,
 "book": "Novig"
 }
 ],
-"p": 0.24656,
-"d": 4.645,
+"p": 0.24672,
+"d": 4.703,
 "first": "2026-12-25T18:00:00+00:00",
 "res": null
 },
@@ -7682,8 +7682,24 @@
 },
 {
 "card": "Sweet-spot edge parlays (experimental)",
-"tier": "3 legs",
+"tier": "2 legs",
 "legs": [
+{
+"gid": "2026_16_BUF_DEN",
+"start": "2026-12-25T21:30:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 2.5,
+"name": "jonah coleman",
+"lab": "Jonah Coleman over 2.5 receptions",
+"p": 0.3856,
+"price": 210,
+"book": "Hard Rock",
+"sport": "nfl",
+"edge": 0.1953,
+"fair": 0.3515,
+"main": false
+},
 {
 "gid": "2026_16_SF_KC",
 "start": "2026-12-27T21:25:00+00:00",
@@ -7692,28 +7708,54 @@
 "line": 1.5,
 "name": "xavier worthy",
 "lab": "Xavier Worthy over 1.5 receptions",
-"p": 0.4679,
-"price": 134,
+"p": 0.4691,
+"price": 131,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.095,
-"fair": 0.4142,
+"edge": 0.0836,
+"fair": 0.4157,
 "main": true
+}
+],
+"p": 0.18088,
+"d": 7.161,
+"first": "2026-12-25T21:30:00+00:00",
+"res": null
 },
 {
-"gid": "2026_16_CIN_IND",
-"start": "2026-12-26T21:30:00+00:00",
+"card": "Sweet-spot edge parlays (experimental)",
+"tier": "3 legs",
+"legs": [
+{
+"gid": "2026_16_BUF_DEN",
+"start": "2026-12-25T21:30:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 2.5,
+"name": "jonah coleman",
+"lab": "Jonah Coleman over 2.5 receptions",
+"p": 0.3856,
+"price": 210,
+"book": "Hard Rock",
+"sport": "nfl",
+"edge": 0.1953,
+"fair": 0.3515,
+"main": false
+},
+{
+"gid": "2026_16_SF_KC",
+"start": "2026-12-27T21:25:00+00:00",
 "kind": "rec",
 "side": "o",
 "line": 1.5,
-"name": "andrei iosivas",
-"lab": "Andrei Iosivas over 1.5 receptions",
-"p": 0.3856,
-"price": 176,
+"name": "xavier worthy",
+"lab": "Xavier Worthy over 1.5 receptions",
+"p": 0.4691,
+"price": 131,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0644,
-"fair": 0.351,
+"edge": 0.0836,
+"fair": 0.4157,
 "main": true
 },
 {
@@ -7725,44 +7767,17 @@
 "name": "tutu atwell",
 "lab": "Tutu Atwell over 1.5 receptions",
 "p": 0.3342,
-"price": 216,
+"price": 221,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0562,
-"fair": 0.3078,
+"edge": 0.0727,
+"fair": 0.3077,
 "main": false
 }
 ],
-"p": 0.0603,
-"d": 20.409,
-"first": "2026-12-26T01:15:00+00:00",
-"res": null
-},
-{
-"card": "NFL edge straights (experimental)",
-"tier": "straight",
-"legs": [
-{
-"gid": "2026_16_BUF_DEN",
-"start": "2026-12-25T21:30:00+00:00",
-"kind": "rec",
-"side": "o",
-"line": 1.5,
-"name": "jonah coleman",
-"lab": "Jonah Coleman over 1.5 receptions",
-"p": 0.5921,
-"price": -120,
-"book": "Hard Rock",
-"sport": "nfl",
-"edge": 0.0855,
-"fair": 0.5507,
-"main": true
-}
-],
-"p": 0.5921,
-"d": 1.833,
+"p": 0.06045,
+"d": 22.987,
 "first": "2026-12-25T21:30:00+00:00",
-"pick": "straight",
 "res": null
 }
 ],
