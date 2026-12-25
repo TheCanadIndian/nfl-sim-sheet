@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-25",
 "lock": "2026-12-25T17:00:00+00:00",
-"frozen_at": "2026-12-25T21:33:06.157Z",
+"frozen_at": "2026-12-25T21:38:11.062Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -320,7 +320,7 @@
 "line": 5.5,
 "name": "lamelo ball",
 "lab": "LaMelo Ball 6+ reb",
-"p": 0.426,
+"p": 0.4256,
 "price": 147,
 "book": "Novig",
 "f": [
@@ -335,22 +335,23 @@
 "start": "2026-12-26T03:30Z",
 "kind": "ast",
 "side": "o",
-"line": 5.5,
-"name": "yaxel lendeborg",
-"lab": "Yaxel Lendeborg 6+ ast",
-"p": 0.2936,
-"price": 250,
+"line": 3.5,
+"name": "cameron johnson",
+"lab": "Cameron Johnson 4+ ast",
+"p": 0.2632,
+"price": 300,
 "book": "Hard Rock",
 "f": [
 "usage",
 "matchup",
 "rotation",
-"game"
+"game",
+"price"
 ]
 }
 ],
-"p": 0.12508,
-"d": 8.645,
+"p": 0.11203,
+"d": 9.88,
 "first": "2026-12-26T01:00:00+00:00",
 "pick": "core",
 "res": null
@@ -360,15 +361,63 @@
 "tier": "2-leg",
 "legs": [
 {
+"gid": "401909100",
+"start": "2026-12-26T01:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "ayo dosunmu",
+"lab": "Ayo Dosunmu 3+ threes",
+"p": 0.367,
+"price": 174,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401909101",
+"start": "2026-12-26T03:30Z",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "cameron johnson",
+"lab": "Cameron Johnson 4+ ast",
+"p": 0.2632,
+"price": 300,
+"book": "Hard Rock",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game",
+"price"
+]
+}
+],
+"p": 0.0966,
+"d": 10.96,
+"first": "2026-12-26T01:00:00+00:00",
+"pick": "core",
+"res": null
+},
+{
+"card": "Path longshots",
+"tier": "3-leg",
+"legs": [
+{
 "gid": "401909099",
 "start": "2026-12-25T22:00Z",
 "kind": "ast",
 "side": "o",
-"line": 3.5,
-"name": "jaylen brown",
-"lab": "Jaylen Brown 4+ ast",
-"p": 0.4338,
-"price": 130,
+"line": 4.5,
+"name": "vj edgecombe",
+"lab": "VJ Edgecombe 5+ ast",
+"p": 0.4243,
+"price": 135,
 "book": "Novig",
 "f": [
 "usage",
@@ -385,7 +434,7 @@
 "line": 5.5,
 "name": "lamelo ball",
 "lab": "LaMelo Ball 6+ reb",
-"p": 0.426,
+"p": 0.4256,
 "price": 147,
 "book": "Novig",
 "f": [
@@ -394,11 +443,30 @@
 "game",
 "price"
 ]
+},
+{
+"gid": "401909101",
+"start": "2026-12-26T03:30Z",
+"kind": "fg3m",
+"side": "o",
+"line": 1.5,
+"name": "derrick jones",
+"lab": "Derrick Jones Jr. 2+ threes",
+"p": 0.4062,
+"price": 180,
+"book": "Hard Rock",
+"f": [
+"matchup",
+"rotation",
+"game",
+"price"
+]
 }
 ],
-"p": 0.1848,
-"d": 5.681,
+"p": 0.07336,
+"d": 16.253,
 "first": "2026-12-25T22:00:00+00:00",
+"pick": "longshot",
 "res": null
 },
 {
@@ -410,11 +478,11 @@
 "start": "2026-12-25T22:00Z",
 "kind": "ast",
 "side": "o",
-"line": 3.5,
-"name": "jaylen brown",
-"lab": "Jaylen Brown 4+ ast",
-"p": 0.4338,
-"price": 130,
+"line": 4.5,
+"name": "vj edgecombe",
+"lab": "VJ Edgecombe 5+ ast",
+"p": 0.4243,
+"price": 135,
 "book": "Novig",
 "f": [
 "usage",
@@ -431,7 +499,7 @@
 "line": 2.5,
 "name": "ayo dosunmu",
 "lab": "Ayo Dosunmu 3+ threes",
-"p": 0.3669,
+"p": 0.367,
 "price": 174,
 "book": "Novig",
 "f": [
@@ -444,25 +512,26 @@
 {
 "gid": "401909101",
 "start": "2026-12-26T03:30Z",
-"kind": "ast",
+"kind": "fg3m",
 "side": "o",
-"line": 5.5,
-"name": "yaxel lendeborg",
-"lab": "Yaxel Lendeborg 6+ ast",
-"p": 0.2936,
-"price": 250,
+"line": 1.5,
+"name": "derrick jones",
+"lab": "Derrick Jones Jr. 2+ threes",
+"p": 0.4062,
+"price": 180,
 "book": "Hard Rock",
 "f": [
-"usage",
 "matchup",
 "rotation",
-"game"
+"game",
+"price"
 ]
 }
 ],
-"p": 0.04674,
-"d": 22.057,
+"p": 0.06326,
+"d": 18.029,
 "first": "2026-12-25T22:00:00+00:00",
+"pick": "longshot",
 "res": null
 }
 ],
