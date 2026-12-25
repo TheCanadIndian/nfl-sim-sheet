@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-25",
 "lock": "2026-12-25T17:00:00+00:00",
-"frozen_at": "2026-12-25T14:50:34.189Z",
+"frozen_at": "2026-12-25T14:54:11.615Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -176,23 +176,6 @@
 "tier": "3-leg",
 "legs": [
 {
-"gid": "401909097",
-"start": "2026-12-25T17:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "og anunoby",
-"lab": "OG Anunoby 3+ threes",
-"p": 0.3822,
-"price": 182,
-"book": "Novig",
-"f": [
-"usage",
-"rotation",
-"price"
-]
-},
-{
 "gid": "401909099",
 "start": "2026-12-25T22:00Z",
 "kind": "ast",
@@ -227,11 +210,28 @@
 "game",
 "price"
 ]
+},
+{
+"gid": "401909101",
+"start": "2026-12-26T03:30Z",
+"kind": "fg3m",
+"side": "o",
+"line": 1.5,
+"name": "gui santos",
+"lab": "Gui Santos 2+ threes",
+"p": 0.3329,
+"price": 208,
+"book": "Novig",
+"f": [
+"matchup",
+"rotation",
+"game"
+]
 }
 ],
-"p": 0.03938,
-"d": 28.588,
-"first": "2026-12-25T17:00:00+00:00",
+"p": 0.0343,
+"d": 31.224,
+"first": "2026-12-25T22:00:00+00:00",
 "pick": "longshot",
 "res": null
 },
@@ -415,44 +415,50 @@
 "res": null
 },
 {
-"card": "Sweet-spot edge parlays (experimental)",
+"card": "Sharp move parlays (experimental)",
 "tier": "2 legs",
 "legs": [
 {
-"gid": "401909097",
-"start": "2026-12-25T17:00:00+00:00",
-"kind": "fg3m",
+"gid": "401909100",
+"start": "2026-12-26T01:00Z",
+"kind": "ast",
 "side": "o",
-"line": 2.5,
-"name": "og anunoby",
-"lab": "OG Anunoby over 2.5 threes",
-"p": 0.3834,
-"price": 182,
-"book": "Novig",
-"sport": "nba",
-"edge": 0.0812,
-"fair": 0.3809,
-"main": false
-},
-{
-"gid": "401909099",
-"start": "2026-12-25T22:00:00+00:00",
-"kind": "reb",
-"side": "o",
-"line": 6.5,
-"name": "jaylen brown",
-"lab": "Jaylen Brown over 6.5 rebounds",
-"p": 0.4308,
-"price": 150,
+"line": 8.5,
+"name": "lamelo ball",
+"lab": "LaMelo Ball over 8.5 assists",
+"p": 0.3769,
+"fair": 0.3756,
+"price": 160,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.077,
-"fair": 0.4474,
-"main": false
+"edge": -0.02,
+"v": [
+"consensus line up + odds drop",
+"one rung above the main line (7.5)"
+]
+},
+{
+"gid": "401909097",
+"start": "2026-12-25T17:00Z",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "dylan harper",
+"lab": "Dylan Harper over 5.5 assists",
+"p": 0.414,
+"fair": 0.422,
+"price": 147,
+"book": "Novig",
+"sport": "nba",
+"edge": 0.0227,
+"v": [
+"consensus odds drop",
+"one rung above the main line (4.5)"
+]
 }
 ],
-"p": 0.16517,
-"d": 7.05,
+"p": 0.1585,
+"d": 6.422,
 "first": "2026-12-25T17:00:00+00:00",
 "res": null
 }
