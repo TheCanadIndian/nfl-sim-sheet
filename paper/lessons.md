@@ -87,3 +87,4 @@
 - **2026-12-24:** Christmas Eve 11:30 run: no games before 6 PM ET (only HOU @ PHI at 8:15), so no bets. Record unchanged, 3 of 30 parlays.
 - **2026-12-24 evening:** skipped Christmas Eve. One game (HOU @ PHI) so no cross-game parlay is possible. Record unchanged, 3 of 30 parlays.
 - **2026-12-25:** Christmas 11:30: one $4 Novig 2-leg of NFL receiving main lines (gaps 10-11 pts). Record 3 of 30 settled parlays (-65%); judge on legs vs price.
+- **2026-12-25 evening:** skipped Christmas night. The 11:30 NFL catches 2-leg lost (account -66% on 31 settled, legs 13 of 42 vs 18.5 priced). Only the rushing-yds gap (a known loser) had ours above fair; the rest were Hard Rock alts or ours = fair.
