@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-26",
 "lock": "2026-12-26T20:30:00+00:00",
-"frozen_at": "2026-12-26T15:58:42.200Z",
+"frozen_at": "2026-12-26T16:04:18.415Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -107,6 +107,32 @@
 "tier": "2 legs",
 "legs": [
 {
+"gid": "401910191",
+"start": "2026-12-27T00:00Z",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "jalen suggs",
+"lab": "Jalen Suggs over 5.5 assists",
+"p": 0.506,
+"price": 105,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"our model above fair",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.0382
+},
+{
 "gid": "401910194",
 "start": "2026-12-27T03:30Z",
 "kind": "reb",
@@ -129,41 +155,85 @@
 ],
 "sport": "nba",
 "edge": 0.0157
-},
-{
-"gid": "401910188",
-"start": "2026-12-26T20:30Z",
-"kind": "fg3m",
-"side": "o",
-"line": 3.5,
-"name": "nickeil alexanderwalker",
-"lab": "Nickeil Alexander-Walker over 3.5 threes",
-"p": 0.4276,
-"price": 135,
-"book": "Hard Rock",
-"f": [
-"usage",
-"rotation"
-],
-"v": [
-"usage",
-"rotation",
-"our model above fair",
-"consensus up"
-],
-"sport": "nba",
-"edge": 0.0068
 }
 ],
-"p": 0.17352,
-"d": 5.734,
-"first": "2026-12-26T20:30:00+00:00",
+"p": 0.20533,
+"d": 5.002,
+"first": "2026-12-27T00:00:00+00:00",
 "res": null
 },
 {
 "card": "Sharp move parlays (experimental)",
 "tier": "2 legs",
 "legs": [
+{
+"gid": "401910193",
+"start": "2026-12-27T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 5.5,
+"name": "ryan dunn",
+"lab": "Ryan Dunn over 5.5 rebounds",
+"p": 0.2746,
+"fair": 0.2726,
+"price": 251,
+"book": "Novig",
+"sport": "nba",
+"edge": -0.0361,
+"v": [
+"consensus line up + odds drop",
+"one rung above the main line (4.5)"
+]
+},
+{
+"gid": "401910190",
+"start": "2026-12-26T23:00Z",
+"kind": "reb",
+"side": "o",
+"line": 6.5,
+"name": "danny wolf",
+"lab": "Danny Wolf over 6.5 rebounds",
+"p": 0.4259,
+"fair": 0.4334,
+"price": 155,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.0862,
+"v": [
+"consensus odds drop",
+"one rung above the main line (5.5)",
+"soft matchup"
+]
+}
+],
+"p": 0.11814,
+"d": 8.95,
+"first": "2026-12-26T23:00:00+00:00",
+"res": null
+},
+{
+"card": "Sharp move parlays (experimental)",
+"tier": "3 legs",
+"legs": [
+{
+"gid": "401910193",
+"start": "2026-12-27T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 5.5,
+"name": "ryan dunn",
+"lab": "Ryan Dunn over 5.5 rebounds",
+"p": 0.2746,
+"fair": 0.2726,
+"price": 251,
+"book": "Novig",
+"sport": "nba",
+"edge": -0.0361,
+"v": [
+"consensus line up + odds drop",
+"one rung above the main line (4.5)"
+]
+},
 {
 "gid": "401910190",
 "start": "2026-12-26T23:00Z",
@@ -204,9 +274,57 @@
 ]
 }
 ],
-"p": 0.12122,
-"d": 9.562,
+"p": 0.03305,
+"d": 33.564,
 "first": "2026-12-26T23:00:00+00:00",
+"res": null
+},
+{
+"card": "Sharp move parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910194",
+"start": "2026-12-27T03:30Z",
+"kind": "ast",
+"side": "o",
+"line": 4.5,
+"name": "cedric coward",
+"lab": "Cedric Coward over 4.5 assists",
+"p": 0.2789,
+"fair": 0.2797,
+"price": 275,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.0459,
+"v": [
+"consensus odds drop",
+"one rung above the main line (3.5)"
+]
+},
+{
+"gid": "401910188",
+"start": "2026-12-26T20:30Z",
+"kind": "reb",
+"side": "o",
+"line": 5.5,
+"name": "brandon miller",
+"lab": "Brandon Miller over 5.5 rebounds",
+"p": 0.4288,
+"fair": 0.43,
+"price": 141,
+"book": "Novig",
+"sport": "nba",
+"edge": 0.0335,
+"v": [
+"consensus odds drop",
+"one rung above the main line (4.5)"
+]
+}
+],
+"p": 0.12027,
+"d": 9.038,
+"first": "2026-12-26T20:30:00+00:00",
 "res": null
 },
 {
@@ -216,17 +334,17 @@
 {
 "gid": "401910191",
 "start": "2026-12-27T00:00:00+00:00",
-"kind": "ast",
+"kind": "fg3m",
 "side": "o",
-"line": 6.5,
-"name": "jalen suggs",
-"lab": "Jalen Suggs over 6.5 assists",
-"p": 0.4009,
-"price": 195,
+"line": 4.5,
+"name": "desmond bane",
+"lab": "Desmond Bane over 4.5 threes",
+"p": 0.2807,
+"price": 300,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.1825,
-"fair": 0.4038,
+"edge": 0.1226,
+"fair": 0.2843,
 "main": false
 },
 {
@@ -246,8 +364,8 @@
 "main": false
 }
 ],
-"p": 0.1764,
-"d": 7.375,
+"p": 0.12351,
+"d": 10.0,
 "first": "2026-12-27T00:00:00+00:00",
 "res": null
 },
@@ -258,17 +376,17 @@
 {
 "gid": "401910191",
 "start": "2026-12-27T00:00:00+00:00",
-"kind": "ast",
+"kind": "fg3m",
 "side": "o",
-"line": 6.5,
-"name": "jalen suggs",
-"lab": "Jalen Suggs over 6.5 assists",
-"p": 0.4009,
-"price": 195,
+"line": 4.5,
+"name": "desmond bane",
+"lab": "Desmond Bane over 4.5 threes",
+"p": 0.2807,
+"price": 300,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.1825,
-"fair": 0.4038,
+"edge": 0.1226,
+"fair": 0.2843,
 "main": false
 },
 {
@@ -304,8 +422,8 @@
 "main": true
 }
 ],
-"p": 0.08575,
-"d": 16.594,
+"p": 0.06004,
+"d": 22.5,
 "first": "2026-12-27T00:00:00+00:00",
 "res": null
 }
