@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-26",
 "lock": "2026-12-26T18:00:00+00:00",
-"frozen_at": "2026-12-26T23:36:54.362Z",
+"frozen_at": "2026-12-26T23:43:34.713Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -437,7 +437,7 @@
 "line": 2.5,
 "name": "miles bridges",
 "lab": "Miles Bridges 3+ ast",
-"p": 0.4473,
+"p": 0.4468,
 "price": 122,
 "book": "Novig",
 "f": [
@@ -455,7 +455,7 @@
 "line": 4.5,
 "name": "brook lopez",
 "lab": "Brook Lopez 5+ reb",
-"p": 0.413,
+"p": 0.4128,
 "price": 170,
 "book": "Novig",
 "f": [
@@ -465,7 +465,7 @@
 ]
 }
 ],
-"p": 0.18472,
+"p": 0.18444,
 "d": 5.994,
 "first": "2026-12-27T01:00:00+00:00",
 "pick": "core",
@@ -478,93 +478,30 @@
 {
 "gid": "401910191",
 "start": "2026-12-27T00:00Z",
-"kind": "ast",
-"side": "o",
-"line": 3.5,
-"name": "collin murrayboyles",
-"lab": "Collin Murray-Boyles 4+ ast",
-"p": 0.2842,
-"price": 239,
-"book": "Novig",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-]
-},
-{
-"gid": "401910192",
-"start": "2026-12-27T01:00Z",
-"kind": "ast",
-"side": "o",
-"line": 8.5,
-"name": "josh giddey",
-"lab": "Josh Giddey 9+ ast",
-"p": 0.4416,
-"price": 135,
-"book": "Novig",
-"f": [
-"usage",
-"rotation",
-"game"
-]
-},
-{
-"gid": "401910194",
-"start": "2026-12-27T03:30Z",
 "kind": "reb",
 "side": "o",
-"line": 4.5,
-"name": "brook lopez",
-"lab": "Brook Lopez 5+ reb",
-"p": 0.413,
-"price": 170,
-"book": "Novig",
+"line": 8.5,
+"name": "nikola vucevic",
+"lab": "Nikola Vucevic 9+ reb",
+"p": 0.3833,
+"price": 175,
+"book": "Hard Rock",
 "f": [
-"usage",
 "rotation",
+"game",
 "price"
-]
-}
-],
-"p": 0.05183,
-"d": 21.51,
-"first": "2026-12-27T00:00:00+00:00",
-"res": null
-},
-{
-"card": "Path longshots",
-"tier": "3-leg",
-"legs": [
-{
-"gid": "401910191",
-"start": "2026-12-27T00:00Z",
-"kind": "ast",
-"side": "o",
-"line": 3.5,
-"name": "collin murrayboyles",
-"lab": "Collin Murray-Boyles 4+ ast",
-"p": 0.2842,
-"price": 239,
-"book": "Novig",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
 ]
 },
 {
 "gid": "401910192",
 "start": "2026-12-27T01:00Z",
-"kind": "ast",
+"kind": "reb",
 "side": "o",
-"line": 8.5,
-"name": "josh giddey",
-"lab": "Josh Giddey 9+ ast",
-"p": 0.4416,
-"price": 135,
+"line": 5.5,
+"name": "matas buzelis",
+"lab": "Matas Buzelis 6+ reb",
+"p": 0.4282,
+"price": 141,
 "book": "Novig",
 "f": [
 "usage",
@@ -580,7 +517,7 @@
 "line": 4.5,
 "name": "cedric coward",
 "lab": "Cedric Coward 5+ ast",
-"p": 0.2924,
+"p": 0.2891,
 "price": 275,
 "book": "Hard Rock",
 "f": [
@@ -590,67 +527,67 @@
 ]
 }
 ],
-"p": 0.0367,
-"d": 29.874,
+"p": 0.04745,
+"d": 24.853,
 "first": "2026-12-27T00:00:00+00:00",
 "res": null
 },
 {
-"card": "Confluence parlays (experimental)",
-"tier": "2 legs",
+"card": "Sweet-spot edge parlays (experimental)",
+"tier": "3 legs",
 "legs": [
 {
 "gid": "401910194",
-"start": "2026-12-27T03:30Z",
+"start": "2026-12-27T03:30:00+00:00",
+"kind": "reb",
+"side": "o",
+"line": 4.5,
+"name": "brook lopez",
+"lab": "Brook Lopez over 4.5 rebounds",
+"p": 0.4229,
+"price": 170,
+"book": "Novig",
+"sport": "nba",
+"edge": 0.1418,
+"fair": 0.4027,
+"main": false
+},
+{
+"gid": "401910191",
+"start": "2026-12-27T00:00:00+00:00",
 "kind": "ast",
 "side": "o",
 "line": 3.5,
-"name": "cameron boozer",
-"lab": "Cameron Boozer over 3.5 assists",
-"p": 0.4655,
-"price": 130,
+"name": "kevin porter",
+"lab": "Kevin Porter Jr. over 3.5 assists",
+"p": 0.3839,
+"price": 175,
 "book": "Hard Rock",
-"f": [
-"usage"
-],
-"v": [
-"usage",
-"our model above fair",
-"consensus up",
-"lc"
-],
 "sport": "nba",
-"edge": 0.0797
+"edge": 0.0558,
+"fair": 0.3734,
+"main": false
 },
 {
 "gid": "401910192",
-"start": "2026-12-27T01:00Z",
+"start": "2026-12-27T01:00:00+00:00",
 "kind": "reb",
 "side": "o",
-"line": 7.5,
-"name": "josh giddey",
-"lab": "Josh Giddey over 7.5 rebounds",
-"p": 0.4016,
-"price": 147,
+"line": 3.5,
+"name": "kevin huerter",
+"lab": "Kevin Huerter over 3.5 rebounds",
+"p": 0.4158,
+"price": 153,
 "book": "Novig",
-"f": [
-"usage",
-"rotation",
-"game"
-],
-"v": [
-"usage",
-"rotation",
-"game",
-"our model above fair"
-],
 "sport": "nba",
-"edge": 0.0013
+"edge": 0.0519,
+"fair": 0.4207,
+"main": false
 }
 ],
-"p": 0.18694,
-"d": 5.681,
-"first": "2026-12-27T01:00:00+00:00",
+"p": 0.06751,
+"d": 18.785,
+"first": "2026-12-27T00:00:00+00:00",
 "res": null
 }
 ],
