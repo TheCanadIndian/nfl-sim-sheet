@@ -1,19 +1,38 @@
 {
 "sport": "multi",
 "date": "2026-12-26",
-"lock": "2026-12-26T22:00:00+00:00",
-"frozen_at": "2026-12-26T16:52:56.938949+00:00",
+"lock": "2026-12-26T21:30:00+00:00",
+"frozen_at": "2026-12-26T16:58:09.755472+00:00",
 "books": [
 "Hard Rock",
 "Kalshi",
 "Novig"
 ],
-"final_at": "2026-12-26T20:00:00+00:00",
+"final_at": "2026-12-26T19:30:00+00:00",
 "parlays": [
 {
 "card": "Multisport longshots",
-"tier": "3 legs \u00b7 NBA + NHL",
+"tier": "3 legs \u00b7 NBA + NFL",
 "legs": [
+{
+"gid": "401910193",
+"start": "2026-12-27T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 9.5,
+"name": "daniel gafford",
+"lab": "Daniel Gafford 10+ reb",
+"p": 0.3233,
+"price": 229,
+"book": "Kalshi",
+"f": [
+"usage",
+"rotation",
+"game",
+"price"
+],
+"sport": "nba"
+},
 {
 "gid": "401910189",
 "start": "2026-12-26T22:00Z",
@@ -34,82 +53,138 @@
 "sport": "nba"
 },
 {
-"gid": "401910194",
-"start": "2026-12-27T03:30Z",
+"gid": "2026_16_CIN_IND",
+"start": "2026-12-26T16:30:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 69.5,
+"name": "tyler warren",
+"lab": "Tyler Warren 70+ rec yds",
+"p": 0.2891,
+"price": 280,
+"book": "Kalshi",
+"sc": "Shootout",
+"f": [
+"usage",
+"script",
+"price"
+],
+"sport": "nfl"
+}
+],
+"p": 0.0371,
+"d": 30.88,
+"first": "2026-12-26T21:30:00+00:00",
+"res": null
+},
+{
+"card": "Multisport longshots",
+"tier": "3 legs \u00b7 NBA + NFL",
+"legs": [
+{
+"gid": "401910193",
+"start": "2026-12-27T01:00Z",
 "kind": "reb",
 "side": "o",
-"line": 5.5,
-"name": "kris murray",
-"lab": "Kris Murray 6+ reb",
-"p": 0.274,
-"price": 296,
+"line": 9.5,
+"name": "daniel gafford",
+"lab": "Daniel Gafford 10+ reb",
+"p": 0.3233,
+"price": 229,
 "book": "Kalshi",
 "f": [
-"matchup",
+"usage",
 "rotation",
+"game",
 "price"
 ],
 "sport": "nba"
 },
 {
-"gid": "2026020609",
-"start": "2026-12-27T03:00:00Z",
-"kind": "goal",
+"gid": "401910189",
+"start": "2026-12-26T22:00Z",
+"kind": "fg3m",
 "side": "o",
-"line": 0.5,
-"name": "joel farabee",
-"lab": "Joel Farabee to score",
-"p": 0.3515,
-"price": 192,
+"line": 2.5,
+"name": "aaron nesmith",
+"lab": "Aaron Nesmith 3+ threes",
+"p": 0.3969,
+"price": 147,
 "book": "Novig",
-"sport": "nhl"
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+],
+"sport": "nba"
+},
+{
+"gid": "2026_16_ARI_NO",
+"start": "2026-12-27T13:00:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 79.5,
+"name": "harrison wallace",
+"lab": "Harrison Wallace III 80+ rec yds",
+"p": 0.272,
+"price": 296,
+"book": "Kalshi",
+"sc": "Shootout",
+"f": [
+"rotation",
+"script",
+"price"
+],
+"sport": "nfl"
 }
 ],
-"p": 0.03823,
-"d": 28.561,
+"p": 0.0349,
+"d": 32.18,
 "first": "2026-12-26T22:00:00+00:00",
 "res": null
 },
 {
 "card": "Multisport longshots",
-"tier": "3 legs \u00b7 NBA + NHL",
+"tier": "4 legs \u00b7 NFL + NHL",
 "legs": [
 {
-"gid": "401910193",
-"start": "2026-12-27T01:00Z",
-"kind": "ast",
+"gid": "2026_16_CIN_IND",
+"start": "2026-12-26T16:30:00",
+"kind": "rec_yds",
 "side": "o",
-"line": 3.5,
-"name": "miles bridges",
-"lab": "Miles Bridges 4+ ast",
-"p": 0.2493,
-"price": 292,
-"book": "Novig",
+"line": 69.5,
+"name": "tyler warren",
+"lab": "Tyler Warren 70+ rec yds",
+"p": 0.2891,
+"price": 280,
+"book": "Kalshi",
+"sc": "Shootout",
 "f": [
 "usage",
-"matchup",
-"rotation",
-"game"
-],
-"sport": "nba"
-},
-{
-"gid": "401910194",
-"start": "2026-12-27T03:30Z",
-"kind": "reb",
-"side": "o",
-"line": 5.5,
-"name": "kris murray",
-"lab": "Kris Murray 6+ reb",
-"p": 0.274,
-"price": 296,
-"book": "Kalshi",
-"f": [
-"matchup",
-"rotation",
+"script",
 "price"
 ],
-"sport": "nba"
+"sport": "nfl"
+},
+{
+"gid": "2026_16_ARI_NO",
+"start": "2026-12-27T13:00:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 79.5,
+"name": "harrison wallace",
+"lab": "Harrison Wallace III 80+ rec yds",
+"p": 0.272,
+"price": 296,
+"book": "Kalshi",
+"sc": "Shootout",
+"f": [
+"rotation",
+"script",
+"price"
+],
+"sport": "nfl"
 },
 {
 "gid": "2026020609",
@@ -123,35 +198,6 @@
 "price": 192,
 "book": "Novig",
 "sport": "nhl"
-}
-],
-"p": 0.02401,
-"d": 45.328,
-"first": "2026-12-27T01:00:00+00:00",
-"res": null
-},
-{
-"card": "Multisport longshots",
-"tier": "4 legs \u00b7 NBA + NHL",
-"legs": [
-{
-"gid": "401910189",
-"start": "2026-12-26T22:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "aaron nesmith",
-"lab": "Aaron Nesmith 3+ threes",
-"p": 0.3969,
-"price": 147,
-"book": "Novig",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-],
-"sport": "nba"
 },
 {
 "gid": "2026020607",
@@ -165,37 +211,11 @@
 "price": 168,
 "book": "Novig",
 "sport": "nhl"
-},
-{
-"gid": "2026020601",
-"start": "2026-12-26T23:00:00Z",
-"kind": "goal",
-"side": "o",
-"line": 0.5,
-"name": "sam reinhart",
-"lab": "Sam Reinhart to score",
-"p": 0.3403,
-"price": 197,
-"book": "Novig",
-"sport": "nhl"
-},
-{
-"gid": "2026020604",
-"start": "2026-12-27T00:00:00Z",
-"kind": "goal",
-"side": "o",
-"line": 0.5,
-"name": "auston matthews",
-"lab": "Auston Matthews to score",
-"p": 0.3846,
-"price": 161,
-"book": "Novig",
-"sport": "nhl"
 }
 ],
-"p": 0.01959,
-"d": 51.313,
-"first": "2026-12-26T22:00:00+00:00",
+"p": 0.01043,
+"d": 117.76,
+"first": "2026-12-26T21:30:00+00:00",
 "res": null
 }
 ],

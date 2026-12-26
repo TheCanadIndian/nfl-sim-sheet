@@ -2,7 +2,7 @@
 "sport": "nfl",
 "date": "2026-12-26",
 "lock": "2026-12-26T21:30:00+00:00",
-"frozen_at": "2026-12-26T16:52:59.827Z",
+"frozen_at": "2026-12-26T16:58:22.027Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -11,38 +11,95 @@
 "final_at": "2026-12-26T19:30:00+00:00",
 "parlays": [
 {
-"card": "Parlays by payout (your books)",
-"tier": "+250 to +600",
+"card": "Path longshots",
+"tier": "2-leg",
 "legs": [
 {
 "gid": "2026_16_CIN_IND",
 "start": "2026-12-26T16:30:00",
 "kind": "rec_yds",
 "side": "o",
-"line": 44.5,
+"line": 69.5,
 "name": "tyler warren",
-"lab": "Tyler Warren over 44.5 rec yds",
-"p": 0.5888,
-"price": -119,
-"book": "Novig"
+"lab": "Tyler Warren 70+ rec yds",
+"p": 0.2891,
+"price": 280,
+"book": "Kalshi",
+"sc": "Shootout",
+"f": [
+"usage",
+"script",
+"price"
+]
 },
 {
-"gid": "2026_16_CAR_PIT",
+"gid": "2026_16_ARI_NO",
 "start": "2026-12-27T13:00:00",
-"kind": "rec",
+"kind": "rec_yds",
 "side": "o",
-"line": 1.5,
-"name": "michael pittman",
-"lab": "Michael Pittman over 1.5 receptions",
-"p": 0.4146,
-"price": 155,
-"book": "Novig"
+"line": 79.5,
+"name": "harrison wallace",
+"lab": "Harrison Wallace III 80+ rec yds",
+"p": 0.272,
+"price": 296,
+"book": "Kalshi",
+"sc": "Shootout",
+"f": [
+"rotation",
+"script",
+"price"
+]
 }
 ],
-"p": 0.24408,
-"d": 4.693,
+"p": 0.07864,
+"d": 15.048,
 "first": "2026-12-26T21:30:00+00:00",
-"pick": "core",
+"res": null
+},
+{
+"card": "Path longshots",
+"tier": "2-leg",
+"legs": [
+{
+"gid": "2026_16_CIN_IND",
+"start": "2026-12-26T16:30:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 69.5,
+"name": "tyler warren",
+"lab": "Tyler Warren 70+ rec yds",
+"p": 0.2891,
+"price": 280,
+"book": "Kalshi",
+"sc": "Shootout",
+"f": [
+"usage",
+"script",
+"price"
+]
+},
+{
+"gid": "2026_16_JAX_DAL",
+"start": "2026-12-27T20:20:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 109.5,
+"name": "parker washington",
+"lab": "Parker Washington 110+ rec yds",
+"p": 0.2311,
+"price": 296,
+"book": "Kalshi",
+"sc": "Shootout",
+"f": [
+"usage",
+"matchup",
+"script"
+]
+}
+],
+"p": 0.0668,
+"d": 15.048,
+"first": "2026-12-26T21:30:00+00:00",
 "res": null
 },
 {
@@ -3925,12 +3982,12 @@
 "line": 1.5,
 "name": "xavier worthy",
 "lab": "Xavier Worthy over 1.5 receptions",
-"p": 0.4635,
+"p": 0.4629,
 "price": 139,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.1079,
-"fair": 0.4083,
+"edge": 0.1063,
+"fair": 0.4074,
 "main": true
 },
 {
@@ -3950,7 +4007,7 @@
 "main": false
 }
 ],
-"p": 0.20969,
+"p": 0.20942,
 "d": 5.736,
 "first": "2026-12-26T21:30:00+00:00",
 "res": null
@@ -3967,12 +4024,12 @@
 "line": 1.5,
 "name": "xavier worthy",
 "lab": "Xavier Worthy over 1.5 receptions",
-"p": 0.4635,
+"p": 0.4629,
 "price": 139,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.1079,
-"fair": 0.4083,
+"edge": 0.1063,
+"fair": 0.4074,
 "main": true
 },
 {
@@ -4008,36 +4065,9 @@
 "main": true
 }
 ],
-"p": 0.08683,
+"p": 0.08672,
 "d": 14.627,
 "first": "2026-12-26T21:30:00+00:00",
-"res": null
-},
-{
-"card": "NFL edge straights (experimental)",
-"tier": "straight",
-"legs": [
-{
-"gid": "2026_16_CIN_IND",
-"start": "2026-12-26T21:30:00+00:00",
-"kind": "rec_yds",
-"side": "o",
-"line": 44.5,
-"name": "tyler warren",
-"lab": "Tyler Warren over 44.5 rec yds",
-"p": 0.5804,
-"price": -119,
-"book": "Novig",
-"sport": "nfl",
-"edge": 0.0682,
-"fair": 0.5406,
-"main": true
-}
-],
-"p": 0.5804,
-"d": 1.84,
-"first": "2026-12-26T21:30:00+00:00",
-"pick": "straight",
 "res": null
 },
 {
@@ -4053,16 +4083,16 @@
 "name": "andrei iosivas",
 "lab": "Andrei Iosivas over 1.5 receptions",
 "p": 0.3867,
-"price": 176,
+"price": 180,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0672,
-"fair": 0.35,
+"edge": 0.0829,
+"fair": 0.3501,
 "main": true
 }
 ],
 "p": 0.3867,
-"d": 2.76,
+"d": 2.8,
 "first": "2026-12-26T21:30:00+00:00",
 "pick": "straight",
 "res": null
