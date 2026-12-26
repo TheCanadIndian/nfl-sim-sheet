@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-25",
 "lock": "2026-12-25T17:00:00+00:00",
-"frozen_at": "2026-12-26T00:43:31.001Z",
+"frozen_at": "2026-12-26T00:46:41.482Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -49,7 +49,8 @@
 "matchup",
 "rotation",
 "game"
-]
+],
+"res": "L"
 },
 {
 "gid": "401909100",
@@ -73,7 +74,7 @@
 "p": 0.03501,
 "d": 28.633,
 "first": "2026-12-25T17:00:00+00:00",
-"res": null,
+"res": "L",
 "locked": true
 },
 {
@@ -164,7 +165,8 @@
 "Pinnacle odds drop",
 "consensus odds drop",
 "one rung above the main line (6.5)"
-]
+],
+"res": "L"
 },
 {
 "gid": "401909098",
@@ -284,7 +286,8 @@
 "sport": "nba",
 "edge": 0.0743,
 "fair": 0.4613,
-"main": false
+"main": false,
+"res": "W"
 },
 {
 "gid": "401909098",
@@ -307,8 +310,9 @@
 "p": 0.19052,
 "d": 5.946,
 "first": "2026-12-25T19:30:00+00:00",
-"res": null,
-"locked": true
+"res": "W",
+"locked": true,
+"paid": 5.946
 },
 {
 "card": "Path longshots",
@@ -330,7 +334,8 @@
 "matchup",
 "rotation",
 "game"
-]
+],
+"res": "L"
 },
 {
 "gid": "401909101",
@@ -356,7 +361,7 @@
 "d": 9.52,
 "first": "2026-12-25T22:00:00+00:00",
 "pick": "core",
-"res": null,
+"res": "L",
 "locked": true,
 "final": true
 },
@@ -380,7 +385,8 @@
 "matchup",
 "rotation",
 "game"
-]
+],
+"res": "L"
 },
 {
 "gid": "401909100",
@@ -423,7 +429,7 @@
 "d": 16.66,
 "first": "2026-12-25T22:00:00+00:00",
 "pick": "longshot",
-"res": null,
+"res": "L",
 "locked": true,
 "final": true
 },
@@ -447,7 +453,8 @@
 "matchup",
 "rotation",
 "game"
-]
+],
+"res": "L"
 },
 {
 "gid": "401909100",
@@ -490,103 +497,9 @@
 "d": 17.161,
 "first": "2026-12-25T22:00:00+00:00",
 "pick": "longshot",
-"res": null,
+"res": "L",
 "locked": true,
 "final": true
-},
-{
-"card": "Path longshots",
-"tier": "2-leg",
-"legs": [
-{
-"gid": "401909100",
-"start": "2026-12-26T01:00Z",
-"kind": "reb",
-"side": "o",
-"line": 3.5,
-"name": "jared mccain",
-"lab": "Jared McCain 4+ reb",
-"p": 0.4047,
-"price": 160,
-"book": "Novig",
-"f": [
-"usage",
-"rotation",
-"game",
-"price"
-]
-},
-{
-"gid": "401909101",
-"start": "2026-12-26T03:30Z",
-"kind": "reb",
-"side": "o",
-"line": 4.5,
-"name": "cameron johnson",
-"lab": "Cameron Johnson 5+ reb",
-"p": 0.3201,
-"price": 275,
-"book": "Hard Rock",
-"f": [
-"usage",
-"rotation",
-"game",
-"price"
-]
-}
-],
-"p": 0.12954,
-"d": 9.75,
-"first": "2026-12-26T01:00:00+00:00",
-"pick": "core",
-"res": null
-},
-{
-"card": "Path longshots",
-"tier": "2-leg",
-"legs": [
-{
-"gid": "401909100",
-"start": "2026-12-26T01:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 4.5,
-"name": "lamelo ball",
-"lab": "LaMelo Ball 5+ threes",
-"p": 0.3861,
-"price": 156,
-"book": "Novig",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-]
-},
-{
-"gid": "401909101",
-"start": "2026-12-26T03:30Z",
-"kind": "reb",
-"side": "o",
-"line": 4.5,
-"name": "cameron johnson",
-"lab": "Cameron Johnson 5+ reb",
-"p": 0.3201,
-"price": 275,
-"book": "Hard Rock",
-"f": [
-"usage",
-"rotation",
-"game",
-"price"
-]
-}
-],
-"p": 0.12357,
-"d": 9.6,
-"first": "2026-12-26T01:00:00+00:00",
-"pick": "core",
-"res": null
 },
 {
 "card": "Sweet-spot edge parlays (experimental)",
@@ -600,33 +513,33 @@
 "line": 4.5,
 "name": "derrick jones",
 "lab": "Derrick Jones Jr. over 4.5 rebounds",
-"p": 0.4653,
+"p": 0.4657,
 "price": 180,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.3028,
+"edge": 0.3038,
 "fair": 0.4653,
 "main": true
 },
 {
 "gid": "401909100",
 "start": "2026-12-26T01:00:00+00:00",
-"kind": "fg3m",
+"kind": "reb",
 "side": "o",
-"line": 2.5,
-"name": "donte divincenzo",
-"lab": "Donte DiVincenzo over 2.5 threes",
-"p": 0.3694,
-"price": 186,
+"line": 3.5,
+"name": "jared mccain",
+"lab": "Jared McCain over 3.5 rebounds",
+"p": 0.4042,
+"price": 160,
 "book": "Novig",
 "sport": "nba",
-"edge": 0.0564,
-"fair": 0.3398,
+"edge": 0.0509,
+"fair": 0.4042,
 "main": false
 }
 ],
-"p": 0.17188,
-"d": 8.008,
+"p": 0.18824,
+"d": 7.28,
 "first": "2026-12-26T01:00:00+00:00",
 "res": null
 }
