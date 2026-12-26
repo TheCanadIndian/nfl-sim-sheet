@@ -2,7 +2,7 @@
 "sport": "nfl",
 "date": "2026-12-27",
 "lock": "2026-12-27T18:00:00+00:00",
-"frozen_at": "2026-12-26T19:47:53.643Z",
+"frozen_at": "2026-12-26T19:53:42.235Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -37,11 +37,11 @@
 "start": "2026-12-28T20:15:00",
 "kind": "rec_yds",
 "side": "o",
-"line": 89.5,
+"line": 79.5,
 "name": "malik nabers",
-"lab": "Malik Nabers 90+ rec yds",
-"p": 0.2978,
-"price": 218,
+"lab": "Malik Nabers 80+ rec yds",
+"p": 0.3831,
+"price": 152,
 "book": "Kalshi",
 "sc": "Shootout",
 "f": [
@@ -51,54 +51,10 @@
 ]
 }
 ],
-"p": 0.08587,
-"d": 12.084,
-"first": "2026-12-27T18:00:00+00:00"
-},
-{
-"card": "Path longshots",
-"tier": "2-leg",
-"legs": [
-{
-"gid": "2026_16_ARI_NO",
-"start": "2026-12-27T13:00:00",
-"kind": "rec_yds",
-"side": "o",
-"line": 99.5,
-"name": "chris olave",
-"lab": "Chris Olave 100+ rec yds",
-"p": 0.2884,
-"price": 280,
-"book": "Kalshi",
-"sc": "Shootout",
-"f": [
-"usage",
-"script",
-"price"
-]
-},
-{
-"gid": "2026_16_JAX_DAL",
-"start": "2026-12-27T20:20:00",
-"kind": "rec_yds",
-"side": "o",
-"line": 109.5,
-"name": "parker washington",
-"lab": "Parker Washington 110+ rec yds",
-"p": 0.2317,
-"price": 296,
-"book": "Kalshi",
-"sc": "Shootout",
-"f": [
-"usage",
-"matchup",
-"script"
-]
-}
-],
-"p": 0.06682,
-"d": 15.048,
-"first": "2026-12-27T18:00:00+00:00"
+"p": 0.11049,
+"d": 9.576,
+"first": "2026-12-27T18:00:00+00:00",
+"pick": "core"
 },
 {
 "card": "Ladder longshots (experimental)",
@@ -138,6 +94,39 @@
 "tier": "2-leg",
 "legs": [
 {
+"gid": "2026_16_TEN_LV",
+"start": "2026-12-27T16:05:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 69.5,
+"name": "elic ayomanor",
+"lab": "Elic Ayomanor 70+ rec yds",
+"p": 0.305,
+"price": 189,
+"book": "Kalshi"
+},
+{
+"gid": "2026_16_CAR_PIT",
+"start": "2026-12-27T13:00:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 69.5,
+"name": "dk metcalf",
+"lab": "DK Metcalf 70+ rec yds",
+"p": 0.255,
+"price": 252,
+"book": "Kalshi"
+}
+],
+"p": 0.07778,
+"d": 10.199,
+"first": "2026-12-27T18:00:00+00:00"
+},
+{
+"card": "Ladder longshots (experimental)",
+"tier": "2-leg",
+"legs": [
+{
 "gid": "2026_16_ARI_NO",
 "start": "2026-12-27T13:00:00",
 "kind": "rec_yds",
@@ -150,20 +139,20 @@
 "book": "Kalshi"
 },
 {
-"gid": "2026_16_NYG_DET",
-"start": "2026-12-28T20:15:00",
+"gid": "2026_16_CAR_PIT",
+"start": "2026-12-27T13:00:00",
 "kind": "rec_yds",
 "side": "o",
-"line": 89.5,
-"name": "malik nabers",
-"lab": "Malik Nabers 90+ rec yds",
-"p": 0.275,
-"price": 218,
+"line": 69.5,
+"name": "dk metcalf",
+"lab": "DK Metcalf 70+ rec yds",
+"p": 0.255,
+"price": 252,
 "book": "Kalshi"
 }
 ],
-"p": 0.077,
-"d": 10.097,
+"p": 0.0714,
+"d": 11.197,
 "first": "2026-12-27T18:00:00+00:00"
 },
 {
@@ -20219,6 +20208,47 @@
 "first": "2026-12-27T21:05:00+00:00"
 },
 {
+"card": "Sweet-spot edge parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "2026_16_SF_KC",
+"start": "2026-12-27T21:25:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "xavier worthy",
+"lab": "Xavier Worthy over 1.5 receptions",
+"p": 0.4622,
+"price": 139,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.1048,
+"fair": 0.4072,
+"main": true
+},
+{
+"gid": "2026_16_CAR_PIT",
+"start": "2026-12-27T18:00:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "michael pittman",
+"lab": "Michael Pittman over 1.5 receptions",
+"p": 0.4193,
+"price": 158,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.0819,
+"fair": 0.3697,
+"main": true
+}
+],
+"p": 0.1938,
+"d": 6.166,
+"first": "2026-12-27T18:00:00+00:00"
+},
+{
 "card": "NFL edge straights (experimental)",
 "tier": "straight",
 "legs": [
@@ -20230,17 +20260,17 @@
 "line": 1.5,
 "name": "michael pittman",
 "lab": "Michael Pittman over 1.5 receptions",
-"p": 0.4198,
-"price": 155,
+"p": 0.4193,
+"price": 158,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0704,
-"fair": 0.3703,
+"edge": 0.0819,
+"fair": 0.3697,
 "main": true
 }
 ],
-"p": 0.4198,
-"d": 2.55,
+"p": 0.4193,
+"d": 2.58,
 "first": "2026-12-27T18:00:00+00:00",
 "pick": "straight"
 },
