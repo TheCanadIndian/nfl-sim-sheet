@@ -1,8 +1,8 @@
 {
 "sport": "nba",
 "date": "2026-12-26",
-"lock": "2026-12-26T18:00:00+00:00",
-"frozen_at": "2026-12-26T15:40:21.006Z",
+"lock": "2026-12-26T20:30:00+00:00",
+"frozen_at": "2026-12-26T15:45:27.868Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -170,20 +170,21 @@
 "tier": "3-leg",
 "legs": [
 {
-"gid": "401910187",
-"start": "2026-12-26T18:00Z",
-"kind": "reb",
+"gid": "401910189",
+"start": "2026-12-26T22:00Z",
+"kind": "fg3m",
 "side": "o",
-"line": 3.5,
-"name": "ja morant",
-"lab": "Ja Morant 4+ reb",
-"p": 0.4007,
-"price": 153,
-"book": "Novig",
+"line": 2.5,
+"name": "andrew nembhard",
+"lab": "Andrew Nembhard 3+ threes",
+"p": 0.2858,
+"price": 240,
+"book": "Kalshi",
 "f": [
 "usage",
 "matchup",
-"rotation"
+"rotation",
+"game"
 ]
 },
 {
@@ -209,22 +210,21 @@
 "kind": "ast",
 "side": "o",
 "line": 3.5,
-"name": "miles bridges",
-"lab": "Miles Bridges 4+ ast",
-"p": 0.2494,
-"price": 292,
-"book": "Novig",
+"name": "daniel gafford",
+"lab": "Daniel Gafford 4+ ast",
+"p": 0.267,
+"price": 280,
+"book": "Kalshi",
 "f": [
 "usage",
-"matchup",
 "rotation",
 "game"
 ]
 }
 ],
-"p": 0.04417,
-"d": 22.81,
-"first": "2026-12-26T18:00:00+00:00",
+"p": 0.03373,
+"d": 29.716,
+"first": "2026-12-26T22:00:00+00:00",
 "res": null
 },
 {
@@ -404,52 +404,45 @@
 "res": null
 },
 {
-"card": "Sharp move parlays (experimental)",
+"card": "Sweet-spot edge parlays (experimental)",
 "tier": "2 legs",
 "legs": [
 {
+"gid": "401910192",
+"start": "2026-12-27T01:00:00+00:00",
+"kind": "reb",
+"side": "o",
+"line": 6.5,
+"name": "paul reed",
+"lab": "Paul Reed over 6.5 rebounds",
+"p": 0.4861,
+"price": 125,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.0937,
+"fair": 0.5,
+"main": true
+},
+{
 "gid": "401910190",
-"start": "2026-12-26T23:00Z",
+"start": "2026-12-26T23:00:00+00:00",
 "kind": "reb",
 "side": "o",
 "line": 6.5,
 "name": "danny wolf",
 "lab": "Danny Wolf over 6.5 rebounds",
-"p": 0.4259,
-"fair": 0.4334,
+"p": 0.4185,
 "price": 155,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0862,
-"v": [
-"consensus odds drop",
-"one rung above the main line (5.5)",
-"soft matchup"
-]
-},
-{
-"gid": "401910187",
-"start": "2026-12-26T18:00Z",
-"kind": "ast",
-"side": "o",
-"line": 8.5,
-"name": "trae young",
-"lab": "Trae Young over 8.5 assists",
-"p": 0.4275,
-"fair": 0.4288,
-"price": 145,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.0475,
-"v": [
-"consensus odds drop",
-"one rung above the main line (7.5)"
-]
+"edge": 0.0671,
+"fair": 0.4334,
+"main": false
 }
 ],
-"p": 0.18584,
-"d": 6.247,
-"first": "2026-12-26T18:00:00+00:00",
+"p": 0.20343,
+"d": 5.737,
+"first": "2026-12-26T23:00:00+00:00",
 "res": null
 }
 ],
