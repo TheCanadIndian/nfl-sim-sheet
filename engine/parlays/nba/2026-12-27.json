@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-27",
 "lock": "2026-12-27T20:30:00+00:00",
-"frozen_at": "2026-12-27T18:37:22.419Z",
+"frozen_at": "2026-12-27T18:44:26.637Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -22,7 +22,7 @@
 "line": 7.5,
 "name": "alex sarr",
 "lab": "Alex Sarr 8+ reb",
-"p": 0.3632,
+"p": 0.3636,
 "price": 208,
 "book": "Kalshi",
 "f": [
@@ -40,7 +40,7 @@
 "line": 3.5,
 "name": "jonathan kuminga",
 "lab": "Jonathan Kuminga 4+ ast",
-"p": 0.2586,
+"p": 0.2591,
 "price": 300,
 "book": "Hard Rock",
 "f": [
@@ -51,7 +51,7 @@
 ]
 }
 ],
-"p": 0.09392,
+"p": 0.09423,
 "d": 12.32,
 "first": "2026-12-27T23:00:00+00:00",
 "pick": "core",
@@ -69,7 +69,7 @@
 "line": 7.5,
 "name": "alex sarr",
 "lab": "Alex Sarr 8+ reb",
-"p": 0.3632,
+"p": 0.3636,
 "price": 208,
 "book": "Kalshi",
 "f": [
@@ -87,7 +87,7 @@
 "line": 2.5,
 "name": "zach lavine",
 "lab": "Zach LaVine 3+ threes",
-"p": 0.4496,
+"p": 0.4497,
 "price": 122,
 "book": "Novig",
 "f": [
@@ -98,7 +98,7 @@
 ]
 }
 ],
-"p": 0.16328,
+"p": 0.16352,
 "d": 6.838,
 "first": "2026-12-27T23:00:00+00:00",
 "pick": "core",
@@ -109,15 +109,15 @@
 "tier": "3-leg",
 "legs": [
 {
-"gid": "401910196",
+"gid": "401910200",
 "start": "2026-12-27T23:00Z",
-"kind": "ast",
+"kind": "fg3m",
 "side": "o",
-"line": 3.5,
-"name": "evan mobley",
-"lab": "Evan Mobley 4+ ast",
-"p": 0.4171,
-"price": 135,
+"line": 2.5,
+"name": "zach lavine",
+"lab": "Zach LaVine 3+ threes",
+"p": 0.4497,
+"price": 122,
 "book": "Novig",
 "f": [
 "usage",
@@ -127,15 +127,15 @@
 ]
 },
 {
-"gid": "401910200",
-"start": "2026-12-27T23:00Z",
+"gid": "401910203",
+"start": "2026-12-28T01:00Z",
 "kind": "fg3m",
 "side": "o",
 "line": 2.5,
-"name": "zach lavine",
-"lab": "Zach LaVine 3+ threes",
-"p": 0.4496,
-"price": 122,
+"name": "pascal siakam",
+"lab": "Pascal Siakam 3+ threes",
+"p": 0.2989,
+"price": 228,
 "book": "Novig",
 "f": [
 "usage",
@@ -152,7 +152,7 @@
 "line": 3.5,
 "name": "jonathan kuminga",
 "lab": "Jonathan Kuminga 4+ ast",
-"p": 0.2586,
+"p": 0.2591,
 "price": 300,
 "book": "Hard Rock",
 "f": [
@@ -163,8 +163,71 @@
 ]
 }
 ],
-"p": 0.04849,
-"d": 20.868,
+"p": 0.03483,
+"d": 29.126,
+"first": "2026-12-27T23:00:00+00:00",
+"res": null
+},
+{
+"card": "Path longshots",
+"tier": "3-leg",
+"legs": [
+{
+"gid": "401910200",
+"start": "2026-12-27T23:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 3.5,
+"name": "darius acuff",
+"lab": "Darius Acuff Jr. 4+ threes",
+"p": 0.3288,
+"price": 203,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910203",
+"start": "2026-12-28T01:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "pascal siakam",
+"lab": "Pascal Siakam 3+ threes",
+"p": 0.2989,
+"price": 228,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910205",
+"start": "2026-12-28T02:00Z",
+"kind": "ast",
+"side": "o",
+"line": 4.5,
+"name": "jaylen brown",
+"lab": "Jaylen Brown 5+ ast",
+"p": 0.2809,
+"price": 275,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"price"
+]
+}
+],
+"p": 0.02761,
+"d": 37.269,
 "first": "2026-12-27T23:00:00+00:00",
 "res": null
 },
@@ -197,8 +260,44 @@
 "pinnacle up"
 ],
 "sport": "nba",
-"edge": 0.0001
+"edge": 0.0006
 },
+{
+"gid": "401910201",
+"start": "2026-12-28T00:00Z",
+"kind": "reb",
+"side": "o",
+"line": 2.5,
+"name": "scoot henderson",
+"lab": "Scoot Henderson over 2.5 rebounds",
+"p": 0.4976,
+"price": 105,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"our model above fair",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.0313
+}
+],
+"p": 0.2389,
+"d": 4.223,
+"first": "2026-12-28T00:00:00+00:00",
+"res": null
+},
+{
+"card": "Confluence parlays (experimental)",
+"tier": "3 legs",
+"legs": [
 {
 "gid": "401910200",
 "start": "2026-12-27T23:00Z",
@@ -223,18 +322,8 @@
 "consensus up"
 ],
 "sport": "nba",
-"edge": 0.0104
-}
-],
-"p": 0.20942,
-"d": 4.738,
-"first": "2026-12-27T23:00:00+00:00",
-"res": null
+"edge": 0.0096
 },
-{
-"card": "Confluence parlays (experimental)",
-"tier": "3 legs",
-"legs": [
 {
 "gid": "401910206",
 "start": "2026-12-28T02:00Z",
@@ -258,7 +347,7 @@
 "lc"
 ],
 "sport": "nba",
-"edge": 0.1159
+"edge": 0.1153
 },
 {
 "gid": "401910195",
@@ -282,35 +371,11 @@
 "lc"
 ],
 "sport": "nba",
-"edge": 0.0394
-},
-{
-"gid": "401910201",
-"start": "2026-12-28T00:00Z",
-"kind": "reb",
-"side": "o",
-"line": 2.5,
-"name": "scoot henderson",
-"lab": "Scoot Henderson over 2.5 rebounds",
-"p": 0.4976,
-"price": 105,
-"book": "Hard Rock",
-"f": [
-"rotation",
-"game"
-],
-"v": [
-"rotation",
-"game",
-"our model above fair",
-"consensus up"
-],
-"sport": "nba",
-"edge": 0.0233
+"edge": 0.0392
 }
 ],
-"p": 0.12305,
-"d": 9.381,
+"p": 0.10787,
+"d": 10.525,
 "first": "2026-12-27T20:30:00+00:00",
 "res": null
 },
@@ -343,7 +408,33 @@
 "pinnacle up"
 ],
 "sport": "nba",
-"edge": 0.0001
+"edge": 0.0006
+},
+{
+"gid": "401910201",
+"start": "2026-12-28T00:00Z",
+"kind": "reb",
+"side": "o",
+"line": 2.5,
+"name": "scoot henderson",
+"lab": "Scoot Henderson over 2.5 rebounds",
+"p": 0.4976,
+"price": 105,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"our model above fair",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.0313
 },
 {
 "gid": "401910200",
@@ -369,7 +460,7 @@
 "consensus up"
 ],
 "sport": "nba",
-"edge": 0.0104
+"edge": 0.0096
 },
 {
 "gid": "401910206",
@@ -394,36 +485,12 @@
 "lc"
 ],
 "sport": "nba",
-"edge": 0.1159
-},
-{
-"gid": "401910195",
-"start": "2026-12-27T20:30Z",
-"kind": "reb",
-"side": "o",
-"line": 9.5,
-"name": "aday mara",
-"lab": "Aday Mara over 9.5 rebounds",
-"p": 0.4829,
-"price": 108,
-"book": "Novig",
-"f": [
-"usage",
-"rotation"
-],
-"v": [
-"usage",
-"rotation",
-"our model above fair",
-"lc"
-],
-"sport": "nba",
-"edge": 0.0394
+"edge": 0.1153
 }
 ],
-"p": 0.05179,
-"d": 21.681,
-"first": "2026-12-27T20:30:00+00:00",
+"p": 0.05336,
+"d": 21.368,
+"first": "2026-12-27T23:00:00+00:00",
 "res": null
 },
 {
@@ -438,12 +505,12 @@
 "line": 8.5,
 "name": "lamelo ball",
 "lab": "LaMelo Ball over 8.5 assists",
-"p": 0.3652,
-"fair": 0.36,
+"p": 0.3623,
+"fair": 0.3568,
 "price": 175,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0043,
+"edge": -0.0038,
 "v": [
 "Pinnacle odds drop",
 "consensus odds drop",
@@ -458,12 +525,12 @@
 "line": 12.5,
 "name": "nikola jokic",
 "lab": "Nikola Jokic over 12.5 rebounds",
-"p": 0.3552,
-"fair": 0.3587,
+"p": 0.355,
+"fair": 0.3586,
 "price": 175,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": -0.0231,
+"edge": -0.0238,
 "v": [
 "Pinnacle odds drop",
 "consensus line up",
@@ -471,7 +538,7 @@
 ]
 }
 ],
-"p": 0.12913,
+"p": 0.12795,
 "d": 7.562,
 "first": "2026-12-28T01:00:00+00:00",
 "res": null
@@ -488,12 +555,12 @@
 "line": 8.5,
 "name": "lamelo ball",
 "lab": "LaMelo Ball over 8.5 assists",
-"p": 0.3652,
-"fair": 0.36,
+"p": 0.3623,
+"fair": 0.3568,
 "price": 175,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0043,
+"edge": -0.0038,
 "v": [
 "Pinnacle odds drop",
 "consensus odds drop",
@@ -508,12 +575,12 @@
 "line": 12.5,
 "name": "nikola jokic",
 "lab": "Nikola Jokic over 12.5 rebounds",
-"p": 0.3552,
-"fair": 0.3587,
+"p": 0.355,
+"fair": 0.3586,
 "price": 175,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": -0.0231,
+"edge": -0.0238,
 "v": [
 "Pinnacle odds drop",
 "consensus line up",
@@ -528,19 +595,19 @@
 "line": 5.5,
 "name": "desmond bane",
 "lab": "Desmond Bane over 5.5 rebounds",
-"p": 0.2679,
+"p": 0.2682,
 "fair": 0.2667,
 "price": 266,
 "book": "Kalshi",
 "sport": "nba",
-"edge": -0.0195,
+"edge": -0.0185,
 "v": [
 "consensus line up + odds drop",
 "one rung above the main line (4.5)"
 ]
 }
 ],
-"p": 0.03444,
+"p": 0.03412,
 "d": 27.679,
 "first": "2026-12-27T23:00:00+00:00",
 "res": null
@@ -557,12 +624,12 @@
 "line": 5.5,
 "name": "desmond bane",
 "lab": "Desmond Bane over 5.5 rebounds",
-"p": 0.2679,
+"p": 0.2682,
 "fair": 0.2667,
 "price": 266,
 "book": "Kalshi",
 "sport": "nba",
-"edge": -0.0195,
+"edge": -0.0185,
 "v": [
 "consensus line up + odds drop",
 "one rung above the main line (4.5)"
@@ -581,7 +648,7 @@
 "price": 175,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0655,
+"edge": 0.0656,
 "v": [
 "consensus odds drop",
 "one rung above the main line (7.5)"
@@ -605,33 +672,33 @@
 "line": 11.5,
 "name": "aday mara",
 "lab": "Aday Mara over 11.5 rebounds",
-"p": 0.3317,
+"p": 0.3311,
 "price": 228,
 "book": "Novig",
 "sport": "nba",
-"edge": 0.0881,
+"edge": 0.0861,
 "fair": 0.296,
 "main": false
 },
 {
-"gid": "401910204",
-"start": "2026-12-28T01:30:00+00:00",
-"kind": "ast",
+"gid": "401910197",
+"start": "2026-12-27T23:00:00+00:00",
+"kind": "reb",
 "side": "o",
-"line": 9.5,
-"name": "lamelo ball",
-"lab": "LaMelo Ball over 9.5 assists",
-"p": 0.2659,
-"price": 300,
-"book": "Hard Rock",
+"line": 7.5,
+"name": "ryan kalkbrenner",
+"lab": "Ryan Kalkbrenner over 7.5 rebounds",
+"p": 0.4294,
+"price": 150,
+"book": "Novig",
 "sport": "nba",
-"edge": 0.0635,
-"fair": 0.2568,
+"edge": 0.0735,
+"fair": 0.4106,
 "main": false
 }
 ],
-"p": 0.0882,
-"d": 13.12,
+"p": 0.14217,
+"d": 8.2,
 "first": "2026-12-27T20:30:00+00:00",
 "res": null
 },
@@ -647,12 +714,28 @@
 "line": 11.5,
 "name": "aday mara",
 "lab": "Aday Mara over 11.5 rebounds",
-"p": 0.3317,
+"p": 0.3311,
 "price": 228,
 "book": "Novig",
 "sport": "nba",
-"edge": 0.0881,
+"edge": 0.0861,
 "fair": 0.296,
+"main": false
+},
+{
+"gid": "401910197",
+"start": "2026-12-27T23:00:00+00:00",
+"kind": "reb",
+"side": "o",
+"line": 7.5,
+"name": "ryan kalkbrenner",
+"lab": "Ryan Kalkbrenner over 7.5 rebounds",
+"p": 0.4294,
+"price": 150,
+"book": "Novig",
+"sport": "nba",
+"edge": 0.0735,
+"fair": 0.4106,
 "main": false
 },
 {
@@ -663,33 +746,17 @@
 "line": 9.5,
 "name": "lamelo ball",
 "lab": "LaMelo Ball over 9.5 assists",
-"p": 0.2659,
+"p": 0.267,
 "price": 300,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0635,
+"edge": 0.0679,
 "fair": 0.2568,
-"main": false
-},
-{
-"gid": "401910200",
-"start": "2026-12-27T23:00:00+00:00",
-"kind": "ast",
-"side": "o",
-"line": 8.5,
-"name": "darius acuff",
-"lab": "Darius Acuff Jr. over 8.5 assists",
-"p": 0.3835,
-"price": 175,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.0547,
-"fair": 0.3914,
 "main": false
 }
 ],
-"p": 0.03382,
-"d": 36.08,
+"p": 0.03796,
+"d": 32.8,
 "first": "2026-12-27T20:30:00+00:00",
 "res": null
 },
@@ -707,14 +774,14 @@
 "lab": "De'Andre Hunter over 3.5 assists",
 "p": 0.115,
 "fair": 0.115,
-"ours": 0.1726,
+"ours": 0.1733,
 "price": 685,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.3549,
+"edge": 0.3604,
 "grp": "k15n",
 "v": [
-"Kalshi 4+ assists: our chance 17% vs 13% with the fee (+35%)",
+"Kalshi 4+ assists: our chance 17% vs 13% with the fee (+36%)",
 "game total 235.5",
 "projected 31 min"
 ]
@@ -729,14 +796,14 @@
 "lab": "Aaron Nesmith over 7.5 rebounds",
 "p": 0.055,
 "fair": 0.055,
-"ours": 0.0784,
+"ours": 0.0797,
 "price": 1464,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.226,
+"edge": 0.2463,
 "grp": "k15n",
 "v": [
-"Kalshi 8+ rebounds: our chance 8% vs 6% with the fee (+23%)",
+"Kalshi 8+ rebounds: our chance 8% vs 6% with the fee (+25%)",
 "game total 233.5",
 "projected 31 min"
 ]
@@ -756,19 +823,19 @@
 "start": "2026-12-27T23:00:00+00:00",
 "kind": "ast",
 "side": "o",
-"line": 5.5,
+"line": 7.5,
 "name": "domantas sabonis",
-"lab": "Domantas Sabonis over 5.5 assists",
-"p": 0.23,
-"fair": 0.23,
-"ours": 0.3126,
-"price": 296,
+"lab": "Domantas Sabonis over 7.5 assists",
+"p": 0.07,
+"fair": 0.07,
+"ours": 0.1155,
+"price": 1074,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.2367,
+"edge": 0.3564,
 "grp": "k15n",
 "v": [
-"Kalshi 6+ assists: our chance 31% vs 25% with the fee (+24%)",
+"Kalshi 8+ assists: our chance 12% vs 9% with the fee (+36%)",
 "game total 235.5",
 "projected 31 min"
 ]
@@ -783,21 +850,129 @@
 "lab": "Aaron Nesmith over 7.5 rebounds",
 "p": 0.055,
 "fair": 0.055,
-"ours": 0.0784,
+"ours": 0.0797,
 "price": 1464,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.226,
+"edge": 0.2463,
 "grp": "k15n",
 "v": [
-"Kalshi 8+ rebounds: our chance 8% vs 6% with the fee (+23%)",
+"Kalshi 8+ rebounds: our chance 8% vs 6% with the fee (+25%)",
 "game total 233.5",
 "projected 31 min"
 ]
 }
 ],
-"p": 0.01265,
-"d": 61.934,
+"p": 0.00385,
+"d": 183.614,
+"first": "2026-12-27T23:00:00+00:00",
+"res": null
+},
+{
+"card": "Study-pick parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910200",
+"start": "2026-12-27T23:00:00+00:00",
+"kind": "fg3m",
+"side": "o",
+"line": 4.5,
+"name": "brice sensabaugh",
+"lab": "Brice Sensabaugh over 4.5 threes",
+"p": 0.055,
+"fair": 0.055,
+"ours": 0.0835,
+"price": 1464,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.3057,
+"grp": "k15n",
+"v": [
+"Kalshi 5+ threes: our chance 8% vs 6% with the fee (+31%)",
+"game total 235.5",
+"projected 25 min"
+]
+},
+{
+"gid": "401910203",
+"start": "2026-12-28T01:00:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "pascal siakam",
+"lab": "Pascal Siakam over 5.5 assists",
+"p": 0.125,
+"fair": 0.125,
+"ours": 0.1657,
+"price": 625,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.2014,
+"grp": "k15n",
+"v": [
+"Kalshi 6+ assists: our chance 17% vs 14% with the fee (+20%)",
+"game total 233.5",
+"projected 32 min"
+]
+}
+],
+"p": 0.00688,
+"d": 113.39,
+"first": "2026-12-27T23:00:00+00:00",
+"res": null
+},
+{
+"card": "Study-pick parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910200",
+"start": "2026-12-27T23:00:00+00:00",
+"kind": "fg3m",
+"side": "o",
+"line": 4.5,
+"name": "zach lavine",
+"lab": "Zach LaVine over 4.5 threes",
+"p": 0.105,
+"fair": 0.105,
+"ours": 0.1497,
+"price": 756,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.2811,
+"grp": "k15n",
+"v": [
+"Kalshi 5+ threes: our chance 15% vs 12% with the fee (+28%)",
+"game total 235.5",
+"projected 31 min"
+]
+},
+{
+"gid": "401910203",
+"start": "2026-12-28T01:00:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "pascal siakam",
+"lab": "Pascal Siakam over 5.5 assists",
+"p": 0.125,
+"fair": 0.125,
+"ours": 0.1657,
+"price": 625,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.2014,
+"grp": "k15n",
+"v": [
+"Kalshi 6+ assists: our chance 17% vs 14% with the fee (+20%)",
+"game total 233.5",
+"projected 32 min"
+]
+}
+],
+"p": 0.01312,
+"d": 62.06,
 "first": "2026-12-27T23:00:00+00:00",
 "res": null
 },
@@ -811,20 +986,20 @@
 "kind": "ast",
 "side": "o",
 "line": 5.5,
-"name": "pascal siakam",
-"lab": "Pascal Siakam over 5.5 assists",
-"p": 0.125,
-"fair": 0.125,
-"ours": 0.1665,
-"price": 625,
+"name": "aaron nesmith",
+"lab": "Aaron Nesmith over 5.5 assists",
+"p": 0.045,
+"fair": 0.045,
+"ours": 0.0635,
+"price": 1775,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.2072,
+"edge": 0.1908,
 "grp": "k15n",
 "v": [
-"Kalshi 6+ assists: our chance 17% vs 14% with the fee (+21%)",
+"Kalshi 6+ assists: our chance 6% vs 5% with the fee (+19%)",
 "game total 233.5",
-"projected 32 min"
+"projected 31 min"
 ]
 },
 {
@@ -837,129 +1012,21 @@
 "lab": "De'Andre Hunter over 3.5 assists",
 "p": 0.115,
 "fair": 0.115,
-"ours": 0.1726,
+"ours": 0.1733,
 "price": 685,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.3549,
+"edge": 0.3604,
 "grp": "k15n",
 "v": [
-"Kalshi 4+ assists: our chance 17% vs 13% with the fee (+35%)",
+"Kalshi 4+ assists: our chance 17% vs 13% with the fee (+36%)",
 "game total 235.5",
 "projected 31 min"
 ]
 }
 ],
-"p": 0.01438,
-"d": 56.912,
-"first": "2026-12-27T23:00:00+00:00",
-"res": null
-},
-{
-"card": "Study-pick parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401910200",
-"start": "2026-12-27T23:00:00+00:00",
-"kind": "ast",
-"side": "o",
-"line": 3.5,
-"name": "zach lavine",
-"lab": "Zach LaVine over 3.5 assists",
-"p": 0.235,
-"fair": 0.235,
-"ours": 0.3011,
-"price": 296,
-"book": "Kalshi",
-"sport": "nba",
-"edge": 0.1912,
-"grp": "k15n",
-"v": [
-"Kalshi 4+ assists: our chance 30% vs 25% with the fee (+19%)",
-"game total 235.5",
-"projected 31 min"
-]
-},
-{
-"gid": "401910203",
-"start": "2026-12-28T01:00:00+00:00",
-"kind": "ast",
-"side": "o",
-"line": 5.5,
-"name": "pascal siakam",
-"lab": "Pascal Siakam over 5.5 assists",
-"p": 0.125,
-"fair": 0.125,
-"ours": 0.1665,
-"price": 625,
-"book": "Kalshi",
-"sport": "nba",
-"edge": 0.2072,
-"grp": "k15n",
-"v": [
-"Kalshi 6+ assists: our chance 17% vs 14% with the fee (+21%)",
-"game total 233.5",
-"projected 32 min"
-]
-}
-],
-"p": 0.02937,
-"d": 28.71,
-"first": "2026-12-27T23:00:00+00:00",
-"res": null
-},
-{
-"card": "Study-pick parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401910203",
-"start": "2026-12-28T01:00:00+00:00",
-"kind": "reb",
-"side": "o",
-"line": 7.5,
-"name": "pascal siakam",
-"lab": "Pascal Siakam over 7.5 rebounds",
-"p": 0.185,
-"fair": 0.185,
-"ours": 0.2318,
-"price": 398,
-"book": "Kalshi",
-"sport": "nba",
-"edge": 0.1545,
-"grp": "k15n",
-"v": [
-"Kalshi 8+ rebounds: our chance 23% vs 20% with the fee (+15%)",
-"game total 233.5",
-"projected 32 min"
-]
-},
-{
-"gid": "401910200",
-"start": "2026-12-27T23:00:00+00:00",
-"kind": "ast",
-"side": "o",
-"line": 5.5,
-"name": "domantas sabonis",
-"lab": "Domantas Sabonis over 5.5 assists",
-"p": 0.23,
-"fair": 0.23,
-"ours": 0.3126,
-"price": 296,
-"book": "Kalshi",
-"sport": "nba",
-"edge": 0.2367,
-"grp": "k15n",
-"v": [
-"Kalshi 6+ assists: our chance 31% vs 25% with the fee (+24%)",
-"game total 235.5",
-"projected 31 min"
-]
-}
-],
-"p": 0.04255,
-"d": 19.721,
+"p": 0.00517,
+"d": 147.188,
 "first": "2026-12-27T23:00:00+00:00",
 "res": null
 }
