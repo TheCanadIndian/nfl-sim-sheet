@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-27",
 "lock": "2026-12-27T20:30:00+00:00",
-"frozen_at": "2026-12-27T11:54:59.499Z",
+"frozen_at": "2026-12-27T12:12:05.103Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -15,62 +15,16 @@
 "tier": "2-leg",
 "legs": [
 {
-"gid": "401910199",
-"start": "2026-12-27T23:00Z",
-"kind": "ast",
+"gid": "401910195",
+"start": "2026-12-27T20:30Z",
+"kind": "reb",
 "side": "o",
-"line": 5.5,
-"name": "ryan rollins",
-"lab": "Ryan Rollins 6+ ast",
-"p": 0.4238,
-"price": 152,
-"book": "Kalshi",
-"f": [
-"usage",
-"rotation",
-"price"
-]
-},
-{
-"gid": "401910200",
-"start": "2026-12-27T23:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "zach lavine",
-"lab": "Zach LaVine 3+ threes",
-"p": 0.4321,
-"price": 130,
+"line": 10.5,
+"name": "aday mara",
+"lab": "Aday Mara 11+ reb",
+"p": 0.424,
+"price": 153,
 "book": "Novig",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-]
-}
-],
-"p": 0.18311,
-"d": 5.796,
-"first": "2026-12-27T23:00:00+00:00",
-"pick": "core",
-"res": null
-},
-{
-"card": "Path longshots",
-"tier": "2-leg",
-"legs": [
-{
-"gid": "401910199",
-"start": "2026-12-27T23:00Z",
-"kind": "ast",
-"side": "o",
-"line": 5.5,
-"name": "ryan rollins",
-"lab": "Ryan Rollins 6+ ast",
-"p": 0.4238,
-"price": 152,
-"book": "Kalshi",
 "f": [
 "usage",
 "rotation",
@@ -85,7 +39,7 @@
 "line": 2.5,
 "name": "jonathan kuminga",
 "lab": "Jonathan Kuminga 3+ ast",
-"p": 0.3812,
+"p": 0.3795,
 "price": 160,
 "book": "Novig",
 "f": [
@@ -96,9 +50,55 @@
 ]
 }
 ],
-"p": 0.16153,
-"d": 6.552,
-"first": "2026-12-27T23:00:00+00:00",
+"p": 0.16089,
+"d": 6.578,
+"first": "2026-12-27T20:30:00+00:00",
+"pick": "core",
+"res": null
+},
+{
+"card": "Path longshots",
+"tier": "2-leg",
+"legs": [
+{
+"gid": "401910195",
+"start": "2026-12-27T20:30Z",
+"kind": "reb",
+"side": "o",
+"line": 10.5,
+"name": "aday mara",
+"lab": "Aday Mara 11+ reb",
+"p": 0.424,
+"price": 153,
+"book": "Novig",
+"f": [
+"usage",
+"rotation",
+"price"
+]
+},
+{
+"gid": "401910200",
+"start": "2026-12-27T23:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "zach lavine",
+"lab": "Zach LaVine 3+ threes",
+"p": 0.4438,
+"price": 122,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+}
+],
+"p": 0.18815,
+"d": 5.617,
+"first": "2026-12-27T20:30:00+00:00",
 "pick": "core",
 "res": null
 },
@@ -114,8 +114,8 @@
 "line": 7.5,
 "name": "lamelo ball",
 "lab": "LaMelo Ball over 7.5 assists",
-"p": 0.4728,
-"price": 111,
+"p": 0.4812,
+"price": 106,
 "book": "Novig",
 "f": [
 "usage",
@@ -131,7 +131,7 @@
 "pinnacle up"
 ],
 "sport": "nba",
-"edge": 0.01
+"edge": 0.0014
 },
 {
 "gid": "401910195",
@@ -141,8 +141,8 @@
 "line": 5.5,
 "name": "kenrich williams",
 "lab": "Kenrich Williams over 5.5 rebounds",
-"p": 0.4487,
-"price": 125,
+"p": 0.4494,
+"price": 122,
 "book": "Novig",
 "f": [
 "usage",
@@ -155,121 +155,11 @@
 "lc"
 ],
 "sport": "nba",
-"edge": 0.0388
+"edge": 0.0222
 }
 ],
-"p": 0.21215,
-"d": 4.748,
-"first": "2026-12-27T20:30:00+00:00",
-"res": null
-},
-{
-"card": "Confluence parlays (experimental)",
-"tier": "4-leg longshot",
-"legs": [
-{
-"gid": "401910204",
-"start": "2026-12-28T01:30Z",
-"kind": "ast",
-"side": "o",
-"line": 7.5,
-"name": "lamelo ball",
-"lab": "LaMelo Ball over 7.5 assists",
-"p": 0.4728,
-"price": 111,
-"book": "Novig",
-"f": [
-"usage",
-"rotation",
-"game"
-],
-"v": [
-"usage",
-"rotation",
-"game",
-"our model above fair",
-"consensus up",
-"pinnacle up"
-],
-"sport": "nba",
-"edge": 0.01
-},
-{
-"gid": "401910195",
-"start": "2026-12-27T20:30Z",
-"kind": "reb",
-"side": "o",
-"line": 5.5,
-"name": "kenrich williams",
-"lab": "Kenrich Williams over 5.5 rebounds",
-"p": 0.4487,
-"price": 125,
-"book": "Novig",
-"f": [
-"usage",
-"rotation"
-],
-"v": [
-"usage",
-"rotation",
-"our model above fair",
-"lc"
-],
-"sport": "nba",
-"edge": 0.0388
-},
-{
-"gid": "401910202",
-"start": "2026-12-28T00:00Z",
-"kind": "reb",
-"side": "o",
-"line": 3.5,
-"name": "nickeil alexanderwalker",
-"lab": "Nickeil Alexander-Walker over 3.5 rebounds",
-"p": 0.4655,
-"price": 115,
-"book": "Hard Rock",
-"f": [
-"usage",
-"rotation"
-],
-"v": [
-"usage",
-"rotation",
-"our model above fair",
-"consensus up"
-],
-"sport": "nba",
-"edge": 0.0011
-},
-{
-"gid": "401910200",
-"start": "2026-12-27T23:00Z",
-"kind": "ast",
-"side": "o",
-"line": 2.5,
-"name": "zach lavine",
-"lab": "Zach LaVine over 2.5 assists",
-"p": 0.4054,
-"price": 144,
-"book": "Novig",
-"f": [
-"usage",
-"rotation",
-"game"
-],
-"v": [
-"usage",
-"rotation",
-"game",
-"our model above fair"
-],
-"sport": "nba",
-"edge": 0.0847
-}
-],
-"p": 0.04003,
-"d": 24.905,
+"p": 0.21625,
+"d": 4.573,
 "first": "2026-12-27T20:30:00+00:00",
 "res": null
 },
@@ -285,12 +175,12 @@
 "line": 11.5,
 "name": "nikola jokic",
 "lab": "Nikola Jokic over 11.5 rebounds",
-"p": 0.4403,
-"fair": 0.4442,
-"price": 122,
+"p": 0.437,
+"fair": 0.4399,
+"price": 125,
 "book": "Novig",
 "sport": "nba",
-"edge": -0.0225,
+"edge": -0.0167,
 "v": [
 "Pinnacle odds drop",
 "consensus odds drop",
@@ -302,23 +192,24 @@
 "start": "2026-12-28T01:30Z",
 "kind": "ast",
 "side": "o",
-"line": 5.5,
-"name": "yaxel lendeborg",
-"lab": "Yaxel Lendeborg over 5.5 assists",
-"p": 0.3054,
-"fair": 0.3074,
-"price": 218,
-"book": "Kalshi",
+"line": 9.5,
+"name": "lamelo ball",
+"lab": "LaMelo Ball over 9.5 assists",
+"p": 0.2635,
+"fair": 0.2593,
+"price": 264,
+"book": "Novig",
 "sport": "nba",
-"edge": -0.0288,
+"edge": -0.041,
 "v": [
-"consensus line up + odds drop",
-"one rung above the main line (4.5)"
+"Pinnacle odds drop",
+"consensus odds drop",
+"one rung above the main line (7.5)"
 ]
 }
 ],
-"p": 0.13655,
-"d": 7.06,
+"p": 0.11407,
+"d": 8.19,
 "first": "2026-12-28T01:00:00+00:00",
 "res": null
 },
@@ -334,12 +225,12 @@
 "line": 11.5,
 "name": "nikola jokic",
 "lab": "Nikola Jokic over 11.5 rebounds",
-"p": 0.4403,
-"fair": 0.4442,
-"price": 122,
+"p": 0.437,
+"fair": 0.4399,
+"price": 125,
 "book": "Novig",
 "sport": "nba",
-"edge": -0.0225,
+"edge": -0.0167,
 "v": [
 "Pinnacle odds drop",
 "consensus odds drop",
@@ -351,68 +242,19 @@
 "start": "2026-12-28T01:30Z",
 "kind": "ast",
 "side": "o",
-"line": 5.5,
-"name": "yaxel lendeborg",
-"lab": "Yaxel Lendeborg over 5.5 assists",
-"p": 0.3054,
-"fair": 0.3074,
-"price": 218,
-"book": "Kalshi",
-"sport": "nba",
-"edge": -0.0288,
-"v": [
-"consensus line up + odds drop",
-"one rung above the main line (4.5)"
-]
-},
-{
-"gid": "401910196",
-"start": "2026-12-27T23:00Z",
-"kind": "ast",
-"side": "o",
-"line": 5.5,
-"name": "donovan mitchell",
-"lab": "Donovan Mitchell over 5.5 assists",
-"p": 0.4095,
-"fair": 0.4138,
-"price": 147,
+"line": 9.5,
+"name": "lamelo ball",
+"lab": "LaMelo Ball over 9.5 assists",
+"p": 0.2635,
+"fair": 0.2593,
+"price": 264,
 "book": "Novig",
 "sport": "nba",
-"edge": 0.0115,
+"edge": -0.041,
 "v": [
+"Pinnacle odds drop",
 "consensus odds drop",
-"one rung above the main line (4.5)",
-"soft matchup"
-]
-}
-],
-"p": 0.0565,
-"d": 17.437,
-"first": "2026-12-27T23:00:00+00:00",
-"res": null
-},
-{
-"card": "Sharp move parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401910196",
-"start": "2026-12-27T23:00Z",
-"kind": "ast",
-"side": "o",
-"line": 5.5,
-"name": "donovan mitchell",
-"lab": "Donovan Mitchell over 5.5 assists",
-"p": 0.4095,
-"fair": 0.4138,
-"price": 147,
-"book": "Novig",
-"sport": "nba",
-"edge": 0.0115,
-"v": [
-"consensus odds drop",
-"one rung above the main line (4.5)",
-"soft matchup"
+"one rung above the main line (7.5)"
 ]
 },
 {
@@ -420,23 +262,71 @@
 "start": "2026-12-27T20:30Z",
 "kind": "ast",
 "side": "o",
-"line": 3.5,
-"name": "aday mara",
-"lab": "Aday Mara over 3.5 assists",
-"p": 0.3688,
-"fair": 0.3595,
-"price": 174,
+"line": 7.5,
+"name": "alperen sengun",
+"lab": "Alperen Sengun over 7.5 assists",
+"p": 0.4019,
+"fair": 0.4048,
+"price": 167,
 "book": "Novig",
 "sport": "nba",
-"edge": 0.0104,
+"edge": 0.0732,
 "v": [
 "consensus odds drop",
-"one rung above the main line (2.5)"
+"one rung above the main line (6.5)"
 ]
 }
 ],
-"p": 0.14876,
-"d": 6.768,
+"p": 0.04617,
+"d": 21.867,
+"first": "2026-12-27T20:30:00+00:00",
+"res": null
+},
+{
+"card": "Sharp move parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910195",
+"start": "2026-12-27T20:30Z",
+"kind": "ast",
+"side": "o",
+"line": 7.5,
+"name": "alperen sengun",
+"lab": "Alperen Sengun over 7.5 assists",
+"p": 0.4019,
+"fair": 0.4048,
+"price": 167,
+"book": "Novig",
+"sport": "nba",
+"edge": 0.0732,
+"v": [
+"consensus odds drop",
+"one rung above the main line (6.5)"
+]
+},
+{
+"gid": "401910198",
+"start": "2026-12-27T23:00Z",
+"kind": "reb",
+"side": "o",
+"line": 5.5,
+"name": "trey murphy",
+"lab": "Trey Murphy III over 5.5 rebounds",
+"p": 0.3733,
+"fair": 0.3778,
+"price": 170,
+"book": "Novig",
+"sport": "nba",
+"edge": 0.0078,
+"v": [
+"consensus odds drop",
+"one rung above the main line (4.5)"
+]
+}
+],
+"p": 0.15293,
+"d": 7.209,
 "first": "2026-12-27T20:30:00+00:00",
 "res": null
 }
