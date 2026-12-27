@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-27",
 "lock": "2026-12-27T20:30:00+00:00",
-"frozen_at": "2026-12-27T18:01:56.054Z",
+"frozen_at": "2026-12-27T18:06:53.784Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -84,12 +84,12 @@
 "start": "2026-12-27T23:00Z",
 "kind": "fg3m",
 "side": "o",
-"line": 3.5,
+"line": 2.5,
 "name": "zach lavine",
-"lab": "Zach LaVine 4+ threes",
-"p": 0.2581,
-"price": 296,
-"book": "Kalshi",
+"lab": "Zach LaVine 3+ threes",
+"p": 0.4495,
+"price": 122,
+"book": "Novig",
 "f": [
 "usage",
 "matchup",
@@ -98,8 +98,8 @@
 ]
 }
 ],
-"p": 0.09381,
-"d": 12.197,
+"p": 0.16334,
+"d": 6.838,
 "first": "2026-12-27T23:00:00+00:00",
 "pick": "core",
 "res": null
@@ -131,12 +131,12 @@
 "start": "2026-12-27T23:00Z",
 "kind": "fg3m",
 "side": "o",
-"line": 3.5,
+"line": 2.5,
 "name": "zach lavine",
-"lab": "Zach LaVine 4+ threes",
-"p": 0.2581,
-"price": 296,
-"book": "Kalshi",
+"lab": "Zach LaVine 3+ threes",
+"p": 0.4495,
+"price": 122,
+"book": "Novig",
 "f": [
 "usage",
 "matchup",
@@ -163,8 +163,8 @@
 ]
 }
 ],
-"p": 0.02788,
-"d": 37.224,
+"p": 0.04855,
+"d": 20.868,
 "first": "2026-12-27T23:00:00+00:00",
 "res": null
 },
@@ -306,31 +306,29 @@
 "tier": "3 legs",
 "legs": [
 {
-"gid": "401910196",
-"start": "2026-12-27T23:00Z",
-"kind": "fg3m",
+"gid": "401910206",
+"start": "2026-12-28T02:00Z",
+"kind": "ast",
 "side": "o",
-"line": 1.5,
-"name": "aj dybantsa",
-"lab": "AJ Dybantsa over 1.5 threes",
-"p": 0.3992,
-"price": 153,
-"book": "Novig",
+"line": 3.5,
+"name": "cedric coward",
+"lab": "Cedric Coward over 3.5 assists",
+"p": 0.5121,
+"price": 120,
+"book": "Hard Rock",
 "f": [
 "usage",
-"matchup",
 "rotation",
 "game"
 ],
 "v": [
 "usage",
-"matchup",
 "rotation",
 "game",
 "lc"
 ],
 "sport": "nba",
-"edge": 0.0022
+"edge": 0.1148
 },
 {
 "gid": "401910195",
@@ -357,33 +355,32 @@
 "edge": 0.0394
 },
 {
-"gid": "401910199",
-"start": "2026-12-27T23:00Z",
-"kind": "fg3m",
+"gid": "401910201",
+"start": "2026-12-28T00:00Z",
+"kind": "reb",
 "side": "o",
-"line": 1.5,
-"name": "anthony black",
-"lab": "Anthony Black over 1.5 threes",
-"p": 0.4543,
-"price": 120,
-"book": "Novig",
+"line": 2.5,
+"name": "scoot henderson",
+"lab": "Scoot Henderson over 2.5 rebounds",
+"p": 0.4976,
+"price": 105,
+"book": "Hard Rock",
 "f": [
-"usage",
-"matchup",
-"rotation"
+"rotation",
+"game"
 ],
 "v": [
-"usage",
-"matchup",
 "rotation",
-"our model above fair"
+"game",
+"our model above fair",
+"consensus up"
 ],
 "sport": "nba",
-"edge": 0.0047
+"edge": 0.0228
 }
 ],
-"p": 0.08758,
-"d": 11.577,
+"p": 0.12305,
+"d": 9.381,
 "first": "2026-12-27T20:30:00+00:00",
 "res": null
 },
@@ -652,6 +649,114 @@
 "p": 0.03368,
 "d": 36.08,
 "first": "2026-12-27T20:30:00+00:00",
+"res": null
+},
+{
+"card": "Study-pick parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910200",
+"start": "2026-12-27T23:00:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "deandre hunter",
+"lab": "De'Andre Hunter over 3.5 assists",
+"p": 0.115,
+"fair": 0.115,
+"ours": 0.1747,
+"price": 685,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.3714,
+"grp": "k15n",
+"v": [
+"Kalshi 4+ assists: our chance 17% vs 13% with the fee (+37%)",
+"game total 235.5",
+"projected 31 min"
+]
+},
+{
+"gid": "401910203",
+"start": "2026-12-28T01:00:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "pascal siakam",
+"lab": "Pascal Siakam over 5.5 assists",
+"p": 0.125,
+"fair": 0.125,
+"ours": 0.1621,
+"price": 625,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.1753,
+"grp": "k15n",
+"v": [
+"Kalshi 6+ assists: our chance 16% vs 14% with the fee (+18%)",
+"game total 233.5",
+"projected 32 min"
+]
+}
+],
+"p": 0.01438,
+"d": 56.912,
+"first": "2026-12-27T23:00:00+00:00",
+"res": null
+},
+{
+"card": "Study-pick parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910200",
+"start": "2026-12-27T23:00:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "domantas sabonis",
+"lab": "Domantas Sabonis over 5.5 assists",
+"p": 0.215,
+"fair": 0.215,
+"ours": 0.3126,
+"price": 331,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.3473,
+"grp": "k15n",
+"v": [
+"Kalshi 6+ assists: our chance 31% vs 23% with the fee (+35%)",
+"game total 235.5",
+"projected 31 min"
+]
+},
+{
+"gid": "401910203",
+"start": "2026-12-28T01:00:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "pascal siakam",
+"lab": "Pascal Siakam over 5.5 assists",
+"p": 0.125,
+"fair": 0.125,
+"ours": 0.1621,
+"price": 625,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.1753,
+"grp": "k15n",
+"v": [
+"Kalshi 6+ assists: our chance 16% vs 14% with the fee (+18%)",
+"game total 233.5",
+"projected 32 min"
+]
+}
+],
+"p": 0.02687,
+"d": 31.248,
+"first": "2026-12-27T23:00:00+00:00",
 "res": null
 }
 ],
