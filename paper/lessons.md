@@ -90,3 +90,4 @@
 - **2026-12-25 evening:** skipped Christmas night. The 11:30 NFL catches 2-leg lost (account -66% on 31 settled, legs 13 of 42 vs 18.5 priced). Only the rushing-yds gap (a known loser) had ours above fair; the rest were Hard Rock alts or ours = fair.
 - **2026-12-26:** Saturday 11:30 run: skipped. Early NBA (3 games) has ours = fair on every Novig main leg; edges are alts / Hard Rock after moves. Record 3 of 31 settled parlays (-66%), legs 13 of 42 vs 18.5 priced.
 - **2026-12-26 evening:** skipped Saturday night. Only NHL SOG (paused) and 1-6 pt NBA rebound gaps pass the filter; the NFL catches gaps are Sunday's. Account -66% on 31 settled (legs 13 of 42 vs 18.5 priced).
+- **2026-12-27:** Sunday 11:30: two $2 Novig 2-legs of 1 PM main-line catches (gaps 9-18 pts). Record 3 of 31 settled parlays (-66%); no agents run, so inactive risk is open.
