@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-26",
 "lock": "2026-12-26T18:00:00+00:00",
-"frozen_at": "2026-12-27T00:19:31.622Z",
+"frozen_at": "2026-12-27T00:23:33.394Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -620,8 +620,8 @@
 "line": 3.5,
 "name": "miles bridges",
 "lab": "Miles Bridges 4+ ast",
-"p": 0.2577,
-"price": 285,
+"p": 0.2501,
+"price": 300,
 "book": "Novig",
 "f": [
 "usage",
@@ -638,7 +638,7 @@
 "line": 4.5,
 "name": "brook lopez",
 "lab": "Brook Lopez 5+ reb",
-"p": 0.4105,
+"p": 0.4108,
 "price": 170,
 "book": "Novig",
 "f": [
@@ -648,8 +648,8 @@
 ]
 }
 ],
-"p": 0.1058,
-"d": 10.395,
+"p": 0.10275,
+"d": 10.8,
 "first": "2026-12-27T01:00:00+00:00",
 "pick": "core",
 "res": null
@@ -659,70 +659,6 @@
 "tier": "2-leg",
 "legs": [
 {
-"gid": "401910192",
-"start": "2026-12-27T01:00Z",
-"kind": "ast",
-"side": "o",
-"line": 3.5,
-"name": "duncan robinson",
-"lab": "Duncan Robinson 4+ ast",
-"p": 0.2723,
-"price": 251,
-"book": "Novig",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-]
-},
-{
-"gid": "401910194",
-"start": "2026-12-27T03:30Z",
-"kind": "reb",
-"side": "o",
-"line": 4.5,
-"name": "brook lopez",
-"lab": "Brook Lopez 5+ reb",
-"p": 0.4105,
-"price": 170,
-"book": "Novig",
-"f": [
-"usage",
-"rotation",
-"price"
-]
-}
-],
-"p": 0.1118,
-"d": 9.477,
-"first": "2026-12-27T01:00:00+00:00",
-"pick": "core",
-"res": null
-},
-{
-"card": "Path longshots",
-"tier": "3-leg",
-"legs": [
-{
-"gid": "401910192",
-"start": "2026-12-27T01:00Z",
-"kind": "ast",
-"side": "o",
-"line": 3.5,
-"name": "duncan robinson",
-"lab": "Duncan Robinson 4+ ast",
-"p": 0.2723,
-"price": 251,
-"book": "Novig",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-]
-},
-{
 "gid": "401910193",
 "start": "2026-12-27T01:00Z",
 "kind": "ast",
@@ -730,8 +666,8 @@
 "line": 3.5,
 "name": "miles bridges",
 "lab": "Miles Bridges 4+ ast",
-"p": 0.2577,
-"price": 285,
+"p": 0.2501,
+"price": 300,
 "book": "Novig",
 "f": [
 "usage",
@@ -748,7 +684,7 @@
 "line": 8.5,
 "name": "cam spencer",
 "lab": "Cam Spencer 9+ ast",
-"p": 0.3032,
+"p": 0.3069,
 "price": 250,
 "book": "Hard Rock",
 "f": [
@@ -758,9 +694,10 @@
 ]
 }
 ],
-"p": 0.02128,
-"d": 47.297,
+"p": 0.07678,
+"d": 14,
 "first": "2026-12-27T01:00:00+00:00",
+"pick": "core",
 "res": null
 },
 {
@@ -770,16 +707,17 @@
 {
 "gid": "401910192",
 "start": "2026-12-27T01:00Z",
-"kind": "fg3m",
+"kind": "ast",
 "side": "o",
 "line": 3.5,
-"name": "isaiah joe",
-"lab": "Isaiah Joe 4+ threes",
-"p": 0.324,
-"price": 203,
+"name": "duncan robinson",
+"lab": "Duncan Robinson 4+ ast",
+"p": 0.2566,
+"price": 277,
 "book": "Novig",
 "f": [
 "usage",
+"matchup",
 "rotation",
 "game"
 ]
@@ -792,8 +730,8 @@
 "line": 4.5,
 "name": "dejounte murray",
 "lab": "Dejounte Murray 5+ ast",
-"p": 0.4269,
-"price": 135,
+"p": 0.4178,
+"price": 138,
 "book": "Novig",
 "f": [
 "usage",
@@ -809,7 +747,7 @@
 "line": 8.5,
 "name": "cam spencer",
 "lab": "Cam Spencer 9+ ast",
-"p": 0.3032,
+"p": 0.3069,
 "price": 250,
 "book": "Hard Rock",
 "f": [
@@ -819,8 +757,57 @@
 ]
 }
 ],
-"p": 0.04195,
-"d": 24.922,
+"p": 0.0329,
+"d": 31.404,
+"first": "2026-12-27T01:00:00+00:00",
+"res": null
+},
+{
+"card": "Sharp move parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910194",
+"start": "2026-12-27T03:30Z",
+"kind": "ast",
+"side": "o",
+"line": 4.5,
+"name": "cedric coward",
+"lab": "Cedric Coward over 4.5 assists",
+"p": 0.2962,
+"fair": 0.2978,
+"price": 275,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.1108,
+"v": [
+"consensus odds drop",
+"one rung above the main line (3.5)",
+"LC"
+]
+},
+{
+"gid": "401910192",
+"start": "2026-12-27T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 5.5,
+"name": "caleb wilson",
+"lab": "Caleb Wilson over 5.5 rebounds",
+"p": 0.2926,
+"fair": 0.289,
+"price": 240,
+"book": "Kalshi",
+"sport": "nba",
+"edge": -0.0052,
+"v": [
+"consensus odds drop",
+"one rung above the main line (4.5)"
+]
+}
+],
+"p": 0.08606,
+"d": 12.75,
 "first": "2026-12-27T01:00:00+00:00",
 "res": null
 }
