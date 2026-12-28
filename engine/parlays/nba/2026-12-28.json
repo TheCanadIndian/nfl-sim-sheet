@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-28",
 "lock": "2026-12-29T00:30:00+00:00",
-"frozen_at": "2026-12-28T22:33:56.415Z",
+"frozen_at": "2026-12-28T22:38:27.039Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -19,12 +19,12 @@
 "start": "2026-12-29T00:30Z",
 "kind": "reb",
 "side": "o",
-"line": 6.5,
+"line": 7.5,
 "name": "rj barrett",
-"lab": "RJ Barrett 7+ reb",
-"p": 0.4289,
-"price": 130,
-"book": "Hard Rock",
+"lab": "RJ Barrett 8+ reb",
+"p": 0.2804,
+"price": 251,
+"book": "Novig",
 "f": [
 "usage",
 "matchup",
@@ -51,8 +51,8 @@
 ]
 }
 ],
-"p": 0.16087,
-"d": 6.555,
+"p": 0.10519,
+"d": 10.003,
 "first": "2026-12-29T00:30:00+00:00",
 "pick": "core",
 "res": null
@@ -112,12 +112,12 @@
 "start": "2026-12-29T00:30Z",
 "kind": "reb",
 "side": "o",
-"line": 6.5,
+"line": 7.5,
 "name": "rj barrett",
-"lab": "RJ Barrett 7+ reb",
-"p": 0.4289,
-"price": 130,
-"book": "Hard Rock",
+"lab": "RJ Barrett 8+ reb",
+"p": 0.2804,
+"price": 251,
+"book": "Novig",
 "f": [
 "usage",
 "matchup",
@@ -160,8 +160,8 @@
 ]
 }
 ],
-"p": 0.06228,
-"d": 17.399,
+"p": 0.04073,
+"d": 26.552,
 "first": "2026-12-29T00:30:00+00:00",
 "pick": "longshot",
 "res": null
@@ -173,18 +173,18 @@
 {
 "gid": "401910207",
 "start": "2026-12-29T00:30Z",
-"kind": "ast",
+"kind": "reb",
 "side": "o",
-"line": 2.5,
+"line": 9.5,
 "name": "jakob poeltl",
-"lab": "Jakob Poeltl 3+ ast",
-"p": 0.2488,
+"lab": "Jakob Poeltl 10+ reb",
+"p": 0.2663,
 "price": 300,
-"book": "Novig",
+"book": "Hard Rock",
 "f": [
-"matchup",
 "rotation",
-"game"
+"game",
+"price"
 ]
 },
 {
@@ -207,25 +207,25 @@
 {
 "gid": "401910210",
 "start": "2026-12-29T03:30Z",
-"kind": "fg3m",
+"kind": "ast",
 "side": "o",
-"line": 2.5,
-"name": "ayo dosunmu",
-"lab": "Ayo Dosunmu 3+ threes",
-"p": 0.343,
-"price": 199,
-"book": "Novig",
+"line": 4.5,
+"name": "jaden mcdaniels",
+"lab": "Jaden McDaniels 5+ ast",
+"p": 0.3212,
+"price": 180,
+"book": "Hard Rock",
 "f": [
 "usage",
+"matchup",
 "rotation",
 "game"
 ]
 }
 ],
-"p": 0.03605,
-"d": 29.9,
+"p": 0.03612,
+"d": 28,
 "first": "2026-12-29T00:30:00+00:00",
-"pick": "longshot",
 "res": null
 },
 {
@@ -260,33 +260,154 @@
 "edge": 0.0607
 },
 {
-"gid": "401910209",
-"start": "2026-12-29T02:00Z",
+"gid": "401910207",
+"start": "2026-12-29T00:30Z",
 "kind": "reb",
 "side": "o",
-"line": 6.5,
-"name": "yaxel lendeborg",
-"lab": "Yaxel Lendeborg over 6.5 rebounds",
-"p": 0.5243,
-"price": -111,
-"book": "Novig",
+"line": 7.5,
+"name": "jakob poeltl",
+"lab": "Jakob Poeltl over 7.5 rebounds",
+"p": 0.4737,
+"price": 115,
+"book": "Hard Rock",
 "f": [
-"usage",
-"rotation"
+"rotation",
+"game"
 ],
 "v": [
-"usage",
 "rotation",
+"game",
 "our model above fair",
 "consensus up"
 ],
 "sport": "nba",
-"edge": 0.0114
+"edge": 0.0219
 }
 ],
-"p": 0.24301,
-"d": 4.372,
-"first": "2026-12-29T02:00:00+00:00",
+"p": 0.21956,
+"d": 4.945,
+"first": "2026-12-29T00:30:00+00:00",
+"res": null
+},
+{
+"card": "Sharp move parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910210",
+"start": "2026-12-29T03:30Z",
+"kind": "reb",
+"side": "o",
+"line": 11.5,
+"name": "nikola jokic",
+"lab": "Nikola Jokic over 11.5 rebounds",
+"p": 0.4508,
+"fair": 0.4554,
+"price": 145,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.1045,
+"v": [
+"Pinnacle odds drop",
+"consensus odds drop",
+"one rung above the main line (10.5)"
+]
+},
+{
+"gid": "401910207",
+"start": "2026-12-29T00:30Z",
+"kind": "reb",
+"side": "o",
+"line": 6.5,
+"name": "rj barrett",
+"lab": "RJ Barrett over 6.5 rebounds",
+"p": 0.4415,
+"fair": 0.4425,
+"price": 130,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.0154,
+"v": [
+"Pinnacle odds drop",
+"consensus odds drop",
+"one rung above the main line (5.5)",
+"soft matchup"
+]
+}
+],
+"p": 0.20151,
+"d": 5.635,
+"first": "2026-12-29T00:30:00+00:00",
+"res": null
+},
+{
+"card": "Sharp move parlays (experimental)",
+"tier": "3 legs",
+"legs": [
+{
+"gid": "401910210",
+"start": "2026-12-29T03:30Z",
+"kind": "reb",
+"side": "o",
+"line": 11.5,
+"name": "nikola jokic",
+"lab": "Nikola Jokic over 11.5 rebounds",
+"p": 0.4508,
+"fair": 0.4554,
+"price": 145,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.1045,
+"v": [
+"Pinnacle odds drop",
+"consensus odds drop",
+"one rung above the main line (10.5)"
+]
+},
+{
+"gid": "401910207",
+"start": "2026-12-29T00:30Z",
+"kind": "reb",
+"side": "o",
+"line": 6.5,
+"name": "rj barrett",
+"lab": "RJ Barrett over 6.5 rebounds",
+"p": 0.4415,
+"fair": 0.4425,
+"price": 130,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.0154,
+"v": [
+"Pinnacle odds drop",
+"consensus odds drop",
+"one rung above the main line (5.5)",
+"soft matchup"
+]
+},
+{
+"gid": "401910209",
+"start": "2026-12-29T02:00Z",
+"kind": "ast",
+"side": "o",
+"line": 6.5,
+"name": "yaxel lendeborg",
+"lab": "Yaxel Lendeborg over 6.5 assists",
+"p": 0.3045,
+"fair": 0.3028,
+"price": 210,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": -0.0561,
+"v": [
+"Pinnacle line up",
+"one rung above the main line (5.5)"
+]
+}
+],
+"p": 0.06102,
+"d": 17.468,
+"first": "2026-12-29T00:30:00+00:00",
 "res": null
 }
 ],
