@@ -92,3 +92,4 @@
 - **2026-12-26 evening:** skipped Saturday night. Only NHL SOG (paused) and 1-6 pt NBA rebound gaps pass the filter; the NFL catches gaps are Sunday's. Account -66% on 31 settled (legs 13 of 42 vs 18.5 priced).
 - **2026-12-27:** Sunday 11:30: two $2 Novig 2-legs of 1 PM main-line catches (gaps 9-18 pts). Record 3 of 31 settled parlays (-66%); no agents run, so inactive risk is open.
 - **2026-12-27 evening:** skipped. NBA edges are Hard Rock alts after moves; NHL edges are sub-25% goals with ours <= fair. Account -67% on 33 settled (legs 14 of 45 vs 19.9 priced); the catches theme has 21 legs 7 of 21 vs 9.1 priced, below price.
+- **2026-12-28:** Monday 11:30 run: skipped. Only VGK @ MIN starts before 6 PM ET, so no cross-game parlay. Record 3 of 33 parlays, legs 14 of 45 vs 19.9 priced; the 2 Dec 27 catches parlays are pending.
