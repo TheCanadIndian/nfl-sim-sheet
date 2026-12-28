@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-28",
 "lock": "2026-12-29T00:30:00+00:00",
-"frozen_at": "2026-12-28T09:52:23.846Z",
+"frozen_at": "2026-12-28T10:07:30.194Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -11,9 +11,86 @@
 "final_at": "2026-12-28T23:30:00+00:00",
 "parlays": [
 {
+"card": "Path longshots",
+"tier": "2-leg",
+"legs": [
+{
+"gid": "401910207",
+"start": "2026-12-29T00:30Z",
+"kind": "reb",
+"side": "o",
+"line": 7.5,
+"name": "rj barrett",
+"lab": "RJ Barrett 8+ reb",
+"p": 0.2684,
+"price": 296,
+"book": "Kalshi",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"price"
+]
+},
+{
+"gid": "401910210",
+"start": "2026-12-29T03:30Z",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "rudy gobert",
+"lab": "Rudy Gobert 3+ ast",
+"p": 0.4351,
+"price": 145,
+"book": "Hard Rock",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game",
+"price"
+]
+}
+],
+"p": 0.11679,
+"d": 9.702,
+"first": "2026-12-29T00:30:00+00:00",
+"pick": "core",
+"res": null
+},
+{
 "card": "Confluence parlays (experimental)",
 "tier": "2 legs",
 "legs": [
+{
+"gid": "401910210",
+"start": "2026-12-29T03:30Z",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "rudy gobert",
+"lab": "Rudy Gobert over 2.5 assists",
+"p": 0.4327,
+"price": 145,
+"book": "Hard Rock",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"matchup",
+"rotation",
+"game",
+"our model above fair",
+"consensus up",
+"knee"
+],
+"sport": "nba",
+"edge": 0.066
+},
 {
 "gid": "401910207",
 "start": "2026-12-29T00:30Z",
@@ -40,35 +117,10 @@
 ],
 "sport": "nba",
 "edge": 0.0077
-},
-{
-"gid": "401910210",
-"start": "2026-12-29T03:30Z",
-"kind": "fg3m",
-"side": "o",
-"line": 3.5,
-"name": "lamelo ball",
-"lab": "LaMelo Ball over 3.5 threes",
-"p": 0.5049,
-"price": -104,
-"book": "Novig",
-"f": [
-"usage",
-"rotation",
-"game"
-],
-"v": [
-"usage",
-"rotation",
-"game",
-"our model above fair"
-],
-"sport": "nba",
-"edge": 0.0015
 }
 ],
-"p": 0.27699,
-"d": 3.596,
+"p": 0.23738,
+"d": 4.492,
 "first": "2026-12-29T00:30:00+00:00",
 "res": null
 },
@@ -84,12 +136,12 @@
 "line": 7.5,
 "name": "rj barrett",
 "lab": "RJ Barrett over 7.5 rebounds",
-"p": 0.263,
-"fair": 0.2598,
+"p": 0.2684,
+"fair": 0.2655,
 "price": 296,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.0415,
+"edge": 0.0629,
 "v": [
 "Pinnacle odds drop",
 "consensus odds drop",
@@ -100,94 +152,25 @@
 {
 "gid": "401910209",
 "start": "2026-12-29T02:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "jordan goodwin",
-"lab": "Jordan Goodwin over 2.5 threes",
-"p": 0.2775,
-"fair": 0.2767,
-"price": 251,
-"book": "Novig",
-"sport": "nba",
-"edge": -0.026,
-"v": [
-"consensus odds drop",
-"one rung above the main line (1.5)"
-]
-}
-],
-"p": 0.07189,
-"d": 13.9,
-"first": "2026-12-29T00:30:00+00:00",
-"res": null
-},
-{
-"card": "Sharp move parlays (experimental)",
-"tier": "3 legs",
-"legs": [
-{
-"gid": "401910207",
-"start": "2026-12-29T00:30Z",
 "kind": "reb",
 "side": "o",
 "line": 7.5,
-"name": "rj barrett",
-"lab": "RJ Barrett over 7.5 rebounds",
-"p": 0.263,
-"fair": 0.2598,
-"price": 296,
-"book": "Kalshi",
-"sport": "nba",
-"edge": 0.0415,
-"v": [
-"Pinnacle odds drop",
-"consensus odds drop",
-"one rung above the main line (5.5)",
-"soft matchup"
-]
-},
-{
-"gid": "401910209",
-"start": "2026-12-29T02:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "jordan goodwin",
-"lab": "Jordan Goodwin over 2.5 threes",
-"p": 0.2775,
-"fair": 0.2767,
-"price": 251,
+"name": "yaxel lendeborg",
+"lab": "Yaxel Lendeborg over 7.5 rebounds",
+"p": 0.4393,
+"fair": 0.4344,
+"price": 122,
 "book": "Novig",
 "sport": "nba",
-"edge": -0.026,
+"edge": -0.0247,
 "v": [
 "consensus odds drop",
-"one rung above the main line (1.5)"
-]
-},
-{
-"gid": "401910208",
-"start": "2026-12-29T01:00Z",
-"kind": "ast",
-"side": "o",
-"line": 2.5,
-"name": "sam merrill",
-"lab": "Sam Merrill over 2.5 assists",
-"p": 0.355,
-"fair": 0.3548,
-"price": 174,
-"book": "Novig",
-"sport": "nba",
-"edge": -0.0272,
-"v": [
-"consensus odds drop",
-"one rung above the main line (1.5)"
+"one rung above the main line (6.5)"
 ]
 }
 ],
-"p": 0.02551,
-"d": 38.085,
+"p": 0.11533,
+"d": 8.791,
 "first": "2026-12-29T00:30:00+00:00",
 "res": null
 }
