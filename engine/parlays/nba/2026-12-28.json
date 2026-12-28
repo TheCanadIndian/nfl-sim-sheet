@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-28",
 "lock": "2026-12-29T00:30:00+00:00",
-"frozen_at": "2026-12-28T08:52:29.046Z",
+"frozen_at": "2026-12-28T09:07:33.609Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -10,6 +10,68 @@
 ],
 "final_at": "2026-12-28T23:30:00+00:00",
 "parlays": [
+{
+"card": "Confluence parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910207",
+"start": "2026-12-29T00:30Z",
+"kind": "reb",
+"side": "o",
+"line": 5.5,
+"name": "rj barrett",
+"lab": "RJ Barrett over 5.5 rebounds",
+"p": 0.5486,
+"price": -120,
+"book": "Hard Rock",
+"f": [
+"usage",
+"matchup",
+"rotation"
+],
+"v": [
+"usage",
+"matchup",
+"rotation",
+"our model above fair",
+"consensus up",
+"pinnacle up"
+],
+"sport": "nba",
+"edge": 0.0077
+},
+{
+"gid": "401910210",
+"start": "2026-12-29T03:30Z",
+"kind": "fg3m",
+"side": "o",
+"line": 3.5,
+"name": "lamelo ball",
+"lab": "LaMelo Ball over 3.5 threes",
+"p": 0.5049,
+"price": -104,
+"book": "Novig",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"our model above fair"
+],
+"sport": "nba",
+"edge": 0.0015
+}
+],
+"p": 0.27699,
+"d": 3.596,
+"first": "2026-12-29T00:30:00+00:00",
+"res": null
+},
 {
 "card": "Sharp move parlays (experimental)",
 "tier": "2 legs",
@@ -22,40 +84,41 @@
 "line": 7.5,
 "name": "rj barrett",
 "lab": "RJ Barrett over 7.5 rebounds",
-"p": 0.2457,
-"fair": 0.2416,
+"p": 0.263,
+"fair": 0.2598,
 "price": 296,
 "book": "Kalshi",
 "sport": "nba",
-"edge": -0.027,
+"edge": 0.0415,
 "v": [
+"Pinnacle odds drop",
 "consensus odds drop",
 "one rung above the main line (5.5)",
 "soft matchup"
 ]
 },
 {
-"gid": "401910208",
-"start": "2026-12-29T01:00Z",
+"gid": "401910209",
+"start": "2026-12-29T02:00Z",
 "kind": "fg3m",
 "side": "o",
-"line": 3.5,
-"name": "sam merrill",
-"lab": "Sam Merrill over 3.5 threes",
-"p": 0.2629,
-"fair": 0.2655,
-"price": 264,
+"line": 2.5,
+"name": "jordan goodwin",
+"lab": "Jordan Goodwin over 2.5 threes",
+"p": 0.2775,
+"fair": 0.2767,
+"price": 251,
 "book": "Novig",
 "sport": "nba",
-"edge": -0.043,
+"edge": -0.026,
 "v": [
 "consensus odds drop",
-"one rung above the main line (2.5)"
+"one rung above the main line (1.5)"
 ]
 }
 ],
-"p": 0.06414,
-"d": 14.414,
+"p": 0.07189,
+"d": 13.9,
 "first": "2026-12-29T00:30:00+00:00",
 "res": null
 },
@@ -71,16 +134,36 @@
 "line": 7.5,
 "name": "rj barrett",
 "lab": "RJ Barrett over 7.5 rebounds",
-"p": 0.2457,
-"fair": 0.2416,
+"p": 0.263,
+"fair": 0.2598,
 "price": 296,
 "book": "Kalshi",
 "sport": "nba",
-"edge": -0.027,
+"edge": 0.0415,
 "v": [
+"Pinnacle odds drop",
 "consensus odds drop",
 "one rung above the main line (5.5)",
 "soft matchup"
+]
+},
+{
+"gid": "401910209",
+"start": "2026-12-29T02:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "jordan goodwin",
+"lab": "Jordan Goodwin over 2.5 threes",
+"p": 0.2775,
+"fair": 0.2767,
+"price": 251,
+"book": "Novig",
+"sport": "nba",
+"edge": -0.026,
+"v": [
+"consensus odds drop",
+"one rung above the main line (1.5)"
 ]
 },
 {
@@ -101,30 +184,10 @@
 "consensus odds drop",
 "one rung above the main line (2.5)"
 ]
-},
-{
-"gid": "401910209",
-"start": "2026-12-29T02:00Z",
-"kind": "ast",
-"side": "o",
-"line": 3.5,
-"name": "miles bridges",
-"lab": "Miles Bridges over 3.5 assists",
-"p": 0.256,
-"fair": 0.2513,
-"price": 270,
-"book": "Novig",
-"sport": "nba",
-"edge": -0.0527,
-"v": [
-"consensus odds drop",
-"one rung above the main line (2.5)",
-"soft matchup"
-]
 }
 ],
-"p": 0.01612,
-"d": 53.333,
+"p": 0.01909,
+"d": 50.595,
 "first": "2026-12-29T00:30:00+00:00",
 "res": null
 }
