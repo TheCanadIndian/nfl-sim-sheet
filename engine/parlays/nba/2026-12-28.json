@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-28",
 "lock": "2026-12-29T00:30:00+00:00",
-"frozen_at": "2026-12-28T10:52:34.255Z",
+"frozen_at": "2026-12-28T11:07:46.962Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -11,85 +11,9 @@
 "final_at": "2026-12-28T23:30:00+00:00",
 "parlays": [
 {
-"card": "Path longshots",
-"tier": "2-leg",
-"legs": [
-{
-"gid": "401910207",
-"start": "2026-12-29T00:30Z",
-"kind": "reb",
-"side": "o",
-"line": 5.5,
-"name": "allen graves",
-"lab": "Allen Graves 6+ reb",
-"p": 0.4461,
-"price": 122,
-"book": "Novig",
-"f": [
-"matchup",
-"rotation",
-"game"
-]
-},
-{
-"gid": "401910210",
-"start": "2026-12-29T03:30Z",
-"kind": "ast",
-"side": "o",
-"line": 2.5,
-"name": "rudy gobert",
-"lab": "Rudy Gobert 3+ ast",
-"p": 0.4346,
-"price": 145,
-"book": "Hard Rock",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game",
-"price"
-]
-}
-],
-"p": 0.19391,
-"d": 5.439,
-"first": "2026-12-29T00:30:00+00:00",
-"pick": "core",
-"res": null
-},
-{
 "card": "Confluence parlays (experimental)",
 "tier": "2 legs",
 "legs": [
-{
-"gid": "401910210",
-"start": "2026-12-29T03:30Z",
-"kind": "ast",
-"side": "o",
-"line": 2.5,
-"name": "rudy gobert",
-"lab": "Rudy Gobert over 2.5 assists",
-"p": 0.4327,
-"price": 145,
-"book": "Hard Rock",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-],
-"v": [
-"usage",
-"matchup",
-"rotation",
-"game",
-"our model above fair",
-"consensus up",
-"knee"
-],
-"sport": "nba",
-"edge": 0.0649
-},
 {
 "gid": "401910207",
 "start": "2026-12-29T00:30Z",
@@ -118,10 +42,34 @@
 ],
 "sport": "nba",
 "edge": 0.0065
+},
+{
+"gid": "401910209",
+"start": "2026-12-29T02:00Z",
+"kind": "reb",
+"side": "o",
+"line": 6.5,
+"name": "yaxel lendeborg",
+"lab": "Yaxel Lendeborg over 6.5 rebounds",
+"p": 0.5355,
+"price": -115,
+"book": "Novig",
+"f": [
+"usage",
+"rotation"
+],
+"v": [
+"usage",
+"rotation",
+"our model above fair",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.0118
 }
 ],
-"p": 0.23738,
-"d": 4.492,
+"p": 0.29378,
+"d": 3.428,
 "first": "2026-12-29T00:30:00+00:00",
 "res": null
 },
@@ -137,12 +85,12 @@
 "line": 7.5,
 "name": "rj barrett",
 "lab": "RJ Barrett over 7.5 rebounds",
-"p": 0.2685,
-"fair": 0.2655,
-"price": 257,
+"p": 0.262,
+"fair": 0.2587,
+"price": 277,
 "book": "Novig",
 "sport": "nba",
-"edge": -0.0416,
+"edge": -0.0123,
 "v": [
 "Pinnacle odds drop",
 "consensus odds drop",
@@ -153,25 +101,26 @@
 {
 "gid": "401910209",
 "start": "2026-12-29T02:00Z",
-"kind": "reb",
+"kind": "ast",
 "side": "o",
-"line": 7.5,
-"name": "yaxel lendeborg",
-"lab": "Yaxel Lendeborg over 7.5 rebounds",
-"p": 0.4393,
-"fair": 0.4344,
-"price": 122,
-"book": "Novig",
+"line": 3.5,
+"name": "oso ighodaro",
+"lab": "Oso Ighodaro over 3.5 assists",
+"p": 0.2767,
+"fair": 0.2779,
+"price": 280,
+"book": "Kalshi",
 "sport": "nba",
-"edge": -0.0247,
+"edge": 0.0516,
 "v": [
-"consensus odds drop",
-"one rung above the main line (6.5)"
+"consensus line up",
+"one rung above the main line (2.5)",
+"soft matchup"
 ]
 }
 ],
-"p": 0.11533,
-"d": 7.925,
+"p": 0.07189,
+"d": 14.326,
 "first": "2026-12-29T00:30:00+00:00",
 "res": null
 },
@@ -187,12 +136,12 @@
 "line": 7.5,
 "name": "rj barrett",
 "lab": "RJ Barrett over 7.5 rebounds",
-"p": 0.2685,
-"fair": 0.2655,
-"price": 257,
+"p": 0.262,
+"fair": 0.2587,
+"price": 277,
 "book": "Novig",
 "sport": "nba",
-"edge": -0.0416,
+"edge": -0.0123,
 "v": [
 "Pinnacle odds drop",
 "consensus odds drop",
@@ -203,44 +152,45 @@
 {
 "gid": "401910209",
 "start": "2026-12-29T02:00Z",
-"kind": "reb",
+"kind": "ast",
 "side": "o",
-"line": 7.5,
-"name": "yaxel lendeborg",
-"lab": "Yaxel Lendeborg over 7.5 rebounds",
-"p": 0.4393,
-"fair": 0.4344,
-"price": 122,
-"book": "Novig",
+"line": 3.5,
+"name": "oso ighodaro",
+"lab": "Oso Ighodaro over 3.5 assists",
+"p": 0.2767,
+"fair": 0.2779,
+"price": 280,
+"book": "Kalshi",
 "sport": "nba",
-"edge": -0.0247,
+"edge": 0.0516,
 "v": [
-"consensus odds drop",
-"one rung above the main line (6.5)"
+"consensus line up",
+"one rung above the main line (2.5)",
+"soft matchup"
 ]
 },
 {
-"gid": "401910208",
-"start": "2026-12-29T01:00Z",
-"kind": "fg3m",
+"gid": "401910210",
+"start": "2026-12-29T03:30Z",
+"kind": "reb",
 "side": "o",
-"line": 3.5,
-"name": "sam merrill",
-"lab": "Sam Merrill over 3.5 threes",
-"p": 0.246,
-"fair": 0.2477,
-"price": 292,
+"line": 4.5,
+"name": "christian braun",
+"lab": "Christian Braun over 4.5 rebounds",
+"p": 0.4053,
+"fair": 0.405,
+"price": 153,
 "book": "Novig",
 "sport": "nba",
-"edge": -0.0355,
+"edge": 0.0254,
 "v": [
 "consensus odds drop",
-"one rung above the main line (2.5)"
+"one rung above the main line (3.5)"
 ]
 }
 ],
-"p": 0.02857,
-"d": 31.068,
+"p": 0.02912,
+"d": 36.245,
 "first": "2026-12-29T00:30:00+00:00",
 "res": null
 }
