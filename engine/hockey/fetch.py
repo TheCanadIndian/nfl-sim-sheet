@@ -8,6 +8,12 @@ Download NHL data from the free public NHL API into hockey/nhl.db.
 Per game: play-by-play (every shot attempt with location, type, shooter, goalie and
 on-ice situation) and per-player ice time split into even strength / power play /
 shorthanded. Raw responses are cached under hockey/raw/ so nothing is fetched twice.
+
+Ice time (2026-12-29, owner 'Make the change'): the stats API's per-game timeonice report has refused every request since about
+Dec 13 ('Unsupported request (GAME_OR_PLAYER_ID)'), and a game without ice time was never stored, so nhl.db froze and every full
+NHL run spent ~1 hour retrying. Now: the report when it answers, else the game's shift chart (toi_from_shifts, checked against the
+report), else -- games 3+ days old with no shift chart (the API serves none for Dec 13-17) -- the box score's total ice time split by
+the player's season even-strength / power-play / shorthanded shares (toi_from_box). A refused request (400) is not retried.
 """
 
 import argparse
@@ -19,6 +25,7 @@ import sqlite3
 import sys
 import time
 
+import numpy as np
 import pandas as pd
 import requests
 
@@ -27,6 +34,7 @@ RAW = os.path.join(HERE, "raw")
 DB = os.path.join(HERE, "nhl.db")
 WEB = "https://api-web.nhle.com/v1"
 STATS = "https://api.nhle.com/stats/rest/en"
+SHIFTS = os.path.join(RAW, "shifts")              # shift charts, shared with linecheck.py (a list of rows a game)
 S = requests.Session()
 S.headers["User-Agent"] = "Mozilla/5.0 (personal NHL projections)"
 
@@ -35,7 +43,7 @@ def get(url, tries=5, pause=0.25):
     for i in range(tries):
         try:
             r = S.get(url, timeout=40)
-            if r.status_code == 404:
+            if r.status_code in (400, 404):     # 400 = a request the API refuses (the stats reports since ~2026-12-13): retrying never helps
                 return None
             r.raise_for_status()
             time.sleep(pause)
@@ -152,6 +160,95 @@ def parse_pbp(pbp):
     return rows, roster
 
 
+def shift_chart(gid):
+    """The game's shift chart rows, cached in raw/shifts (as linecheck.py); [] while not posted (not cached, so asked again)."""
+    path = os.path.join(SHIFTS, f"{gid}.json.gz")
+    if os.path.exists(path):
+        try:
+            with gzip.open(path, "rt", encoding="utf-8") as f:
+                return json.load(f)
+        except (OSError, EOFError, ValueError):
+            os.remove(path)
+    rows = (get(f"{STATS}/shiftcharts?cayenneExp=gameId={gid}") or {}).get("data") or []
+    if rows:
+        os.makedirs(SHIFTS, exist_ok=True)
+        with gzip.open(path + ".tmp", "wt", encoding="utf-8") as f:
+            json.dump(rows, f)
+        os.replace(path + ".tmp", path)
+    return rows
+
+
+def _mmss(t):
+    m, s = str(t).split(":")
+    return int(m) * 60 + int(s)
+
+
+def _spots(pbp):
+    return {r["playerId"]: r for r in pbp.get("rosterSpots", [])}
+
+
+def _full(sp):
+    return f"{(sp.get('firstName') or {}).get('default', '')} {(sp.get('lastName') or {}).get('default', '')}".strip()
+
+
+def toi_from_shifts(pbp, rows, gid):
+    """Per-skater ice time from the shift chart, in parse_toi's fields. Manpower each second = skaters on the ice, minus one when
+    the goalie is off, capped at 5 (line changes overlap for a second or two); even strength when the teams match, power play /
+    shorthanded otherwise; the regular-season shootout left out. Checked on 77 games with both (2,772 skater-games, Dec 2026):
+    total, EV, PP and SH within 10 s of the report for 98-100%, average gaps 1 s or less."""
+    spots = _spots(pbp)
+    reg = pbp.get("gameType", 2) == 2
+    sh = [r for r in rows if r.get("typeCode") == 517 and r.get("startTime") and r.get("endTime")]
+    teams = sorted({r["teamAbbrev"] for r in sh if r.get("teamAbbrev")})
+    if len(teams) != 2:
+        return []
+    out = {}
+    for per in sorted({r["period"] for r in sh}):
+        if reg and per >= 5:
+            continue
+        P = [r for r in sh if r["period"] == per]
+        L = max(_mmss(r["endTime"]) for r in P)
+        sk = {t: np.zeros(L, int) for t in teams}
+        gk = {t: np.zeros(L, int) for t in teams}
+        iv = []
+        for r in P:
+            a, b, t = _mmss(r["startTime"]), _mmss(r["endTime"]), r["teamAbbrev"]
+            if b <= a or t not in sk:
+                continue
+            g = (spots.get(r["playerId"]) or {}).get("positionCode") == "G"
+            (gk if g else sk)[t][a:b] += 1
+            if not g:
+                iv.append((r["playerId"], t, a, b))
+        eff = {t: np.minimum(sk[t] - (gk[t] == 0), 5) for t in teams}
+        for pid, t, a, b in iv:
+            me, op = eff[t][a:b], eff[teams[1] if t == teams[0] else teams[0]][a:b]
+            e = out.setdefault(pid, [t, 0, 0, 0, 0])
+            e[1] += b - a; e[2] += int((me == op).sum()); e[3] += int((me > op).sum()); e[4] += int((me < op).sum())
+    return [dict(game_id=gid, player_id=pid, team=t, pos=(spots.get(pid) or {}).get("positionCode"), toi=a, ev_toi=b, pp_toi=c, sh_toi=d,
+                 name=_full(spots.get(pid) or {})) for pid, (t, a, b, c, d) in out.items() if a > 0]
+
+
+def toi_from_box(pbp, gid, shares):
+    """No shift chart: the box score's total ice time per skater, split by his season shares {pid: (ev, pp, sh)} (all even strength
+    without a record)."""
+    b = get(f"{WEB}/gamecenter/{gid}/boxscore")
+    if not b or not b.get("playerByGameStats"):
+        return []
+    spots, out = _spots(pbp), []
+    for side in ("homeTeam", "awayTeam"):
+        team = (b.get(side) or {}).get("abbrev")
+        for grp in ("forwards", "defense"):
+            for p in (b["playerByGameStats"].get(side) or {}).get(grp) or []:
+                t = _mmss(p.get("toi") or "0:00")
+                if t <= 0:
+                    continue
+                e, pp, s = shares.get(p["playerId"], (1.0, 0.0, 0.0))
+                pp_t, sh_t = int(round(t * pp)), int(round(t * s))
+                out.append(dict(game_id=gid, player_id=p["playerId"], team=team, pos=p.get("position"), toi=t, ev_toi=t - pp_t - sh_t,
+                                pp_toi=pp_t, sh_toi=sh_t, name=_full(spots.get(p["playerId"]) or {}) or (p.get("name") or {}).get("default")))
+    return out
+
+
 def parse_toi(toi, gid):
     return [dict(game_id=gid, player_id=r["playerId"], team=r["teamAbbrev"], pos=r["positionCode"],
                  toi=r["timeOnIce"], ev_toi=r["evTimeOnIce"], pp_toi=r["ppTimeOnIce"], sh_toi=r["shTimeOnIce"],
@@ -186,24 +283,46 @@ def main():
                 if i % 400 == 0:
                     print(f"  {season}: downloaded {i}/{len(jobs)} files", flush=True)
         shots, rosters, tois = [], [], []
+        shares, n_sc, n_bx = {}, 0, 0
+        if _has(con, "toi") and len(todo):
+            for pid, a, e, p_, s_ in con.execute("SELECT t.player_id, SUM(t.toi), SUM(t.ev_toi), SUM(t.pp_toi), SUM(t.sh_toi) FROM toi t "
+                                                 "JOIN games g ON g.game_id = t.game_id WHERE g.season = ? GROUP BY t.player_id", (int(season),)):
+                if a:
+                    shares[pid] = (e / a, p_ / a, s_ / a)
+        old = pd.Timestamp.now(tz="UTC") - pd.Timedelta(days=3)
+        start = {g: pd.Timestamp(t) for g, t in zip(games.game_id, games.start_utc) if t}
         for i, gid in enumerate(todo.game_id, 1):
             (pp, pu), (tp, tu) = _game_files(season, gid)
             pbp, toi = cached(pp, pu), cached(tp, tu)
-            if pbp is None or toi is None:
+            if pbp is None:
                 continue
-            if not toi.get("data"):
-                # Ice-time stats not posted yet: don't keep the empty file, and don't load the
-                # game's shots without them (that used to re-add the shots on every run).
-                os.remove(tp)
-                continue
+            if toi is not None and toi.get("data"):
+                trows = parse_toi(toi, gid)
+            else:
+                if toi is not None:
+                    os.remove(tp)              # an empty report: don't keep it
+                # no report (the API refuses per-game requests since ~2026-12-13): the shift chart, else (3+ days old) the box score;
+                # neither -> skip the game this run (shots are only loaded with ice time, or they were re-added every run)
+                trows = toi_from_shifts(pbp, shift_chart(gid), gid)
+                if trows:
+                    n_sc += 1
+                elif gid in start and start[gid] < old:
+                    trows = toi_from_box(pbp, gid, shares)
+                    n_bx += 1 if trows else 0
+                if not trows:
+                    continue
             s, r = parse_pbp(pbp)
             shots += s
             rosters += r
-            tois += parse_toi(toi, gid)
+            tois += trows
             if i % 100 == 0 or i == len(todo):
                 _flush(con, shots, rosters, tois)
                 shots, rosters, tois = [], [], []
                 print(f"  {season}: {i}/{len(todo)} games", flush=True)
+        _flush(con, shots, rosters, tois)         # the last batch, when the final games were skipped
+        shots, rosters, tois = [], [], []
+        if n_sc or n_bx:
+            print(f"  {season}: ice time from shift charts for {n_sc} games, from box-score totals (split by each player's season shares) for {n_bx}", flush=True)
     con.close()
 
 
