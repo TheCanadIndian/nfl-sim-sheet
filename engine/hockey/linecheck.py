@@ -123,7 +123,7 @@ def check():
                             real[p] = f"{label}{n}"
                             if p in left:
                                 left.remove(p)
-                    for r in listed[listed.line.str.startswith(label)].itertuples():
+                    for r in listed[listed.line.astype(str).str.startswith(label)].itertuples():
                         if r.player_id not in act:
                             continue
                         mates_listed = set(listed[(listed.line == r.line) & (listed.player_id != r.player_id)].player_id)
