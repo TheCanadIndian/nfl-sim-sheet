@@ -52,7 +52,8 @@ function scMixOf(r){                                     // cached on the row pe
   if (r._mxv === SC_MIXK.built) return r._mx;
   const S_ = scKCrit(r.kq), M = SC_MIXK.mixes.filter(m => S_.has(m.a) && S_.has(m.b)).map(m => ({...m, st: scMixSt(m)}));
   r._mxv = SC_MIXK.built;
-  return (r._mx = {all: M, win: M.filter(m => m.st === 'win'), lose: M.filter(m => m.st === 'lose')});
+  return (r._mx = {all: M, win: M.filter(m => m.st === 'win'), lose: M.filter(m => m.st === 'lose'),
+    avoid: M.filter(m => m.st === 'lose' && m.src === 'worst'), fade: M.filter(m => m.st === 'lose' && m.src !== 'worst')});   // red avoid / grey faded (owner 2026-12-29)
 }
 const SC_MXS = {'our edge 40%+': 'edge 40%+', 'our edge 15-40%': 'edge 15-40%', 'our edge 5-15%': 'edge 5-15%', 'our edge 0-5%': 'edge 0-5%', 'our edge under 0': 'edge under 0',
   'ours 5+ pts over the mid': '5+ pts over mid', 'ours 5+ pts under the mid': '5+ pts under mid', 'ours within 5 pts of the mid': 'within 5 of mid',
@@ -612,25 +613,26 @@ function scBkt(r, books){
   const mixLine = m => `${m.a} + ${m.b}: ${m.src === 'worst' ? 'a mix to avoid' : m.src === 'nomodel' ? 'winning without our number' : 'winning mix'} in the study (${pcR(m.roi)} on ${m.n.toLocaleString()}); since ${pcR(m.f && m.f.roi)} on ${m.f ? m.f.n.toLocaleString() : 0}${m.f ? ` (won ${m.f.won} vs ${m.f.pri} priced)` : ''}`;
   function scMixTag(r){
     const mx = scMixOf(r); if (!mx) return '';
-    const P = scMxSet(S.mxs), ws = [...mx.all.filter(m => P.has(scMixKey(m))), ...mx.win.filter(m => !P.has(scMixKey(m))).sort((a, b) => b.f.roi - a.f.roi)], L = mx.lose.length;
-    if (!L && !ws.length) return '';
+    const P = scMxSet(S.mxs), ws = [...mx.all.filter(m => P.has(scMixKey(m))), ...mx.win.filter(m => !P.has(scMixKey(m))).sort((a, b) => b.f.roi - a.f.roi)], A = mx.avoid.length, F = mx.fade.length;
+    if (!A && !F && !ws.length) return '';
     const sp = SC_MIXK.since ? `${fmtD(SC_MIXK.since[0])} - ${fmtD(SC_MIXK.since[1])}` : 'since the study';
-    const tip = `Kalshi mixes the Kalshi rung at this number fits (Profit page, Breakdowns, NBA over criteria; since = games ${sp}, YES at the ask + fee, refreshed nightly). ` + [...mx.lose, ...ws].map(mixLine).join(' · ') + '. Mixes were picked from 667 tested pairs; display and filter only, not a bet rule.';
-    return (L ? `<span class="sc-tag mxl" title="${esc(tip)}">losing mix${L > 1 ? ' ×' + L : ''}</span>` : '') + (ws.length ? `<span class="sc-tag mxw" title="${esc(tip)}">✓ ${esc(scMixName(ws[0]))}${ws.length > 1 ? ` +${ws.length - 1}` : ''}</span>` : '');
+    const tip = `Kalshi mixes the Kalshi rung at this number fits (Profit page, Breakdowns, NBA over criteria; since = games ${sp}, YES at the ask + fee, refreshed nightly). ` + [...mx.avoid, ...mx.fade, ...ws].map(mixLine).join(' · ') + '. Mixes were picked from 667 tested pairs; display and filter only, not a bet rule.';
+    return (A ? `<span class="sc-tag mxl" title="${esc(tip)}">avoid mix${A > 1 ? ' ×' + A : ''}</span>` : '')
+      + (F ? `<span class="sc-tag mxf" title="${esc(tip)}">faded mix${F > 1 ? ' ×' + F : ''}</span>` : '') + (ws.length ? `<span class="sc-tag mxw" title="${esc(tip)}">✓ ${esc(scMixName(ws[0]))}${ws.length > 1 ? ` +${ws.length - 1}` : ''}</span>` : '');
   }
   let MXO = '';                                                                // which mixes dropdown is open ('s' / 'h')
   function scMixDrop(md){
     const P = scMxSet(md === 's' ? S.mxs : S.mxh), n = {}; let nHit = 0;
     for (const r of ROWS){ const mx = scMixOf(r); if (!mx) continue; mx.all.forEach(m => { n[scMixKey(m)] = (n[scMixKey(m)] || 0) + 1; }); if (P.size && mx.all.some(m => P.has(scMixKey(m)))) nHit++; }
     const sp = SC_MIXK.since ? `${fmtD(SC_MIXK.since[0])} - ${fmtD(SC_MIXK.since[1])}` : 'since the study';
-    const G = md === 's' ? [['Winning mixes still up since the study', m => m.src !== 'worst' && scMixSt(m) !== 'lose'], ['Winning mixes that have lost since the study', m => m.src !== 'worst' && scMixSt(m) === 'lose']]
-      : [['Mixes to avoid', m => m.src === 'worst'], ['Winning mixes that have lost since the study', m => m.src !== 'worst' && scMixSt(m) === 'lose'], ['Winning mixes still up since the study', m => m.src !== 'worst' && scMixSt(m) !== 'lose']];
+    const G = md === 's' ? [['Winning mixes still up since the study', m => m.src !== 'worst' && scMixSt(m) !== 'lose'], ['Faded: won in the study, lost since', m => m.src !== 'worst' && scMixSt(m) === 'lose']]
+      : [['Mixes to avoid (lost in the study and since)', m => m.src === 'worst'], ['Faded: won in the study, lost since', m => m.src !== 'worst' && scMixSt(m) === 'lose'], ['Winning mixes still up since the study', m => m.src !== 'worst' && scMixSt(m) !== 'lose']];
     const row = m => { const k = scMixKey(m), f = m.f;
       return `<label class="scmxr"><input type="checkbox" data-smxm="${md}" data-smxk="${esc(k)}"${P.has(k) ? ' checked' : ''}><span class="scmxt"><b>${esc(m.a)} + ${esc(m.b)}</b>${m.src === 'nomodel' ? ' <i class="scmxn">no model</i>' : ''}<small>study ${pcR(m.roi)} on ${m.n.toLocaleString()} · since <span class="${f && f.n >= 30 ? (f.roi >= 0 ? 'g' : 'b') : ''}">${pcR(f && f.roi)}</span> on ${f ? f.n.toLocaleString() : 0}${n[k] ? ` · <b>${n[k]}</b> line${n[k] === 1 ? '' : 's'} on the board` : ''}</small></span></label>`; };
-    const nL = SC_MIXK.mixes.filter(m => scMixSt(m) === 'lose').length, nA = SC_MIXK.mixes.filter(m => m.src === 'worst').length, nU = SC_MIXK.mixes.filter(m => m.src !== 'worst' && scMixSt(m) === 'win').length;
+    const nF = SC_MIXK.mixes.filter(m => m.src !== 'worst' && scMixSt(m) === 'lose').length, nA = SC_MIXK.mixes.filter(m => m.src === 'worst').length, nU = SC_MIXK.mixes.filter(m => m.src !== 'worst' && scMixSt(m) === 'win').length;
     const lab = md === 's' ? (P.size ? `Show mixes · <b>${P.size}</b> · ${nHit} line${nHit === 1 ? '' : 's'}` : 'Show mixes') : (P.size ? `Hide mixes · <b>${P.size}</b> · ${nHit} hidden` : 'Hide mixes');
     const quick = md === 's' ? `<button type="button" data-smxq="up">Every winning mix still up <i>${nU}</i></button><button type="button" data-smxq="snone">Clear</button>`
-      : `<button type="button" data-smxq="lose">Every losing mix <i>${nL}</i></button><button type="button" data-smxq="avoid">Mixes to avoid <i>${nA}</i></button><button type="button" data-smxq="none">Clear</button>`;
+      : `<button type="button" data-smxq="avoid">Mixes to avoid <i>${nA}</i></button><button type="button" data-smxq="fade">Faded mixes <i>${nF}</i></button><button type="button" data-smxq="none">Clear</button>`;
     return `<details class="scmxd${P.size ? ' on' : ''}" data-smxm="${md}"${MXO === md ? ' open' : ''}><summary>${lab} <span aria-hidden="true">▾</span></summary><div class="scmxp">
       <div class="scmxq">${quick}</div>
       <p class="scmxh">${md === 's' ? 'Tick winning mixes to see only the NBA lines whose Kalshi rung fits one of them (shown at Kalshi, no edge floor, alt lines in); each row’s green tag names its mix.' : 'Tick a mix to hide every NBA line whose Kalshi rung fits it.'} Records: the study (Kalshi, ${esc((SC_MIXK.dates || []).map(fmtD).join(' - '))}) and since (games ${sp}), YES at the ask + fee, refreshed nightly.</p>
@@ -823,7 +825,7 @@ function scBkt(r, books){
     const f = c.dataset.smxm === 's' ? 'mxs' : 'mxh', P = scMxSet(S[f]); if (c.checked) P.add(c.dataset.smxk); else P.delete(c.dataset.smxk);
     S[f] = [...P].join('\n'); SHOW = 60; save(); mxRender(); });
   document.addEventListener('click', e => { const q = e.target.closest('[data-smxq]'); if (!q || !SC_MIXK) return; const k = q.dataset.smxq;
-    const L = k === 'none' || k === 'snone' ? [] : SC_MIXK.mixes.filter(m => k === 'lose' ? scMixSt(m) === 'lose' : k === 'avoid' ? m.src === 'worst' : k === 'up' ? m.src !== 'worst' && scMixSt(m) === 'win' : false).map(scMixKey);
+    const L = k === 'none' || k === 'snone' ? [] : SC_MIXK.mixes.filter(m => k === 'lose' ? scMixSt(m) === 'lose' : k === 'avoid' ? m.src === 'worst' : k === 'fade' ? m.src !== 'worst' && scMixSt(m) === 'lose' : k === 'up' ? m.src !== 'worst' && scMixSt(m) === 'win' : false).map(scMixKey);
     S[k === 'up' || k === 'snone' ? 'mxs' : 'mxh'] = L.join('\n'); SHOW = 60; save(); mxRender(); });
   document.addEventListener('toggle', e => { const d = e.target; if (!(d.classList && d.classList.contains('scmxd'))) return;
     if (d.open){ MXO = d.dataset.smxm; document.querySelectorAll('.scmxd[open]').forEach(x => { if (x !== d) x.open = false; }); } else if (MXO === d.dataset.smxm) MXO = ''; }, true);
