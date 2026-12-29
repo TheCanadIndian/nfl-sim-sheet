@@ -42,6 +42,7 @@ def player_payload(tab, meta, dists):
                             round(float(mm.t3_l5), 1), round(float(mm.t3_szn), 2), int(mm.t3_gp), [int(v) for v in str(mm.t3_five).split(",") if v != ""],
                             round(float(mm.t3_m5), 1), round(float(mm.t3_mszn), 2), round(float(mm.t3_min5), 1), round(float(mm.t3_minszn), 1)],
                         pp=None if mm is None or pd.isna(mm.p_play) else round(float(mm.p_play), 3),
+                        kc=None if mm is None or "kc" not in mm.index or not isinstance(mm.kc, dict) else mm.kc,
                         nm=None if mm is None or "nm_gain" not in mm.index or pd.isna(mm.nm_gain) or mm.nm_gain < 2 else [round(float(mm.nm_gain), 1), round(float(mm.e_min_usual), 1)],
                         bx=None if mm is None or "bx" not in mm.index or not isinstance(mm.bx, dict) else mm.bx,
                         sh=None if mm is None or "sh_f3" not in mm.index or pd.isna(mm.sh_f3) else [round(float(mm.sh_f3), 3), round(float(mm.sh_ft), 3)],
@@ -74,6 +75,15 @@ __CSS__
 .lsel{font:700 13px var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--faint);border-radius:6px;padding:1px 2px;cursor:pointer}
 .lru .ledge{color:var(--good);font-weight:700;margin-left:4px}
 .lru .lnv{font-size:11px;font-weight:600;padding:1px 6px;border-radius:9px;background:color-mix(in srgb,var(--good) 16%,transparent);margin-left:4px;white-space:nowrap}
+.lru .lmix{font-size:11px;font-weight:600;padding:0 5px;border-radius:4px;margin-left:4px;white-space:nowrap;cursor:help;color:var(--ink)}.lru .lmix.up{background:color-mix(in srgb,var(--good) 20%,transparent);border:1px solid color-mix(in srgb,var(--good) 55%,transparent)}.lru .lmix.dn{background:color-mix(in srgb,var(--bad) 18%,transparent);border:1px solid color-mix(in srgb,var(--bad) 55%,transparent)}.ladsw.lmixsw{flex-wrap:wrap;align-items:center}.lmixl{font-size:12.5px;color:var(--muted)}
+.lmxd{position:relative}.lmxd>summary{list-style:none;cursor:pointer;border:1px solid var(--faint);border-radius:999px;padding:4px 12px;font:600 13px var(--body);color:var(--ink);user-select:none}.lmxd>summary::-webkit-details-marker{display:none}.lmxd[open]>summary{border-color:var(--ink)}
+.lmxp{position:absolute;z-index:30;top:calc(100% + 6px);left:0;width:min(560px,92vw);background:var(--surface);border:1px solid var(--faint);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.45);padding:10px}
+.lmxq{display:flex;flex-wrap:wrap;gap:6px}.lmxq button{border:1px solid var(--faint);background:none;color:var(--ink);border-radius:999px;padding:3px 10px;font:600 12.5px var(--body);cursor:pointer}.lmxq i{font-style:normal;color:var(--muted)}
+.lmxh{margin:8px 0 6px;line-height:1.35}.lmxl{max-height:340px;overflow:auto;overscroll-behavior:contain;border-top:1px solid var(--faint)}
+.lmxg0{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:10px 0 2px}.lmxg0 i{font-style:normal}
+.lmxr{display:flex;gap:8px;align-items:flex-start;padding:6px 2px;border-bottom:1px solid color-mix(in srgb,var(--faint) 60%,transparent);cursor:pointer}.lmxr input{margin-top:3px;accent-color:var(--accent);flex:none}
+.lmxt{display:flex;flex-direction:column;gap:1px;font-size:13px;line-height:1.3}.lmxt b{font-weight:600}.lmxt small{color:var(--muted);font-size:11.5px}.lmxt small b{color:var(--ink)}.lmxn{font-style:normal;font-size:10.5px;color:var(--muted);border:1px solid var(--faint);border-radius:4px;padding:0 4px}.lmxg{color:var(--good);font-weight:600}.lmxb{color:var(--bad);font-weight:600}
+@media (max-width:560px){.lmxd{flex-basis:100%}.lmxp{position:static;width:auto;margin-top:6px;box-shadow:none}}
 .lru .lgap{font-size:11px;font-weight:600;padding:0 5px;border-radius:4px;margin-left:4px;white-space:nowrap;cursor:help;color:var(--ink);background:color-mix(in srgb,#38BDF8 24%,transparent);border:1px solid color-mix(in srgb,#38BDF8 60%,transparent)}
 .ladgap{border-color:color-mix(in srgb,#38BDF8 70%,transparent)}
 .lgapx{margin-top:4px}.lgapx summary{cursor:pointer;padding:2px 0}

@@ -197,6 +197,37 @@ def three_trend(season, pids):
                         t3_min5=float(f["min"].mean()), t3_minszn=float(x["min"].mean())))
     return pd.DataFrame(out, columns=["player_id", "t3_l5", "t3_szn", "t3_gp", "t3_five", "t3_m5", "t3_mszn", "t3_min5", "t3_minszn"])
 
+def mix_ctx(fr, fut_ids):
+    """Per tonight's player, the static half of the Kalshi mixes' criteria (Profit page Breakdowns 'NBA over criteria', Kalshi;
+    research/fwd_mixes.py kcrit), computed the way the forward check computes them from model.Frames, so the Ladders tab can tell
+    which published mixes a rung fits (owner 2026-12-29: 'I wanted to filter out losing mixes on the ladder pages'):
+    em = Frames e_min (before tonight's lineup and team minutes), mt = min_trend, rs = days since his previous game row (cap 7),
+    ln = his team's spread, tt = the total, hm = home; per stat [dva, DvP rank among tonight's rows of his position group (method min),
+    his last 10 games played, oldest first]. The page adds the price half (our edge, ours vs the mid, rung height, quote width)."""
+    STS = ("pts", "reb", "ast", "fg3m")
+    p = fr.p.sort_values(["player_id", "date"]).reset_index(drop=True)
+    rest = (pd.to_datetime(p.date) - pd.to_datetime(p.groupby("player_id").date.shift(1))).dt.days.clip(upper=7)
+    fu = p.game_id.isin(fut_ids)
+    F = p[fu].copy(); F["rs"] = rest[fu]
+    for c in STS:
+        if f"dvp_{c}" in F:
+            F[f"rk_{c}"] = F.groupby(["date", "pg"])[f"dvp_{c}"].rank(ascending=False, method="min")
+    pl = p[~fu & (p.played.fillna(0) == 1)]
+    L10 = {int(pid): x[["date", *STS]].tail(40) for pid, x in pl.groupby("player_id")}
+    num = lambda v, d=2: None if v is None or pd.isna(v) else round(float(v), d)
+    out = {}
+    for r in F.itertuples():
+        h = L10.get(int(r.player_id)); s = {}
+        if h is not None:
+            h = h[h.date < r.date].tail(10)                   # games before this row's date only
+        for c in STS:
+            v = [int(round(float(z))) for z in h[c].tolist() if pd.notna(z)] if h is not None else []
+            s[c] = [num(getattr(r, f"dva_{c}", None), 3), None if pd.isna(getattr(r, f"rk_{c}", float("nan"))) else int(getattr(r, f"rk_{c}")), v]
+        out[(int(r.game_id), int(r.player_id))] = dict(em=num(r.e_min, 1), mt=num(r.min_trend, 2), rs=num(r.rs, 0), ln=num(r.spread, 1),
+                                                       tt=num(r.total, 1), hm=None if pd.isna(r.is_home) else int(r.is_home), s=s)
+    return out
+
+
 def save_draws(out, sims, n=1000, hist=None):
     """First n simulations per player and stat, packed as small ints: <OUT>/draws/<game_id>.json. hist: per-row
     [dd20, td60, dd60] (steps.ddtd_hist), stored as "h" for the double / triple-double calibration (sharp._ddtd_ours)."""
@@ -376,6 +407,12 @@ def main():
         meta = meta.merge(three_trend(int(fut.season.iloc[0]), set(meta.player_id.astype(int))), on="player_id", how="left")
     except Exception as e:                                         # noqa: BLE001 -- display only
         print("three-point volume trend skipped:", type(e).__name__, e)
+    try:                                                           # the Kalshi mixes' per-player criteria (Ladders tab 'Hide losing mixes')
+        KC = mix_ctx(fr, set(fut.game_id))
+        meta["kc"] = [KC.get((int(g_), int(p_))) for g_, p_ in zip(meta.game_id, meta.player_id)]
+        print(f"mix criteria: {sum(1 for v in meta.kc if v)} of {len(meta)} players")
+    except Exception as e:                                         # noqa: BLE001 -- display only
+        print("mix criteria skipped:", type(e).__name__, e)
     # per-game team view
     games = []
     # each out player's usual minutes (his latest expected minutes before this game): a teammate out matters when he plays
