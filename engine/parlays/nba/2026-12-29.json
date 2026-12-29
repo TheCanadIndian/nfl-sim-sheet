@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-29",
 "lock": "2026-12-30T00:00:00+00:00",
-"frozen_at": "2026-12-29T21:44:49.928Z",
+"frozen_at": "2026-12-29T21:49:54.719Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -22,7 +22,7 @@
 "line": 8.5,
 "name": "daniel gafford",
 "lab": "Daniel Gafford 9+ reb",
-"p": 0.4352,
+"p": 0.4273,
 "price": 135,
 "book": "Novig",
 "f": [
@@ -40,7 +40,7 @@
 "line": 6.5,
 "name": "shai gilgeousalexander",
 "lab": "Shai Gilgeous-Alexander 7+ ast",
-"p": 0.3998,
+"p": 0.398,
 "price": 185,
 "book": "Hard Rock",
 "f": [
@@ -51,7 +51,7 @@
 ]
 }
 ],
-"p": 0.17397,
+"p": 0.17007,
 "d": 6.698,
 "first": "2026-12-30T01:00:00+00:00",
 "pick": "core",
@@ -87,7 +87,7 @@
 "line": 6.5,
 "name": "shai gilgeousalexander",
 "lab": "Shai Gilgeous-Alexander 7+ ast",
-"p": 0.3998,
+"p": 0.398,
 "price": 185,
 "book": "Hard Rock",
 "f": [
@@ -98,7 +98,7 @@
 ]
 }
 ],
-"p": 0.17094,
+"p": 0.17019,
 "d": 6.641,
 "first": "2026-12-30T01:00:00+00:00",
 "pick": "core",
@@ -134,7 +134,7 @@
 "line": 8.5,
 "name": "daniel gafford",
 "lab": "Daniel Gafford 9+ reb",
-"p": 0.4352,
+"p": 0.4273,
 "price": 135,
 "book": "Novig",
 "f": [
@@ -162,7 +162,7 @@
 ]
 }
 ],
-"p": 0.04718,
+"p": 0.04632,
 "d": 26.508,
 "first": "2026-12-30T00:00:00+00:00",
 "pick": "longshot",
@@ -233,9 +233,95 @@
 "res": null
 },
 {
-"card": "Learning parlays (experimental)",
+"card": "Confluence parlays (experimental)",
 "tier": "2 legs",
 "legs": [
+{
+"gid": "401910216",
+"start": "2026-12-30T01:00Z",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "shai gilgeousalexander",
+"lab": "Shai Gilgeous-Alexander over 5.5 assists",
+"p": 0.5423,
+"price": 100,
+"book": "Hard Rock",
+"f": [
+"usage",
+"matchup",
+"rotation"
+],
+"v": [
+"usage",
+"matchup",
+"rotation",
+"our model above fair",
+"consensus up",
+"lc",
+"pinnacle up"
+],
+"sport": "nba",
+"edge": 0.0849
+},
+{
+"gid": "401910214",
+"start": "2026-12-30T01:00Z",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "bam adebayo",
+"lab": "Bam Adebayo over 3.5 assists",
+"p": 0.4597,
+"price": 130,
+"book": "Hard Rock",
+"f": [
+"usage",
+"game"
+],
+"v": [
+"usage",
+"game",
+"consensus up",
+"lc"
+],
+"sport": "nba",
+"edge": 0.055
+}
+],
+"p": 0.2493,
+"d": 4.6,
+"first": "2026-12-30T01:00:00+00:00",
+"res": null
+},
+{
+"card": "Confluence parlays (experimental)",
+"tier": "3 legs",
+"legs": [
+{
+"gid": "401910212",
+"start": "2026-12-30T00:00Z",
+"kind": "ast",
+"side": "o",
+"line": 4.5,
+"name": "dennis schroder",
+"lab": "Dennis Schroder over 4.5 assists",
+"p": 0.5563,
+"price": -115,
+"book": "Hard Rock",
+"f": [
+"rotation",
+"game"
+],
+"v": [
+"rotation",
+"game",
+"consensus up",
+"pinnacle up"
+],
+"sport": "nba",
+"edge": 0.032
+},
 {
 "gid": "401910211",
 "start": "2026-12-30T00:00Z",
@@ -244,13 +330,19 @@
 "line": 8.5,
 "name": "dyson daniels",
 "lab": "Dyson Daniels over 8.5 rebounds",
-"p": 0.49,
+"p": 0.4942,
 "price": 120,
 "book": "Hard Rock",
 "f": [
 "usage",
 "rotation",
 "game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"consensus up"
 ],
 "sport": "nba",
 "edge": 0.0779
@@ -271,18 +363,24 @@
 "rotation",
 "game"
 ],
+"v": [
+"usage",
+"rotation",
+"game",
+"consensus up"
+],
 "sport": "nba",
 "edge": 0.0502
 }
 ],
-"p": 0.23936,
-"d": 4.73,
+"p": 0.1343,
+"d": 8.843,
 "first": "2026-12-30T00:00:00+00:00",
 "res": null
 },
 {
 "card": "Confluence parlays (experimental)",
-"tier": "2 legs",
+"tier": "5-leg longshot",
 "legs": [
 {
 "gid": "401910216",
@@ -292,7 +390,7 @@
 "line": 5.5,
 "name": "shai gilgeousalexander",
 "lab": "Shai Gilgeous-Alexander over 5.5 assists",
-"p": 0.5442,
+"p": 0.5423,
 "price": 100,
 "book": "Hard Rock",
 "f": [
@@ -310,7 +408,31 @@
 "pinnacle up"
 ],
 "sport": "nba",
-"edge": 0.0885
+"edge": 0.0849
+},
+{
+"gid": "401910214",
+"start": "2026-12-30T01:00Z",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "bam adebayo",
+"lab": "Bam Adebayo over 3.5 assists",
+"p": 0.4597,
+"price": 130,
+"book": "Hard Rock",
+"f": [
+"usage",
+"game"
+],
+"v": [
+"usage",
+"game",
+"consensus up",
+"lc"
+],
+"sport": "nba",
+"edge": 0.055
 },
 {
 "gid": "401910212",
@@ -335,10 +457,60 @@
 ],
 "sport": "nba",
 "edge": 0.032
+},
+{
+"gid": "401910211",
+"start": "2026-12-30T00:00Z",
+"kind": "reb",
+"side": "o",
+"line": 8.5,
+"name": "dyson daniels",
+"lab": "Dyson Daniels over 8.5 rebounds",
+"p": 0.4942,
+"price": 120,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.0779
+},
+{
+"gid": "401910218",
+"start": "2026-12-30T03:00Z",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "zach lavine",
+"lab": "Zach LaVine over 2.5 assists",
+"p": 0.4885,
+"price": 115,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.0502
 }
 ],
-"p": 0.30274,
-"d": 3.739,
+"p": 0.03348,
+"d": 40.678,
 "first": "2026-12-30T00:00:00+00:00",
 "res": null
 },
@@ -404,34 +576,34 @@
 "line": 6.5,
 "name": "brayden burries",
 "lab": "Brayden Burries over 6.5 rebounds",
-"p": 0.4563,
+"p": 0.4545,
 "price": 195,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.3462,
-"fair": 0.4533,
+"edge": 0.3409,
+"fair": 0.4513,
 "main": true
 },
 {
-"gid": "401910215",
-"start": "2026-12-30T01:00:00+00:00",
-"kind": "reb",
+"gid": "401910213",
+"start": "2026-12-30T00:00:00+00:00",
+"kind": "ast",
 "side": "o",
-"line": 7.5,
-"name": "cameron boozer",
-"lab": "Cameron Boozer over 7.5 rebounds",
-"p": 0.4122,
-"price": 195,
+"line": 3.5,
+"name": "aaron gordon",
+"lab": "Aaron Gordon over 3.5 assists",
+"p": 0.482,
+"price": 150,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.2159,
-"fair": 0.4212,
-"main": false
+"edge": 0.2051,
+"fair": 0.5025,
+"main": true
 }
 ],
-"p": 0.18809,
-"d": 8.703,
-"first": "2026-12-30T01:00:00+00:00",
+"p": 0.21907,
+"d": 7.375,
+"first": "2026-12-30T00:00:00+00:00",
 "res": null
 },
 {
@@ -446,12 +618,28 @@
 "line": 6.5,
 "name": "brayden burries",
 "lab": "Brayden Burries over 6.5 rebounds",
-"p": 0.4563,
+"p": 0.4545,
 "price": 195,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.3462,
-"fair": 0.4533,
+"edge": 0.3409,
+"fair": 0.4513,
+"main": true
+},
+{
+"gid": "401910213",
+"start": "2026-12-30T00:00:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "aaron gordon",
+"lab": "Aaron Gordon over 3.5 assists",
+"p": 0.482,
+"price": 150,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.2051,
+"fair": 0.5025,
 "main": true
 },
 {
@@ -462,32 +650,16 @@
 "line": 7.5,
 "name": "cameron boozer",
 "lab": "Cameron Boozer over 7.5 rebounds",
-"p": 0.4122,
+"p": 0.4081,
 "price": 195,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.2159,
-"fair": 0.4212,
+"edge": 0.204,
+"fair": 0.4167,
 "main": false
-},
-{
-"gid": "401910213",
-"start": "2026-12-30T00:00:00+00:00",
-"kind": "ast",
-"side": "o",
-"line": 3.5,
-"name": "aaron gordon",
-"lab": "Aaron Gordon over 3.5 assists",
-"p": 0.482,
-"price": 150,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.2051,
-"fair": 0.5025,
-"main": true
 }
 ],
-"p": 0.09066,
+"p": 0.0894,
 "d": 21.756,
 "first": "2026-12-30T00:00:00+00:00",
 "res": null
@@ -497,20 +669,20 @@
 "tier": "2 legs",
 "legs": [
 {
-"gid": "401910213",
-"start": "2026-12-30T00:00:00+00:00",
-"kind": "ast",
+"gid": "401910215",
+"start": "2026-12-30T01:00:00+00:00",
+"kind": "reb",
 "side": "o",
-"line": 3.5,
-"name": "aaron gordon",
-"lab": "Aaron Gordon over 3.5 assists",
-"p": 0.482,
-"price": 150,
+"line": 7.5,
+"name": "cameron boozer",
+"lab": "Cameron Boozer over 7.5 rebounds",
+"p": 0.4081,
+"price": 195,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.2051,
-"fair": 0.5025,
-"main": true
+"edge": 0.204,
+"fair": 0.4167,
+"main": false
 },
 {
 "gid": "401910211",
@@ -529,8 +701,8 @@
 "main": false
 }
 ],
-"p": 0.19641,
-"d": 7.25,
+"p": 0.1663,
+"d": 8.555,
 "first": "2026-12-30T00:00:00+00:00",
 "res": null
 },
@@ -654,8 +826,8 @@
 "line": 7.5,
 "name": "caleb martin",
 "lab": "Caleb Martin over 7.5 rebounds",
-"p": 0.075,
-"fair": 0.075,
+"p": 0.07,
+"fair": 0.07,
 "ours": 0.1107,
 "price": 1074,
 "book": "Kalshi",
@@ -691,7 +863,7 @@
 ]
 }
 ],
-"p": 0.00863,
+"p": 0.00805,
 "d": 92.159,
 "first": "2026-12-30T00:00:00+00:00",
 "res": null
