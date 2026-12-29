@@ -2,7 +2,7 @@
 "sport": "nhl",
 "date": "2026-12-29",
 "lock": "2026-12-30T00:00:00+00:00",
-"frozen_at": "2026-12-29T22:14:50.190Z",
+"frozen_at": "2026-12-29T22:20:42.974Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -488,7 +488,7 @@
 "name": null,
 "lab": "MTL moneyline",
 "p": 0.5746,
-"price": -126,
+"price": -124,
 "book": "Novig"
 }
 ],
@@ -556,7 +556,7 @@
 "name": null,
 "lab": "MTL moneyline",
 "p": 0.5746,
-"price": -126,
+"price": -124,
 "book": "Novig"
 }
 ],
@@ -794,7 +794,7 @@
 "name": null,
 "lab": "NSH-TBL over 5.5",
 "p": 0.5529,
-"price": -119,
+"price": -121,
 "book": "Novig"
 }
 ],
@@ -1179,41 +1179,7 @@
 },
 {
 "card": "Same-game combos (experimental)",
-"tier": "Goal + over 5.5",
-"legs": [
-{
-"gid": "2026020631",
-"start": "2026-12-30T01:00:00Z",
-"kind": "goal",
-"side": "o",
-"line": 0.5,
-"name": "mitch marner",
-"lab": "Mitch Marner to score",
-"p": 0.311,
-"price": 216,
-"book": "Novig"
-},
-{
-"gid": "2026020631",
-"start": "2026-12-30T01:00:00Z",
-"kind": "total",
-"side": "over",
-"line": 5.5,
-"name": null,
-"lab": "VGK-CHI over 5.5",
-"p": 0.5582,
-"price": -141,
-"book": "Poly US"
-}
-],
-"p": 0.20414,
-"d": 4.898,
-"first": "2026-12-30T01:00:00+00:00",
-"res": null
-},
-{
-"card": "Same-game combos (experimental)",
-"tier": "Goal + over 5.5",
+"tier": "3+ shots + goal",
 "legs": [
 {
 "gid": "2026020631",
@@ -1230,18 +1196,52 @@
 {
 "gid": "2026020631",
 "start": "2026-12-30T01:00:00Z",
-"kind": "total",
-"side": "over",
-"line": 5.5,
-"name": null,
-"lab": "VGK-CHI over 5.5",
-"p": 0.5582,
-"price": -141,
-"book": "Poly US"
+"kind": "sog",
+"side": "o",
+"line": 2.5,
+"name": "frank nazar",
+"lab": "Frank Nazar 3+ shots",
+"p": 0.3821,
+"price": 140,
+"book": "Caesars"
 }
 ],
-"p": 0.19847,
-"d": 5.039,
+"p": 0.17941,
+"d": 5.574,
+"first": "2026-12-30T01:00:00+00:00",
+"res": null
+},
+{
+"card": "Same-game combos (experimental)",
+"tier": "Goal + win",
+"legs": [
+{
+"gid": "2026020631",
+"start": "2026-12-30T01:00:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "frank nazar",
+"lab": "Frank Nazar to score",
+"p": 0.2951,
+"price": 237,
+"book": "Novig"
+},
+{
+"gid": "2026020631",
+"start": "2026-12-30T01:00:00Z",
+"kind": "ml",
+"side": "home",
+"line": null,
+"name": null,
+"lab": "CHI moneyline",
+"p": 0.4479,
+"price": 148,
+"book": "Novig"
+}
+],
+"p": 0.17194,
+"d": 5.816,
 "first": "2026-12-30T01:00:00+00:00",
 "res": null
 },
@@ -1270,7 +1270,7 @@
 "name": null,
 "lab": "SJS moneyline",
 "p": 0.4516,
-"price": 118,
+"price": 121,
 "book": "Novig"
 }
 ],
@@ -1610,7 +1610,7 @@
 "name": null,
 "lab": "NJD moneyline",
 "p": 0.5,
-"price": 109,
+"price": 111,
 "book": "Novig"
 }
 ],
@@ -1961,12 +1961,12 @@
 "line": 1.5,
 "name": "nick robertson",
 "lab": "Nick Robertson under 1.5 shots",
-"p": 0.5927,
+"p": 0.5901,
 "price": -117,
 "book": "Novig"
 }
 ],
-"p": 0.20303,
+"p": 0.20214,
 "d": 7.259,
 "first": "2026-12-30T00:00:00+00:00",
 "res": null
@@ -1988,16 +1988,16 @@
 "book": "Hard Rock"
 },
 {
-"gid": "2026020628",
-"start": "2026-12-30T00:00:00Z",
+"gid": "2026020634",
+"start": "2026-12-30T02:00:00Z",
 "kind": "sog",
 "side": "u",
-"line": 1.5,
-"name": "ilya mikheyev",
-"lab": "Ilya Mikheyev under 1.5 shots",
-"p": 0.5656,
-"price": 105,
-"book": "Hard Rock"
+"line": 2.5,
+"name": "dougie hamilton",
+"lab": "Dougie Hamilton under 2.5 shots",
+"p": 0.5719,
+"price": -106,
+"book": "Novig"
 },
 {
 "gid": "2026020635",
@@ -2008,12 +2008,12 @@
 "name": null,
 "lab": "PHI-SEA under 6.5",
 "p": 0.5766,
-"price": -114,
+"price": -112,
 "book": "Novig"
 }
 ],
-"p": 0.19752,
-"d": 7.347,
+"p": 0.19971,
+"d": 7.023,
 "first": "2026-12-30T00:00:00+00:00",
 "res": null
 },
@@ -2022,16 +2022,16 @@
 "tier": "+250 to +600",
 "legs": [
 {
-"gid": "2026020628",
+"gid": "2026020629",
 "start": "2026-12-30T00:00:00Z",
 "kind": "sog",
 "side": "o",
 "line": 1.5,
-"name": "max crozier",
-"lab": "Max Crozier over 1.5 shots",
-"p": 0.5158,
-"price": 150,
-"book": "MGM"
+"name": "justin faulk",
+"lab": "Justin Faulk over 1.5 shots",
+"p": 0.5243,
+"price": -105,
+"book": "theScore"
 },
 {
 "gid": "2026020636",
@@ -2042,12 +2042,46 @@
 "name": null,
 "lab": "ANA moneyline",
 "p": 0.5455,
-"price": -104,
-"book": "Novig"
+"price": -103,
+"book": "ProphetX"
 }
 ],
-"p": 0.28135,
-"d": 4.904,
+"p": 0.28602,
+"d": 3.848,
+"first": "2026-12-30T00:00:00+00:00",
+"res": null
+},
+{
+"card": "Shots + moneyline parlays",
+"tier": "+250 to +600",
+"legs": [
+{
+"gid": "2026020628",
+"start": "2026-12-30T00:00:00Z",
+"kind": "ml",
+"side": "home",
+"line": null,
+"name": null,
+"lab": "TBL moneyline",
+"p": 0.5406,
+"price": -114,
+"book": "ProphetX"
+},
+{
+"gid": "2026020629",
+"start": "2026-12-30T00:00:00Z",
+"kind": "sog",
+"side": "o",
+"line": 1.5,
+"name": "justin faulk",
+"lab": "Justin Faulk over 1.5 shots",
+"p": 0.5243,
+"price": -105,
+"book": "theScore"
+}
+],
+"p": 0.28346,
+"d": 3.665,
 "first": "2026-12-30T00:00:00+00:00",
 "res": null
 },
