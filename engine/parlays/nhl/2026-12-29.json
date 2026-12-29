@@ -2,7 +2,7 @@
 "sport": "nhl",
 "date": "2026-12-29",
 "lock": "2026-12-30T00:00:00+00:00",
-"frozen_at": "2026-12-29T18:39:20.416Z",
+"frozen_at": "2026-12-29T18:54:57.310Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -1093,8 +1093,8 @@
 "name": null,
 "lab": "CGY moneyline",
 "p": 0.5453,
-"price": -124,
-"book": "Novig"
+"price": -125,
+"book": "Hard Rock"
 }
 ],
 "p": 0.21711,
@@ -1365,7 +1365,7 @@
 "name": null,
 "lab": "NJD moneyline",
 "p": 0.5142,
-"price": -104,
+"price": 103,
 "book": "Novig"
 }
 ],
@@ -1399,8 +1399,8 @@
 "name": null,
 "lab": "UTA moneyline",
 "p": 0.4858,
-"price": -108,
-"book": "Novig"
+"price": -110,
+"book": "Hard Rock"
 }
 ],
 "p": 0.2067,
@@ -1433,8 +1433,8 @@
 "name": null,
 "lab": "UTA moneyline",
 "p": 0.4858,
-"price": -108,
-"book": "Novig"
+"price": -110,
+"book": "Hard Rock"
 }
 ],
 "p": 0.20403,
@@ -1454,7 +1454,7 @@
 "line": 0.5,
 "name": "travis konecny",
 "lab": "Travis Konecny to score",
-"p": 0.2591,
+"p": 0.2845,
 "price": 249,
 "book": "Novig"
 },
@@ -1471,8 +1471,8 @@
 "book": "Novig"
 }
 ],
-"p": 0.18124,
-"d": 5.517,
+"p": 0.19895,
+"d": 5.027,
 "first": "2026-12-30T02:40:00+00:00",
 "res": null
 },
@@ -1488,7 +1488,7 @@
 "line": 0.5,
 "name": "tyson foerster",
 "lab": "Tyson Foerster to score",
-"p": 0.2457,
+"p": 0.2711,
 "price": 262,
 "book": "Novig"
 },
@@ -1505,8 +1505,42 @@
 "book": "Novig"
 }
 ],
-"p": 0.17251,
-"d": 5.797,
+"p": 0.19035,
+"d": 5.253,
+"first": "2026-12-30T02:40:00+00:00",
+"res": null
+},
+{
+"card": "Same-game combos (experimental)",
+"tier": "3+ shots + goal",
+"legs": [
+{
+"gid": "2026020635",
+"start": "2026-12-30T02:40:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "travis konecny",
+"lab": "Travis Konecny to score",
+"p": 0.2845,
+"price": 249,
+"book": "Novig"
+},
+{
+"gid": "2026020635",
+"start": "2026-12-30T02:40:00Z",
+"kind": "sog",
+"side": "o",
+"line": 2.5,
+"name": "travis konecny",
+"lab": "Travis Konecny 3+ shots",
+"p": 0.3318,
+"price": 145,
+"book": "Hard Rock"
+}
+],
+"p": 0.16987,
+"d": 5.887,
 "first": "2026-12-30T02:40:00+00:00",
 "res": null
 },
@@ -1522,7 +1556,7 @@
 "line": 0.5,
 "name": "jared mccann",
 "lab": "Jared McCann to score",
-"p": 0.2619,
+"p": 0.2679,
 "price": 262,
 "book": "Novig"
 },
@@ -1539,42 +1573,8 @@
 "book": "Hard Rock"
 }
 ],
-"p": 0.16383,
-"d": 6.104,
-"first": "2026-12-30T02:40:00+00:00",
-"res": null
-},
-{
-"card": "Same-game combos (experimental)",
-"tier": "Goal + win",
-"legs": [
-{
-"gid": "2026020635",
-"start": "2026-12-30T02:40:00Z",
-"kind": "goal",
-"side": "o",
-"line": 0.5,
-"name": "jared mccann",
-"lab": "Jared McCann to score",
-"p": 0.2619,
-"price": 262,
-"book": "Novig"
-},
-{
-"gid": "2026020635",
-"start": "2026-12-30T02:40:00Z",
-"kind": "ml",
-"side": "home",
-"line": null,
-"name": null,
-"lab": "SEA moneyline",
-"p": 0.4566,
-"price": 116,
-"book": "Novig"
-}
-],
-"p": 0.16164,
-"d": 6.187,
+"p": 0.16764,
+"d": 5.965,
 "first": "2026-12-30T02:40:00+00:00",
 "res": null
 },
@@ -1603,7 +1603,7 @@
 "name": null,
 "lab": "ANA moneyline",
 "p": 0.5455,
-"price": -104,
+"price": -106,
 "book": "Novig"
 }
 ],
@@ -1705,7 +1705,7 @@
 "name": null,
 "lab": "ANA moneyline",
 "p": 0.5455,
-"price": -104,
+"price": -106,
 "book": "Novig"
 }
 ],
@@ -1755,7 +1755,7 @@
 "book": "Hard Rock"
 }
 ],
-"p": 0.20061,
+"p": 0.20062,
 "d": 7.026,
 "first": "2026-12-30T00:00:00+00:00",
 "res": null
@@ -1796,12 +1796,12 @@
 "line": 1.5,
 "name": "nick robertson",
 "lab": "Nick Robertson under 1.5 shots",
-"p": 0.5925,
+"p": 0.5899,
 "price": -117,
 "book": "Novig"
 }
 ],
-"p": 0.19544,
+"p": 0.1946,
 "d": 7.108,
 "first": "2026-12-30T00:00:00+00:00",
 "res": null
@@ -1818,7 +1818,7 @@
 "line": 1.5,
 "name": "jamie benn",
 "lab": "Jamie Benn under 1.5 shots",
-"p": 0.5374,
+"p": 0.5366,
 "price": 109,
 "book": "Novig"
 },
@@ -1842,12 +1842,12 @@
 "line": 1.5,
 "name": "nick robertson",
 "lab": "Nick Robertson under 1.5 shots",
-"p": 0.5925,
+"p": 0.5899,
 "price": -117,
 "book": "Novig"
 }
 ],
-"p": 0.19362,
+"p": 0.19249,
 "d": 7.107,
 "first": "2026-12-30T00:00:00+00:00",
 "res": null
@@ -1864,7 +1864,7 @@
 "line": 1.5,
 "name": "taylor hall",
 "lab": "Taylor Hall over 1.5 shots",
-"p": 0.5485,
+"p": 0.5492,
 "price": -119,
 "book": "Novig"
 },
@@ -1877,12 +1877,12 @@
 "name": null,
 "lab": "ANA moneyline",
 "p": 0.5455,
-"price": -104,
+"price": -106,
 "book": "Novig"
 }
 ],
-"p": 0.29922,
-"d": 3.61,
+"p": 0.29957,
+"d": 3.577,
 "first": "2026-12-30T00:00:00+00:00",
 "pick": "core",
 "res": null
@@ -1899,7 +1899,7 @@
 "line": 1.5,
 "name": "taylor hall",
 "lab": "Taylor Hall over 1.5 shots",
-"p": 0.5485,
+"p": 0.5492,
 "price": -119,
 "book": "Novig"
 },
@@ -1912,12 +1912,12 @@
 "name": null,
 "lab": "NJD moneyline",
 "p": 0.5142,
-"price": -103,
+"price": 105,
 "book": "ProphetX"
 }
 ],
-"p": 0.28206,
-"d": 3.627,
+"p": 0.2824,
+"d": 3.773,
 "first": "2026-12-30T00:00:00+00:00",
 "res": null
 },
@@ -1946,12 +1946,12 @@
 "name": null,
 "lab": "ANA moneyline",
 "p": 0.5455,
-"price": -104,
+"price": -106,
 "book": "Novig"
 }
 ],
 "p": 0.26918,
-"d": 4.217,
+"d": 4.178,
 "first": "2026-12-30T00:00:00+00:00",
 "res": null
 },
