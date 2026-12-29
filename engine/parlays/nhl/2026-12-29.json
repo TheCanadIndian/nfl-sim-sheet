@@ -2,7 +2,7 @@
 "sport": "nhl",
 "date": "2026-12-29",
 "lock": "2026-12-30T00:00:00+00:00",
-"frozen_at": "2026-12-29T17:10:11.472Z",
+"frozen_at": "2026-12-29T17:25:19.810Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -568,13 +568,13 @@
 "line": 5.5,
 "name": null,
 "lab": "NSH-TBL over 5.5",
-"p": 0.533,
+"p": 0.5333,
 "price": -121,
 "book": "Novig"
 }
 ],
-"p": 0.25808,
-"d": 3.875,
+"p": 0.25826,
+"d": 3.872,
 "first": "2026-12-30T00:00:00+00:00",
 "res": null
 },
@@ -636,13 +636,13 @@
 "line": 5.5,
 "name": null,
 "lab": "DET-NYR over 5.5",
-"p": 0.5405,
+"p": 0.5396,
 "price": -130,
 "book": "Hard Rock"
 }
 ],
-"p": 0.23124,
-"d": 4.324,
+"p": 0.23085,
+"d": 4.332,
 "first": "2026-12-30T00:00:00+00:00",
 "res": null
 },
@@ -1283,7 +1283,7 @@
 "name": null,
 "lab": "NJD moneyline",
 "p": 0.5055,
-"price": -104,
+"price": -106,
 "book": "Novig"
 }
 ],
@@ -1555,7 +1555,7 @@
 "name": null,
 "lab": "ANA moneyline",
 "p": 0.519,
-"price": -104,
+"price": -106,
 "book": "Novig"
 }
 ],
@@ -1657,7 +1657,7 @@
 "name": null,
 "lab": "ANA moneyline",
 "p": 0.519,
-"price": -104,
+"price": -106,
 "book": "Novig"
 }
 ],
@@ -1721,12 +1721,12 @@
 "start": "2026-12-30T00:00:00Z",
 "kind": "sog",
 "side": "u",
-"line": 1.5,
-"name": "chris kreider",
-"lab": "Chris Kreider under 1.5 shots",
-"p": 0.5889,
-"price": -110,
-"book": "Novig"
+"line": 2.5,
+"name": "adam fantilli",
+"lab": "Adam Fantilli under 2.5 shots",
+"p": 0.617,
+"price": -115,
+"book": "Hard Rock"
 },
 {
 "gid": "2026020627",
@@ -1734,11 +1734,11 @@
 "kind": "sog",
 "side": "u",
 "line": 1.5,
-"name": "justin hryckowian",
-"lab": "Justin Hryckowian under 1.5 shots",
-"p": 0.6195,
-"price": 110,
-"book": "Hard Rock"
+"name": "jamie benn",
+"lab": "Jamie Benn under 1.5 shots",
+"p": 0.5897,
+"price": 109,
+"book": "Novig"
 },
 {
 "gid": "2026020628",
@@ -1753,8 +1753,42 @@
 "book": "Hard Rock"
 }
 ],
-"p": 0.22201,
-"d": 7.654,
+"p": 0.22147,
+"d": 7.46,
+"first": "2026-12-30T00:00:00+00:00",
+"res": null
+},
+{
+"card": "Shots + moneyline parlays",
+"tier": "+250 to +600",
+"legs": [
+{
+"gid": "2026020628",
+"start": "2026-12-30T00:00:00Z",
+"kind": "ml",
+"side": "home",
+"line": null,
+"name": null,
+"lab": "TBL moneyline",
+"p": 0.5806,
+"price": -114,
+"book": "ProphetX"
+},
+{
+"gid": "2026020629",
+"start": "2026-12-30T00:00:00Z",
+"kind": "sog",
+"side": "o",
+"line": 1.5,
+"name": "vladimir tarasenko",
+"lab": "Vladimir Tarasenko over 1.5 shots",
+"p": 0.5527,
+"price": -115,
+"book": "MGM"
+}
+],
+"p": 0.32092,
+"d": 3.51,
 "first": "2026-12-30T00:00:00+00:00",
 "res": null
 },
@@ -1770,7 +1804,7 @@
 "line": 1.5,
 "name": "moritz seider",
 "lab": "Moritz Seider over 1.5 shots",
-"p": 0.5765,
+"p": 0.5761,
 "price": -121,
 "book": "Novig"
 },
@@ -1784,46 +1818,11 @@
 "lab": "ANA moneyline",
 "p": 0.519,
 "price": -104,
-"book": "Novig"
+"book": "ProphetX"
 }
 ],
-"p": 0.29918,
+"p": 0.299,
 "d": 3.583,
-"first": "2026-12-30T00:00:00+00:00",
-"pick": "core",
-"res": null
-},
-{
-"card": "Shots + moneyline parlays",
-"tier": "+250 to +600",
-"legs": [
-{
-"gid": "2026020629",
-"start": "2026-12-30T00:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 1.5,
-"name": "vladimir tarasenko",
-"lab": "Vladimir Tarasenko over 1.5 shots",
-"p": 0.5527,
-"price": -115,
-"book": "MGM"
-},
-{
-"gid": "2026020636",
-"start": "2026-12-30T03:00:00Z",
-"kind": "ml",
-"side": "home",
-"line": null,
-"name": null,
-"lab": "ANA moneyline",
-"p": 0.519,
-"price": -104,
-"book": "Novig"
-}
-],
-"p": 0.28687,
-"d": 3.667,
 "first": "2026-12-30T00:00:00+00:00",
 "res": null
 },
@@ -1866,6 +1865,52 @@
 "tier": "+600 to +1500",
 "legs": [
 {
+"gid": "2026020628",
+"start": "2026-12-30T00:00:00Z",
+"kind": "ml",
+"side": "home",
+"line": null,
+"name": null,
+"lab": "TBL moneyline",
+"p": 0.5806,
+"price": -114,
+"book": "ProphetX"
+},
+{
+"gid": "2026020629",
+"start": "2026-12-30T00:00:00Z",
+"kind": "sog",
+"side": "o",
+"line": 1.5,
+"name": "moritz seider",
+"lab": "Moritz Seider over 1.5 shots",
+"p": 0.5761,
+"price": -121,
+"book": "Novig"
+},
+{
+"gid": "2026020632",
+"start": "2026-12-30T01:00:00Z",
+"kind": "sog",
+"side": "o",
+"line": 1.5,
+"name": "zayne parekh",
+"lab": "Zayne Parekh over 1.5 shots",
+"p": 0.4931,
+"price": 109,
+"book": "Novig"
+}
+],
+"p": 0.16495,
+"d": 7.166,
+"first": "2026-12-30T00:00:00+00:00",
+"res": null
+},
+{
+"card": "Shots + moneyline parlays",
+"tier": "+600 to +1500",
+"legs": [
+{
 "gid": "2026020631",
 "start": "2026-12-30T01:00:00Z",
 "kind": "ml",
@@ -1893,86 +1938,6 @@
 "p": 0.16339,
 "d": 7.038,
 "first": "2026-12-30T01:00:00+00:00",
-"res": null
-},
-{
-"card": "Shots + moneyline parlays",
-"tier": "+600 to +1500",
-"legs": [
-{
-"gid": "2026020628",
-"start": "2026-12-30T00:00:00Z",
-"kind": "ml",
-"side": "home",
-"line": null,
-"name": null,
-"lab": "TBL moneyline",
-"p": 0.5806,
-"price": -116,
-"book": "ProphetX"
-},
-{
-"gid": "2026020629",
-"start": "2026-12-30T00:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 1.5,
-"name": "moritz seider",
-"lab": "Moritz Seider over 1.5 shots",
-"p": 0.5765,
-"price": -121,
-"book": "Novig"
-},
-{
-"gid": "2026020630",
-"start": "2026-12-30T00:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 1.5,
-"name": "kandre miller",
-"lab": "Kandre Miller over 1.5 shots",
-"p": 0.482,
-"price": 115,
-"book": "MGM"
-}
-],
-"p": 0.16132,
-"d": 7.312,
-"first": "2026-12-30T00:00:00+00:00",
-"res": null
-},
-{
-"card": "Shots + moneyline parlays",
-"tier": "Best shot",
-"legs": [
-{
-"gid": "2026020628",
-"start": "2026-12-30T00:00:00Z",
-"kind": "ml",
-"side": "home",
-"line": null,
-"name": null,
-"lab": "TBL moneyline",
-"p": 0.5806,
-"price": -116,
-"book": "ProphetX"
-},
-{
-"gid": "2026020630",
-"start": "2026-12-30T00:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 1.5,
-"name": "kandre miller",
-"lab": "Kandre Miller over 1.5 shots",
-"p": 0.482,
-"price": 115,
-"book": "MGM"
-}
-],
-"p": 0.27985,
-"d": 4.003,
-"first": "2026-12-30T00:00:00+00:00",
 "res": null
 },
 {
