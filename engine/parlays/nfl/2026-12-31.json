@@ -2,7 +2,7 @@
 "sport": "nfl",
 "date": "2026-12-31",
 "lock": "2027-01-01T01:15:00+00:00",
-"frozen_at": "2026-12-30T03:29:52.435Z",
+"frozen_at": "2026-12-30T09:08:50.615Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -10,40 +10,6 @@
 ],
 "final_at": "2026-12-31T23:15:00+00:00",
 "parlays": [
-{
-"card": "Parlays by payout (your books)",
-"tier": "+250 to +600",
-"legs": [
-{
-"gid": "2026_17_BUF_MIA",
-"start": "2027-01-03T13:00:00",
-"kind": "rec",
-"side": "o",
-"line": 1.5,
-"name": "kevin coleman",
-"lab": "Kevin Coleman over 1.5 receptions",
-"p": 0.5423,
-"price": 100,
-"book": "Hard Rock"
-},
-{
-"gid": "2026_17_BAL_CIN",
-"start": "2026-12-31T20:15:00",
-"kind": "rec",
-"side": "o",
-"line": 3.5,
-"name": "mark andrews",
-"lab": "Mark Andrews over 3.5 receptions",
-"p": 0.4614,
-"price": 128,
-"book": "Novig"
-}
-],
-"p": 0.25021,
-"d": 4.56,
-"first": "2027-01-01T01:15:00+00:00",
-"pick": "core"
-},
 {
 "card": "Same-game parlays",
 "tier": "Most likely \u00b7 5 legs",
@@ -1854,6 +1820,47 @@
 "first": "2027-01-01T01:15:00+00:00"
 },
 {
+"card": "Sweet-spot edge parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "2026_17_KC_LAC",
+"start": "2027-01-03T01:00:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "xavier worthy",
+"lab": "Xavier Worthy over 1.5 receptions",
+"p": 0.4258,
+"price": 155,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.0859,
+"fair": 0.3725,
+"main": true
+},
+{
+"gid": "2026_17_BAL_CIN",
+"start": "2027-01-01T01:15:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 3.5,
+"name": "mark andrews",
+"lab": "Mark Andrews over 3.5 receptions",
+"p": 0.4763,
+"price": 125,
+"book": "Hard Rock",
+"sport": "nfl",
+"edge": 0.0716,
+"fair": 0.4357,
+"main": true
+}
+],
+"p": 0.20281,
+"d": 5.737,
+"first": "2027-01-01T01:15:00+00:00"
+},
+{
 "card": "NFL edge straights (experimental)",
 "tier": "straight",
 "legs": [
@@ -1865,17 +1872,17 @@
 "line": 3.5,
 "name": "mark andrews",
 "lab": "Mark Andrews over 3.5 receptions",
-"p": 0.4637,
-"price": 128,
-"book": "Novig",
+"p": 0.4763,
+"price": 125,
+"book": "Hard Rock",
 "sport": "nfl",
-"edge": 0.0572,
-"fair": 0.4189,
+"edge": 0.0716,
+"fair": 0.4357,
 "main": true
 }
 ],
-"p": 0.4637,
-"d": 2.28,
+"p": 0.4763,
+"d": 2.25,
 "first": "2027-01-01T01:15:00+00:00",
 "pick": "straight"
 }
