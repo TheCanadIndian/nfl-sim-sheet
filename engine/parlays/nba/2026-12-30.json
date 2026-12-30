@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-30",
 "lock": "2026-12-31T00:00:00+00:00",
-"frozen_at": "2026-12-30T20:12:37.228Z",
+"frozen_at": "2026-12-30T20:17:48.524Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -63,14 +63,14 @@
 {
 "gid": "401910220",
 "start": "2026-12-31T00:00Z",
-"kind": "ast",
+"kind": "reb",
 "side": "o",
-"line": 5.5,
-"name": "jeremiah fears",
-"lab": "Jeremiah Fears 6+ ast",
-"p": 0.3586,
-"price": 210,
-"book": "Hard Rock",
+"line": 3.5,
+"name": "isaiah joe",
+"lab": "Isaiah Joe 4+ reb",
+"p": 0.4093,
+"price": 170,
+"book": "Novig",
 "f": [
 "usage",
 "rotation",
@@ -96,8 +96,8 @@
 ]
 }
 ],
-"p": 0.10393,
-"d": 11.625,
+"p": 0.11861,
+"d": 10.125,
 "first": "2026-12-31T00:00:00+00:00",
 "pick": "core",
 "res": null
@@ -109,14 +109,14 @@
 {
 "gid": "401910220",
 "start": "2026-12-31T00:00Z",
-"kind": "ast",
+"kind": "reb",
 "side": "o",
-"line": 5.5,
-"name": "jeremiah fears",
-"lab": "Jeremiah Fears 6+ ast",
-"p": 0.3586,
-"price": 210,
-"book": "Hard Rock",
+"line": 3.5,
+"name": "isaiah joe",
+"lab": "Isaiah Joe 4+ reb",
+"p": 0.4093,
+"price": 170,
+"book": "Novig",
 "f": [
 "usage",
 "rotation",
@@ -159,8 +159,8 @@
 ]
 }
 ],
-"p": 0.02924,
-"d": 41.292,
+"p": 0.03338,
+"d": 35.964,
 "first": "2026-12-31T00:00:00+00:00",
 "pick": "longshot",
 "res": null
@@ -172,14 +172,14 @@
 {
 "gid": "401910220",
 "start": "2026-12-31T00:00Z",
-"kind": "reb",
+"kind": "ast",
 "side": "o",
-"line": 3.5,
-"name": "isaiah joe",
-"lab": "Isaiah Joe 4+ reb",
-"p": 0.4093,
-"price": 166,
-"book": "Kalshi",
+"line": 5.5,
+"name": "jeremiah fears",
+"lab": "Jeremiah Fears 6+ ast",
+"p": 0.3555,
+"price": 210,
+"book": "Hard Rock",
 "f": [
 "usage",
 "rotation",
@@ -222,8 +222,8 @@
 ]
 }
 ],
-"p": 0.04379,
-"d": 25.688,
+"p": 0.03804,
+"d": 29.937,
 "first": "2026-12-31T00:00:00+00:00",
 "pick": "longshot",
 "res": null
@@ -499,6 +499,77 @@
 },
 {
 "card": "Sharp move parlays (experimental)",
+"tier": "3 legs",
+"legs": [
+{
+"gid": "401910221",
+"start": "2026-12-31T00:30Z",
+"kind": "ast",
+"side": "o",
+"line": 9.5,
+"name": "trae young",
+"lab": "Trae Young over 9.5 assists",
+"p": 0.3914,
+"fair": 0.3922,
+"price": 185,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.1155,
+"v": [
+"Pinnacle odds drop",
+"consensus odds drop",
+"one rung above the main line (8.5)"
+]
+},
+{
+"gid": "401910220",
+"start": "2026-12-31T00:00Z",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "jeremiah fears",
+"lab": "Jeremiah Fears over 5.5 assists",
+"p": 0.3555,
+"fair": 0.3542,
+"price": 210,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.1021,
+"v": [
+"Pinnacle odds drop",
+"consensus odds drop",
+"one rung above the main line (4.5)"
+]
+},
+{
+"gid": "401910224",
+"start": "2026-12-31T02:00Z",
+"kind": "ast",
+"side": "o",
+"line": 6.5,
+"name": "josh hart",
+"lab": "Josh Hart over 6.5 assists",
+"p": 0.3176,
+"fair": 0.3217,
+"price": 230,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.048,
+"v": [
+"Pinnacle odds drop",
+"consensus line up",
+"one rung above the main line (5.5)",
+"LC"
+]
+}
+],
+"p": 0.04469,
+"d": 29.155,
+"first": "2026-12-31T00:00:00+00:00",
+"res": null
+},
+{
+"card": "Sharp move parlays (experimental)",
 "tier": "2 legs",
 "legs": [
 {
@@ -734,6 +805,54 @@
 ],
 "p": 0.18849,
 "d": 5.288,
+"first": "2026-12-31T00:00:00+00:00",
+"res": null
+},
+{
+"card": "Study-pick parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910220",
+"start": "2026-12-31T00:00:00+00:00",
+"kind": "reb",
+"side": "o",
+"line": 6.5,
+"name": "derik queen",
+"lab": "Derik Queen over 6.5 rebounds",
+"p": 0.4367,
+"fair": 0.4367,
+"price": 165,
+"book": "Hard Rock",
+"sport": "nba",
+"grp": "cr",
+"v": [
+"consensus line up + odds drop",
+"Pinnacle higher-rung outlier"
+]
+},
+{
+"gid": "401910225",
+"start": "2026-12-31T03:00:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 4.5,
+"name": "kevin durant",
+"lab": "Kevin Durant over 4.5 assists",
+"p": 0.425,
+"fair": 0.425,
+"price": 135,
+"book": "Hard Rock",
+"sport": "nba",
+"grp": "cs",
+"v": [
+"consensus line up + odds drop",
+"soft matchup (6%+) on this stat"
+]
+}
+],
+"p": 0.1856,
+"d": 6.228,
 "first": "2026-12-31T00:00:00+00:00",
 "res": null
 }
