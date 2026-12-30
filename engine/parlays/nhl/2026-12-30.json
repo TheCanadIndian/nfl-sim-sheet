@@ -2,7 +2,7 @@
 "sport": "nhl",
 "date": "2026-12-30",
 "lock": "2026-12-30T21:00:00+00:00",
-"frozen_at": "2026-12-30T15:41:02.568Z",
+"frozen_at": "2026-12-30T15:52:40.438Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -893,57 +893,10 @@
 "start": "2026-12-30T21:00:00Z",
 "kind": "sog",
 "side": "o",
-"line": 1.5,
-"name": "ilya protas",
-"lab": "Ilya Protas over 1.5 shots",
-"p": 0.4629,
-"price": 121,
-"book": "Novig"
-},
-{
-"gid": "2026020639",
-"start": "2026-12-31T00:30:00Z",
-"kind": "ml",
-"side": "home",
-"line": null,
-"name": null,
-"lab": "BOS moneyline",
-"p": 0.4707,
-"price": 121,
-"book": "Novig"
-},
-{
-"gid": "2026020640",
-"start": "2026-12-31T02:30:00Z",
-"kind": "ml",
-"side": "home",
-"line": null,
-"name": null,
-"lab": "VAN moneyline",
-"p": 0.5062,
-"price": -102,
-"book": "Novig"
-}
-],
-"p": 0.1103,
-"d": 9.672,
-"first": "2026-12-30T21:00:00+00:00",
-"pick": "core",
-"res": null
-},
-{
-"card": "Shots + moneyline parlays",
-"tier": "+600 to +1500",
-"legs": [
-{
-"gid": "2026020637",
-"start": "2026-12-30T21:00:00Z",
-"kind": "sog",
-"side": "o",
 "line": 3.5,
 "name": "matthew schaefer",
 "lab": "Matthew Schaefer over 3.5 shots",
-"p": 0.4619,
+"p": 0.4608,
 "price": 123,
 "book": "Novig"
 },
@@ -972,8 +925,55 @@
 "book": "Novig"
 }
 ],
-"p": 0.11006,
+"p": 0.1098,
 "d": 9.76,
+"first": "2026-12-30T21:00:00+00:00",
+"pick": "core",
+"res": null
+},
+{
+"card": "Shots + moneyline parlays",
+"tier": "+600 to +1500",
+"legs": [
+{
+"gid": "2026020637",
+"start": "2026-12-30T21:00:00Z",
+"kind": "sog",
+"side": "o",
+"line": 1.5,
+"name": "ilya protas",
+"lab": "Ilya Protas over 1.5 shots",
+"p": 0.4592,
+"price": 121,
+"book": "Novig"
+},
+{
+"gid": "2026020639",
+"start": "2026-12-31T00:30:00Z",
+"kind": "ml",
+"side": "home",
+"line": null,
+"name": null,
+"lab": "BOS moneyline",
+"p": 0.4707,
+"price": 121,
+"book": "Novig"
+},
+{
+"gid": "2026020640",
+"start": "2026-12-31T02:30:00Z",
+"kind": "ml",
+"side": "home",
+"line": null,
+"name": null,
+"lab": "VAN moneyline",
+"p": 0.5062,
+"price": -102,
+"book": "Novig"
+}
+],
+"p": 0.10943,
+"d": 9.672,
 "first": "2026-12-30T21:00:00+00:00",
 "pick": "core",
 "res": null
@@ -1044,66 +1044,6 @@
 "p": 0.02988,
 "d": 27.182,
 "first": "2026-12-31T02:30:00+00:00",
-"res": null
-},
-{
-"card": "Confluence parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "2026020637",
-"start": "2026-12-30T21:00:00Z",
-"kind": "goal",
-"side": "o",
-"line": 0.5,
-"name": "matthew schaefer",
-"lab": "Matthew Schaefer to score",
-"p": 0.2975,
-"price": 276,
-"book": "Novig",
-"f": [
-"usage",
-"pp1",
-"goalie"
-],
-"v": [
-"usage",
-"pp1",
-"goalie",
-"lc"
-],
-"sport": "nhl",
-"edge": 0.1021
-},
-{
-"gid": "2026020638",
-"start": "2026-12-31T00:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 2.5,
-"name": "sam reinhart",
-"lab": "Sam Reinhart 3+ shots",
-"p": 0.4663,
-"price": 105,
-"book": "Novig",
-"f": [
-"usage",
-"pp1",
-"goalie"
-],
-"v": [
-"usage",
-"pp1",
-"goalie",
-"our model above fair"
-],
-"sport": "nhl",
-"edge": 0.0089
-}
-],
-"p": 0.13872,
-"d": 7.708,
-"first": "2026-12-30T21:00:00+00:00",
 "res": null
 }
 ],
