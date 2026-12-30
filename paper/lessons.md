@@ -96,3 +96,4 @@
 - **2026-12-28 evening:** skipped Monday night. NBA edges are Hard Rock alts after moves or ours = fair; NHL edges are sub-25% goal longshots. Record 3 of 33 settled parlays (-67%).
 - **2026-12-29:** Tuesday 11:30 run: no games before 6 PM ET (9 NBA, 11 NHL, all 7 PM or later), so no bets. Record unchanged, 3 of 33 settled parlays.
 - **2026-12-29 evening:** skipped Tuesday. Hard Rock alts after moves on NBA, LC-tag goal longshots under 25% on NHL, SOG gap 1 pt. Record 3 of 33 settled parlays (-67%).
+- **2026-12-30:** Wednesday 11:30 run: no games before 6 PM ET (6 NBA from 7 PM; NHL evening), so no bets. Record unchanged, 3 of 33 settled parlays.
