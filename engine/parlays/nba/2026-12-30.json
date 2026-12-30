@@ -1,8 +1,8 @@
 {
 "sport": "nba",
 "date": "2026-12-30",
-"lock": "2026-12-31T00:30:00+00:00",
-"frozen_at": "2026-12-30T23:12:51.021Z",
+"lock": "2026-12-31T00:00:00+00:00",
+"frozen_at": "2026-12-30T23:18:27.878Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -22,7 +22,7 @@
 "line": 4.5,
 "name": "jaylen brown",
 "lab": "Jaylen Brown 5+ ast",
-"p": 0.3632,
+"p": 0.3709,
 "price": 275,
 "book": "Hard Rock",
 "f": [
@@ -35,26 +35,25 @@
 {
 "gid": "401910225",
 "start": "2026-12-31T03:00Z",
-"kind": "fg3m",
+"kind": "ast",
 "side": "o",
-"line": 2.5,
-"name": "jabari smith",
-"lab": "Jabari Smith Jr. 3+ threes",
-"p": 0.3843,
-"price": 165,
+"line": 3.5,
+"name": "gui santos",
+"lab": "Gui Santos 4+ ast",
+"p": 0.3914,
+"price": 190,
 "book": "Hard Rock",
 "f": [
 "usage",
-"matchup",
 "rotation",
-"game"
+"game",
+"price"
 ]
 }
 ],
-"p": 0.1396,
-"d": 9.938,
+"p": 0.14515,
+"d": 10.875,
 "first": "2026-12-31T02:00:00+00:00",
-"pick": "core",
 "res": null
 },
 {
@@ -69,10 +68,11 @@
 "line": 2.5,
 "name": "jakobe walter",
 "lab": "Ja'Kobe Walter 3+ ast",
-"p": 0.3553,
+"p": 0.3592,
 "price": 210,
 "book": "Hard Rock",
 "f": [
+"usage",
 "matchup",
 "rotation",
 "price"
@@ -86,7 +86,7 @@
 "line": 1.5,
 "name": "dejounte murray",
 "lab": "Dejounte Murray 2+ threes",
-"p": 0.3696,
+"p": 0.3697,
 "price": 175,
 "book": "Hard Rock",
 "f": [
@@ -104,7 +104,7 @@
 "line": 3.5,
 "name": "gui santos",
 "lab": "Gui Santos 4+ ast",
-"p": 0.3944,
+"p": 0.3914,
 "price": 190,
 "book": "Hard Rock",
 "f": [
@@ -115,7 +115,7 @@
 ]
 }
 ],
-"p": 0.0518,
+"p": 0.05198,
 "d": 24.723,
 "first": "2026-12-31T00:30:00+00:00",
 "pick": "longshot",
@@ -126,18 +126,18 @@
 "tier": "3-leg",
 "legs": [
 {
-"gid": "401910221",
-"start": "2026-12-31T00:30Z",
-"kind": "ast",
+"gid": "401910220",
+"start": "2026-12-31T00:00Z",
+"kind": "reb",
 "side": "o",
-"line": 2.5,
-"name": "jakobe walter",
-"lab": "Ja'Kobe Walter 3+ ast",
-"p": 0.3553,
-"price": 210,
+"line": 8.5,
+"name": "jalen duren",
+"lab": "Jalen Duren 9+ reb",
+"p": 0.2976,
+"price": 260,
 "book": "Hard Rock",
 "f": [
-"matchup",
+"usage",
 "rotation",
 "price"
 ]
@@ -150,7 +150,7 @@
 "line": 1.5,
 "name": "dejounte murray",
 "lab": "Dejounte Murray 2+ threes",
-"p": 0.3696,
+"p": 0.3697,
 "price": 175,
 "book": "Hard Rock",
 "f": [
@@ -168,7 +168,7 @@
 "line": 2.5,
 "name": "jabari smith",
 "lab": "Jabari Smith Jr. 3+ threes",
-"p": 0.3843,
+"p": 0.3842,
 "price": 165,
 "book": "Hard Rock",
 "f": [
@@ -179,9 +179,9 @@
 ]
 }
 ],
-"p": 0.05047,
-"d": 22.591,
-"first": "2026-12-31T00:30:00+00:00",
+"p": 0.04227,
+"d": 26.235,
+"first": "2026-12-31T00:00:00+00:00",
 "pick": "longshot",
 "res": null
 },
@@ -197,7 +197,7 @@
 "line": 3.5,
 "name": "jaylen brown",
 "lab": "Jaylen Brown over 3.5 assists",
-"p": 0.545,
+"p": 0.5454,
 "price": 130,
 "book": "Hard Rock",
 "f": [
@@ -206,7 +206,7 @@
 "game"
 ],
 "sport": "nba",
-"edge": 0.2536
+"edge": 0.2543
 },
 {
 "gid": "401910225",
@@ -216,7 +216,7 @@
 "line": 4.5,
 "name": "amen thompson",
 "lab": "Amen Thompson over 4.5 assists",
-"p": 0.5327,
+"p": 0.526,
 "price": 120,
 "book": "Hard Rock",
 "f": [
@@ -225,12 +225,58 @@
 "game"
 ],
 "sport": "nba",
-"edge": 0.1719
+"edge": 0.1573
 }
 ],
-"p": 0.29032,
+"p": 0.28688,
 "d": 5.06,
 "first": "2026-12-31T02:00:00+00:00",
+"res": null
+},
+{
+"card": "Learning parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910221",
+"start": "2026-12-31T00:30Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "jakobe walter",
+"lab": "Ja'Kobe Walter over 2.5 threes",
+"p": 0.3898,
+"price": 175,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation"
+],
+"sport": "nba",
+"edge": 0.0719
+},
+{
+"gid": "401910224",
+"start": "2026-12-31T02:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "keyonte george",
+"lab": "Keyonte George over 2.5 threes",
+"p": 0.4485,
+"price": 135,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation"
+],
+"sport": "nba",
+"edge": 0.054
+}
+],
+"p": 0.17483,
+"d": 6.463,
+"first": "2026-12-31T00:30:00+00:00",
 "res": null
 },
 {
@@ -263,7 +309,7 @@
 "pinnacle up"
 ],
 "sport": "nba",
-"edge": 0.0885
+"edge": 0.0887
 },
 {
 "gid": "401910225",
@@ -273,7 +319,7 @@
 "line": 7.5,
 "name": "amen thompson",
 "lab": "Amen Thompson over 7.5 rebounds",
-"p": 0.4952,
+"p": 0.4971,
 "price": 120,
 "book": "Hard Rock",
 "f": [
@@ -290,10 +336,10 @@
 "pinnacle up"
 ],
 "sport": "nba",
-"edge": 0.0805
+"edge": 0.0833
 }
 ],
-"p": 0.24958,
+"p": 0.25054,
 "d": 4.73,
 "first": "2026-12-31T02:00:00+00:00",
 "res": null
@@ -310,12 +356,12 @@
 "line": 4.5,
 "name": "jaylen brown",
 "lab": "Jaylen Brown over 4.5 assists",
-"p": 0.3632,
-"fair": 0.3642,
+"p": 0.3709,
+"fair": 0.3716,
 "price": 275,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.3622,
+"edge": 0.3908,
 "v": [
 "Pinnacle odds drop",
 "consensus line up + odds drop",
@@ -330,12 +376,12 @@
 "line": 5.5,
 "name": "amen thompson",
 "lab": "Amen Thompson over 5.5 assists",
-"p": 0.3795,
+"p": 0.3794,
 "fair": 0.3819,
 "price": 240,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.2902,
+"edge": 0.2901,
 "v": [
 "Pinnacle odds drop",
 "consensus odds drop",
@@ -350,12 +396,12 @@
 "line": 5.5,
 "name": "jaren jackson",
 "lab": "Jaren Jackson Jr. over 5.5 rebounds",
-"p": 0.3351,
+"p": 0.335,
 "fair": 0.3362,
 "price": 200,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0053,
+"edge": 0.0049,
 "v": [
 "Pinnacle odds drop",
 "consensus odds drop",
@@ -363,7 +409,7 @@
 ]
 }
 ],
-"p": 0.04676,
+"p": 0.04771,
 "d": 38.25,
 "first": "2026-12-31T02:00:00+00:00",
 "res": null
@@ -380,12 +426,12 @@
 "line": 5.5,
 "name": "jaren jackson",
 "lab": "Jaren Jackson Jr. over 5.5 rebounds",
-"p": 0.3351,
+"p": 0.335,
 "fair": 0.3362,
 "price": 200,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0053,
+"edge": 0.0049,
 "v": [
 "Pinnacle odds drop",
 "consensus odds drop",
@@ -400,12 +446,12 @@
 "line": 2.5,
 "name": "alex sarr",
 "lab": "Alex Sarr over 2.5 threes",
-"p": 0.2497,
+"p": 0.2493,
 "fair": 0.2477,
 "price": 300,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": -0.0011,
+"edge": -0.0029,
 "v": [
 "Pinnacle odds drop",
 "consensus odds drop",
@@ -424,6 +470,22 @@
 "tier": "3 legs",
 "legs": [
 {
+"gid": "401910221",
+"start": "2026-12-31T00:30:00+00:00",
+"kind": "reb",
+"side": "o",
+"line": 2.5,
+"name": "jamal shead",
+"lab": "Jamal Shead over 2.5 rebounds",
+"p": 0.5532,
+"price": 135,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.2999,
+"fair": 0.5723,
+"main": true
+},
+{
 "gid": "401910225",
 "start": "2026-12-31T03:00:00+00:00",
 "kind": "ast",
@@ -435,25 +497,9 @@
 "price": 240,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.2819,
+"edge": 0.2817,
 "fair": 0.3819,
 "main": false
-},
-{
-"gid": "401910221",
-"start": "2026-12-31T00:30:00+00:00",
-"kind": "reb",
-"side": "o",
-"line": 2.5,
-"name": "jamal shead",
-"lab": "Jamal Shead over 2.5 rebounds",
-"p": 0.5419,
-"price": 135,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.2736,
-"fair": 0.5723,
-"main": true
 },
 {
 "gid": "401910223",
@@ -463,17 +509,65 @@
 "line": 3.5,
 "name": "jaylen brown",
 "lab": "Jaylen Brown over 3.5 assists",
-"p": 0.544,
+"p": 0.5446,
 "price": 130,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.2512,
+"edge": 0.2526,
 "fair": 0.5461,
 "main": true
 }
 ],
-"p": 0.11114,
+"p": 0.11358,
 "d": 18.377,
+"first": "2026-12-31T00:30:00+00:00",
+"res": null
+},
+{
+"card": "Study-pick parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910221",
+"start": "2026-12-31T00:30:00+00:00",
+"kind": "reb",
+"side": "o",
+"line": 8.5,
+"name": "jakob poeltl",
+"lab": "Jakob Poeltl over 8.5 rebounds",
+"p": 0.4685,
+"fair": 0.4685,
+"price": 108,
+"book": "Novig",
+"sport": "nba",
+"grp": "cs",
+"v": [
+"consensus line up + odds drop",
+"soft matchup (6%+) on this stat"
+]
+},
+{
+"gid": "401910225",
+"start": "2026-12-31T03:00:00+00:00",
+"kind": "pts",
+"side": "o",
+"line": 11.5,
+"name": "reed sheppard",
+"lab": "Reed Sheppard over 11.5 points",
+"p": 0.5148,
+"fair": 0.5148,
+"price": -113,
+"book": "Novig",
+"sport": "nba",
+"grp": "cr",
+"v": [
+"consensus line up + odds drop",
+"Pinnacle higher-rung outlier"
+]
+}
+],
+"p": 0.24118,
+"d": 3.921,
 "first": "2026-12-31T00:30:00+00:00",
 "res": null
 }
