@@ -223,6 +223,7 @@ Books studies, line movement, high-odds trading ideas, bet timing.
 - 2026-11-11 · **Books study (2026-11-11, owner: 'a thorough study on the books we have available and similarities or**
 - 2026-11-16 · **Books round 2 + line movement round 2**
 - 2026-11-16 · **High-odds trading ideas**
+- 2026-12-31 · **In-game Kalshi NBA rungs and the live logger** · `nba_live_logger.py` `live_nba` `nba_ingame_reached.py`
 
 ## [Audits and cross-sport studies](studies-audits.md)
 

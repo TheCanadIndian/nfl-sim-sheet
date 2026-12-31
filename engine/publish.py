@@ -58,8 +58,12 @@ def is_main(p):
 
 
 def git(*a, inp=None, env=None, check=True):
-    r = subprocess.run(["git", "-C", ROOT, *a], input=inp, capture_output=True, text=True, encoding="utf-8", errors="replace",
+    # bytes in and out: in text mode Windows turns each \n of the input into \r\n, and git then dropped every --index-info
+    # path ('Ignoring path', exit 0), so nothing the PC published ever reached live (found 2026-12-31; the cloud is Linux)
+    r = subprocess.run(["git", "-C", ROOT, *a], input=None if inp is None else inp.encode("utf-8"), capture_output=True,
                        env=dict(os.environ, **(env or {})))
+    txt = lambda b: b.decode("utf-8", "replace").replace("\r\n", "\n")
+    r = subprocess.CompletedProcess(r.args, r.returncode, txt(r.stdout), txt(r.stderr))
     if check and r.returncode:
         raise RuntimeError(f"git {' '.join(a[:3])}: {r.stderr.strip()[:400]}")
     return r

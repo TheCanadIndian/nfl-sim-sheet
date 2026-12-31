@@ -168,3 +168,6 @@ One line per change, newest last: `## [YYYY-MM-DD] page | what changed`. Lines u
 ## [2026-12-31] pipeline | Live never carries main paths (the wiki revert)
 ## [2026-12-31] pipeline | Per-book update times from The Odds API
 ## [2026-12-31] forward-tests | NFL ladder candidates fixed (pre-game ranks); retiring it awaits the owner
+## [2026-12-31] pipeline | publish.py: PC publishes now reach live (Windows newline fix)
+## [2026-12-31] studies-markets | In-game Kalshi NBA rungs and the live logger
+## [2026-12-31] forward-tests | NBA in-game 'already reached' rule on the live feed, due ~2027-02-01
