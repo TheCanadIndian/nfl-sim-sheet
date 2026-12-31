@@ -48,7 +48,7 @@ BASE = os.path.join(ROOT, ".git", "live_base.json")
 
 def is_main(p):
     """True for paths kept on main (with history); everything else is a live path."""
-    if p.startswith(".github/") or p in META or p.startswith("engine/parlays/") or p.startswith("paper/"):   # paper/: the paper account
+    if p.startswith(".github/") or p in META or p.startswith("engine/parlays/") or p.startswith("paper/") or p.startswith("wiki/"):   # paper/: the paper account; wiki/: the docs split out of CLAUDE.md (2026-12-31)
         return True
     if p.startswith("markets/") and p.count("/") == 1 and p.endswith(".json") and not p.startswith("markets/hist_") and p not in LIVE_JSON:
         return True
