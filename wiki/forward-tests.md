@@ -19,7 +19,7 @@ entries and the ledger; returns are at the ask with no fee unless it says fee-in
 
 ## Judged, waiting on the owner
 
-- **NFL carried fair, shrunk halfway (s .5)**, judged 2026-12-29 on games Dec 11-30: **fail**. Log-loss shrunk 4292.5 vs the carry 4312.0 vs Kalshi's mid 4291.2 (the bar needed no worse than the mid); its list's claims were inside the range of its wins. No change; ledger 127 closed 2026-12-31. research/nfl_carry_shrink.txt.
+- **NFL carried fair, shrunk halfway (s .5)**, judged 2026-12-29 on games Dec 11-30: **fail**. Log-loss shrunk 4292.5 vs the carry 4312.0 vs Kalshi's mid 4291.2 (the bar needed no worse than the mid); its list's claims were inside the range of its wins. No change; close ledger 127. research/nfl_carry_shrink.txt.
 - **NFL Gap 8+** (ledger 62), **Study-pick parlays and their legs: narrowed 15%+ K, the two consensus study picks** (65, 38, 61), **15%+ K + neutral matchup** (121): pass marks Dec 10 - Dec 13. Retiring them (and demoting the 15%+ K displays) was proposed and awaits the owner's yes.
 - **NFL ladder candidates, one rung per ladder** (ledger 96): void, since its candidate list had look-ahead (profit._soft read a later projection file). The fix was proposed and awaits a yes.
 
