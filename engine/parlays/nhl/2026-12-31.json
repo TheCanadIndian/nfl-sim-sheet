@@ -2,7 +2,7 @@
 "sport": "nhl",
 "date": "2026-12-31",
 "lock": "2026-12-31T19:00:00+00:00",
-"frozen_at": "2026-12-31T22:46:49.172Z",
+"frozen_at": "2026-12-31T22:51:00.394Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -1444,7 +1444,7 @@
 "name": "nathan mackinnon",
 "lab": "Nathan MacKinnon to score",
 "p": 0.411,
-"price": 139,
+"price": 136,
 "book": "Novig"
 },
 {
@@ -1512,7 +1512,7 @@
 "name": "logan cooley",
 "lab": "Logan Cooley to score",
 "p": 0.349,
-"price": 188,
+"price": 197,
 "book": "Novig"
 },
 {
@@ -1580,7 +1580,7 @@
 "name": "kyle connor",
 "lab": "Kyle Connor to score",
 "p": 0.4343,
-"price": 113,
+"price": 116,
 "book": "Novig"
 },
 {
@@ -1614,7 +1614,7 @@
 "name": "mark scheifele",
 "lab": "Mark Scheifele to score",
 "p": 0.3333,
-"price": 197,
+"price": 192,
 "book": "Novig"
 },
 {
@@ -1648,7 +1648,7 @@
 "name": "mark scheifele",
 "lab": "Mark Scheifele to score",
 "p": 0.3333,
-"price": 197,
+"price": 192,
 "book": "Novig"
 },
 {
@@ -1693,13 +1693,13 @@
 "line": 2.5,
 "name": "joel farabee",
 "lab": "Joel Farabee 3+ shots",
-"p": 0.3818,
-"price": 142,
+"p": 0.3799,
+"price": 145,
 "book": "Novig"
 }
 ],
-"p": 0.18438,
-"d": 5.424,
+"p": 0.18346,
+"d": 5.451,
 "first": "2027-01-01T01:00:00+00:00",
 "res": null
 },
@@ -1716,7 +1716,7 @@
 "name": "wyatt johnston",
 "lab": "Wyatt Johnston to score",
 "p": 0.4673,
-"price": 105,
+"price": 109,
 "book": "Novig"
 },
 {
@@ -1727,13 +1727,13 @@
 "line": 2.5,
 "name": "wyatt johnston",
 "lab": "Wyatt Johnston 3+ shots",
-"p": 0.5796,
+"p": 0.579,
 "price": -155,
 "book": "Novig"
 }
 ],
-"p": 0.36072,
-"d": 2.772,
+"p": 0.36038,
+"d": 2.775,
 "first": "2027-01-01T02:00:00+00:00",
 "res": null
 },
@@ -1750,7 +1750,7 @@
 "name": "wyatt johnston",
 "lab": "Wyatt Johnston to score",
 "p": 0.4673,
-"price": 105,
+"price": 109,
 "book": "Novig"
 },
 {
@@ -1784,7 +1784,7 @@
 "name": "wyatt johnston",
 "lab": "Wyatt Johnston to score",
 "p": 0.4673,
-"price": 105,
+"price": 109,
 "book": "Novig"
 },
 {
@@ -1840,48 +1840,36 @@
 "res": null
 },
 {
-"card": "Shots + moneyline parlays",
+"card": "Parlays by payout (your books)",
 "tier": "+600 to +1500",
 "legs": [
 {
 "gid": "2026020647",
 "start": "2026-12-31T23:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 1.5,
-"name": "gabriel landeskog",
-"lab": "Gabriel Landeskog over 1.5 shots",
-"p": 0.5463,
-"price": -119,
-"book": "Novig"
-},
-{
-"gid": "2026020648",
-"start": "2027-01-01T01:00:00Z",
-"kind": "ml",
-"side": "home",
-"line": null,
+"kind": "spread",
+"side": "away",
+"line": -1.5,
 "name": null,
-"lab": "CGY moneyline",
-"p": 0.4562,
-"price": 123,
+"lab": "COL \u22121.5",
+"p": 0.362,
+"price": 197,
 "book": "Novig"
 },
 {
 "gid": "2026020649",
 "start": "2027-01-01T02:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 1.5,
-"name": "vladimir tarasenko",
-"lab": "Vladimir Tarasenko over 1.5 shots",
-"p": 0.5028,
-"price": 115,
-"book": "theScore"
+"kind": "spread",
+"side": "home",
+"line": -1.5,
+"name": null,
+"lab": "DAL \u22121.5",
+"p": 0.3688,
+"price": 188,
+"book": "Novig"
 }
 ],
-"p": 0.12531,
-"d": 8.823,
+"p": 0.1335,
+"d": 8.554,
 "first": "2026-12-31T23:00:00+00:00",
 "res": null
 },
@@ -1897,7 +1885,7 @@
 "line": 1.5,
 "name": "dmitri simashev",
 "lab": "Dmitri Simashev over 1.5 shots",
-"p": 0.414,
+"p": 0.4187,
 "price": 160,
 "book": "theScore"
 },
@@ -1926,8 +1914,42 @@
 "book": "theScore"
 }
 ],
-"p": 0.09497,
+"p": 0.09604,
 "d": 12.466,
+"first": "2026-12-31T23:00:00+00:00",
+"res": null
+},
+{
+"card": "Shots + moneyline parlays",
+"tier": "Best shot",
+"legs": [
+{
+"gid": "2026020647",
+"start": "2026-12-31T23:00:00Z",
+"kind": "sog",
+"side": "o",
+"line": 1.5,
+"name": "dmitri simashev",
+"lab": "Dmitri Simashev over 1.5 shots",
+"p": 0.4187,
+"price": 160,
+"book": "theScore"
+},
+{
+"gid": "2026020648",
+"start": "2027-01-01T01:00:00Z",
+"kind": "ml",
+"side": "home",
+"line": null,
+"name": null,
+"lab": "CGY moneyline",
+"p": 0.4562,
+"price": 123,
+"book": "Novig"
+}
+],
+"p": 0.19101,
+"d": 5.798,
 "first": "2026-12-31T23:00:00+00:00",
 "res": null
 },
