@@ -2,7 +2,7 @@
 "sport": "nfl",
 "date": "2027-01-03",
 "lock": "2027-01-03T18:00:00+00:00",
-"frozen_at": "2026-12-31T20:36:10.768Z",
+"frozen_at": "2026-12-31T20:46:17.741Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -10,6 +10,107 @@
 ],
 "final_at": "2027-01-03T16:00:00+00:00",
 "parlays": [
+{
+"card": "Ladder longshots (experimental)",
+"tier": "2-leg",
+"legs": [
+{
+"gid": "2026_17_NYG_DAL",
+"start": "2027-01-03T13:00:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 49.5,
+"name": "malachi fields",
+"lab": "Malachi Fields 50+ rec yds",
+"p": 0.225,
+"price": 280,
+"book": "Kalshi"
+},
+{
+"gid": "2026_17_PIT_TEN",
+"start": "2027-01-03T13:00:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 59.5,
+"name": "germie bernard",
+"lab": "Germie Bernard 60+ rec yds",
+"p": 0.225,
+"price": 280,
+"book": "Kalshi"
+}
+],
+"p": 0.05063,
+"d": 14.444,
+"first": "2027-01-03T18:00:00+00:00"
+},
+{
+"card": "Parlays by payout (your books)",
+"tier": "+250 to +600",
+"legs": [
+{
+"gid": "2026_17_DEN_NE",
+"start": "2027-01-03T20:20:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "courtland sutton",
+"lab": "Courtland Sutton over 1.5 receptions",
+"p": 0.4445,
+"price": 139,
+"book": "Novig"
+},
+{
+"gid": "2026_17_NYG_DAL",
+"start": "2027-01-03T13:00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "darnell mooney",
+"lab": "Darnell Mooney over 1.5 receptions",
+"p": 0.4243,
+"price": 148,
+"book": "Novig"
+}
+],
+"p": 0.18859,
+"d": 5.927,
+"first": "2027-01-03T18:00:00+00:00",
+"pick": "core"
+},
+{
+"card": "Parlays by payout (your books)",
+"tier": "+600 to +1500",
+"legs": [
+{
+"gid": "2026_17_SEA_CAR",
+"start": "2027-01-03T13:00:00",
+"kind": "ml",
+"side": "home",
+"line": null,
+"name": null,
+"lab": "CAR moneyline",
+"p": 0.3663,
+"price": 188,
+"book": "Novig"
+},
+{
+"gid": "2026_17_NYG_DAL",
+"start": "2027-01-03T13:00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "darnell mooney",
+"lab": "Darnell Mooney over 1.5 receptions",
+"p": 0.4243,
+"price": 148,
+"book": "Novig"
+}
+],
+"p": 0.1554,
+"d": 7.142,
+"first": "2027-01-03T18:00:00+00:00",
+"pick": "core"
+},
 {
 "card": "Same-game parlays",
 "tier": "Most likely \u00b7 5 legs",
@@ -26568,6 +26669,58 @@
 "p": 0.038,
 "d": null,
 "first": "2027-01-03T18:00:00+00:00"
+},
+{
+"card": "NFL edge straights (experimental)",
+"tier": "straight",
+"legs": [
+{
+"gid": "2026_17_BUF_MIA",
+"start": "2027-01-03T18:00:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "kevin coleman",
+"lab": "Kevin Coleman over 1.5 receptions",
+"p": 0.5295,
+"price": 100,
+"book": "Hard Rock",
+"sport": "nfl",
+"edge": 0.0591,
+"fair": 0.5239,
+"main": true
+}
+],
+"p": 0.5295,
+"d": 2.0,
+"first": "2027-01-03T18:00:00+00:00",
+"pick": "straight"
+},
+{
+"card": "NFL edge straights (experimental)",
+"tier": "straight",
+"legs": [
+{
+"gid": "2026_17_MIN_NYJ",
+"start": "2027-01-03T18:00:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "adonai mitchell",
+"lab": "Adonai Mitchell over 1.5 receptions",
+"p": 0.5383,
+"price": -105,
+"book": "Hard Rock",
+"sport": "nfl",
+"edge": 0.051,
+"fair": 0.5269,
+"main": true
+}
+],
+"p": 0.5383,
+"d": 1.952,
+"first": "2027-01-03T18:00:00+00:00",
+"pick": "straight"
 }
 ],
 "graded": false
