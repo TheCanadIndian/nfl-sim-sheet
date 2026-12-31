@@ -79,6 +79,24 @@ BAR_CSS = """
 @media (max-width:520px){.topbar .brand{margin-right:6px;font-size:18px}.topbar .sp{padding:4px 7px;font-size:16px}.topbar .help{padding:5px 6px;font-size:13px}.topbar .help.guide{display:none}}
 .topbar .help{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;padding:5px 9px;border-radius:6px}
 @media (max-width:520px){.topbar .help{padding:5px 5px;font-size:12.5px}.topbar .sp{padding:4px 5px;font-size:15px}}   /* after the base rule so it applies; fits Screener / Parlays / Profit */
+/* phones: the page links wrap onto their own line instead of a sideways strip with its scrollbar hidden (2026-12-30 site
+   check: at 420 px Profit and Paper sat off screen and How to read was hidden); --tbh follows the taller bar */
+@media (max-width:640px){.topbar .r1{flex-wrap:wrap;overflow-x:visible}.topbar .grow{flex:0 0 100%;height:0}.topbar .help,.topbar .help.guide{display:inline-block;padding:6px 8px;font-size:14px}.topbar .grow+.help{margin-left:-8px}}
+/* phones: a 12 px floor on chips, tags and small labels, and 30 px+ tap targets for the rung + / star / chart buttons, the
+   ¢ / odds toggle, name buttons and day rows (2026-12-30 site check: ~2,500 visible text items under 12 px in 17 views, those
+   buttons 16-22 px). !important so it wins over each builder's own sizes whatever order the style blocks land in. */
+@media (max-width:640px){
+  .sc-tag,.sc-s,.sc-cx .g,.sc-cx>span,td.cell small,.rhc,.rhc b,.lru .lmv,.obr,.obb,.ladc,.usl,.drc,.drh,.muc i,.plink .caret,.kps,.gl .c,
+  td.l .tag,td.l .pos,.who .pos,.lean,td.l .pp,.hh .tg,.mkx-src,.mkx-l small,.mkx-p small,.mkx-h small,.mkx-h .t,.vtag,.mxl,.lchg,td.l .mu,
+  .mugl small,.bbrh,.bbr,.pinv,.exp3,.mm,.badge,.why,em.bk,.obkgm small,.tgc,.pxs button,.mukey span,.sc-bkkey span,.htabs button span,.wk small,.mgkey span,.iwst,.mxs i,.mkx-thin,.mkx-warn{font-size:12px!important}
+  .t th,table.mut th,.bbtab th{font-size:12px}   /* not !important: the Profit page's own 12.5-13 px headers stay */
+  .slipadd,.watchadd,.chartadd,.pxs button{min-width:30px!important;min-height:30px!important}
+  .lru select.lsel,button.bkset,.sc-reset{min-height:30px}
+  .plink,.pcm a,.newbie a,.newbie button{padding-block:6px!important}
+  details.fday>summary,details.fgrp>summary,details.fhow>summary,details.how>summary,details.ladw>summary,details.bbhow>summary,.mkx details>summary{padding-block:7px}
+  /* a smaller page title and a tighter header so the content starts higher (the home hero keeps its own size) */
+  body h1{font-size:26px;margin-top:4px}header{gap:10px}.eyebrow{letter-spacing:.06em}
+}
 .topbar .help:hover,.topbar .help[aria-current="page"]{color:var(--ink);background:var(--sunk)}
 .topbar a.lnk{color:var(--muted);text-decoration:none;font-weight:500;font-size:14px;padding:5px 10px;border-radius:6px}
 .topbar a.lnk:hover{color:var(--ink);background:var(--sunk)}
@@ -244,6 +262,9 @@ def american(p):
 
 
 PAGE_CSS = report.BASE_CSS + BAR_CSS + """
+/* write_page wraps each page in <main> (2026-12-30 site check: home, screener and guide had no main landmark); it lays out
+   like .wrap so the gaps between sections stay */
+.wrap>main{display:grid;gap:inherit;grid-template-columns:minmax(0,1fr);min-width:0}
 .hero{display:grid;gap:8px;padding-block:14px 4px}
 .hero h1{font-size:44px}
 .sub{max-width:66ch;color:var(--muted);font-size:16px;line-height:1.55;margin:0}
@@ -383,7 +404,7 @@ def write_page(rel, title, active, body, depth=None):
 <title>{html.escape(title)}</title>
 {report.FONTS}<style>{PAGE_CSS}</style>
 {bar(depth, active)}
-<div class="wrap">{body}</div>{NEWBIE_JS}<script src="{'../' * depth}watch.js"></script>"""
+<div class="wrap"><main id="main">{body}</main></div>{NEWBIE_JS}<script src="{'../' * depth}watch.js"></script>"""
     path = os.path.join(SITE, rel)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
@@ -514,7 +535,7 @@ SCREEN_CSS = """
 .sc-cx{display:flex;flex-wrap:wrap;gap:3px 6px;margin-top:3px}.sc-cx span{font-size:11px;color:var(--muted);border:1px solid var(--faint);border-radius:4px;padding:0 5px;white-space:nowrap}.sc-cx span.g{color:var(--good);border-color:color-mix(in srgb,var(--good) 45%,transparent)}.sc-cx span.b{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}.sc-tag.pin{color:#C084FC}.sc-tag.cons{color:#2DD4BF}.sc-tag.v{color:var(--good)}.sc-tag.lc{color:var(--away)}.sc-tag.off{color:#F2C14E}.sc-tag.alt{color:var(--muted)}.sc-tag.warn{color:var(--bad)}.sc-tag.ddh{color:var(--ink)}.sc-tag.ddok{color:var(--muted)}.sc-chip.ddbad{color:var(--bad)}.sc-chip.ddbad.on{color:var(--bg);background:var(--bad);border-color:var(--bad)}
 .sc-tag.mub{text-transform:none;letter-spacing:0;font-weight:700;color:var(--ink);border-color:color-mix(in srgb,var(--good) 55%,transparent)}.sc-tag.mub.mul1{background:color-mix(in srgb,var(--good) 17%,transparent)}.sc-tag.mub.mul2{background:color-mix(in srgb,var(--good) 36%,transparent)}.sc-tag.mub.mul3{background:color-mix(in srgb,var(--good) 62%,transparent)}.sc-tag.mub.mul0{border-color:var(--faint);color:var(--muted);font-weight:600}.sc-tag.mub.mul-1{border-color:color-mix(in srgb,var(--bad) 50%,transparent);background:color-mix(in srgb,var(--bad) 14%,transparent)}.sc-tag.mub.mul-2{border-color:color-mix(in srgb,var(--bad) 55%,transparent);background:color-mix(in srgb,var(--bad) 32%,transparent)}.sc-tag.mub.mul-3{border-color:color-mix(in srgb,var(--bad) 60%,transparent);background:color-mix(in srgb,var(--bad) 55%,transparent)}.sc-tier{margin:14px 0 4px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding-left:8px;border-left:3px solid var(--faint)}.sc-tier.t0{border-color:var(--good);color:var(--good)}.sc-tier.t2{border-color:var(--bad);color:var(--bad)}
 .sc-sec>summary.sc-tier{cursor:pointer;display:list-item}.sc-sec>summary .sc-secd{display:block;font-style:normal;font-size:12px;letter-spacing:0;text-transform:none;color:var(--muted);font-weight:400;margin-top:2px}.sc-sec:not([open])>summary{margin-bottom:10px}.sc-slb{display:inline-flex;gap:6px;align-items:center;margin-left:6px;vertical-align:middle}.sc-cmsg{font-size:12px;color:var(--good)}.sc-tag.mudis{text-transform:none;letter-spacing:0;font-weight:700;color:#F2C14E}
-.sc-tag.scdr{text-transform:none;letter-spacing:0;font-weight:700}.sc-tag.scdr-tough{color:#fff;background:var(--bad);border-color:var(--bad)}.sc-tag.scdr-stough{color:var(--bad)}.sc-tag.scdr-neutral{color:var(--muted)}.sc-tag.scdr-ssoft{color:var(--good)}.sc-tag.scdr-soft{color:#0b2e17;background:var(--good);border-color:var(--good)}.sc-tag.knee{color:#FB923C}.sc-tag.open{color:#F472B6}.sc-tag.path{color:#60A5FA}.sc-path{display:flex;flex-wrap:wrap;gap:3px 6px;margin-top:3px}.sc-path span{font-size:11px;color:#93C5FD;border:1px solid color-mix(in srgb,#60A5FA 45%,transparent);border-radius:4px;padding:0 5px;white-space:nowrap}.sc-path span.s{color:var(--muted);border-color:var(--faint)}.sc-open{font-size:12px;color:var(--muted);margin-top:3px}.sc-open b{color:var(--text)}.sc-open .bad{color:var(--bad)}.sc-knee{font-size:12px;color:var(--muted);margin-top:3px;display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center}.sc-knee span{white-space:nowrap}.sc-knee span.me{color:#FB923C;font-weight:700}.sc-knee i{font-style:normal;opacity:.6}
+.sc-tag.scdr{text-transform:none;letter-spacing:0;font-weight:700}.sc-tag.scdr-tough{color:#2a0707;background:var(--bad);border-color:var(--bad)}.sc-tag.scdr-stough{color:#ff6b6b}.sc-tag.scdr-neutral{color:var(--muted)}.sc-tag.scdr-ssoft{color:var(--good)}.sc-tag.scdr-soft{color:#0b2e17;background:var(--good);border-color:var(--good)}.sc-tag.knee{color:#FB923C}.sc-tag.open{color:#F472B6}.sc-tag.path{color:#60A5FA}.sc-path{display:flex;flex-wrap:wrap;gap:3px 6px;margin-top:3px}.sc-path span{font-size:11px;color:#93C5FD;border:1px solid color-mix(in srgb,#60A5FA 45%,transparent);border-radius:4px;padding:0 5px;white-space:nowrap}.sc-path span.s{color:var(--muted);border-color:var(--faint)}.sc-open{font-size:12px;color:var(--muted);margin-top:3px}.sc-open b{color:var(--text)}.sc-open .bad{color:var(--bad)}.sc-knee{font-size:12px;color:var(--muted);margin-top:3px;display:flex;flex-wrap:wrap;gap:2px 6px;align-items:center}.sc-knee span{white-space:nowrap}.sc-knee span.me{color:#FB923C;font-weight:700}.sc-knee i{font-style:normal;opacity:.6}
 .sc-more{display:block;margin:12px auto;border:1px solid var(--faint);background:none;color:var(--ink);border-radius:999px;padding:7px 18px;font:600 13.5px var(--body);cursor:pointer}
 .sc-empty{color:var(--muted);padding:16px 4px}
 @media (max-width:560px){.sc-row{grid-template-columns:minmax(0,1fr) auto}.sc-who{grid-column:1 / -1}.sc-num{text-align:left}.sc-px{justify-self:end}}

@@ -338,3 +338,30 @@
   check();
   setInterval(check, 5 * 60e3);
 })();
+
+// tap to explain (2026-12-30 site check): phones have no hover, so the title text on chips, tags and labels never showed.
+// On a touch screen a tap on one shows its title in a small box under it (above when there is no room); the next tap or a
+// scroll closes it. Links, buttons, form fields, summaries, sortable headers and the pages' own data-tip boxes keep their tap.
+(function(){
+  let touch = false; try { touch = matchMedia('(hover: none)').matches; } catch (e) {}
+  if (!touch) return;
+  const css = document.createElement('style');
+  css.textContent = '.tapx{position:fixed;z-index:9999;max-width:min(320px,calc(100vw - 16px));padding:8px 10px;border-radius:8px;background:#0e151d;color:#e8eef5;'
+    + 'border:1px solid rgba(255,255,255,.2);box-shadow:0 8px 24px rgba(0,0,0,.5);font:13px/1.45 system-ui,-apple-system,sans-serif;white-space:pre-line;pointer-events:none}';
+  document.head.appendChild(css);
+  const SKIP = 'a,button,input,select,textarea,summary,label,[role=button],[onclick],[tabindex],[contenteditable],[data-tip],[data-sort],.sort';
+  let box = null;
+  const hide = () => { if (box){ box.remove(); box = null; } };
+  document.addEventListener('click', e => {
+    const had = !!box; hide();
+    const t = e.target.closest ? e.target.closest('[title]') : null; if (!t || t === document.documentElement || t.closest(SKIP)) return;
+    const txt = (t.getAttribute('title') || '').trim(); if (!txt || (had && t === hide.last)) { hide.last = null; return; }
+    hide.last = t;
+    box = document.createElement('div'); box.className = 'tapx'; box.setAttribute('role', 'tooltip'); box.textContent = txt; document.body.appendChild(box);
+    const r = t.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight;
+    const x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
+    const y = r.bottom + 6 + h > innerHeight - 8 && r.top - h - 6 > 8 ? r.top - h - 6 : r.bottom + 6;
+    box.style.left = x + 'px'; box.style.top = y + 'px';
+  }, true);
+  addEventListener('scroll', hide, {passive: true, capture: true});
+})();

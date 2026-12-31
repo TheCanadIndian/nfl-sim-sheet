@@ -1452,23 +1452,28 @@ a.vtag{text-decoration:none} a.vtag:hover{background:color-mix(in srgb,var(--goo
     }).catch(() => {});
   }
   let bstamp = null;
+  // a market file that answered 404 (an off-season sport: MLB in winter) is asked again only after 30 min, not every 2 min
+  // (2026-12-30 site check); one that shows up later is still picked up
+  const M404 = {};
+  const getM = f => Date.now() - (M404[f] || 0) < 30 * 60e3 ? Promise.resolve(null)
+    : fetch(base + 'markets/' + f + '?t=' + Date.now(), {cache: 'no-store'}).then(x => { if (x.status === 404) M404[f] = Date.now(); return x.ok ? x.json() : null; });
   function loadBooks(){
-    fetch(base + 'markets/books_' + sport + '.json?t=' + Date.now(), {cache: 'no-store'}).then(x => x.ok ? x.json() : null).then(d => {
+    getM('books_' + sport + '.json').then(d => {
       if (!d || d.fetched === bstamp) return;
       bstamp = d.fetched; BK = d; rerender();
     }).catch(() => {});
-    fetch(base + 'markets/props_' + sport + '.json?t=' + Date.now(), {cache: 'no-store'}).then(x => x.ok ? x.json() : null).then(d => {
+    getM('props_' + sport + '.json').then(d => {
       if (!d || (PR && d.fetched === PR.fetched)) return;
       PR = d; rerender();
     }).catch(() => {});
-    fetch(base + 'markets/flags_' + sport + '.json?t=' + Date.now(), {cache: 'no-store'}).then(x => x.ok ? x.json() : null).then(d => {
+    getM('flags_' + sport + '.json').then(d => {
       if (!d || (FL && d.fetched === FL.fetched)) return;
       FL = d; rerender();
     }).catch(() => {});
     if (!BL && (sport === 'nba' || sport === 'nfl')) fetch(base + 'markets/boxlines_' + sport + '.json?t=' + Date.now(), {cache: 'no-store'}).then(x => x.ok ? x.json() : null).then(d => {
       if (d){ BL = d; rerender(); }
     }).catch(() => {});
-    if (!FREEZE) fetch(base + 'markets/card_' + sport + '.json?t=' + Date.now(), {cache: 'no-store'}).then(x => x.ok ? x.json() : null).then(d => {
+    if (!FREEZE) getM('card_' + sport + '.json').then(d => {
       if (!d || (CARD && d.updated === CARD.updated)) return;
       CARD = d; rerender();
     }).catch(() => {});

@@ -206,9 +206,9 @@ function scBkt(r, books){
   // slices that held up in both halves of the Nov 11 studies (research/nba_criteria.py, nba_criteria_kalshi.py, book_study.py).
   // Each row tag says which one; none is proven. k15 = his best rung only (the study counted one rung per player-stat).
   const PROMO = {
-    k15: {t: 'K 15%+', tip: 'Our chance is 15–40% over Kalshi’s ask with the fee (his best rung). Kalshi NBA points / rebounds / assists / threes Jan 16 – Nov 2 2026, one rung per player: +11.6% on 1,864, up in all four periods (z +2.0). That used the research model’s walk-forward chance; the live model flags about 3x as many (7 a game vs 2), so prefer the narrowed K 15%+ · 230+ tag. Not proven.'},
-    k15n: {t: 'K 15%+ · 230+', tip: 'The K 15%+ rung in a game totaled 230+, not a points rung, for a player projected 24–32 minutes. Inside the Kalshi study, these cuts chosen on earlier periods only (scored on later ones) returned +24% to +33% vs +9% for every K 15%+ pick, mostly in one test period (2026-27). The live K 15%+ flags ~3x the study’s rate, so this is the version to watch. Not proven; tracked on the Profit page.'},
-    k15z: {t: 'K 15%+ · neutral', tip: 'The K 15%+ rung when his matchup cell for that stat is neutral (Matchups sheet, within 2% of the league). Kalshi archive Jan – Nov 15 +23% on 394 (up in all 4 periods), live Nov 11–24 +35% on 145 (where it was noticed), Nov 25–29 +28% on 49 (after; green −35%, red −30% the same nights). Tracked on the Profit page from Nov 25, pass mark 150+ bets. Not proven.'},
+    k15: {t: '15%+ K', tip: 'Our chance is 15–40% over Kalshi’s ask with the fee (his best rung). Kalshi NBA points / rebounds / assists / threes Jan 16 – Nov 2 2026, one rung per player: +11.6% on 1,864, up in all four periods (z +2.0). That used the research model’s walk-forward chance; the live model flags about 3x as many (7 a game vs 2), so prefer the narrowed K 15%+ · 230+ tag. Not proven.'},
+    k15n: {t: '15%+ K · 230+', tip: 'The 15%+ K rung in a game totaled 230+, not a points rung, for a player projected 24–32 minutes. Inside the Kalshi study, these cuts chosen on earlier periods only (scored on later ones) returned +24% to +33% vs +9% for every K 15%+ pick, mostly in one test period (2026-27). The live K 15%+ flags ~3x the study’s rate, so this is the version to watch. Not proven; tracked on the Profit page.'},
+    k15z: {t: '15%+ K · neutral', tip: 'The 15%+ K rung when his matchup cell for that stat is neutral (Matchups sheet, within 2% of the league). Kalshi archive Jan – Nov 15 +23% on 394 (up in all 4 periods), live Nov 11–24 +35% on 145 (where it was noticed), Nov 25–29 +28% on 49 (after; green −35%, red −30% the same nights). Tracked on the Profit page from Nov 25, pass mark 150+ bets. Not proven.'},
     cs: {t: 'CONS ▲▼ + soft', tip: 'The sharp consensus moved the line up AND the over shorter, with a soft matchup (6%+) on this stat. Hard Rock + Novig NBA overs Oct 20 – Nov 10: +20% on 197, both halves (z +1.4). Best of 557 mixes tested; not proven.'},
     cr: {t: 'CONS ▲▼ + PIN rung', tip: 'The sharp consensus moved the line up AND the over shorter, and Pinnacle flagged a higher-rung outlier on this stat. Hard Rock + Novig NBA overs Oct 20 – Nov 10: +13% on 208, both halves (z +0.8). Not proven.'},
   };
@@ -286,7 +286,7 @@ function scBkt(r, books){
     {n: 'NBA +350 longshots', f: {sport: 'nba', ls: 350, lsk: 'e5'}, t: 'NBA overs +350 and longer at Novig / Kalshi with a 5%+ edge (.1 ours + .9 the sharp fair; Kalshi at the ask before the fee). Every +350 over lost 29%; edge 5%+ about even (−1% on 1,440). Pick a combination under Longshots for the pairs that were up both before and after Nov 9. Not proven.'},
     {n: 'NBA +800 longshots', f: {sport: 'nba', ls: 800, lsk: 'e5'}, t: 'NBA overs +800 and longer at Novig / Kalshi with a 5%+ edge. Every +800 over lost 36%; edge 5%+ +6.5% on 862 (Oct 20 – Nov 8 −4%, Nov 9–15 +36%): a lead, not proven. Long prices: expect long dry spells.'},
   ];
-  let PRE = [], NAMING = false;
+  let PRE = [], NAMING = false, QPM = false;
   try { PRE = JSON.parse(localStorage.getItem('simscreen-presets-v1') || '[]') || []; } catch (e) {}
   const savePre = () => { try { localStorage.setItem('simscreen-presets-v1', JSON.stringify(PRE)); } catch (e) {} };
   const pick = o => Object.fromEntries(FKEYS.map(k => [k, o[k] ?? DEF[k]]));
@@ -512,7 +512,7 @@ function scBkt(r, books){
   async function load(){
     const res = await Promise.all(SPORTS.map(async sp => {
       try {
-        const [P, F, LV, PA, LA] = await Promise.all(['props', 'flags', 'live', 'paths', 'ladders'].map(f => fetch(`${root}markets/${f}_${sp}.json?t=${Date.now()}`, {cache: 'no-store'}).then(r => r.ok ? r.json() : {}).catch(() => ({}))));
+        const [P, F, LV, PA, LA] = await Promise.all(['props', 'flags', 'live', 'paths', 'ladders'].map(f => sp === 'nhl' && (f === 'paths' || f === 'ladders') ? {} : fetch(`${root}markets/${f}_${sp}.json?t=${Date.now()}`, {cache: 'no-store'}).then(r => r.ok ? r.json() : {}).catch(() => ({}))));
         FETCHED[sp] = P.fetched || null;
         if (sp === 'nba'){                                                    // double / triple-doubles live in their own file (owner 2026-10-27)
           const X = await fetch(`${root}markets/ddtd_nba.json?t=${Date.now()}`, {cache: 'no-store'}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
@@ -740,7 +740,9 @@ function scBkt(r, books){
           <span class="sc-s">chance ${lch != null ? pc(lch) : b.q != null ? pc(b.q) : '—'} · fair ${b.est ? '≈' : ''}${b.fair != null ? pc(b.fair) : '—'}</span></div>
         <div class="sc-act">${b.u ? `<a class="sc-px" href="${esc(b.u)}" target="_blank" rel="noopener">${priceHtml}</a>` : `<span class="sc-px nl">${priceHtml}</span>`}${sl}</div></div>`; };
     const qOn = QP.find(x => same(pick(x.f)));
-    const qpHtml = `<div class="sc-pre"><span class="sc-l">Quick</span>${QP.map((x, i) => `<button class="sc-chip${x.top ? ' top' : ''}${x === qOn ? ' on' : ''}" data-qp="${i}" aria-pressed="${x === qOn}" title="${esc(x.t)}">${x.top ? '<span aria-hidden="true">★ </span>' : ''}${esc(x.n)}</button>`).join('')}</div>${qOn ? `<p class="sc-qn">${esc(qOn.t)}</p>` : ''}`;
+    // the ★ presets (and the one switched on) show; the rest fold under 'More presets' (2026-12-30 site check: 22 chips in one row)
+    const qpMore = QP.filter(x => !x.top && x !== qOn).length;
+    const qpHtml = `<div class="sc-pre"><span class="sc-l">Quick</span>${QP.map((x, i) => !(x.top || x === qOn || QPM) ? '' : `<button class="sc-chip${x.top ? ' top' : ''}${x === qOn ? ' on' : ''}" data-qp="${i}" aria-pressed="${x === qOn}" title="${esc(x.t)}">${x.top ? '<span aria-hidden="true">★ </span>' : ''}${esc(x.n)}</button>`).join('')}${qpMore ? `<button class="sc-chip sc-add" data-qpm="1" aria-expanded="${QPM}">${QPM ? 'Fewer presets' : `More presets (${qpMore})`}</button>` : ''}</div>${qOn ? `<p class="sc-qn">${esc(qOn.t)}</p>` : ''}`;
     const preHtml = qpHtml + `<div class="sc-pre"><span class="sc-l">Saved</span>${PRE.map((f, i) => `<span class="sc-pc${same(f.f) ? ' on' : ''}"><button class="sc-pa" data-i="${i}" aria-pressed="${same(f.f)}">${esc(f.n)}</button><button class="sc-px2" data-i="${i}" aria-label="Delete ${esc(f.n)}" title="Delete">×</button></span>`).join('')}
         ${NAMING ? `<span class="sc-name"><input id="sc-pn" maxlength="40" value="${esc(suggest())}" aria-label="Name for these filters"><button id="sc-ps" class="sc-chip on">Save</button><button id="sc-pc" class="sc-reset">Cancel</button></span>`
                  : PRE.some(f => same(f.f)) ? '' : `<button id="sc-pnew" class="sc-chip sc-add">+ Save these filters</button>`}</div>`;
@@ -804,6 +806,7 @@ function scBkt(r, books){
         let ok = false; try { ok = document.execCommand('copy'); } catch (x) {} ta.remove(); msg(ok ? 'Copied' : 'Copy failed: use Share'); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(() => msg('Copied'), fall); else fall();
       return; }
+    if (e.target.closest('[data-qpm]')){ QPM = !QPM; render(); return; }
     const qp = e.target.closest('[data-qp]'); if (qp){ const f = pick(QP[+qp.dataset.qp].f); S = same(f) ? {...DEF} : {...S, ...f}; SHOW = 60; save(); render(); return; }
     const pa = e.target.closest('.sc-pa'); if (pa){ S = {...S, ...pick(PRE[+pa.dataset.i].f)}; SHOW = 60; save(); render(); return; }
     const px = e.target.closest('.sc-px2'); if (px){ PRE.splice(+px.dataset.i, 1); savePre(); render(); return; }

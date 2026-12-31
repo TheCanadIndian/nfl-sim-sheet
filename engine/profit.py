@@ -2729,10 +2729,16 @@ function working(){
 }
 function you(){
   const Y = FE.you; if (!Y || !Y.n) return '';
-  return `<section class="panel"><div class="phead"><h2>Your bets</h2><span class="small muted">last 30 days · overs, ladders and parlays you’d play · $${FE.stake.straight} straight, $${FE.stake.parlay} parlay</span></div>
+  return `<section class="panel"><div class="phead"><h2>If you bet every pick</h2><span class="small muted">last 30 days · every over, ladder and parlay the site tracked that you’d play, at $${FE.stake.straight} straight, $${FE.stake.parlay} parlay</span></div>
     <div class="rec"><div><b>${usd(Y.net)}</b><span>net</span></div><div><b>${Y.w}-${Y.n - Y.w}</b><span>won-lost</span></div><div><b>${pc(Y.net / Y.staked)}</b><span>return on $${Math.round(Y.staked).toLocaleString()} staked</span></div></div></section>`;
 }
+// each bet type's bets are built only when its group is opened (2026-12-30 site check: building every one made the page
+// ~378,000 elements, ~340,000 of them inside closed groups)
+let FGB = [], FROW = null;
+document.addEventListener('toggle', e => { const d = e.target; if (!d.open || !d.dataset || d.dataset.fg == null || d.dataset.fgd) return;
+  d.dataset.fgd = '1'; const L = FGB[+d.dataset.fg] || []; d.insertAdjacentHTML('beforeend', L.length ? L.map(FROW).join('') : '<p class="small muted" style="margin:4px 0">No winners.</p>'); }, true);
 function feed(){
+  FGB = [];
   const sports = [...new Set(FE.items.map(x => x.sport))];
   const A = FE.items.filter(x => FF.s === 'all' || x.sport === FF.s), I = A.filter(x => !FF.w || x.res === 'W');   // totals always count every bet
   const sw = `<div class="fsw"><button data-fw="1" aria-pressed="${FF.w}" title="Inside each bet type, list only the winners">Winners only</button>${['all', ...sports].map(k => `<button data-fs="${k}" aria-pressed="${FF.s === k}">${k === 'all' ? 'All sports' : k.toUpperCase()}</button>`).join('')}</div>`;
@@ -2752,6 +2758,7 @@ function feed(){
   const row = x => `<div class="fi ${x.res}" title="${tip(x)}"><span class="m">${x.res === 'W' ? '✓' : '✗'}</span><span><b>${x.t === 'parlay' ? `${esc(x.cat)}${x.tier ? ` · ${esc(x.tier)}` : ''}` : esc(x.title)}</b>${rhc(x.h)}
       <span class="c"> · ${esc(x.sport.toUpperCase())}${x.pay ? ` · ${x.pay.toFixed(x.pay < 10 ? 2 : 0)}x` : ''}</span></span>
       <span class="net">${usd(x.net)}</span>${x.t === 'parlay' ? `<span class="lg">${x.legs.map(L => `<span class="${L.res || ''}">${L.res === 'W' ? '✓' : L.res === 'L' ? '✗' : '·'} ${esc(L.lab)}${L.sport ? ` <small>${esc(L.sport.toUpperCase())}</small>` : ''}${legTg(L)}</span>`).join('')}</span>` : tgRow(x)}</div>`;
+  FROW = row;
   const tot = A.reduce((s, x) => s + x.net, 0), w = A.filter(x => x.res === 'W').length;
   return `<section class="panel fd"><div class="phead"><h2>Results</h2><span class="small muted">last ${FE.days} days · ${w} of ${A.length} won · net ${usd(tot)}</span></div>${sw}
     ${PTL.length ? '<p class="small muted" style="margin:-4px 0 8px">Under each bet: every other tag it had that day (the bet type it’s listed under is left out), his playstyle / role in grey, and his other tagged lines that day. Parlay legs show their tags too.</p>' : ''}
@@ -2761,7 +2768,7 @@ function feed(){
       const grp = Object.values(G).sort((a, b) => b.reduce((s, x) => s + x.net, 0) - a.reduce((s, x) => s + x.net, 0)).map(L => {
         const w = L.filter(x => x.res === 'W'), nn = L.reduce((s, x) => s + x.net, 0), show = FF.w ? w : L;
         const lab = L[0].cat.toUpperCase().startsWith(L[0].sport.toUpperCase()) ? L[0].cat : `${L[0].sport.toUpperCase()} ${L[0].cat}`;
-        return `<details class="fgrp"><summary><span class="gl"><b>${esc(lab)}</b> <span class="c">won ${w.length} of ${L.length}</span></span><span class="net">${usd(nn)}</span></summary>${show.map(row).join('') || '<p class="small muted" style="margin:4px 0">No winners.</p>'}</details>`; }).join('');
+        return `<details class="fgrp" data-fg="${FGB.push(show) - 1}"><summary><span class="gl"><b>${esc(lab)}</b> <span class="c">won ${w.length} of ${L.length}</span></span><span class="net">${usd(nn)}</span></summary></details>`; }).join('');
       const XU = XA.filter(x => !x.dup), nu = XU.reduce((s, x) => s + x.net, 0);   // the day's total counts each bet once
       return `<details class="fday"${i === 0 ? ' open' : ''}><summary><h3>${dayL(d)} · ${XU.filter(x => x.res === 'W').length}-${XU.filter(x => x.res === 'L').length} · net ${usd(nu)}</h3></summary>${grp}</details>`; }).join('') || '<p class="note">Nothing graded in this view yet.</p>'}</section>`;
 }
@@ -2782,7 +2789,7 @@ function oddsTable(){
     return `<div class="tb"><h3>${lab}</h3><p class="small muted" style="margin:0 0 4px">${n} bets · won ${w} vs ${e.toFixed(0)} priced · ${usd(net)}</p><table><thead><tr><th>Odds</th><th>Bets</th><th>Won</th><th>Priced</th><th>Net</th><th>Return</th></tr></thead><tbody>${R.map(b => `<tr><td>${esc(b.lab)}</td><td>${b.n}</td><td>${b.w}</td><td class="muted">${b.exp.toFixed(1)}</td><td>${usd(b.net)}</td><td class="${b.roi >= 0 ? 'rp' : 'rn'}">${b.roi >= 0 ? '+' : '−'}${Math.abs(Math.round(b.roi * 100))}%${b.n < 30 ? ' <small class="muted">few</small>' : ''}</td></tr>`).join('')}</tbody></table></div>`; };
   return `<section class="panel lt"><div class="phead"><h2>Results by odds</h2><span class="small muted">last 30 days · $${FE.stake.straight} straight, $${FE.stake.parlay} parlay</span></div>${sw}
     <div class="trk">${tb('straight', 'Straight bets')}${tb('parlay', 'Parlays')}</div>
-    <p class="note" style="margin:8px 0 0">Every bet in Your bets, grouped by the odds it was taken at. Won vs Priced = wins against what the odds imply (the price includes the book’s margin, so winning exactly what’s priced still loses a little). Fewer than 30 bets in a range is noise.</p></section>`;
+    <p class="note" style="margin:8px 0 0">Every bet in ‘If you bet every pick’, grouped by the odds it was taken at. Won vs Priced = wins against what the odds imply (the price includes the book’s margin, so winning exactly what’s priced still loses a little). Fewer than 30 bets in a range is noise.</p></section>`;
 }
 const AOPEN = new Set();
 document.addEventListener('toggle', e => { const d = e.target; if (!d.dataset || !d.dataset.ak) return;
@@ -2809,10 +2816,10 @@ function archOdds(R0, nfl){
   const tot = R.filter(b => b.lab === 'all' && b.st === 'all').sort((a, b) => (b.arch === ALL) - (a.arch === ALL) || b.n - a.n || (b.an || 0) - (a.an || 0));
   const apn = `<p class="note" style="margin:0 0 8px"><b>Every prop</b> = every over posted at Hard Rock, Novig and Kalshi at its last price before the start, graded (not just ours). <b>vs mates</b> compares a group with every other type of player at the same stat and odds range, so the longshot margin that sinks everyone’s long prices is taken out: +10% = won 10% more than its price-mates. In the first study (Oct 20 – Nov 8 books, Kalshi since January) these mostly flipped from one half to the other; only a few leaned the same way twice (rim protector threes overs overpriced, pass-first guard assists a little underpriced). Under 100 props is noise.</p><p class="note" style="margin:0 0 8px"><a href="#b-win" data-bj="b-win">Every range that’s up, NBA and NFL in one list, with a PDF ↓</a></p>`;
   if (nfl) return `<section class="panel lt arq"><div class="phead"><h2>NFL straights by role</h2><span class="small muted">role → bet type → odds · last 30 days · $${FE.stake.straight} a bet</span></div>
-    <p class="note" style="margin:0 0 8px">Every NFL straight in Your bets, grouped by the player’s role this season (backs by how much of their work is catches, pass-catching vs blocking tight ends, dual-threat vs pocket QBs, slot vs outside receivers from the depth chart), then the stat, then the odds it was taken at (the book’s price, Kalshi with its fee). Game lines have their own row. Tap a row to open it. One prop can count under several tracked rules, and fewer than 30 bets is noise.</p>
+    <p class="note" style="margin:0 0 8px">Every NFL straight in ‘If you bet every pick’, grouped by the player’s role this season (backs by how much of their work is catches, pass-catching vs blocking tight ends, dual-threat vs pocket QBs, slot vs outside receivers from the depth chart), then the stat, then the odds it was taken at (the book’s price, Kalshi with its fee). Game lines have their own row. Tap a row to open it. One prop can count under several tracked rules, and fewer than 30 bets is noise.</p>
     ${apn}${tot.map(arch).join('')}</section>`;
   return `<section class="panel lt arq"><div class="phead"><h2>NBA straights by archetype</h2><span class="small muted">archetype → bet type → odds · last 30 days · $${FE.stake.straight} a bet</span></div>
-    <p class="note" style="margin:0 0 8px">Every NBA straight in Your bets, grouped by the player’s playstyle (the same 8 types as the NBA page chip), then the stat, then the odds it was taken at (the book’s price, Kalshi with its fee). Tap a row to open it. One prop can count under several tracked rules, and fewer than 30 bets is noise.</p>
+    <p class="note" style="margin:0 0 8px">Every NBA straight in ‘If you bet every pick’, grouped by the player’s playstyle (the same 8 types as the NBA page chip), then the stat, then the odds it was taken at (the book’s price, Kalshi with its fee). Tap a row to open it. One prop can count under several tracked rules, and fewer than 30 bets is noise.</p>
     ${apn}${tot.map(arch).join('')}</section>`;
 }
 // ---- Winning odds ranges (owner 2026-12-03, a Discord request passed on: 'put all positive odds ranges by archetype for NBA and by
@@ -3213,13 +3220,17 @@ function breakdowns(){
 function bnote(){
   return `<section class="panel"><p class="note" style="margin:0">Results sliced by odds, NBA archetype, NFL role (and every archetype / role odds range that’s up, with a PDF), NBA criteria (books and Kalshi), claimed edge, parlay legs, every NHL first-goal / 2+ goal version side by side (which are up now), every NBA threes rule, how honest our chances are and the droughts each rule can have are on the <a href="#breakdowns" data-ptab-go="breakdowns">Breakdowns</a> tab.</p></section>`;
 }
+// the name the NBA page, the screener and the box chips give these rows (2026-12-30 site check: one rule, two names)
+const AKA = [['NBA study pick (narrowed)', '15%+ K · 230+'], ['NBA study pick + neutral matchup', '15%+ K pick on a neutral matchup'],
+  ['NBA study pick + best matchup', '15%+ K pick on a best matchup'], ['NBA study pick: Kalshi rung', '15%+ K pick']];
+const aka = cat => { const m = AKA.find(([k]) => cat.startsWith(k)); return m ? `<small>called “${m[1]}” on the NBA page and screener</small>` : ''; };
 function render(){
   const O = D.overall;
   if (!O){ document.getElementById('main').innerHTML = '<section class="panel"><p class="note">Nothing graded yet.</p></section>'; return; }
   const tiles = `<div class="rec"><div><b>${un(O.units)}</b><span>${O.n} bets · all sports</span></div><div><b>${pc(O.roi)}</b><span>return per bet ± ${O.moe != null ? (O.moe * 100).toFixed(1) : '–'}%</span></div><div><b>${pc(O.roi30)}</b><span>last 30 days (${O.n30} bets)</span></div><div><b>${D.sports.reduce((n, s) => n + s.cats.filter(c => c.verdict === 'proven').length, 0)}</b><span>proven profitable bet types</span></div></div>`;
   const sp = s => `<section class="panel"><div class="sph"><h2>${s.sport.toUpperCase()}</h2><span>${un(s.units)} · ${pc(s.roi)} per bet · ${s.n} bets</span></div>${spark(s.curve)}
     <div class="tw"><table class="t pf"><thead><tr><th class="l">Bet type</th><th>Verdict</th><th>Record</th><th>Return</th><th>Beat close</th><th title="Skill vs market: 1 − Brier(our chance) ÷ Brier(the market’s chance) on these bets. Above 0 = our chance called them better than the price; 0 = the rule uses the market’s own chance; below 0 = the market knew more. Like R-squared for yes / no bets, scored against the price. 30+ bets.">Skill vs mkt</th><th>Last 30 d</th><th title="${HOLD_TIP}" style="text-align:left">Holds up?</th></tr></thead><tbody>
-    ${s.cats.map(c => `<tr><td class="l"><b>${esc(c.cat)}</b><small>${c.n} bets · ${un(c.units)}</small><small class="holdm">${hold(c.hv, c.tod, true)}</small></td><td>${vd(c.verdict)}</td><td>${c.won}-${c.n - c.won}</td>
+    ${s.cats.map(c => `<tr><td class="l"><b>${esc(c.cat)}</b>${aka(c.cat)}<small>${c.n} bets · ${un(c.units)}</small><small class="holdm">${hold(c.hv, c.tod, true)}</small></td><td>${vd(c.verdict)}</td><td>${c.won}-${c.n - c.won}</td>
       <td>${pc(c.roi)}<small>± ${c.moe != null ? (c.moe * 100).toFixed(0) : '–'}%</small></td><td>${c.clv != null ? `${pc(c.clv, 1)}<small>${Math.round(c.clv_beat * 100)}% of ${c.clv_n}</small>` : '<span class="muted">–</span>'}</td>
       <td>${skc(c)}</td>
       <td>${c.n30 ? pc(c.roi30, 0) + `<small>${c.n30} bets</small>` : '<span class="muted">–</span>'}</td><td class="hold">${hold(c.hv, c.tod)}</td></tr>`).join('')}</tbody></table></div></section>`;
@@ -3233,14 +3244,18 @@ function render(){
   const all = `<details class="panel"><summary style="cursor:pointer"><h2 style="display:inline">Every tracked rule</h2> <span class="small muted">all bets incl. unders and the test versions</span></summary>
     <section class="panel"><div class="phead"><h2>Overall</h2></div>${tiles}</section>${track}${D.sports.map(sp).join('')}</details>`;
   document.getElementById('main').innerHTML = you() + working() + bnote() + feed() + all;
-  document.getElementById('btab').innerHTML = breakdowns();
-  winWatch();
+  BT_OK = false; if (!document.getElementById('btab').hidden) btab();
 }
+// the Breakdowns tab is built when it is first shown (and again after a filter change while it is open), not with the
+// Profit tab (2026-12-30 site check: ~26,000 elements nobody had opened)
+let BT_OK = false;
+function btab(){ if (BT_OK) return; BT_OK = true; document.getElementById('btab').innerHTML = breakdowns(); winWatch(); }
 render();
 // tabs (owner 2026-11-09: 'make this a tab under profits'; 2026-11-11: Breakdowns): Profit | Breakdowns | What winners share.
 // #breakdowns and #winners open a tab; #b-odds, #b-arch, #b-role, #b-crit, #b-edge, #b-legs open Breakdowns at that section
 const TABS = {main: 'main', breakdowns: 'btab', winners: 'wtab'};
 function ptab(t){ if (!TABS[t] || (t === 'winners' && !document.getElementById('wtab').innerHTML.trim())) t = 'main';
+  if (t === 'breakdowns') btab();
   for (const [k, id] of Object.entries(TABS)) document.getElementById(id).hidden = k !== t;
   document.querySelectorAll('[data-ptab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.ptab === t))); }
 const tabHash = t => t === 'main' ? location.pathname + location.search : '#' + t;
