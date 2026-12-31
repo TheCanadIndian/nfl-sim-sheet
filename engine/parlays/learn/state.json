@@ -1,7 +1,7 @@
 {
-"updated": "2026-12-31T03:21:33+00:00",
-"rows": 1950,
-"live_rows": 1644,
+"updated": "2026-12-31T03:37:42+00:00",
+"rows": 1953,
+"live_rows": 1647,
 "segments": [
 {
 "seg": "NHL",
@@ -176,20 +176,20 @@
 },
 {
 "seg": "NBA",
-"n": 121,
-"ret": 0.1182,
-"h1": 0.0005,
-"h2": 0.2418,
-"z": 1.0,
+"n": 124,
+"ret": 0.1258,
+"h1": 0.0243,
+"h2": 0.2306,
+"z": 1.09,
 "status": "Proven"
 },
 {
 "seg": "NBA \u00b7 Hard Rock",
-"n": 115,
-"ret": 0.1084,
+"n": 118,
+"ret": 0.1166,
 "h1": -0.0103,
-"h2": 0.2335,
-"z": 0.9,
+"h2": 0.2436,
+"z": 0.99,
 "status": "Watching"
 },
 {
@@ -239,11 +239,11 @@
 },
 {
 "seg": "NBA \u00b7 rotation",
-"n": 94,
-"ret": 0.0913,
+"n": 97,
+"ret": 0.1019,
 "h1": 0.001,
-"h2": 0.194,
-"z": 0.68,
+"h2": 0.2092,
+"z": 0.78,
 "status": "Watching"
 },
 {
@@ -401,11 +401,20 @@
 },
 {
 "seg": "NBA \u00b7 rebounds",
-"n": 40,
-"ret": 0.1063,
+"n": 41,
+"ret": 0.133,
 "h1": -0.1381,
-"h2": 0.3764,
-"z": 0.6,
+"h2": 0.4176,
+"z": 0.76,
+"status": "Watching"
+},
+{
+"seg": "NBA \u00b7 assists",
+"n": 40,
+"ret": 0.0547,
+"h1": -0.2382,
+"h2": 0.4127,
+"z": 0.29,
 "status": "Watching"
 },
 {
@@ -418,15 +427,6 @@
 "status": "Watching"
 },
 {
-"seg": "NBA \u00b7 assists",
-"n": 39,
-"ret": 0.0279,
-"h1": -0.2382,
-"h2": 0.3723,
-"z": 0.15,
-"status": "Watching"
-},
-{
 "seg": "NHL \u00b7 3+ shots \u00b7 plus money",
 "n": 38,
 "ret": -0.2032,
@@ -434,6 +434,15 @@
 "h2": 0.1115,
 "z": -0.97,
 "status": "Watching"
+},
+{
+"seg": "NBA \u00b7 no path",
+"n": 38,
+"ret": 0.2385,
+"h1": 0.1515,
+"h2": 0.3168,
+"z": 1.25,
+"status": "Proven"
 },
 {
 "seg": "NFL \u00b7 anytime TD \u00b7 edge 10-20%",
@@ -463,15 +472,6 @@
 "status": "Watching"
 },
 {
-"seg": "NBA \u00b7 no path",
-"n": 35,
-"ret": 0.2218,
-"h1": 0.1515,
-"h2": 0.2963,
-"z": 1.08,
-"status": "Proven"
-},
-{
 "seg": "NFL \u00b7 script",
 "n": 34,
 "ret": 0.1232,
@@ -482,12 +482,21 @@
 },
 {
 "seg": "NBA \u00b7 rebounds \u00b7 coin flip",
-"n": 33,
-"ret": 0.1849,
-"h1": -0.26,
-"h2": 0.5557,
-"z": 1.0,
+"n": 34,
+"ret": 0.2148,
+"h1": -0.2667,
+"h2": 0.7564,
+"z": 1.18,
 "status": "Watching"
+},
+{
+"seg": "NBA \u00b7 1 reason",
+"n": 31,
+"ret": 0.3139,
+"h1": 0.1808,
+"h2": 0.4558,
+"z": 1.52,
+"status": "Proven"
 },
 {
 "seg": "NHL \u00b7 2+ shots",
@@ -497,15 +506,6 @@
 "h2": 0.1414,
 "z": -0.05,
 "status": "Watching"
-},
-{
-"seg": "NBA \u00b7 1 reason",
-"n": 28,
-"ret": 0.301,
-"h1": 0.2595,
-"h2": 0.349,
-"z": 1.33,
-"status": "Learning"
 },
 {
 "seg": "NHL \u00b7 2+ shots \u00b7 coin flip",
@@ -532,6 +532,15 @@
 "h1": -0.5742,
 "h2": 0.1285,
 "z": -1.26,
+"status": "Learning"
+},
+{
+"seg": "NBA \u00b7 assists \u00b7 coin flip",
+"n": 26,
+"ret": -0.2043,
+"h1": -0.3388,
+"h2": 0.0109,
+"z": -1.08,
 "status": "Learning"
 },
 {
@@ -562,12 +571,12 @@
 "status": "Learning"
 },
 {
-"seg": "NBA \u00b7 assists \u00b7 coin flip",
+"seg": "NBA \u00b7 assists \u00b7 edge 5-10%",
 "n": 25,
-"ret": -0.2564,
-"h1": -0.4193,
-"h2": -0.0121,
-"z": -1.36,
+"ret": 0.2636,
+"h1": 0.04,
+"h2": 0.5481,
+"z": 1.11,
 "status": "Learning"
 },
 {
@@ -580,12 +589,12 @@
 "status": "Learning"
 },
 {
-"seg": "NBA \u00b7 assists \u00b7 edge 5-10%",
+"seg": "NBA \u00b7 threes",
 "n": 24,
-"ret": 0.2287,
-"h1": 0.04,
-"h2": 0.4929,
-"z": 0.93,
+"ret": 0.124,
+"h1": 0.1756,
+"h2": 0.0631,
+"z": 0.52,
 "status": "Learning"
 },
 {
@@ -595,15 +604,6 @@
 "h1": -0.5833,
 "h2": 0.8527,
 "z": 0.2,
-"status": "Learning"
-},
-{
-"seg": "NBA \u00b7 threes",
-"n": 23,
-"ret": 0.1729,
-"h1": 0.1756,
-"h2": 0.1694,
-"z": 0.71,
 "status": "Learning"
 },
 {
@@ -622,6 +622,15 @@
 "h1": -0.57,
 "h2": 0.3957,
 "z": -0.28,
+"status": "Learning"
+},
+{
+"seg": "NBA \u00b7 rebounds \u00b7 edge 5-10%",
+"n": 20,
+"ret": 0.34,
+"h1": -0.11,
+"h2": 0.79,
+"z": 1.34,
 "status": "Learning"
 },
 {
@@ -648,15 +657,6 @@
 "ret": 0.2621,
 "h1": 0.6076,
 "h2": -0.0488,
-"z": 1.12,
-"status": "Learning"
-},
-{
-"seg": "NBA \u00b7 rebounds \u00b7 edge 5-10%",
-"n": 19,
-"ret": 0.2947,
-"h1": -0.0111,
-"h2": 0.57,
 "z": 1.12,
 "status": "Learning"
 },
@@ -688,21 +688,21 @@
 "status": "Learning"
 },
 {
+"seg": "NBA \u00b7 threes \u00b7 edge 5-10%",
+"n": 15,
+"ret": -0.0964,
+"h1": 0.0227,
+"h2": -0.2007,
+"z": -0.32,
+"status": "Learning"
+},
+{
 "seg": "NBA \u00b7 threes \u00b7 coin flip",
 "n": 14,
 "ret": 0.1733,
 "h1": 0.4689,
 "h2": -0.1222,
 "z": 0.61,
-"status": "Learning"
-},
-{
-"seg": "NBA \u00b7 threes \u00b7 edge 5-10%",
-"n": 14,
-"ret": -0.0319,
-"h1": 0.0227,
-"h2": -0.0865,
-"z": -0.1,
 "status": "Learning"
 },
 {
@@ -751,6 +751,15 @@
 "status": "Learning"
 },
 {
+"seg": "NBA \u00b7 threes \u00b7 plus money",
+"n": 10,
+"ret": 0.055,
+"h1": 0.09,
+"h2": 0.02,
+"z": 0.13,
+"status": "Learning"
+},
+{
 "seg": "NBA \u00b7 assists \u00b7 edge 10-20%",
 "n": 10,
 "ret": -0.23,
@@ -766,15 +775,6 @@
 "h1": -0.475,
 "h2": 0.37,
 "z": -0.01,
-"status": "Learning"
-},
-{
-"seg": "NBA \u00b7 threes \u00b7 plus money",
-"n": 9,
-"ret": 0.1722,
-"h1": -0.2875,
-"h2": 0.54,
-"z": 0.37,
 "status": "Learning"
 },
 {
@@ -968,14 +968,6 @@
 }
 ],
 "changes": [
-{
-"date": "2026-11-15",
-"seg": "NHL \u00b7 pp1",
-"was": "Watching",
-"now": "Proven",
-"n": 366,
-"ret": 0.1016
-},
 {
 "date": "2026-11-15",
 "seg": "NHL \u00b7 goals \u00b7 edge 10-20%",
@@ -1447,6 +1439,14 @@
 "now": "Proven",
 "n": 121,
 "ret": 0.1182
+},
+{
+"date": "2026-12-30",
+"seg": "NBA \u00b7 1 reason",
+"was": "Learning",
+"now": "Proven",
+"n": 31,
+"ret": 0.3139
 }
 ],
 "builder": {
@@ -1461,36 +1461,36 @@
 "status": "Experimental"
 },
 "confluence": {
-"n": 114,
+"n": 115,
 "w": 13,
-"ret": -0.4668,
+"ret": -0.4715,
 "h1": -0.4277,
-"h2": -0.506,
-"z": -3.15,
-"exp": 16.74,
-"net": -266.1,
+"h2": -0.5145,
+"z": -3.21,
+"exp": 16.79,
+"net": -271.1,
 "status": "Experimental"
 },
 "moveknee": {
-"n": 128,
+"n": 130,
 "w": 7,
-"ret": -0.5959,
-"h1": -0.4522,
-"h2": -0.7397,
-"z": -3.9,
-"exp": 12.77,
-"net": -381.41,
+"ret": -0.6022,
+"h1": -0.4606,
+"h2": -0.7437,
+"z": -4.0,
+"exp": 12.96,
+"net": -391.41,
 "status": "Experimental"
 },
 "sweet": {
-"n": 168,
+"n": 169,
 "w": 20,
-"ret": 0.3183,
+"ret": 0.3105,
 "h1": -0.4498,
-"h2": 1.0864,
-"z": 0.93,
-"exp": 17.52,
-"net": 267.38,
+"h2": 1.0619,
+"z": 0.91,
+"exp": 17.61,
+"net": 262.38,
 "status": "Experimental"
 },
 "study": {
