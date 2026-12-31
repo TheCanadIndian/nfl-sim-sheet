@@ -2,13 +2,13 @@
 "sport": "nba",
 "date": "2026-12-31",
 "lock": "2026-12-31T20:00:00+00:00",
-"frozen_at": "2026-12-31T17:10:56.750Z",
+"frozen_at": "2026-12-31T17:15:26.638Z",
 "books": [
 "Novig",
 "Kalshi",
 "Hard Rock"
 ],
-"final_at": "2026-12-31T17:00:00+00:00",
+"final_at": "2026-12-31T19:00:00+00:00",
 "parlays": [
 {
 "card": "Path longshots",
@@ -60,6 +60,24 @@
 "tier": "2-leg",
 "legs": [
 {
+"gid": "401910227",
+"start": "2026-12-31T20:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "onyeka okongwu",
+"lab": "Onyeka Okongwu 3+ threes",
+"p": 0.3605,
+"price": 174,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
 "gid": "401910229",
 "start": "2026-12-31T20:00Z",
 "kind": "reb",
@@ -75,28 +93,10 @@
 "rotation",
 "game"
 ]
-},
-{
-"gid": "401910231",
-"start": "2026-12-31T23:00Z",
-"kind": "ast",
-"side": "o",
-"line": 3.5,
-"name": "trey murphy",
-"lab": "Trey Murphy III 4+ ast",
-"p": 0.2602,
-"price": 280,
-"book": "Kalshi",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-]
 }
 ],
-"p": 0.1045,
-"d": 9.88,
+"p": 0.14478,
+"d": 7.124,
 "first": "2026-12-31T20:00:00+00:00",
 "res": null
 },
@@ -140,16 +140,16 @@
 ]
 },
 {
-"gid": "401910231",
-"start": "2026-12-31T23:00Z",
+"gid": "401910230",
+"start": "2026-12-31T21:00Z",
 "kind": "ast",
 "side": "o",
-"line": 3.5,
-"name": "trey murphy",
-"lab": "Trey Murphy III 4+ ast",
-"p": 0.2602,
-"price": 280,
-"book": "Kalshi",
+"line": 4.5,
+"name": "jaden mcdaniels",
+"lab": "Jaden McDaniels 5+ ast",
+"p": 0.306,
+"price": 220,
+"book": "Hard Rock",
 "f": [
 "usage",
 "matchup",
@@ -158,8 +158,8 @@
 ]
 }
 ],
-"p": 0.02083,
-"d": 48.64,
+"p": 0.0245,
+"d": 40.96,
 "first": "2026-12-31T20:00:00+00:00",
 "res": null
 },
@@ -230,33 +230,6 @@
 "tier": "2 legs",
 "legs": [
 {
-"gid": "401910231",
-"start": "2026-12-31T23:00Z",
-"kind": "ast",
-"side": "o",
-"line": 2.5,
-"name": "trey murphy",
-"lab": "Trey Murphy III over 2.5 assists",
-"p": 0.4631,
-"price": 120,
-"book": "Hard Rock",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-],
-"v": [
-"usage",
-"matchup",
-"rotation",
-"game",
-"consensus up"
-],
-"sport": "nba",
-"edge": 0.0188
-},
-{
 "gid": "401910230",
 "start": "2026-12-31T21:00Z",
 "kind": "reb",
@@ -281,10 +254,36 @@
 ],
 "sport": "nba",
 "edge": 0.0044
+},
+{
+"gid": "401910231",
+"start": "2026-12-31T23:00Z",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "domantas sabonis",
+"lab": "Domantas Sabonis over 3.5 assists",
+"p": 0.5273,
+"price": -113,
+"book": "Novig",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"our model above fair",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.0017
 }
 ],
-"p": 0.25345,
-"d": 4.003,
+"p": 0.28859,
+"d": 3.43,
 "first": "2026-12-31T21:00:00+00:00",
 "res": null
 },
@@ -319,12 +318,12 @@
 "line": 5.5,
 "name": "brayden burries",
 "lab": "Brayden Burries over 5.5 assists",
-"p": 0.2674,
+"p": 0.2671,
 "fair": 0.2706,
-"price": 257,
-"book": "Novig",
+"price": 266,
+"book": "Kalshi",
 "sport": "nba",
-"edge": -0.0453,
+"edge": -0.0224,
 "v": [
 "consensus line up + odds drop",
 "one rung above the main line (4.5)"
@@ -332,7 +331,7 @@
 }
 ],
 "p": 0.08887,
-"d": 10.71,
+"d": 10.98,
 "first": "2026-12-31T20:00:00+00:00",
 "res": null
 },
@@ -367,12 +366,12 @@
 "line": 5.5,
 "name": "brayden burries",
 "lab": "Brayden Burries over 5.5 assists",
-"p": 0.2674,
+"p": 0.2671,
 "fair": 0.2706,
-"price": 257,
-"book": "Novig",
+"price": 266,
+"book": "Kalshi",
 "sport": "nba",
-"edge": -0.0453,
+"edge": -0.0224,
 "v": [
 "consensus line up + odds drop",
 "one rung above the main line (4.5)"
@@ -400,7 +399,7 @@
 }
 ],
 "p": 0.02279,
-"d": 38.556,
+"d": 39.528,
 "first": "2026-12-31T20:00:00+00:00",
 "res": null
 },
@@ -465,11 +464,11 @@
 "line": 5.5,
 "name": "zuby ejiofor",
 "lab": "Zuby Ejiofor over 5.5 rebounds",
-"p": 0.4624,
+"p": 0.4636,
 "price": 195,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.3641,
+"edge": 0.3678,
 "fair": 0.4714,
 "main": true
 },
@@ -490,7 +489,7 @@
 "main": false
 }
 ],
-"p": 0.20087,
+"p": 0.20139,
 "d": 7.464,
 "first": "2026-12-31T20:00:00+00:00",
 "res": null
@@ -507,11 +506,11 @@
 "line": 5.5,
 "name": "zuby ejiofor",
 "lab": "Zuby Ejiofor over 5.5 rebounds",
-"p": 0.4624,
+"p": 0.4636,
 "price": 195,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.3641,
+"edge": 0.3678,
 "fair": 0.4714,
 "main": true
 },
@@ -548,7 +547,7 @@
 "main": false
 }
 ],
-"p": 0.07314,
+"p": 0.07333,
 "d": 22.391,
 "first": "2026-12-31T20:00:00+00:00",
 "res": null
