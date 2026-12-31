@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-31",
 "lock": "2026-12-31T20:00:00+00:00",
-"frozen_at": "2026-12-31T18:30:23.658Z",
+"frozen_at": "2026-12-31T18:35:30.447Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -15,21 +15,21 @@
 "tier": "2-leg",
 "legs": [
 {
-"gid": "401910227",
+"gid": "401910229",
 "start": "2026-12-31T20:00Z",
-"kind": "ast",
+"kind": "reb",
 "side": "o",
-"line": 2.5,
-"name": "kelel ware",
-"lab": "Kel'el Ware 3+ ast",
-"p": 0.3153,
-"price": 220,
+"line": 8.5,
+"name": "wendell carter",
+"lab": "Wendell Carter Jr. 9+ reb",
+"p": 0.4345,
+"price": 145,
 "book": "Hard Rock",
 "f": [
 "usage",
-"matchup",
 "rotation",
-"game"
+"game",
+"price"
 ]
 },
 {
@@ -51,8 +51,8 @@
 ]
 }
 ],
-"p": 0.09241,
-"d": 11.52,
+"p": 0.12738,
+"d": 8.82,
 "first": "2026-12-31T20:00:00+00:00",
 "pick": "core",
 "res": null
@@ -62,21 +62,21 @@
 "tier": "2-leg",
 "legs": [
 {
-"gid": "401910230",
-"start": "2026-12-31T21:00Z",
+"gid": "401910229",
+"start": "2026-12-31T20:00Z",
 "kind": "ast",
 "side": "o",
 "line": 4.5,
-"name": "jaden mcdaniels",
-"lab": "Jaden McDaniels 5+ ast",
-"p": 0.3145,
-"price": 220,
+"name": "pascal siakam",
+"lab": "Pascal Siakam 5+ ast",
+"p": 0.264,
+"price": 300,
 "book": "Hard Rock",
 "f": [
 "usage",
-"matchup",
 "rotation",
-"game"
+"game",
+"price"
 ]
 },
 {
@@ -98,9 +98,9 @@
 ]
 }
 ],
-"p": 0.09218,
-"d": 11.52,
-"first": "2026-12-31T21:00:00+00:00",
+"p": 0.07739,
+"d": 14.4,
+"first": "2026-12-31T20:00:00+00:00",
 "pick": "core",
 "res": null
 },
@@ -119,70 +119,6 @@
 "p": 0.3153,
 "price": 220,
 "book": "Hard Rock",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-]
-},
-{
-"gid": "401910228",
-"start": "2026-12-31T20:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "brook lopez",
-"lab": "Brook Lopez 3+ threes",
-"p": 0.3105,
-"price": 218,
-"book": "Kalshi",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-]
-},
-{
-"gid": "401910230",
-"start": "2026-12-31T21:00Z",
-"kind": "ast",
-"side": "o",
-"line": 4.5,
-"name": "jaden mcdaniels",
-"lab": "Jaden McDaniels 5+ ast",
-"p": 0.3145,
-"price": 220,
-"book": "Hard Rock",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-]
-}
-],
-"p": 0.03079,
-"d": 32.563,
-"first": "2026-12-31T20:00:00+00:00",
-"res": null
-},
-{
-"card": "Path longshots",
-"tier": "3-leg",
-"legs": [
-{
-"gid": "401910228",
-"start": "2026-12-31T20:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "brook lopez",
-"lab": "Brook Lopez 3+ threes",
-"p": 0.3105,
-"price": 218,
-"book": "Kalshi",
 "f": [
 "usage",
 "matchup",
@@ -195,45 +131,288 @@
 "start": "2026-12-31T20:00Z",
 "kind": "reb",
 "side": "o",
-"line": 5.5,
-"name": "jalen suggs",
-"lab": "Jalen Suggs 6+ reb",
-"p": 0.4057,
-"price": 156,
-"book": "Novig",
-"f": [
-"usage",
-"rotation",
-"game"
-]
-},
-{
-"gid": "401910231",
-"start": "2026-12-31T23:00Z",
-"kind": "ast",
-"side": "o",
-"line": 4.5,
-"name": "domantas sabonis",
-"lab": "Domantas Sabonis 5+ ast",
-"p": 0.3695,
-"price": 175,
+"line": 8.5,
+"name": "wendell carter",
+"lab": "Wendell Carter Jr. 9+ reb",
+"p": 0.4345,
+"price": 145,
 "book": "Hard Rock",
 "f": [
 "usage",
+"rotation",
+"game",
+"price"
+]
+},
+{
+"gid": "401910230",
+"start": "2026-12-31T21:00Z",
+"kind": "ast",
+"side": "o",
+"line": 4.5,
+"name": "jaden mcdaniels",
+"lab": "Jaden McDaniels 5+ ast",
+"p": 0.3145,
+"price": 220,
+"book": "Hard Rock",
+"f": [
+"usage",
+"matchup",
 "rotation",
 "game"
 ]
 }
 ],
-"p": 0.04655,
-"d": 22.387,
+"p": 0.04308,
+"d": 25.088,
 "first": "2026-12-31T20:00:00+00:00",
+"pick": "longshot",
+"res": null
+},
+{
+"card": "Path longshots",
+"tier": "3-leg",
+"legs": [
+{
+"gid": "401910227",
+"start": "2026-12-31T20:00Z",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "kelel ware",
+"lab": "Kel'el Ware 3+ ast",
+"p": 0.3153,
+"price": 220,
+"book": "Hard Rock",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910229",
+"start": "2026-12-31T20:00Z",
+"kind": "ast",
+"side": "o",
+"line": 4.5,
+"name": "pascal siakam",
+"lab": "Pascal Siakam 5+ ast",
+"p": 0.264,
+"price": 300,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game",
+"price"
+]
+},
+{
+"gid": "401910230",
+"start": "2026-12-31T21:00Z",
+"kind": "ast",
+"side": "o",
+"line": 4.5,
+"name": "jaden mcdaniels",
+"lab": "Jaden McDaniels 5+ ast",
+"p": 0.3145,
+"price": 220,
+"book": "Hard Rock",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+}
+],
+"p": 0.02618,
+"d": 40.96,
+"first": "2026-12-31T20:00:00+00:00",
+"pick": "longshot",
 "res": null
 },
 {
 "card": "Confluence parlays (experimental)",
 "tier": "2 legs",
 "legs": [
+{
+"gid": "401910229",
+"start": "2026-12-31T20:00Z",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "pascal siakam",
+"lab": "Pascal Siakam over 3.5 assists",
+"p": 0.4373,
+"price": 140,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"consensus up",
+"pinnacle up"
+],
+"sport": "nba",
+"edge": 0.0478
+},
+{
+"gid": "401910234",
+"start": "2027-01-01T02:00Z",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "miles bridges",
+"lab": "Miles Bridges over 2.5 assists",
+"p": 0.4764,
+"price": 110,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"our model above fair",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.0042
+}
+],
+"p": 0.20833,
+"d": 5.04,
+"first": "2026-12-31T20:00:00+00:00",
+"res": null
+},
+{
+"card": "Confluence parlays (experimental)",
+"tier": "3 legs",
+"legs": [
+{
+"gid": "401910231",
+"start": "2026-12-31T23:00Z",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "domantas sabonis",
+"lab": "Domantas Sabonis over 3.5 assists",
+"p": 0.5273,
+"price": -113,
+"book": "Novig",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"our model above fair",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.0023
+},
+{
+"gid": "401910230",
+"start": "2026-12-31T21:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 3.5,
+"name": "lamelo ball",
+"lab": "LaMelo Ball over 3.5 threes",
+"p": 0.487,
+"price": 104,
+"book": "Novig",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"our model above fair",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.0011
+},
+{
+"gid": "401910227",
+"start": "2026-12-31T20:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 1.5,
+"name": "brayden burries",
+"lab": "Brayden Burries over 1.5 threes",
+"p": 0.5108,
+"price": -104,
+"book": "Novig",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.0011
+}
+],
+"p": 0.13117,
+"d": 7.543,
+"first": "2026-12-31T20:00:00+00:00",
+"res": null
+},
+{
+"card": "Confluence parlays (experimental)",
+"tier": "5-leg longshot",
+"legs": [
+{
+"gid": "401910229",
+"start": "2026-12-31T20:00Z",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "pascal siakam",
+"lab": "Pascal Siakam over 3.5 assists",
+"p": 0.4373,
+"price": 140,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"consensus up",
+"pinnacle up"
+],
+"sport": "nba",
+"edge": 0.0478
+},
 {
 "gid": "401910234",
 "start": "2027-01-01T02:00Z",
@@ -285,130 +464,61 @@
 ],
 "sport": "nba",
 "edge": 0.0023
-}
-],
-"p": 0.25121,
-"d": 3.958,
-"first": "2026-12-31T23:00:00+00:00",
-"res": null
-},
-{
-"card": "Sharp move parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401910229",
-"start": "2026-12-31T20:00Z",
-"kind": "ast",
-"side": "o",
-"line": 5.5,
-"name": "anthony black",
-"lab": "Anthony Black over 5.5 assists",
-"p": 0.4022,
-"fair": 0.4085,
-"price": 150,
-"book": "Novig",
-"sport": "nba",
-"edge": 0.0054,
-"v": [
-"Pinnacle odds drop",
-"consensus odds drop",
-"one rung above the main line (4.5)"
-]
 },
 {
 "gid": "401910230",
 "start": "2026-12-31T21:00Z",
-"kind": "ast",
+"kind": "fg3m",
 "side": "o",
-"line": 6.5,
-"name": "jamal murray",
-"lab": "Jamal Murray over 6.5 assists",
-"p": 0.3895,
-"fair": 0.3917,
-"price": 150,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": -0.0262,
-"v": [
-"Pinnacle odds drop",
-"consensus odds drop",
-"one rung above the main line (5.5)"
-]
-}
-],
-"p": 0.16001,
-"d": 6.25,
-"first": "2026-12-31T20:00:00+00:00",
-"res": null
-},
-{
-"card": "Sharp move parlays (experimental)",
-"tier": "3 legs",
-"legs": [
-{
-"gid": "401910229",
-"start": "2026-12-31T20:00Z",
-"kind": "ast",
-"side": "o",
-"line": 5.5,
-"name": "anthony black",
-"lab": "Anthony Black over 5.5 assists",
-"p": 0.4022,
-"fair": 0.4085,
-"price": 150,
+"line": 3.5,
+"name": "lamelo ball",
+"lab": "LaMelo Ball over 3.5 threes",
+"p": 0.487,
+"price": 104,
 "book": "Novig",
-"sport": "nba",
-"edge": 0.0054,
+"f": [
+"usage",
+"rotation",
+"game"
+],
 "v": [
-"Pinnacle odds drop",
-"consensus odds drop",
-"one rung above the main line (4.5)"
-]
+"usage",
+"rotation",
+"game",
+"our model above fair",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.0011
 },
 {
-"gid": "401910230",
-"start": "2026-12-31T21:00Z",
-"kind": "ast",
+"gid": "401910227",
+"start": "2026-12-31T20:00Z",
+"kind": "fg3m",
 "side": "o",
-"line": 6.5,
-"name": "jamal murray",
-"lab": "Jamal Murray over 6.5 assists",
-"p": 0.3895,
-"fair": 0.3917,
-"price": 150,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": -0.0262,
+"line": 1.5,
+"name": "brayden burries",
+"lab": "Brayden Burries over 1.5 threes",
+"p": 0.5108,
+"price": -104,
+"book": "Novig",
+"f": [
+"usage",
+"rotation",
+"game"
+],
 "v": [
-"Pinnacle odds drop",
-"consensus odds drop",
-"one rung above the main line (5.5)"
-]
-},
-{
-"gid": "401910233",
-"start": "2027-01-01T01:00Z",
-"kind": "ast",
-"side": "o",
-"line": 4.5,
-"name": "alex caruso",
-"lab": "Alex Caruso over 4.5 assists",
-"p": 0.246,
-"fair": 0.2479,
-"price": 260,
-"book": "Hard Rock",
+"usage",
+"rotation",
+"game",
+"consensus up"
+],
 "sport": "nba",
-"edge": -0.1142,
-"v": [
-"consensus line up + odds drop",
-"one rung above the main line (3.5)",
-"soft matchup"
-]
+"edge": 0.0011
 }
 ],
-"p": 0.03967,
-"d": 22.5,
+"p": 0.02733,
+"d": 38.015,
 "first": "2026-12-31T20:00:00+00:00",
 "res": null
 },
@@ -424,8 +534,8 @@
 "line": 19.5,
 "name": "jaden mcdaniels",
 "lab": "Jaden Mcdaniels over 19.5 points",
-"p": 0.4835,
-"fair": 0.4835,
+"p": 0.4862,
+"fair": 0.4862,
 "price": 102,
 "book": "Novig",
 "sport": "nba",
@@ -455,7 +565,7 @@
 ]
 }
 ],
-"p": 0.2006,
+"p": 0.20172,
 "d": 4.747,
 "first": "2026-12-31T21:00:00+00:00",
 "res": null
