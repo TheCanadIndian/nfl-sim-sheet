@@ -1,8 +1,8 @@
 {
 "sport": "nba",
 "date": "2026-12-31",
-"lock": "2026-12-31T18:00:00+00:00",
-"frozen_at": "2026-12-31T16:59:43.903Z",
+"lock": "2026-12-31T20:00:00+00:00",
+"frozen_at": "2026-12-31T17:05:04.444Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -221,7 +221,7 @@
 ]
 }
 ],
-"p": 0.02408,
+"p": 0.02407,
 "d": 41.648,
 "first": "2026-12-31T20:00:00+00:00",
 "res": null
@@ -260,13 +260,13 @@
 {
 "gid": "401910230",
 "start": "2026-12-31T21:00Z",
-"kind": "fg3m",
+"kind": "reb",
 "side": "o",
-"line": 3.5,
-"name": "lamelo ball",
-"lab": "LaMelo Ball over 3.5 threes",
-"p": 0.4853,
-"price": 106,
+"line": 11.5,
+"name": "rudy gobert",
+"lab": "Rudy Gobert over 11.5 rebounds",
+"p": 0.5473,
+"price": -122,
 "book": "Novig",
 "f": [
 "usage",
@@ -281,11 +281,11 @@
 "consensus up"
 ],
 "sport": "nba",
-"edge": 0.0088
+"edge": 0.0044
 }
 ],
-"p": 0.22474,
-"d": 4.532,
+"p": 0.25345,
+"d": 4.003,
 "first": "2026-12-31T21:00:00+00:00",
 "res": null
 },
@@ -301,12 +301,12 @@
 "line": 6.5,
 "name": "trey lyles",
 "lab": "Trey Lyles over 6.5 rebounds",
-"p": 0.3275,
-"fair": 0.3242,
+"p": 0.3314,
+"fair": 0.3284,
 "price": 200,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": -0.0176,
+"edge": -0.0057,
 "v": [
 "consensus line up + odds drop",
 "one rung above the main line (5.5)"
@@ -320,20 +320,88 @@
 "line": 5.5,
 "name": "brayden burries",
 "lab": "Brayden Burries over 5.5 assists",
-"p": 0.2659,
+"p": 0.2662,
 "fair": 0.2693,
 "price": 257,
 "book": "Novig",
 "sport": "nba",
-"edge": -0.0508,
+"edge": -0.0497,
 "v": [
 "consensus line up + odds drop",
 "one rung above the main line (4.5)"
 ]
 }
 ],
-"p": 0.08731,
+"p": 0.08844,
 "d": 10.71,
+"first": "2026-12-31T20:00:00+00:00",
+"res": null
+},
+{
+"card": "Sharp move parlays (experimental)",
+"tier": "3 legs",
+"legs": [
+{
+"gid": "401910230",
+"start": "2026-12-31T21:00Z",
+"kind": "reb",
+"side": "o",
+"line": 6.5,
+"name": "trey lyles",
+"lab": "Trey Lyles over 6.5 rebounds",
+"p": 0.3314,
+"fair": 0.3284,
+"price": 200,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": -0.0057,
+"v": [
+"consensus line up + odds drop",
+"one rung above the main line (5.5)"
+]
+},
+{
+"gid": "401910227",
+"start": "2026-12-31T20:00Z",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "brayden burries",
+"lab": "Brayden Burries over 5.5 assists",
+"p": 0.2662,
+"fair": 0.2693,
+"price": 257,
+"book": "Novig",
+"sport": "nba",
+"edge": -0.0497,
+"v": [
+"consensus line up + odds drop",
+"one rung above the main line (4.5)"
+]
+},
+{
+"gid": "401910233",
+"start": "2027-01-01T01:00Z",
+"kind": "ast",
+"side": "o",
+"line": 4.5,
+"name": "alex caruso",
+"lab": "Alex Caruso over 4.5 assists",
+"p": 0.2544,
+"fair": 0.2565,
+"price": 260,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": -0.0843,
+"v": [
+"consensus line up + odds drop",
+"one rung above the main line (3.5)",
+"soft matchup"
+]
+}
+],
+"p": 0.02268,
+"d": 38.556,
 "first": "2026-12-31T20:00:00+00:00",
 "res": null
 },
@@ -341,6 +409,26 @@
 "card": "Sharp move parlays (experimental)",
 "tier": "2 legs",
 "legs": [
+{
+"gid": "401910233",
+"start": "2027-01-01T01:00Z",
+"kind": "ast",
+"side": "o",
+"line": 4.5,
+"name": "alex caruso",
+"lab": "Alex Caruso over 4.5 assists",
+"p": 0.2544,
+"fair": 0.2565,
+"price": 260,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": -0.0843,
+"v": [
+"consensus line up + odds drop",
+"one rung above the main line (3.5)",
+"soft matchup"
+]
+},
 {
 "gid": "401910229",
 "start": "2026-12-31T20:00Z",
@@ -359,30 +447,11 @@
 "consensus odds drop",
 "one rung above the main line (4.5)"
 ]
-},
-{
-"gid": "401910226",
-"start": "2026-12-31T18:00Z",
-"kind": "reb",
-"side": "o",
-"line": 5.5,
-"name": "dylan harper",
-"lab": "Dylan Harper over 5.5 rebounds",
-"p": 0.3612,
-"fair": 0.3655,
-"price": 186,
-"book": "Novig",
-"sport": "nba",
-"edge": 0.0331,
-"v": [
-"consensus odds drop",
-"one rung above the main line (4.5)"
-]
 }
 ],
-"p": 0.13619,
-"d": 8.58,
-"first": "2026-12-31T18:00:00+00:00",
+"p": 0.09557,
+"d": 10.8,
+"first": "2026-12-31T20:00:00+00:00",
 "res": null
 },
 {
@@ -397,11 +466,11 @@
 "line": 5.5,
 "name": "zuby ejiofor",
 "lab": "Zuby Ejiofor over 5.5 rebounds",
-"p": 0.4562,
+"p": 0.4549,
 "price": 195,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.3457,
+"edge": 0.3421,
 "fair": 0.4631,
 "main": true
 },
@@ -422,7 +491,7 @@
 "main": false
 }
 ],
-"p": 0.19817,
+"p": 0.19761,
 "d": 7.464,
 "first": "2026-12-31T20:00:00+00:00",
 "res": null
@@ -439,11 +508,11 @@
 "line": 5.5,
 "name": "zuby ejiofor",
 "lab": "Zuby Ejiofor over 5.5 rebounds",
-"p": 0.4562,
+"p": 0.4549,
 "price": 195,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.3457,
+"edge": 0.3421,
 "fair": 0.4631,
 "main": true
 },
@@ -480,9 +549,57 @@
 "main": false
 }
 ],
-"p": 0.07182,
+"p": 0.07161,
 "d": 22.391,
 "first": "2026-12-31T20:00:00+00:00",
+"res": null
+},
+{
+"card": "Study-pick parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910230",
+"start": "2026-12-31T21:00:00+00:00",
+"kind": "pts",
+"side": "o",
+"line": 19.5,
+"name": "jaden mcdaniels",
+"lab": "Jaden Mcdaniels over 19.5 points",
+"p": 0.4883,
+"fair": 0.4883,
+"price": 100,
+"book": "Novig",
+"sport": "nba",
+"grp": "cs",
+"v": [
+"consensus line up + odds drop",
+"soft matchup (6%+) on this stat"
+]
+},
+{
+"gid": "401910233",
+"start": "2027-01-01T01:00:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "alex caruso",
+"lab": "Alex Caruso over 3.5 assists",
+"p": 0.4149,
+"fair": 0.4149,
+"price": 135,
+"book": "Novig",
+"sport": "nba",
+"grp": "cs",
+"v": [
+"consensus line up + odds drop",
+"soft matchup (6%+) on this stat"
+]
+}
+],
+"p": 0.2026,
+"d": 4.7,
+"first": "2026-12-31T21:00:00+00:00",
 "res": null
 }
 ],
