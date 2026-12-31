@@ -99,3 +99,4 @@
 - **2026-12-30:** Wednesday 11:30 run: no games before 6 PM ET (6 NBA from 7 PM; NHL evening), so no bets. Record unchanged, 3 of 33 settled parlays.
 - **2026-12-30 evening:** skipped Wednesday. Hard Rock alt "edges" after Pinnacle / consensus moves, and Novig NHL goals with ours = fair. Record unchanged, 3 of 33 parlays, legs 14 of 45 vs 19.9 priced.
 - **2026-12-31:** New Year's Eve 11:30 run: skipped. Same picture (Hard Rock alts after moves, Novig goals ours = fair, Seider SOG gap 5 pts with SOG paused). Account $167, 3 of 33 parlays, legs 14 of 45 vs 19.9 priced.
+- **2026-12-31 evening:** skipped. Hard Rock alts after moves, Novig NBA main legs ours = fair, NHL goals sub-25% with ours <= fair, SOG paused (Hughes +4 pts). Account $167, 3 of 33 parlays, legs 14 of 45 vs 19.9 priced.
