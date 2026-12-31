@@ -75,16 +75,22 @@ def dec(o):
 
 # ---------------------------------------------------------------- prediction-market picks (each sport's run)
 def _soft(week):
-    """{(game, pid)} for players whose opponent was top 8 most generous to their position, as frozen before that week."""
+    """{(game, pid)} for players whose opponent was top 8 most generous to their position BEFORE that week: the ranks come from
+    week N-1's matchups.json, the players from week N's. A week's file is rewritten through that week (archive.py lays each later
+    run's dvp over it), so week N's own ranks count week N's games: the look-ahead found 2026-12-29 (ledger 146), fixed 2026-12-31
+    (owner: 'Do all your proposed fixes'; checked: the files for weeks 4-16 match the standings through their own week for 30 of
+    32 teams, the current week's file is still pre-game). Week 1 has no earlier ranks: no picks."""
     import pandas as pd
-    for stem in (f"projections/weeks/2026_wk{week:02d}", f"projections/2026_wk{week:02d}"):
-        if os.path.exists(stem + "_players.csv") and os.path.exists(stem + "_matchups.json"):
-            break
-    else:
+    def stem(wk):
+        for s in (f"projections/weeks/2026_wk{wk:02d}", f"projections/2026_wk{wk:02d}"):
+            if os.path.exists(s + "_players.csv") and os.path.exists(s + "_matchups.json"):
+                return s
+    s, s0 = stem(week), stem(week - 1)
+    if not s or not s0:
         return set()
-    M = json.load(open(stem + "_matchups.json"))
+    M = json.load(open(s0 + "_matchups.json"))
     soft = {pos: {r["team"] for r in t.get("rows", []) if r.get("rank", 99) <= 8} for pos, t in M.get("dvp", {}).items()}
-    P = pd.read_csv(stem + "_players.csv", usecols=["game_id", "player_id", "pos", "opp"]).drop_duplicates()
+    P = pd.read_csv(s + "_players.csv", usecols=["game_id", "player_id", "pos", "opp"]).drop_duplicates()
     return {(g, str(p)) for g, p, pos, o in zip(P.game_id, P.player_id, P.pos, P.opp) if o in soft.get(pos, set())}
 
 

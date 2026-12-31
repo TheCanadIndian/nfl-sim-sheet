@@ -52,6 +52,8 @@ Run `python sync_engine.py code` to copy code edited in the repo down to `D:\foo
   `main` checkout, `commit` splits the run's files between the two, `classify` checks the split. A new top-level folder
   or a new kind of state file must be classified in `is_main` / `LIVE_JSON` before it is first published.
 - One writer per state file: a file changed by two concurrent publishers is last-writer-wins (the Nov 12 profit-log race).
+- A main path never comes from `live`: `start` skips any that `live` still holds and `commit` drops them from `live`
+  (2026-12-31: stale wiki/ copies on `live` were undoing main's wiki edits on every run).
 - `LIVE_BRANCH` is `live` on main and `live-test` on other refs; deploys fire only from main.
 
 ## Pipeline in brief (full text in wiki/pipeline.md)

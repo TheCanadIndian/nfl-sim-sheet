@@ -14,6 +14,8 @@ Branches and publish.py, the workflows and their schedules, the Odds API budget 
 - 2026-10-23 · **NBA schedule = NHL's** · `nba/should_run.py`
 - 2026-11-11 · **GitHub Actions outage safeguards**
 - 2026-12-29 · **NHL ice time after the stats-API change** · `toi_from_shifts`
+- 2026-12-31 · **Live never carries main paths** · `publish.start` `publish_live` `is_main`
+- 2026-12-31 · **Per-book update times from The Odds API** · `sharp._upd` `upd` `last_update`
 
 ## [Pricing, fairs and tags](pricing.md)
 
@@ -31,6 +33,7 @@ How a chance is priced: WPIN and the sharp consensus, no raw-model edges, Kalshi
 - 2026-10-23 · **Pinnacle / consensus line-move signals** · `sharp.pin_moves` `pin` `line` `price` `both`
 - 2026-10-24 · **Ladder knees** · `sharp.ladder_knees` `pin_moves` `KNEE_RATIO` `KNEE_DROP` `KNEE_Q`
 - 2026-10-26 · **Opening lines + early CLV** · `sharp.wanted(..., open_h)`
+- 2026-12-31 · **Hard Rock's main NBA prices no longer overwritten by the alt ladder** · `sharp.oa_nba` `alt_new` `NBA_ALT_CACHE`
 
 ## [Profit page](profit-page.md)
 
@@ -182,6 +185,7 @@ NFL props and ladder candidates, the bar for new NFL edges, gap 8+, Odds buckets
 - 2026-11-23 · **NFL Field map** · `LIVE_JSON` `nfmPanel` `nfBlock` `nfSvg` `nfRunSvg`
 - 2026-11-23 · **NFL Matchups tab** · `renderMatchups` `nfhTeam` `nfhDefRow` `tab-mu` `.nfh-*`
 - 2026-12-13 · **NFL Odds buckets tab** · `renderBuckets` `nobRows` `nobLines` `nobPlayer` `.obk*`
+- 2026-12-31 · **NFL ladder candidates graded on pre-game ranks** · `profit._soft` `archive.py`
 
 ## [NHL](nhl.md)
 

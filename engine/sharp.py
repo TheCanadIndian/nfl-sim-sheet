@@ -905,7 +905,7 @@ def hr_pull(sport, now, st):
                     if (o.get("name") or "").lower() in ("yes", "over") and o.get("description"):
                         P[jsnorm(o["description"])] = [int(o["price"]), o.get("link")]
         if P:
-            cache[str(g["id"])] = dict(fetched=now.isoformat(), start=str(g["start"]), kind=kind, prices=P)
+            cache[str(g["id"])] = dict(fetched=now.isoformat(), start=str(g["start"]), kind=kind, prices=P, **_upd(q.json()))
             print(f"hard rock {sport}: {g['away']} @ {g['home']}: {len(P)} prices ({used} credits, {bst.get('remaining')} left)")
         else:
             print(f"hard rock {sport}: {g['away']} @ {g['home']}: not posted yet (free, will retry)")
@@ -977,12 +977,12 @@ def pin_pull(now):
                     if abs(x[0] - float(o["point"])) < 1e-9:
                         x[1 if side == "over" else 2] = int(o["price"])
         if P:
-            cache[str(g["id"])] = dict(fetched=now.isoformat(), start=str(g["start"]), props=P)
+            cache[str(g["id"])] = dict(fetched=now.isoformat(), start=str(g["start"]), props=P, **_upd(q.json()))
             try:
                 nlog = json.load(open(PIN_NFL_LOG))
             except (OSError, ValueError):
                 nlog = []
-            nlog.append(dict(gid=str(g["id"]), fetched=now.isoformat(), start=str(g["start"]), props=P))
+            nlog.append(dict(gid=str(g["id"]), fetched=now.isoformat(), start=str(g["start"]), props=P, **_upd(q.json())))
             json.dump(nlog[-4000:], open(PIN_NFL_LOG, "w"), separators=(",", ":"))
             print(f"pinnacle nfl: {g['away']} @ {g['home']}: {len(P)} players ({used} credits, {bst.get('remaining')} left)")
         else:
@@ -1166,8 +1166,8 @@ def pin_pull_nhl(now):
                     if nm and side in ("yes", "no"):
                         P.setdefault(jsnorm(nm), [None, None])[0 if side == "yes" else 1] = int(o["price"])
         if P:
-            cache[str(g["id"])] = dict(fetched=now.isoformat(), start=str(g["start"]), props=P)
-            log.append(dict(gid=int(g["id"]), fetched=now.isoformat(), start=str(g["start"]), props=P))
+            cache[str(g["id"])] = dict(fetched=now.isoformat(), start=str(g["start"]), props=P, **_upd(q.json()))
+            log.append(dict(gid=int(g["id"]), fetched=now.isoformat(), start=str(g["start"]), props=P, **_upd(q.json())))
             print(f"pinnacle nhl: {g['away']} @ {g['home']}: {len(P)} players ({used} credits, {bst.get('remaining')} left)")
         else:
             print(f"pinnacle nhl: {g['away']} @ {g['home']}: not posted yet (free, will retry)")
@@ -1266,7 +1266,7 @@ def hr_ou_pull(sport, now):
                         if kind and side and o.get("point") is not None and o.get("description"):
                             P.setdefault(jsnorm(o["description"]), {}).setdefault(kind, {}).setdefault(f"{float(o['point']):g}", {})[side] = \
                                 [int(o["price"]), _link(o.get("link") or b.get("link"))]
-            cache[str(g["id"])] = dict(fetched=now.isoformat(), start=str(g["start"]), props=P)
+            cache[str(g["id"])] = dict(fetched=now.isoformat(), start=str(g["start"]), props=P, **_upd(q.json()))
             print(f"hard rock {sport} o/u: {g['away']} @ {g['home']}: {len(P)} players ({used} credits, {bst.get('remaining')} left)")
         json.dump(bst, open(B.STATE, "w"), indent=1, default=str)
     cache = {gid: c for gid, c in cache.items() if pd.Timestamp(c["start"]).tz_convert("UTC") > now - pd.Timedelta(hours=6)}
@@ -1323,7 +1323,7 @@ def nfl_alt_pull(now):
                             continue
                         P.setdefault(jsnorm(o["description"]), {}).setdefault(kind, {}).setdefault(f"{float(o['point']):g}", {}) \
                             .setdefault(side, {})[NBA_SHORT.get(b["key"], b["key"])] = [int(o["price"]), _link(o.get("link") or b.get("link"))]
-            cache[str(g["id"])] = dict(fetched=now.isoformat(), start=str(g["start"]), props=P)
+            cache[str(g["id"])] = dict(fetched=now.isoformat(), start=str(g["start"]), props=P, **_upd(q.json()))
             print(f"odds api nfl alt lines: {g['away']} @ {g['home']}: {len(P)} players ({used} credits, {bst.get('remaining')} left)")
         json.dump(bst, open(B.STATE, "w"), indent=1, default=str)
     cache = {gid: c for gid, c in cache.items() if pd.Timestamp(c["start"]).tz_convert("UTC") > now - pd.Timedelta(hours=6)}
@@ -1504,6 +1504,20 @@ def _link(u):
     return u if u and str(u).startswith("http") and "{" not in str(u) else None
 
 
+def _upd(js):
+    """{"upd": {book: {market: time}}}: when each book last changed each market, as The Odds API reports it, saved beside each
+    pull's prices (2026-12-31, owner: 'Do all your proposed fixes'; for the Novig stale-quote test: our pull time alone can't say
+    how old a book's price was). {} when the answer carries no times."""
+    U = {}
+    for b in (js or {}).get("bookmakers", []):
+        nb = NBA_SHORT.get(b.get("key"), b.get("key"))
+        for m in b.get("markets", []):
+            t = m.get("last_update") or b.get("last_update")
+            if t:
+                U.setdefault(nb, {})[m.get("key")] = t
+    return {"upd": U} if U else {}
+
+
 def oa_nba(now):
     """NBA points / rebounds / assists / threes from ten books (one region's cost), Pinnacle de-vigged as the reference
     (multiplicative; the 2025-26 study found methods within 0.001 log-loss). Published as props_nba.json for the page:
@@ -1547,7 +1561,7 @@ def oa_nba(now):
                         P.setdefault(jsnorm(o["description"]), {}).setdefault(kind, {}).setdefault(f"{float(o['point']):g}", {}) \
                          .setdefault(side, {})[NBA_SHORT.get(b["key"], b["key"])] = [int(o["price"]), _link(o.get("link") or b.get("link"))]
             if P:
-                cache[str(g["id"])] = dict(fetched=now.isoformat(), start=str(g["start"]), props=P)
+                cache[str(g["id"])] = dict(fetched=now.isoformat(), start=str(g["start"]), props=P, **_upd(q.json()))
                 print(f"odds api nba props: {g['away']} @ {g['home']}: {len(P)} players ({used} credits, {bst.get('remaining')} left)")
             else:
                 print(f"odds api nba props: {g['away']} @ {g['home']}: not posted yet")
@@ -1566,13 +1580,20 @@ def oa_nba(now):
         if pd.Timestamp(c["start"]).tz_convert("UTC") <= now:
             continue
         A = (alt.get(gid) or {}).get("props", {})
+        # The alt ladder fills only the books and lines the main pull lacks, unless it was pulled later (2026-12-31, owner: 'Do
+        # all your proposed fixes'; research/team/reviews/nba_lc_tags.md: it was laid over every main line, so Hard Rock's
+        # main prices sat a median 6 h old -- the alt ladder is pulled in the morning, then hourly only from 2 h before tip).
+        alt_new = bool(A) and pd.Timestamp(alt[gid]["fetched"]) > pd.Timestamp(c["fetched"])
         for nm, kinds in c["props"].items():
             for kind, lines in kinds.items():
                 two0 = {l for l, x in lines.items() if x.get("o") and x.get("u")}    # main line: chosen from the main markets only
                 lines = {l: {sd: dict(v) for sd, v in x.items()} for l, x in lines.items()}
                 for l, x in ((A.get(nm) or {}).get(kind) or {}).items():
                     for sd, bk in x.items():
-                        lines.setdefault(l, {}).setdefault(sd, {}).update(bk)
+                        s_ = lines.setdefault(l, {}).setdefault(sd, {})
+                        for b_, v_ in bk.items():
+                            if alt_new or b_ not in s_:
+                                s_[b_] = v_
                 two = {l: x for l, x in lines.items() if x.get("o") and x.get("u") and (l in two0 or not two0)}
                 if not two:
                     continue
@@ -1651,7 +1672,7 @@ def oa_nba_alt(now):
                             continue
                         P.setdefault(jsnorm(o["description"]), {}).setdefault(kind, {}).setdefault(f"{float(o['point']):g}", {})                          .setdefault(side, {})[NBA_SHORT.get(b["key"], b["key"])] = [int(o["price"]), _link(o.get("link") or b.get("link"))]
             if P:
-                cache[str(g["id"])] = dict(fetched=now.isoformat(), start=str(g["start"]), props=P)
+                cache[str(g["id"])] = dict(fetched=now.isoformat(), start=str(g["start"]), props=P, **_upd(q.json()))
                 print(f"odds api nba alt lines: {g['away']} @ {g['home']}: {len(P)} players ({used} credits, {bst.get('remaining')} left)")
             else:
                 print(f"odds api nba alt lines: {g['away']} @ {g['home']}: not posted yet")

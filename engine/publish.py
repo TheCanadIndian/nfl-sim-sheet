@@ -12,6 +12,8 @@ A run's workspace = a main checkout with live laid over it (`start`). At the end
 pull --rebase, push, as before) and lays the run's changed live files onto the NEWEST live tree, pushed as a parentless commit
 with --force-with-lease (retried), so runs that publish at the same time keep each other's files (last writer wins per file,
 as with the old pull --rebase -X theirs). The deploy workflow publishes main + live.
+A main path never comes from live: `start` skips any that live still holds and `commit` drops them from live (2026-12-31: the
+wiki/ pages, published to live by runs still on the old is_main, were laid back over main's newer pages by every later run).
 
     python engine/publish.py start              # after checkout, from the repo root
     python engine/publish.py commit "message"   # publish main + live paths
@@ -91,12 +93,16 @@ def start():
         json.dump(dict(sha=None, t=None, files={}), open(BASE, "w"))
         print(f"publish: no '{LIVE}' branch yet (nothing to overlay)")
         return
-    with tempfile.TemporaryDirectory() as td:
+    files = tree_files(sha)
+    stray = [p for p in files if is_main(p)]          # main's own copy wins (2026-12-31: live had kept the wiki/ pages from
+    with tempfile.TemporaryDirectory() as td:         # before they were main paths, and every run laid them back over main's)
         env = {"GIT_INDEX_FILE": os.path.join(td, "index")}
         git("read-tree", sha, env=env)
+        if stray:
+            git("update-index", "-z", "--force-remove", "--stdin", inp="\0".join(stray) + "\0", env=env)
         git("checkout-index", "-a", "-f", env=env)
     t = git("log", "-1", "--format=%ct", sha).stdout.strip()
-    files = tree_files(sha)
+    files = {p: h for p, h in files.items() if not is_main(p)}
     json.dump(dict(sha=sha, t=int(t) if t else None, files=files), open(BASE, "w"))
     print(f"publish: '{LIVE}' {sha[:9]} overlaid ({len(files)} files)")
 
@@ -153,6 +159,9 @@ def publish_live(msg, prefix=""):
             env = {"GIT_INDEX_FILE": os.path.join(td, "index")}
             if latest:
                 git("read-tree", latest, env=env)
+                stray = [p for p in tree_files(latest) if is_main(p)]        # main paths never stay on live (see start)
+                if stray:
+                    git("update-index", "-z", "--force-remove", "--stdin", inp="\0".join(stray) + "\0", env=env)
             else:
                 git("read-tree", "--empty", env=env)
             git("update-index", "--index-info", inp=info, env=env)
