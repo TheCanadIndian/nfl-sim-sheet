@@ -2,7 +2,7 @@
 "sport": "nfl",
 "date": "2026-12-31",
 "lock": "2027-01-01T01:15:00+00:00",
-"frozen_at": "2026-12-31T21:55:24.727Z",
+"frozen_at": "2026-12-31T22:00:09.086Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -42,41 +42,6 @@
 "p": 0.10147,
 "d": 8.651,
 "first": "2027-01-01T01:15:00+00:00",
-"res": null
-},
-{
-"card": "Parlays by payout (your books)",
-"tier": "+250 to +600",
-"legs": [
-{
-"gid": "2026_17_DEN_NE",
-"start": "2027-01-03T20:20:00",
-"kind": "rec",
-"side": "o",
-"line": 1.5,
-"name": "courtland sutton",
-"lab": "Courtland Sutton over 1.5 receptions",
-"p": 0.4456,
-"price": 139,
-"book": "Novig"
-},
-{
-"gid": "2026_17_BAL_CIN",
-"start": "2026-12-31T20:15:00",
-"kind": "rec",
-"side": "o",
-"line": 3.5,
-"name": "mark andrews",
-"lab": "Mark Andrews over 3.5 receptions",
-"p": 0.4703,
-"price": 126,
-"book": "Novig"
-}
-],
-"p": 0.20955,
-"d": 5.401,
-"first": "2027-01-01T01:15:00+00:00",
-"pick": "core",
 "res": null
 },
 {
@@ -2270,22 +2235,6 @@
 "tier": "2 legs",
 "legs": [
 {
-"gid": "2026_17_BAL_CIN",
-"start": "2027-01-01T01:15:00+00:00",
-"kind": "rec",
-"side": "o",
-"line": 4.5,
-"name": "mark andrews",
-"lab": "Mark Andrews over 4.5 receptions",
-"p": 0.318,
-"price": 240,
-"book": "Hard Rock",
-"sport": "nfl",
-"edge": 0.0811,
-"fair": 0.2813,
-"main": false
-},
-{
 "gid": "2026_17_DEN_NE",
 "start": "2027-01-04T01:20:00+00:00",
 "kind": "rec",
@@ -2293,17 +2242,33 @@
 "line": 1.5,
 "name": "courtland sutton",
 "lab": "Courtland Sutton over 1.5 receptions",
-"p": 0.4436,
-"price": 139,
+"p": 0.4281,
+"price": 155,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0602,
-"fair": 0.4007,
+"edge": 0.0916,
+"fair": 0.3814,
 "main": true
+},
+{
+"gid": "2026_17_BAL_CIN",
+"start": "2027-01-01T01:15:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 4.5,
+"name": "mark andrews",
+"lab": "Mark Andrews over 4.5 receptions",
+"p": 0.3155,
+"price": 240,
+"book": "Hard Rock",
+"sport": "nfl",
+"edge": 0.0726,
+"fair": 0.279,
+"main": false
 }
 ],
-"p": 0.14106,
-"d": 8.126,
+"p": 0.13507,
+"d": 8.67,
 "first": "2027-01-01T01:15:00+00:00",
 "res": null
 },
@@ -2319,16 +2284,43 @@
 "line": 3.5,
 "name": "mark andrews",
 "lab": "Mark Andrews over 3.5 receptions",
-"p": 0.4715,
-"price": 126,
+"p": 0.4733,
+"price": 123,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0655,
-"fair": 0.4284,
+"edge": 0.0554,
+"fair": 0.4309,
 "main": true
 }
 ],
-"p": 0.4715,
+"p": 0.4733,
+"d": 2.23,
+"first": "2027-01-01T01:15:00+00:00",
+"pick": "straight",
+"res": null
+},
+{
+"card": "NFL edge straights (experimental)",
+"tier": "straight",
+"legs": [
+{
+"gid": "2026_17_BAL_CIN",
+"start": "2027-01-01T01:15:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "derrick henry",
+"lab": "Derrick Henry over 1.5 receptions",
+"p": 0.4653,
+"price": 126,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.0517,
+"fair": 0.4397,
+"main": true
+}
+],
+"p": 0.4653,
 "d": 2.26,
 "first": "2027-01-01T01:15:00+00:00",
 "pick": "straight",
