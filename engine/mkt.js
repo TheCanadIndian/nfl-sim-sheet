@@ -289,7 +289,10 @@ a.vtag{text-decoration:none} a.vtag:hover{background:color-mix(in srgb,var(--goo
     const now = Date.now();
     if (r.s !== 'polymarket' || (polyAt[r.t] && now - polyAt[r.t] < 90000)) return;
     polyAt[r.t] = now;
-    fetch('https://clob.polymarket.com/book?token_id=' + encodeURIComponent(r.t)).then(x => x.ok ? x.json() : null).then(b => {
+    // Polymarket's game markets (moneyline / spread / total) have no order book on the public CLOB: /book answers 404
+    // for every one (checked 2026-12-30), and each was re-asked every 90 s. A token that answers 404 is never asked again;
+    // its price stays the one markets.py published (Gamma's best bid / ask).
+    fetch('https://clob.polymarket.com/book?token_id=' + encodeURIComponent(r.t)).then(x => { if (x.status === 404) polyAt[r.t] = Infinity; return x.ok ? x.json() : null; }).then(b => {
       if (!b) return;
       const bids = (b.bids || []).map(x => [+x.price, +x.size]).sort((a, c) => c[0] - a[0]);
       const asks = (b.asks || []).map(x => [+x.price, +x.size]).sort((a, c) => a[0] - c[0]);

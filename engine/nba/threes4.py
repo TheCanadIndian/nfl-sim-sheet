@@ -280,7 +280,7 @@ section.t4-card{background:var(--surface);border:1px solid var(--faint);border-r
 section.t4-card>*{min-width:0}@media(max-width:560px){.t4 th,.t4 td{padding:6px 5px;font-size:12.5px}section.t4-card{padding:12px}}
 section.t4-card h2{font-family:var(--display);font-size:24px;margin:0;line-height:1.1}
 </style>
-<div class="wrap t4">
+<div class="wrap"><div class="t4">
   <header><div><div class="eyebrow" id="t4sub">NBA · threes</div><h1>Nights with 4+ made threes <span class="exp3">display only</span></h1></div></header>
   <p class="t4-lead" id="t4lead">Loading…</p>
   <div class="t4-ctl"><label>Player <select id="t4pick" aria-label="Player"></select></label>
@@ -320,7 +320,7 @@ section.t4-card h2{font-family:var(--display);font-size:24px;margin:0;line-heigh
     <p class="t4-note">Study of Dec 14, 2026 (fixed numbers; the run doesn’t update this part). Where the projection disagrees with Kalshi’s price, the Threes board on the Ladders tab has it.</p>
   </section>
   <footer>Shot locations from ESPN play-by-play (nba.db, the same data as the game view’s Shot map), regular season. The defense map is each opponent’s whole season with that game left out, so the shooter’s own night doesn’t colour it. Picked after the fact; a description, not a bet rule. Built __BUILT__.</footer>
-</div>
+</div></div>
 <script>
 __JS__
 </script>

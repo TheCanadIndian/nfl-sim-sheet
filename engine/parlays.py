@@ -720,6 +720,7 @@ HUB = r"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name=
 .htabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 0 14px;padding:3px;border:1px solid var(--faint);border-radius:12px;background:var(--sunk)}.htabs::-webkit-scrollbar{display:none}
 .htabs button{flex:none;border:0;background:none;color:var(--muted);border-radius:9px;padding:7px 12px;font:600 13.5px var(--body);cursor:pointer;white-space:nowrap}
 .htabs button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--faint)}.htabs button span{font-size:11.5px;color:var(--muted);margin-left:5px;font-weight:500}
+@media (max-width:640px){.htabs{flex-wrap:wrap;overflow-x:visible}.htabs button{flex:1 1 auto;padding:7px 10px}}
 .slm{width:100%;border-collapse:collapse;font-size:13px}.slm td{padding:4px 6px;border-top:1px solid var(--faint)}.slm td:last-child{text-align:right;white-space:nowrap}
 .lk{margin-left:auto;font-size:12px;font-weight:700;white-space:nowrap;padding:2px 9px;border-radius:999px;border:1px solid color-mix(in srgb,var(--warn,#F5B547) 55%,transparent);color:var(--warn,#F5B547)}.lk.on{border-color:color-mix(in srgb,var(--good,#36D399) 55%,transparent);color:var(--good,#36D399)}
 .hg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px;margin:8px 0 4px}
