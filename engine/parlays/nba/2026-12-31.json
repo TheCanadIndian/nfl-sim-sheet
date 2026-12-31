@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2026-12-31",
 "lock": "2026-12-31T20:00:00+00:00",
-"frozen_at": "2026-12-31T07:22:34.401Z",
+"frozen_at": "2026-12-31T07:40:35.275Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -22,13 +22,14 @@
 "line": 13.5,
 "name": "kelel ware",
 "lab": "Kel'el Ware 14+ reb",
-"p": 0.2722,
+"p": 0.2777,
 "price": 280,
 "book": "Kalshi",
 "f": [
 "usage",
 "rotation",
-"game"
+"game",
+"price"
 ]
 },
 {
@@ -39,7 +40,7 @@
 "line": 2.5,
 "name": "brook lopez",
 "lab": "Brook Lopez 3+ threes",
-"p": 0.2961,
+"p": 0.2963,
 "price": 240,
 "book": "Kalshi",
 "f": [
@@ -50,8 +51,54 @@
 ]
 }
 ],
-"p": 0.08057,
+"p": 0.08227,
 "d": 12.92,
+"first": "2026-12-31T20:00:00+00:00",
+"pick": "core",
+"res": null
+},
+{
+"card": "Path longshots",
+"tier": "2-leg",
+"legs": [
+{
+"gid": "401910227",
+"start": "2026-12-31T20:00Z",
+"kind": "reb",
+"side": "o",
+"line": 13.5,
+"name": "kelel ware",
+"lab": "Kel'el Ware 14+ reb",
+"p": 0.2777,
+"price": 280,
+"book": "Kalshi",
+"f": [
+"usage",
+"rotation",
+"game",
+"price"
+]
+},
+{
+"gid": "401910230",
+"start": "2026-12-31T21:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 4.5,
+"name": "lamelo ball",
+"lab": "LaMelo Ball 5+ threes",
+"p": 0.3425,
+"price": 181,
+"book": "Kalshi",
+"f": [
+"usage",
+"rotation",
+"game"
+]
+}
+],
+"p": 0.0951,
+"d": 10.678,
 "first": "2026-12-31T20:00:00+00:00",
 "res": null
 },
@@ -67,7 +114,53 @@
 "line": 4.5,
 "name": "zuby ejiofor",
 "lab": "Zuby Ejiofor over 4.5 rebounds",
-"p": 0.6528,
+"p": 0.6527,
+"price": 115,
+"book": "Hard Rock"
+},
+{
+"gid": "401910230",
+"start": "2026-12-31T21:00Z",
+"kind": "reb",
+"side": "o",
+"line": 5.5,
+"name": "jaden mcdaniels",
+"lab": "Jaden Mcdaniels over 5.5 rebounds",
+"p": 0.5941,
+"price": -120,
+"book": "Hard Rock"
+},
+{
+"gid": "401910234",
+"start": "2027-01-01T02:00Z",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "miles bridges",
+"lab": "Miles Bridges over 2.5 assists",
+"p": 0.5063,
+"price": 110,
+"book": "Hard Rock"
+}
+],
+"p": 0.19633,
+"d": 8.278,
+"first": "2026-12-31T20:00:00+00:00",
+"res": null
+},
+{
+"card": "Parlays by payout (your books)",
+"tier": "+600 to +1500",
+"legs": [
+{
+"gid": "401910227",
+"start": "2026-12-31T20:00Z",
+"kind": "reb",
+"side": "o",
+"line": 4.5,
+"name": "zuby ejiofor",
+"lab": "Zuby Ejiofor over 4.5 rebounds",
+"p": 0.6527,
 "price": 115,
 "book": "Hard Rock"
 },
@@ -79,7 +172,7 @@
 "line": 3.5,
 "name": "lamelo ball",
 "lab": "Lamelo Ball over 3.5 threes",
-"p": 0.5725,
+"p": 0.5756,
 "price": -110,
 "book": "Hard Rock"
 },
@@ -88,62 +181,16 @@
 "start": "2027-01-01T02:00Z",
 "kind": "ast",
 "side": "o",
-"line": 3.5,
-"name": "karlanthony towns",
-"lab": "Karlanthony Towns over 3.5 assists",
-"p": 0.5645,
-"price": -115,
+"line": 2.5,
+"name": "miles bridges",
+"lab": "Miles Bridges over 2.5 assists",
+"p": 0.5063,
+"price": 110,
 "book": "Hard Rock"
 }
 ],
-"p": 0.21097,
-"d": 7.674,
-"first": "2026-12-31T20:00:00+00:00",
-"res": null
-},
-{
-"card": "Parlays by payout (your books)",
-"tier": "+600 to +1500",
-"legs": [
-{
-"gid": "401910227",
-"start": "2026-12-31T20:00Z",
-"kind": "reb",
-"side": "o",
-"line": 4.5,
-"name": "zuby ejiofor",
-"lab": "Zuby Ejiofor over 4.5 rebounds",
-"p": 0.6528,
-"price": 115,
-"book": "Hard Rock"
-},
-{
-"gid": "401910230",
-"start": "2026-12-31T21:00Z",
-"kind": "reb",
-"side": "o",
-"line": 10.5,
-"name": "nikola jokic",
-"lab": "Nikola Jokic over 10.5 rebounds",
-"p": 0.5451,
-"price": -105,
-"book": "Hard Rock"
-},
-{
-"gid": "401910234",
-"start": "2027-01-01T02:00Z",
-"kind": "ast",
-"side": "o",
-"line": 3.5,
-"name": "karlanthony towns",
-"lab": "Karlanthony Towns over 3.5 assists",
-"p": 0.5645,
-"price": -115,
-"book": "Hard Rock"
-}
-],
-"p": 0.20087,
-"d": 7.848,
+"p": 0.19021,
+"d": 8.62,
 "first": "2026-12-31T20:00:00+00:00",
 "res": null
 },
@@ -151,6 +198,33 @@
 "card": "Confluence parlays (experimental)",
 "tier": "2 legs",
 "legs": [
+{
+"gid": "401910231",
+"start": "2026-12-31T23:00Z",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "trey murphy",
+"lab": "Trey Murphy III over 2.5 assists",
+"p": 0.4283,
+"price": 127,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"matchup",
+"rotation",
+"game",
+"our model above fair"
+],
+"sport": "nba",
+"edge": 0.0174
+},
 {
 "gid": "401910230",
 "start": "2026-12-31T21:00Z",
@@ -174,36 +248,11 @@
 "our model above fair"
 ],
 "sport": "nba",
-"edge": 0.018
-},
-{
-"gid": "401910234",
-"start": "2027-01-01T02:00Z",
-"kind": "ast",
-"side": "o",
-"line": 2.5,
-"name": "miles bridges",
-"lab": "Miles Bridges over 2.5 assists",
-"p": 0.4492,
-"price": 110,
-"book": "Hard Rock",
-"f": [
-"usage",
-"rotation",
-"game"
-],
-"v": [
-"usage",
-"rotation",
-"game",
-"our model above fair"
-],
-"sport": "nba",
-"edge": 0.0068
+"edge": 0.0209
 }
 ],
-"p": 0.22186,
-"d": 4.009,
+"p": 0.21154,
+"d": 4.334,
 "first": "2026-12-31T21:00:00+00:00",
 "res": null
 }
