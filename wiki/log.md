@@ -162,3 +162,4 @@ One line per change, newest last: `## [YYYY-MM-DD] page | what changed`. Lines u
 ## [2026-12-29] pipeline | NHL ice time after the stats-API change
 ## [2026-12-30] site-ux | Whole-site page check
 ## [2026-12-31] wiki | CLAUDE.md split into these pages, word for word (research/llm_wiki_plan.md)
+## [2026-12-31] forward-tests | NFL carried fair shrunk halfway: judged, fail, no change (ledger 127 closed)
