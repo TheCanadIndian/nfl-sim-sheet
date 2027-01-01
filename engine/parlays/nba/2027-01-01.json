@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2027-01-01",
 "lock": "2027-01-01T22:00:00+00:00",
-"frozen_at": "2027-01-01T23:42:46.957Z",
+"frozen_at": "2027-01-01T23:47:52.600Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -417,52 +417,6 @@
 {
 "gid": "401910238",
 "start": "2027-01-02T01:00Z",
-"kind": "reb",
-"side": "o",
-"line": 5.5,
-"name": "tyler herro",
-"lab": "Tyler Herro 6+ reb",
-"p": 0.2548,
-"price": 285,
-"book": "Novig",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-]
-},
-{
-"gid": "401910240",
-"start": "2027-01-02T02:30Z",
-"kind": "reb",
-"side": "o",
-"line": 6.5,
-"name": "paul george",
-"lab": "Paul George 7+ reb",
-"p": 0.3491,
-"price": 210,
-"book": "Hard Rock",
-"f": [
-"usage",
-"rotation",
-"price"
-]
-}
-],
-"p": 0.08895,
-"d": 11.935,
-"first": "2027-01-02T01:00:00+00:00",
-"pick": "core",
-"res": null
-},
-{
-"card": "Path longshots",
-"tier": "2-leg",
-"legs": [
-{
-"gid": "401910238",
-"start": "2027-01-02T01:00Z",
 "kind": "fg3m",
 "side": "o",
 "line": 1.5,
@@ -486,7 +440,7 @@
 "line": 6.5,
 "name": "paul george",
 "lab": "Paul George 7+ reb",
-"p": 0.3491,
+"p": 0.3506,
 "price": 210,
 "book": "Hard Rock",
 "f": [
@@ -496,8 +450,54 @@
 ]
 }
 ],
-"p": 0.14986,
+"p": 0.15049,
 "d": 7.037,
+"first": "2027-01-02T01:00:00+00:00",
+"pick": "core",
+"res": null
+},
+{
+"card": "Path longshots",
+"tier": "2-leg",
+"legs": [
+{
+"gid": "401910238",
+"start": "2027-01-02T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 5.5,
+"name": "tyler herro",
+"lab": "Tyler Herro 6+ reb",
+"p": 0.2525,
+"price": 285,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910240",
+"start": "2027-01-02T02:30Z",
+"kind": "reb",
+"side": "o",
+"line": 6.5,
+"name": "paul george",
+"lab": "Paul George 7+ reb",
+"p": 0.3506,
+"price": 210,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"price"
+]
+}
+],
+"p": 0.08853,
+"d": 11.935,
 "first": "2027-01-02T01:00:00+00:00",
 "pick": "core",
 "res": null
@@ -507,20 +507,20 @@
 "tier": "3-leg",
 "legs": [
 {
-"gid": "401910237",
+"gid": "401910236",
 "start": "2027-01-02T00:30Z",
-"kind": "ast",
+"kind": "fg3m",
 "side": "o",
-"line": 5.5,
-"name": "rj barrett",
-"lab": "RJ Barrett 6+ ast",
-"p": 0.3117,
-"price": 213,
+"line": 3.5,
+"name": "isaiah joe",
+"lab": "Isaiah Joe 4+ threes",
+"p": 0.3841,
+"price": 174,
 "book": "Novig",
 "f": [
 "usage",
-"matchup",
-"rotation"
+"rotation",
+"price"
 ]
 },
 {
@@ -549,7 +549,7 @@
 "line": 3.5,
 "name": "neemias queta",
 "lab": "Neemias Queta 4+ ast",
-"p": 0.2639,
+"p": 0.2673,
 "price": 300,
 "book": "Hard Rock",
 "f": [
@@ -559,44 +559,10 @@
 ]
 }
 ],
-"p": 0.0353,
-"d": 28.42,
+"p": 0.04407,
+"d": 24.879,
 "first": "2027-01-02T00:30:00+00:00",
-"res": null
-},
-{
-"card": "Parlays by payout (your books)",
-"tier": "+250 to +600",
-"legs": [
-{
-"gid": "401910237",
-"start": "2027-01-02T00:30Z",
-"kind": "reb",
-"side": "o",
-"line": 5.5,
-"name": "allen graves",
-"lab": "Allen Graves 6+ rebounds",
-"p": 0.6152,
-"price": 105,
-"book": "Kalshi"
-},
-{
-"gid": "401910240",
-"start": "2027-01-02T02:30Z",
-"kind": "reb",
-"side": "o",
-"line": 4.5,
-"name": "jaren jackson",
-"lab": "Jaren Jackson over 4.5 rebounds",
-"p": 0.4591,
-"price": 133,
-"book": "Novig"
-}
-],
-"p": 0.28244,
-"d": 4.776,
-"first": "2027-01-02T00:30:00+00:00",
-"pick": "core",
+"pick": "longshot",
 "res": null
 },
 {
@@ -611,12 +577,12 @@
 "line": 2.5,
 "name": "anfernee simons",
 "lab": "Anfernee Simons over 2.5 threes",
-"p": 0.4067,
+"p": 0.425,
 "price": 190,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.1795,
-"fair": 0.4214,
+"edge": 0.2324,
+"fair": 0.4417,
 "main": true
 },
 {
@@ -627,18 +593,66 @@
 "line": 4.5,
 "name": "jordan walsh",
 "lab": "Jordan Walsh over 4.5 rebounds",
-"p": 0.3746,
+"p": 0.3772,
 "price": 210,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.1613,
-"fair": 0.3694,
+"edge": 0.1694,
+"fair": 0.3723,
 "main": false
 }
 ],
-"p": 0.15235,
+"p": 0.16031,
 "d": 8.99,
 "first": "2027-01-02T01:00:00+00:00",
+"res": null
+},
+{
+"card": "Study-pick parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910237",
+"start": "2027-01-02T00:30:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "collin murrayboyles",
+"lab": "Collin Murrayboyles over 3.5 assists",
+"p": 0.4317,
+"fair": 0.4317,
+"price": 127,
+"book": "Novig",
+"sport": "nba",
+"grp": "cs",
+"v": [
+"consensus line up + odds drop",
+"soft matchup (6%+) on this stat"
+]
+},
+{
+"gid": "401910238",
+"start": "2027-01-02T01:00:00+00:00",
+"kind": "reb",
+"side": "o",
+"line": 10.5,
+"name": "kelel ware",
+"lab": "Kelel Ware over 10.5 rebounds",
+"p": 0.4921,
+"fair": 0.4921,
+"price": -104,
+"book": "Novig",
+"sport": "nba",
+"grp": "cr",
+"v": [
+"consensus line up + odds drop",
+"Pinnacle higher-rung outlier"
+]
+}
+],
+"p": 0.21244,
+"d": 4.453,
+"first": "2027-01-02T00:30:00+00:00",
 "res": null
 }
 ],
