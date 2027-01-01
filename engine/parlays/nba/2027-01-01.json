@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2027-01-01",
 "lock": "2027-01-01T22:00:00+00:00",
-"frozen_at": "2027-01-01T19:34:03.601Z",
+"frozen_at": "2027-01-01T19:38:07.400Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -22,7 +22,7 @@
 "line": 3.5,
 "name": "victor wembanyama",
 "lab": "Victor Wembanyama 4+ ast",
-"p": 0.3921,
+"p": 0.3912,
 "price": 210,
 "book": "Hard Rock",
 "f": [
@@ -40,7 +40,7 @@
 "line": 5.5,
 "name": "tyler herro",
 "lab": "Tyler Herro 6+ reb",
-"p": 0.235,
+"p": 0.2344,
 "price": 300,
 "book": "Novig",
 "f": [
@@ -51,7 +51,7 @@
 ]
 }
 ],
-"p": 0.09214,
+"p": 0.09172,
 "d": 12.4,
 "first": "2027-01-01T22:00:00+00:00",
 "pick": "core",
@@ -69,7 +69,7 @@
 "line": 3.5,
 "name": "victor wembanyama",
 "lab": "Victor Wembanyama 4+ ast",
-"p": 0.3921,
+"p": 0.3912,
 "price": 210,
 "book": "Hard Rock",
 "f": [
@@ -87,7 +87,7 @@
 "line": 3.5,
 "name": "isaiah joe",
 "lab": "Isaiah Joe 4+ threes",
-"p": 0.4066,
+"p": 0.4061,
 "price": 178,
 "book": "Novig",
 "f": [
@@ -97,7 +97,7 @@
 ]
 }
 ],
-"p": 0.15944,
+"p": 0.15887,
 "d": 8.618,
 "first": "2027-01-01T22:00:00+00:00",
 "pick": "core",
@@ -115,7 +115,7 @@
 "line": 2.5,
 "name": "devin vassell",
 "lab": "Devin Vassell 3+ threes",
-"p": 0.3796,
+"p": 0.3794,
 "price": 190,
 "book": "Hard Rock",
 "f": [
@@ -132,7 +132,7 @@
 "line": 3.5,
 "name": "isaiah joe",
 "lab": "Isaiah Joe 4+ threes",
-"p": 0.4066,
+"p": 0.4061,
 "price": 178,
 "book": "Novig",
 "f": [
@@ -149,7 +149,7 @@
 "line": 5.5,
 "name": "tyler herro",
 "lab": "Tyler Herro 6+ reb",
-"p": 0.235,
+"p": 0.2344,
 "price": 300,
 "book": "Novig",
 "f": [
@@ -160,8 +160,70 @@
 ]
 }
 ],
-"p": 0.03627,
+"p": 0.03612,
 "d": 32.248,
+"first": "2027-01-01T22:00:00+00:00",
+"pick": "longshot",
+"res": null
+},
+{
+"card": "Path longshots",
+"tier": "3-leg",
+"legs": [
+{
+"gid": "401910235",
+"start": "2027-01-01T22:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "devin vassell",
+"lab": "Devin Vassell 3+ threes",
+"p": 0.3794,
+"price": 190,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"price"
+]
+},
+{
+"gid": "401910236",
+"start": "2027-01-02T00:30Z",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "jalen duren",
+"lab": "Jalen Duren 3+ ast",
+"p": 0.3024,
+"price": 260,
+"book": "Hard Rock",
+"f": [
+"usage",
+"matchup",
+"price"
+]
+},
+{
+"gid": "401910238",
+"start": "2027-01-02T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 11.5,
+"name": "kelel ware",
+"lab": "Kel'el Ware 12+ reb",
+"p": 0.3742,
+"price": 175,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game"
+]
+}
+],
+"p": 0.04293,
+"d": 28.71,
 "first": "2027-01-01T22:00:00+00:00",
 "pick": "longshot",
 "res": null
@@ -171,6 +233,33 @@
 "tier": "2 legs",
 "legs": [
 {
+"gid": "401910235",
+"start": "2027-01-01T22:00Z",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "devin vassell",
+"lab": "Devin Vassell over 3.5 assists",
+"p": 0.4402,
+"price": 125,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation"
+],
+"v": [
+"usage",
+"matchup",
+"rotation",
+"our model above fair",
+"consensus up",
+"knee"
+],
+"sport": "nba",
+"edge": 0.0009
+},
+{
 "gid": "401910240",
 "start": "2027-01-02T02:30Z",
 "kind": "reb",
@@ -193,36 +282,12 @@
 "pinnacle up"
 ],
 "sport": "nba",
-"edge": 0.0232
-},
-{
-"gid": "401910237",
-"start": "2027-01-02T00:30Z",
-"kind": "ast",
-"side": "o",
-"line": 3.5,
-"name": "brandon ingram",
-"lab": "Brandon Ingram over 3.5 assists",
-"p": 0.4907,
-"price": 105,
-"book": "Hard Rock",
-"f": [
-"usage",
-"rotation"
-],
-"v": [
-"usage",
-"rotation",
-"consensus up",
-"pinnacle up"
-],
-"sport": "nba",
-"edge": 0.0055
+"edge": 0.0225
 }
 ],
-"p": 0.21944,
-"d": 4.612,
-"first": "2027-01-02T00:30:00+00:00",
+"p": 0.19686,
+"d": 5.062,
+"first": "2027-01-01T22:00:00+00:00",
 "res": null
 },
 {
@@ -230,6 +295,33 @@
 "tier": "4-leg longshot",
 "legs": [
 {
+"gid": "401910235",
+"start": "2027-01-01T22:00Z",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "devin vassell",
+"lab": "Devin Vassell over 3.5 assists",
+"p": 0.4402,
+"price": 125,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation"
+],
+"v": [
+"usage",
+"matchup",
+"rotation",
+"our model above fair",
+"consensus up",
+"knee"
+],
+"sport": "nba",
+"edge": 0.0009
+},
+{
 "gid": "401910240",
 "start": "2027-01-02T02:30Z",
 "kind": "reb",
@@ -252,7 +344,7 @@
 "pinnacle up"
 ],
 "sport": "nba",
-"edge": 0.0232
+"edge": 0.0225
 },
 {
 "gid": "401910237",
@@ -272,11 +364,12 @@
 "v": [
 "usage",
 "rotation",
+"our model above fair",
 "consensus up",
 "pinnacle up"
 ],
 "sport": "nba",
-"edge": 0.0055
+"edge": 0.007
 },
 {
 "gid": "401910236",
@@ -300,35 +393,11 @@
 "consensus up"
 ],
 "sport": "nba",
-"edge": 0.0058
-},
-{
-"gid": "401910235",
-"start": "2027-01-01T22:00Z",
-"kind": "reb",
-"side": "o",
-"line": 6.5,
-"name": "aj dybantsa",
-"lab": "AJ Dybantsa over 6.5 rebounds",
-"p": 0.5083,
-"price": -106,
-"book": "Novig",
-"f": [
-"usage",
-"rotation"
-],
-"v": [
-"usage",
-"rotation",
-"our model above fair",
-"consensus up"
-],
-"sport": "nba",
-"edge": 0.0008
+"edge": 0.0063
 }
 ],
-"p": 0.04759,
-"d": 21.065,
+"p": 0.04122,
+"d": 24.389,
 "first": "2027-01-01T22:00:00+00:00",
 "res": null
 },
@@ -344,12 +413,12 @@
 "line": 6.5,
 "name": "aaron gordon",
 "lab": "Aaron Gordon over 6.5 rebounds",
-"p": 0.364,
-"fair": 0.3675,
+"p": 0.3686,
+"fair": 0.3721,
 "price": 165,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": -0.0355,
+"edge": -0.0233,
 "v": [
 "Pinnacle odds drop",
 "consensus odds drop",
@@ -364,19 +433,19 @@
 "line": 5.5,
 "name": "anthony black",
 "lab": "Anthony Black over 5.5 rebounds",
-"p": 0.2876,
+"p": 0.2882,
 "fair": 0.2865,
 "price": 240,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": -0.0223,
+"edge": -0.0202,
 "v": [
 "consensus line up + odds drop",
 "one rung above the main line (4.5)"
 ]
 }
 ],
-"p": 0.10529,
+"p": 0.10661,
 "d": 9.01,
 "first": "2027-01-02T00:30:00+00:00",
 "res": null
