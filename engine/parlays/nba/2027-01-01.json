@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2027-01-01",
 "lock": "2027-01-01T22:00:00+00:00",
-"frozen_at": "2027-01-01T16:21:22.332Z",
+"frozen_at": "2027-01-01T16:26:01.713Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -115,70 +115,8 @@
 "name": "victor wembanyama",
 "lab": "Victor Wembanyama 3+ threes",
 "p": 0.3196,
-"price": 203,
-"book": "Novig",
-"f": [
-"usage",
-"matchup",
-"rotation"
-]
-},
-{
-"gid": "401910236",
-"start": "2027-01-02T00:30Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "daniss jenkins",
-"lab": "Daniss Jenkins 3+ threes",
-"p": 0.3815,
-"price": 189,
+"price": 208,
 "book": "Kalshi",
-"f": [
-"usage",
-"rotation",
-"price"
-]
-},
-{
-"gid": "401910238",
-"start": "2027-01-02T01:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 1.5,
-"name": "jaylen brown",
-"lab": "Jaylen Brown 2+ threes",
-"p": 0.4278,
-"price": 130,
-"book": "Novig",
-"f": [
-"usage",
-"matchup",
-"game"
-]
-}
-],
-"p": 0.05217,
-"d": 20.14,
-"first": "2027-01-01T22:00:00+00:00",
-"pick": "longshot",
-"res": null
-},
-{
-"card": "Path longshots",
-"tier": "3-leg",
-"legs": [
-{
-"gid": "401910235",
-"start": "2027-01-01T22:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "victor wembanyama",
-"lab": "Victor Wembanyama 3+ threes",
-"p": 0.3196,
-"price": 203,
-"book": "Novig",
 "f": [
 "usage",
 "matchup",
@@ -221,7 +159,7 @@
 }
 ],
 "p": 0.0518,
-"d": 19.374,
+"d": 19.694,
 "first": "2027-01-01T22:00:00+00:00",
 "res": null
 },
@@ -281,6 +219,55 @@
 "p": 0.19323,
 "d": 5.161,
 "first": "2027-01-01T22:00:00+00:00",
+"res": null
+},
+{
+"card": "Sharp move parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910236",
+"start": "2027-01-02T00:30Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "daniss jenkins",
+"lab": "Daniss Jenkins over 2.5 threes",
+"p": 0.3815,
+"fair": 0.3819,
+"price": 189,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.1025,
+"v": [
+"consensus odds drop",
+"one rung above the main line (1.5)",
+"LC"
+]
+},
+{
+"gid": "401910239",
+"start": "2027-01-02T01:30Z",
+"kind": "reb",
+"side": "o",
+"line": 5.5,
+"name": "zaccharie risacher",
+"lab": "Zaccharie Risacher over 5.5 rebounds",
+"p": 0.4166,
+"fair": 0.4232,
+"price": 156,
+"book": "Novig",
+"sport": "nba",
+"edge": 0.0664,
+"v": [
+"consensus odds drop",
+"one rung above the main line (4.5)"
+]
+}
+],
+"p": 0.16162,
+"d": 7.398,
+"first": "2027-01-02T00:30:00+00:00",
 "res": null
 }
 ],
