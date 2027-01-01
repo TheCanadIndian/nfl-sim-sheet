@@ -2,7 +2,7 @@
 "sport": "nhl",
 "date": "2027-01-01",
 "lock": "2027-01-01T19:00:00+00:00",
-"frozen_at": "2027-01-01T19:59:16.963Z",
+"frozen_at": "2027-01-01T20:02:55.121Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -418,7 +418,8 @@
 "p": 0.14372,
 "d": 6.074,
 "first": "2027-01-01T20:00:00+00:00",
-"res": null
+"res": null,
+"locked": true
 },
 {
 "card": "Same-game combos (experimental)",
@@ -452,7 +453,8 @@
 "p": 0.25628,
 "d": 3.902,
 "first": "2027-01-01T20:00:00+00:00",
-"res": null
+"res": null,
+"locked": true
 },
 {
 "card": "Same-game combos (experimental)",
@@ -486,7 +488,8 @@
 "p": 0.20243,
 "d": 4.94,
 "first": "2027-01-01T20:00:00+00:00",
-"res": null
+"res": null,
+"locked": true
 },
 {
 "card": "Same-game combos (experimental)",
@@ -520,7 +523,8 @@
 "p": 0.19052,
 "d": 5.249,
 "first": "2027-01-01T20:00:00+00:00",
-"res": null
+"res": null,
+"locked": true
 },
 {
 "card": "Same-game combos (experimental)",
@@ -554,7 +558,160 @@
 "p": 0.19029,
 "d": 5.255,
 "first": "2027-01-01T20:00:00+00:00",
-"res": null
+"res": null,
+"locked": true
+},
+{
+"card": "Parlays by payout (your books)",
+"tier": "+600 to +1500",
+"legs": [
+{
+"gid": "2026020651",
+"start": "2027-01-01T20:00:00Z",
+"kind": "total",
+"side": "under",
+"line": 6.5,
+"name": null,
+"lab": "BOS-CHI under 6.5",
+"p": 0.5713,
+"price": -110,
+"book": "Novig"
+},
+{
+"gid": "2026020653",
+"start": "2027-01-01T21:00:00Z",
+"kind": "sog",
+"side": "u",
+"line": 1.5,
+"name": "noah cates",
+"lab": "Noah Cates under 1.5 shots",
+"p": 0.5687,
+"price": 100,
+"book": "Hard Rock"
+},
+{
+"gid": "2026020654",
+"start": "2027-01-01T23:00:00Z",
+"kind": "sog",
+"side": "u",
+"line": 2.5,
+"name": "kirill kaprizov",
+"lab": "Kirill Kaprizov under 2.5 shots",
+"p": 0.5266,
+"price": 110,
+"book": "Hard Rock"
+}
+],
+"p": 0.17111,
+"d": 8.018,
+"first": "2027-01-01T20:00:00+00:00",
+"res": null,
+"locked": true
+},
+{
+"card": "Shots + moneyline parlays",
+"tier": "+250 to +600",
+"legs": [
+{
+"gid": "2026020651",
+"start": "2027-01-01T20:00:00Z",
+"kind": "ml",
+"side": "home",
+"line": null,
+"name": null,
+"lab": "CHI moneyline",
+"p": 0.5107,
+"price": 110,
+"book": "FD"
+},
+{
+"gid": "2026020654",
+"start": "2027-01-01T23:00:00Z",
+"kind": "sog",
+"side": "o",
+"line": 1.5,
+"name": "rutger mcgroarty",
+"lab": "Rutger Mcgroarty over 1.5 shots",
+"p": 0.5615,
+"price": 125,
+"book": "MGM"
+}
+],
+"p": 0.28679,
+"d": 4.725,
+"first": "2027-01-01T20:00:00+00:00",
+"res": null,
+"locked": true
+},
+{
+"card": "Shots + moneyline parlays",
+"tier": "+600 to +1500",
+"legs": [
+{
+"gid": "2026020651",
+"start": "2027-01-01T20:00:00Z",
+"kind": "sog",
+"side": "o",
+"line": 2.5,
+"name": "patrick kane",
+"lab": "Patrick Kane over 2.5 shots",
+"p": 0.4215,
+"price": 139,
+"book": "Novig"
+},
+{
+"gid": "2026020654",
+"start": "2027-01-01T23:00:00Z",
+"kind": "ml",
+"side": "home",
+"line": null,
+"name": null,
+"lab": "PIT moneyline",
+"p": 0.3465,
+"price": 206,
+"book": "Novig"
+}
+],
+"p": 0.14606,
+"d": 7.313,
+"first": "2027-01-01T20:00:00+00:00",
+"res": null,
+"locked": true
+},
+{
+"card": "Shots + moneyline parlays",
+"tier": "+600 to +1500",
+"legs": [
+{
+"gid": "2026020651",
+"start": "2027-01-01T20:00:00Z",
+"kind": "sog",
+"side": "o",
+"line": 2.5,
+"name": "anton frondell",
+"lab": "Anton Frondell over 2.5 shots",
+"p": 0.417,
+"price": 155,
+"book": "Caesars"
+},
+{
+"gid": "2026020654",
+"start": "2027-01-01T23:00:00Z",
+"kind": "ml",
+"side": "home",
+"line": null,
+"name": null,
+"lab": "PIT moneyline",
+"p": 0.3465,
+"price": 206,
+"book": "Novig"
+}
+],
+"p": 0.14448,
+"d": 7.803,
+"first": "2027-01-01T20:00:00+00:00",
+"res": null,
+"locked": true
 },
 {
 "card": "Same-game combos (experimental)",
@@ -966,29 +1123,17 @@
 },
 {
 "card": "Parlays by payout (your books)",
-"tier": "+600 to +1500",
+"tier": "+250 to +600",
 "legs": [
-{
-"gid": "2026020651",
-"start": "2027-01-01T20:00:00Z",
-"kind": "total",
-"side": "under",
-"line": 6.5,
-"name": null,
-"lab": "BOS-CHI under 6.5",
-"p": 0.5713,
-"price": -110,
-"book": "Novig"
-},
 {
 "gid": "2026020653",
 "start": "2027-01-01T21:00:00Z",
 "kind": "sog",
 "side": "u",
 "line": 1.5,
-"name": "noah cates",
-"lab": "Noah Cates under 1.5 shots",
-"p": 0.5687,
+"name": "luca cagnoni",
+"lab": "Luca Cagnoni under 1.5 shots",
+"p": 0.5529,
 "price": 100,
 "book": "Hard Rock"
 },
@@ -1005,111 +1150,9 @@
 "book": "Hard Rock"
 }
 ],
-"p": 0.17111,
-"d": 8.018,
-"first": "2027-01-01T20:00:00+00:00",
-"res": null
-},
-{
-"card": "Shots + moneyline parlays",
-"tier": "+250 to +600",
-"legs": [
-{
-"gid": "2026020651",
-"start": "2027-01-01T20:00:00Z",
-"kind": "ml",
-"side": "home",
-"line": null,
-"name": null,
-"lab": "CHI moneyline",
-"p": 0.5107,
-"price": 110,
-"book": "FD"
-},
-{
-"gid": "2026020654",
-"start": "2027-01-01T23:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 1.5,
-"name": "rutger mcgroarty",
-"lab": "Rutger Mcgroarty over 1.5 shots",
-"p": 0.5615,
-"price": 125,
-"book": "MGM"
-}
-],
-"p": 0.28679,
-"d": 4.725,
-"first": "2027-01-01T20:00:00+00:00",
-"res": null
-},
-{
-"card": "Shots + moneyline parlays",
-"tier": "+600 to +1500",
-"legs": [
-{
-"gid": "2026020651",
-"start": "2027-01-01T20:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 2.5,
-"name": "patrick kane",
-"lab": "Patrick Kane over 2.5 shots",
-"p": 0.4215,
-"price": 139,
-"book": "Novig"
-},
-{
-"gid": "2026020654",
-"start": "2027-01-01T23:00:00Z",
-"kind": "ml",
-"side": "home",
-"line": null,
-"name": null,
-"lab": "PIT moneyline",
-"p": 0.3465,
-"price": 206,
-"book": "Novig"
-}
-],
-"p": 0.14606,
-"d": 7.313,
-"first": "2027-01-01T20:00:00+00:00",
-"res": null
-},
-{
-"card": "Shots + moneyline parlays",
-"tier": "+600 to +1500",
-"legs": [
-{
-"gid": "2026020651",
-"start": "2027-01-01T20:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 2.5,
-"name": "anton frondell",
-"lab": "Anton Frondell over 2.5 shots",
-"p": 0.417,
-"price": 155,
-"book": "Caesars"
-},
-{
-"gid": "2026020654",
-"start": "2027-01-01T23:00:00Z",
-"kind": "ml",
-"side": "home",
-"line": null,
-"name": null,
-"lab": "PIT moneyline",
-"p": 0.3465,
-"price": 206,
-"book": "Novig"
-}
-],
-"p": 0.14448,
-"d": 7.803,
-"first": "2027-01-01T20:00:00+00:00",
+"p": 0.29118,
+"d": 4.2,
+"first": "2027-01-01T21:00:00+00:00",
 "res": null
 },
 {
