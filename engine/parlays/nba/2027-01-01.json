@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2027-01-01",
 "lock": "2027-01-01T22:00:00+00:00",
-"frozen_at": "2027-01-01T18:42:58.222Z",
+"frozen_at": "2027-01-01T18:49:38.801Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -88,8 +88,8 @@
 "name": "tyler herro",
 "lab": "Tyler Herro 6+ reb",
 "p": 0.2513,
-"price": 296,
-"book": "Kalshi",
+"price": 285,
+"book": "Novig",
 "f": [
 "usage",
 "matchup",
@@ -99,7 +99,7 @@
 }
 ],
 "p": 0.09788,
-"d": 12.276,
+"d": 11.935,
 "first": "2027-01-01T22:00:00+00:00",
 "pick": "core",
 "res": null
@@ -116,7 +116,7 @@
 "line": 2.5,
 "name": "devin vassell",
 "lab": "Devin Vassell 3+ threes",
-"p": 0.3693,
+"p": 0.3817,
 "price": 190,
 "book": "Hard Rock",
 "f": [
@@ -161,7 +161,7 @@
 ]
 }
 ],
-"p": 0.04461,
+"p": 0.04612,
 "d": 29.023,
 "first": "2027-01-01T22:00:00+00:00",
 "pick": "longshot",
@@ -179,7 +179,7 @@
 "line": 2.5,
 "name": "devin vassell",
 "lab": "Devin Vassell 3+ threes",
-"p": 0.3693,
+"p": 0.3817,
 "price": 190,
 "book": "Hard Rock",
 "f": [
@@ -214,8 +214,8 @@
 "name": "tyler herro",
 "lab": "Tyler Herro 6+ reb",
 "p": 0.2513,
-"price": 296,
-"book": "Kalshi",
+"price": 285,
+"book": "Novig",
 "f": [
 "usage",
 "matchup",
@@ -224,8 +224,8 @@
 ]
 }
 ],
-"p": 0.03773,
-"d": 31.926,
+"p": 0.039,
+"d": 31.039,
 "first": "2027-01-01T22:00:00+00:00",
 "pick": "longshot",
 "res": null
@@ -289,88 +289,6 @@
 "p": 0.19659,
 "d": 5.107,
 "first": "2027-01-02T01:00:00+00:00",
-"res": null
-},
-{
-"card": "Confluence parlays (experimental)",
-"tier": "3 legs",
-"legs": [
-{
-"gid": "401910237",
-"start": "2027-01-02T00:30Z",
-"kind": "ast",
-"side": "o",
-"line": 3.5,
-"name": "brandon ingram",
-"lab": "Brandon Ingram over 3.5 assists",
-"p": 0.4907,
-"price": 105,
-"book": "Hard Rock",
-"f": [
-"usage",
-"rotation"
-],
-"v": [
-"usage",
-"rotation",
-"consensus up",
-"pinnacle up"
-],
-"sport": "nba",
-"edge": 0.0055
-},
-{
-"gid": "401910236",
-"start": "2027-01-02T00:30Z",
-"kind": "reb",
-"side": "o",
-"line": 4.5,
-"name": "anthony black",
-"lab": "Anthony Black over 4.5 rebounds",
-"p": 0.4267,
-"price": 135,
-"book": "Hard Rock",
-"f": [
-"usage",
-"rotation"
-],
-"v": [
-"usage",
-"rotation",
-"our model above fair",
-"consensus up"
-],
-"sport": "nba",
-"edge": 0.0058
-},
-{
-"gid": "401910235",
-"start": "2027-01-01T22:00Z",
-"kind": "reb",
-"side": "o",
-"line": 11.5,
-"name": "victor wembanyama",
-"lab": "Victor Wembanyama over 11.5 rebounds",
-"p": 0.5322,
-"price": -115,
-"book": "Novig",
-"f": [
-"usage",
-"rotation"
-],
-"v": [
-"usage",
-"rotation",
-"our model above fair",
-"consensus up"
-],
-"sport": "nba",
-"edge": 0.0044
-}
-],
-"p": 0.11143,
-"d": 9.007,
-"first": "2027-01-01T22:00:00+00:00",
 "res": null
 },
 {
@@ -580,13 +498,61 @@
 {
 "gid": "401910235",
 "start": "2027-01-01T22:00:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "tobias harris",
+"lab": "Tobias Harris over 2.5 assists",
+"p": 0.5109,
+"fair": 0.5109,
+"price": -228,
+"book": "Novig",
+"sport": "nba",
+"grp": "cs",
+"v": [
+"consensus line up + odds drop",
+"soft matchup (6%+) on this stat"
+]
+},
+{
+"gid": "401910237",
+"start": "2027-01-02T00:30:00+00:00",
+"kind": "pts",
+"side": "o",
+"line": 13.5,
+"name": "aaron gordon",
+"lab": "Aaron Gordon over 13.5 points",
+"p": 0.5097,
+"fair": 0.5097,
+"price": -106,
+"book": "Novig",
+"sport": "nba",
+"grp": "cr",
+"v": [
+"consensus line up + odds drop",
+"Pinnacle higher-rung outlier"
+]
+}
+],
+"p": 0.26041,
+"d": 2.796,
+"first": "2027-01-01T22:00:00+00:00",
+"res": null
+},
+{
+"card": "Study-pick parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910235",
+"start": "2027-01-01T22:00:00+00:00",
 "kind": "pts",
 "side": "o",
 "line": 13.5,
 "name": "devin vassell",
 "lab": "Devin Vassell over 13.5 points",
-"p": 0.4692,
-"fair": 0.4692,
+"p": 0.4713,
+"fair": 0.4713,
 "price": 102,
 "book": "Novig",
 "sport": "nba",
@@ -616,7 +582,7 @@
 ]
 }
 ],
-"p": 0.23915,
+"p": 0.24022,
 "d": 3.926,
 "first": "2027-01-01T22:00:00+00:00",
 "res": null
