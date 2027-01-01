@@ -100,3 +100,4 @@
 - **2026-12-30 evening:** skipped Wednesday. Hard Rock alt "edges" after Pinnacle / consensus moves, and Novig NHL goals with ours = fair. Record unchanged, 3 of 33 parlays, legs 14 of 45 vs 19.9 priced.
 - **2026-12-31:** New Year's Eve 11:30 run: skipped. Same picture (Hard Rock alts after moves, Novig goals ours = fair, Seider SOG gap 5 pts with SOG paused). Account $167, 3 of 33 parlays, legs 14 of 45 vs 19.9 priced.
 - **2026-12-31 evening:** skipped. Hard Rock alts after moves, Novig NBA main legs ours = fair, NHL goals sub-25% with ours <= fair, SOG paused (Hughes +4 pts). Account $167, 3 of 33 parlays, legs 14 of 45 vs 19.9 priced.
+- **2027-01-01:** Friday 11:30 run: skipped. Only Dybantsa rebounds (+10 pt gap, one NBA game early) beats the filter, with no cross-game partner; Reinhart SOG is a paused 5-pt gap. Record unchanged, 3 of 33 settled parlays, legs 14 of 45 vs 19.9 priced.
