@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2027-01-01",
 "lock": "2027-01-01T22:00:00+00:00",
-"frozen_at": "2027-01-01T22:06:30.493Z",
+"frozen_at": "2027-01-01T22:10:16.897Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -436,11 +436,11 @@
 "start": "2027-01-02T01:00Z",
 "kind": "reb",
 "side": "o",
-"line": 11.5,
+"line": 12.5,
 "name": "kelel ware",
-"lab": "Kel'el Ware 12+ reb",
-"p": 0.3844,
-"price": 175,
+"lab": "Kel'el Ware 13+ reb",
+"p": 0.3087,
+"price": 260,
 "book": "Hard Rock",
 "f": [
 "usage",
@@ -450,8 +450,8 @@
 ]
 }
 ],
-"p": 0.11155,
-"d": 11,
+"p": 0.08957,
+"d": 14.4,
 "first": "2027-01-02T00:30:00+00:00",
 "pick": "core",
 "res": null
@@ -465,11 +465,11 @@
 "start": "2027-01-02T01:00Z",
 "kind": "reb",
 "side": "o",
-"line": 11.5,
+"line": 12.5,
 "name": "kelel ware",
-"lab": "Kel'el Ware 12+ reb",
-"p": 0.3844,
-"price": 175,
+"lab": "Kel'el Ware 13+ reb",
+"p": 0.3087,
+"price": 260,
 "book": "Hard Rock",
 "f": [
 "usage",
@@ -486,7 +486,7 @@
 "line": 3.5,
 "name": "neemias queta",
 "lab": "Neemias Queta 4+ ast",
-"p": 0.2668,
+"p": 0.2667,
 "price": 300,
 "book": "Hard Rock",
 "f": [
@@ -496,15 +496,63 @@
 ]
 }
 ],
-"p": 0.10257,
-"d": 11,
+"p": 0.08233,
+"d": 14.4,
 "first": "2027-01-02T01:00:00+00:00",
 "pick": "core",
 "res": null
 },
 {
-"card": "Sweet-spot edge parlays (experimental)",
+"card": "Sharp move parlays (experimental)",
 "tier": "2 legs",
+"legs": [
+{
+"gid": "401910238",
+"start": "2027-01-02T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 11.5,
+"name": "kelel ware",
+"lab": "Kel'el Ware over 11.5 rebounds",
+"p": 0.3844,
+"fair": 0.3829,
+"price": 175,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.0571,
+"v": [
+"consensus line up + odds drop",
+"one rung above the main line (10.5)"
+]
+},
+{
+"gid": "401910236",
+"start": "2027-01-02T00:30Z",
+"kind": "reb",
+"side": "o",
+"line": 5.5,
+"name": "anthony black",
+"lab": "Anthony Black over 5.5 rebounds",
+"p": 0.2815,
+"fair": 0.2801,
+"price": 245,
+"book": "Novig",
+"sport": "nba",
+"edge": -0.029,
+"v": [
+"consensus line up + odds drop",
+"one rung above the main line (4.5)"
+]
+}
+],
+"p": 0.10725,
+"d": 9.488,
+"first": "2027-01-02T00:30:00+00:00",
+"res": null
+},
+{
+"card": "Sweet-spot edge parlays (experimental)",
+"tier": "3 legs",
 "legs": [
 {
 "gid": "401910240",
@@ -514,11 +562,11 @@
 "line": 2.5,
 "name": "jaren jackson",
 "lab": "Jaren Jackson Jr. over 2.5 assists",
-"p": 0.334,
+"p": 0.3346,
 "price": 260,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.2025,
+"edge": 0.2047,
 "fair": 0.3376,
 "main": false
 },
@@ -537,10 +585,26 @@
 "edge": 0.1583,
 "fair": 0.2908,
 "main": false
+},
+{
+"gid": "401910238",
+"start": "2027-01-02T01:00:00+00:00",
+"kind": "reb",
+"side": "o",
+"line": 11.5,
+"name": "kelel ware",
+"lab": "Kel'el Ware over 11.5 rebounds",
+"p": 0.3859,
+"price": 175,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.0612,
+"fair": 0.3829,
+"main": false
 }
 ],
-"p": 0.09673,
-"d": 14.4,
+"p": 0.03739,
+"d": 39.6,
 "first": "2027-01-02T00:30:00+00:00",
 "res": null
 }
