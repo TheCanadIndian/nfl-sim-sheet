@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2027-01-01",
 "lock": "2027-01-01T22:00:00+00:00",
-"frozen_at": "2027-01-01T21:37:26.945Z",
+"frozen_at": "2027-01-01T21:40:12.714Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -166,38 +166,66 @@
 "res": null
 },
 {
-"card": "Parlays by payout (your books)",
-"tier": "+250 to +600",
+"card": "Path longshots",
+"tier": "3-leg",
 "legs": [
 {
-"gid": "401910235",
-"start": "2027-01-01T22:00Z",
+"gid": "401910236",
+"start": "2027-01-02T00:30Z",
 "kind": "ast",
 "side": "o",
-"line": 9.5,
-"name": "trae young",
-"lab": "Trae Young 10+ assists",
-"p": 0.3594,
-"price": 208,
-"book": "Kalshi"
+"line": 5.5,
+"name": "daniss jenkins",
+"lab": "Daniss Jenkins 6+ ast",
+"p": 0.3932,
+"price": 170,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"price"
+]
+},
+{
+"gid": "401910238",
+"start": "2027-01-02T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 11.5,
+"name": "kelel ware",
+"lab": "Kel'el Ware 12+ reb",
+"p": 0.3821,
+"price": 175,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game",
+"price"
+]
 },
 {
 "gid": "401910240",
 "start": "2027-01-02T02:30Z",
-"kind": "reb",
+"kind": "ast",
 "side": "o",
-"line": 4.5,
-"name": "jaren jackson",
-"lab": "Jaren Jackson over 4.5 rebounds",
-"p": 0.4759,
-"price": 125,
-"book": "Novig"
+"line": 3.5,
+"name": "neemias queta",
+"lab": "Neemias Queta 4+ ast",
+"p": 0.2668,
+"price": 300,
+"book": "Hard Rock",
+"f": [
+"matchup",
+"rotation",
+"price"
+]
 }
 ],
-"p": 0.17105,
-"d": 6.93,
-"first": "2027-01-01T22:00:00+00:00",
-"pick": "core",
+"p": 0.04008,
+"d": 29.7,
+"first": "2027-01-02T00:30:00+00:00",
+"pick": "longshot",
 "res": null
 },
 {
@@ -257,6 +285,113 @@
 "p": 0.21108,
 "d": 4.748,
 "first": "2027-01-02T00:30:00+00:00",
+"res": null
+},
+{
+"card": "Confluence parlays (experimental)",
+"tier": "4-leg longshot",
+"legs": [
+{
+"gid": "401910240",
+"start": "2027-01-02T02:30Z",
+"kind": "reb",
+"side": "o",
+"line": 4.5,
+"name": "jaren jackson",
+"lab": "Jaren Jackson Jr. over 4.5 rebounds",
+"p": 0.4472,
+"price": 125,
+"book": "Novig",
+"f": [
+"usage",
+"rotation"
+],
+"v": [
+"usage",
+"rotation",
+"our model above fair",
+"consensus up",
+"pinnacle up"
+],
+"sport": "nba",
+"edge": 0.0225
+},
+{
+"gid": "401910236",
+"start": "2027-01-02T00:30Z",
+"kind": "reb",
+"side": "o",
+"line": 7.5,
+"name": "wendell carter",
+"lab": "Wendell Carter Jr. over 7.5 rebounds",
+"p": 0.472,
+"price": 111,
+"book": "Novig",
+"f": [
+"usage",
+"rotation"
+],
+"v": [
+"usage",
+"rotation",
+"our model above fair",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.0076
+},
+{
+"gid": "401910237",
+"start": "2027-01-02T00:30Z",
+"kind": "fg3m",
+"side": "o",
+"line": 1.5,
+"name": "brandon ingram",
+"lab": "Brandon Ingram over 1.5 threes",
+"p": 0.3816,
+"price": 163,
+"book": "Novig",
+"f": [
+"usage",
+"rotation"
+],
+"v": [
+"usage",
+"rotation",
+"our model above fair",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.0061
+},
+{
+"gid": "401910235",
+"start": "2027-01-01T22:00Z",
+"kind": "ast",
+"side": "o",
+"line": 7.5,
+"name": "trae young",
+"lab": "Trae Young over 7.5 assists",
+"p": 0.5355,
+"price": -120,
+"book": "Novig",
+"f": [
+"usage",
+"rotation"
+],
+"v": [
+"usage",
+"rotation",
+"our model above fair",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.0021
+}
+],
+"p": 0.04313,
+"d": 22.891,
+"first": "2027-01-01T22:00:00+00:00",
 "res": null
 },
 {
@@ -478,48 +613,6 @@
 ],
 "p": 0.02751,
 "d": 57.6,
-"first": "2027-01-02T00:30:00+00:00",
-"res": null
-},
-{
-"card": "Sweet-spot edge parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401910237",
-"start": "2027-01-02T00:30:00+00:00",
-"kind": "reb",
-"side": "o",
-"line": 7.5,
-"name": "aaron gordon",
-"lab": "Aaron Gordon over 7.5 rebounds",
-"p": 0.264,
-"price": 300,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.0561,
-"fair": 0.2693,
-"main": false
-},
-{
-"gid": "401910238",
-"start": "2027-01-02T01:00:00+00:00",
-"kind": "reb",
-"side": "o",
-"line": 11.5,
-"name": "kelel ware",
-"lab": "Kel'el Ware over 11.5 rebounds",
-"p": 0.3834,
-"price": 175,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.0542,
-"fair": 0.3808,
-"main": false
-}
-],
-"p": 0.10122,
-"d": 11.0,
 "first": "2027-01-02T00:30:00+00:00",
 "res": null
 }
