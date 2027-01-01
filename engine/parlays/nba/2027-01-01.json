@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2027-01-01",
 "lock": "2027-01-01T22:00:00+00:00",
-"frozen_at": "2027-01-01T21:50:30.331Z",
+"frozen_at": "2027-01-01T21:54:50.476Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -225,41 +225,7 @@
 "p": 0.02659,
 "d": 42.35,
 "first": "2027-01-01T22:00:00+00:00",
-"res": null
-},
-{
-"card": "Parlays by payout (your books)",
-"tier": "+250 to +600",
-"legs": [
-{
-"gid": "401910235",
-"start": "2027-01-01T22:00Z",
-"kind": "reb",
-"side": "o",
-"line": 7.5,
-"name": "alex sarr",
-"lab": "Alex Sarr 8+ rebounds",
-"p": 0.4276,
-"price": 152,
-"book": "Kalshi"
-},
-{
-"gid": "401910240",
-"start": "2027-01-02T02:30Z",
-"kind": "reb",
-"side": "o",
-"line": 4.5,
-"name": "jaren jackson",
-"lab": "Jaren Jackson over 4.5 rebounds",
-"p": 0.4758,
-"price": 125,
-"book": "Novig"
-}
-],
-"p": 0.20347,
-"d": 5.67,
-"first": "2027-01-01T22:00:00+00:00",
-"pick": "core",
+"pick": "longshot",
 "res": null
 },
 {
@@ -318,6 +284,113 @@
 ],
 "p": 0.23733,
 "d": 4.173,
+"first": "2027-01-01T22:00:00+00:00",
+"res": null
+},
+{
+"card": "Confluence parlays (experimental)",
+"tier": "4-leg longshot",
+"legs": [
+{
+"gid": "401910240",
+"start": "2027-01-02T02:30Z",
+"kind": "reb",
+"side": "o",
+"line": 4.5,
+"name": "jaren jackson",
+"lab": "Jaren Jackson Jr. over 4.5 rebounds",
+"p": 0.4472,
+"price": 125,
+"book": "Novig",
+"f": [
+"usage",
+"rotation"
+],
+"v": [
+"usage",
+"rotation",
+"our model above fair",
+"consensus up",
+"pinnacle up"
+],
+"sport": "nba",
+"edge": 0.0222
+},
+{
+"gid": "401910235",
+"start": "2027-01-01T22:00Z",
+"kind": "ast",
+"side": "o",
+"line": 7.5,
+"name": "trae young",
+"lab": "Trae Young over 7.5 assists",
+"p": 0.5307,
+"price": -117,
+"book": "Novig",
+"f": [
+"usage",
+"rotation"
+],
+"v": [
+"usage",
+"rotation",
+"our model above fair",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.0042
+},
+{
+"gid": "401910237",
+"start": "2027-01-02T00:30Z",
+"kind": "fg3m",
+"side": "o",
+"line": 1.5,
+"name": "brandon ingram",
+"lab": "Brandon Ingram over 1.5 threes",
+"p": 0.3803,
+"price": 163,
+"book": "Novig",
+"f": [
+"usage",
+"rotation"
+],
+"v": [
+"usage",
+"rotation",
+"our model above fair",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.0028
+},
+{
+"gid": "401910236",
+"start": "2027-01-02T00:30Z",
+"kind": "reb",
+"side": "o",
+"line": 7.5,
+"name": "wendell carter",
+"lab": "Wendell Carter Jr. over 7.5 rebounds",
+"p": 0.4749,
+"price": 108,
+"book": "Novig",
+"f": [
+"usage",
+"rotation"
+],
+"v": [
+"usage",
+"rotation",
+"our model above fair",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.0009
+}
+],
+"p": 0.04286,
+"d": 22.828,
 "first": "2027-01-01T22:00:00+00:00",
 "res": null
 },
