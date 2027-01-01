@@ -2,7 +2,7 @@
 "sport": "nhl",
 "date": "2027-01-01",
 "lock": "2027-01-01T19:00:00+00:00",
-"frozen_at": "2027-01-01T20:59:23.210Z",
+"frozen_at": "2027-01-01T21:04:39.319Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -745,7 +745,8 @@
 "p": 0.26298,
 "d": 3.803,
 "first": "2027-01-01T21:00:00+00:00",
-"res": null
+"res": null,
+"locked": true
 },
 {
 "card": "Same-game combos (experimental)",
@@ -779,7 +780,8 @@
 "p": 0.25977,
 "d": 3.85,
 "first": "2027-01-01T21:00:00+00:00",
-"res": null
+"res": null,
+"locked": true
 },
 {
 "card": "Same-game combos (experimental)",
@@ -813,7 +815,8 @@
 "p": 0.23393,
 "d": 4.275,
 "first": "2027-01-01T21:00:00+00:00",
-"res": null
+"res": null,
+"locked": true
 },
 {
 "card": "Same-game combos (experimental)",
@@ -847,7 +850,8 @@
 "p": 0.19618,
 "d": 5.097,
 "first": "2027-01-01T21:00:00+00:00",
-"res": null
+"res": null,
+"locked": true
 },
 {
 "card": "Same-game combos (experimental)",
@@ -881,7 +885,8 @@
 "p": 0.30358,
 "d": 3.294,
 "first": "2027-01-01T21:00:00+00:00",
-"res": null
+"res": null,
+"locked": true
 },
 {
 "card": "Same-game combos (experimental)",
@@ -915,7 +920,8 @@
 "p": 0.25584,
 "d": 3.909,
 "first": "2027-01-01T21:00:00+00:00",
-"res": null
+"res": null,
+"locked": true
 },
 {
 "card": "Same-game combos (experimental)",
@@ -949,7 +955,8 @@
 "p": 0.21532,
 "d": 4.644,
 "first": "2027-01-01T21:00:00+00:00",
-"res": null
+"res": null,
+"locked": true
 },
 {
 "card": "Same-game combos (experimental)",
@@ -983,7 +990,125 @@
 "p": 0.21142,
 "d": 4.73,
 "first": "2027-01-01T21:00:00+00:00",
-"res": null
+"res": null,
+"locked": true
+},
+{
+"card": "Shots + moneyline parlays",
+"tier": "+250 to +600",
+"legs": [
+{
+"gid": "2026020652",
+"start": "2027-01-01T21:00:00Z",
+"kind": "sog",
+"side": "o",
+"line": 2.5,
+"name": "luke hughes",
+"lab": "Luke Hughes over 2.5 shots",
+"p": 0.4103,
+"price": 148,
+"book": "Novig"
+},
+{
+"gid": "2026020653",
+"start": "2027-01-01T21:00:00Z",
+"kind": "ml",
+"side": "home",
+"line": null,
+"name": null,
+"lab": "SJS moneyline",
+"p": 0.5293,
+"price": -112,
+"book": "ProphetX"
+}
+],
+"p": 0.2172,
+"d": 4.694,
+"first": "2027-01-01T21:00:00+00:00",
+"res": null,
+"locked": true
+},
+{
+"card": "Shots + moneyline parlays",
+"tier": "+600 to +1500",
+"legs": [
+{
+"gid": "2026020652",
+"start": "2027-01-01T21:00:00Z",
+"kind": "sog",
+"side": "o",
+"line": 2.5,
+"name": "luke hughes",
+"lab": "Luke Hughes over 2.5 shots",
+"p": 0.4103,
+"price": 148,
+"book": "Novig"
+},
+{
+"gid": "2026020653",
+"start": "2027-01-01T21:00:00Z",
+"kind": "ml",
+"side": "home",
+"line": null,
+"name": null,
+"lab": "SJS moneyline",
+"p": 0.5293,
+"price": -112,
+"book": "ProphetX"
+},
+{
+"gid": "2026020654",
+"start": "2027-01-01T23:00:00Z",
+"kind": "sog",
+"side": "o",
+"line": 1.5,
+"name": "rutger mcgroarty",
+"lab": "Rutger Mcgroarty over 1.5 shots",
+"p": 0.5615,
+"price": 125,
+"book": "MGM"
+}
+],
+"p": 0.12196,
+"d": 10.562,
+"first": "2027-01-01T21:00:00+00:00",
+"res": null,
+"locked": true
+},
+{
+"card": "Triple-green longshots (experimental)",
+"tier": "2-leg",
+"legs": [
+{
+"gid": "2026020652",
+"start": "2027-01-01T21:00:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "timo meier",
+"lab": "Timo Meier to score",
+"p": 0.2958,
+"price": 226,
+"book": "Novig"
+},
+{
+"gid": "2026020654",
+"start": "2027-01-01T23:00:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "bobby brink",
+"lab": "Bobby Brink to score",
+"p": 0.1715,
+"price": 427,
+"book": "Novig"
+}
+],
+"p": 0.05073,
+"d": 17.18,
+"first": "2027-01-01T21:00:00+00:00",
+"res": null,
+"locked": true
 },
 {
 "card": "Same-game combos (experimental)",
@@ -1032,7 +1157,7 @@
 "name": "matt boldy",
 "lab": "Matt Boldy to score",
 "p": 0.405,
-"price": 134,
+"price": 136,
 "book": "Novig"
 },
 {
@@ -1043,13 +1168,13 @@
 "line": 2.5,
 "name": "matt boldy",
 "lab": "Matt Boldy 3+ shots",
-"p": 0.6295,
-"price": -205,
+"p": 0.6305,
+"price": -210,
 "book": "Novig"
 }
 ],
-"p": 0.32884,
-"d": 3.041,
+"p": 0.32939,
+"d": 3.036,
 "first": "2027-01-01T23:00:00+00:00",
 "res": null
 },
@@ -1077,13 +1202,13 @@
 "line": 2.5,
 "name": "kirill kaprizov",
 "lab": "Kirill Kaprizov 3+ shots",
-"p": 0.4752,
-"price": -121,
+"p": 0.4759,
+"price": -119,
 "book": "Novig"
 }
 ],
-"p": 0.31525,
-"d": 3.172,
+"p": 0.31571,
+"d": 3.167,
 "first": "2027-01-01T23:00:00+00:00",
 "res": null
 },
@@ -1100,7 +1225,7 @@
 "name": "matt boldy",
 "lab": "Matt Boldy to score",
 "p": 0.405,
-"price": 134,
+"price": 136,
 "book": "Novig"
 },
 {
@@ -1119,120 +1244,6 @@
 "p": 0.31389,
 "d": 3.186,
 "first": "2027-01-01T23:00:00+00:00",
-"res": null
-},
-{
-"card": "Shots + moneyline parlays",
-"tier": "+250 to +600",
-"legs": [
-{
-"gid": "2026020652",
-"start": "2027-01-01T21:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 2.5,
-"name": "luke hughes",
-"lab": "Luke Hughes over 2.5 shots",
-"p": 0.4103,
-"price": 148,
-"book": "Novig"
-},
-{
-"gid": "2026020653",
-"start": "2027-01-01T21:00:00Z",
-"kind": "ml",
-"side": "home",
-"line": null,
-"name": null,
-"lab": "SJS moneyline",
-"p": 0.5293,
-"price": -112,
-"book": "ProphetX"
-}
-],
-"p": 0.2172,
-"d": 4.694,
-"first": "2027-01-01T21:00:00+00:00",
-"res": null
-},
-{
-"card": "Shots + moneyline parlays",
-"tier": "+600 to +1500",
-"legs": [
-{
-"gid": "2026020652",
-"start": "2027-01-01T21:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 2.5,
-"name": "luke hughes",
-"lab": "Luke Hughes over 2.5 shots",
-"p": 0.4103,
-"price": 148,
-"book": "Novig"
-},
-{
-"gid": "2026020653",
-"start": "2027-01-01T21:00:00Z",
-"kind": "ml",
-"side": "home",
-"line": null,
-"name": null,
-"lab": "SJS moneyline",
-"p": 0.5293,
-"price": -112,
-"book": "ProphetX"
-},
-{
-"gid": "2026020654",
-"start": "2027-01-01T23:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 1.5,
-"name": "rutger mcgroarty",
-"lab": "Rutger Mcgroarty over 1.5 shots",
-"p": 0.5615,
-"price": 125,
-"book": "MGM"
-}
-],
-"p": 0.12196,
-"d": 10.562,
-"first": "2027-01-01T21:00:00+00:00",
-"res": null
-},
-{
-"card": "Triple-green longshots (experimental)",
-"tier": "2-leg",
-"legs": [
-{
-"gid": "2026020652",
-"start": "2027-01-01T21:00:00Z",
-"kind": "goal",
-"side": "o",
-"line": 0.5,
-"name": "timo meier",
-"lab": "Timo Meier to score",
-"p": 0.2958,
-"price": 226,
-"book": "Novig"
-},
-{
-"gid": "2026020654",
-"start": "2027-01-01T23:00:00Z",
-"kind": "goal",
-"side": "o",
-"line": 0.5,
-"name": "bobby brink",
-"lab": "Bobby Brink to score",
-"p": 0.1715,
-"price": 427,
-"book": "Novig"
-}
-],
-"p": 0.05073,
-"d": 17.18,
-"first": "2027-01-01T21:00:00+00:00",
 "res": null
 }
 ],
