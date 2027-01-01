@@ -2,7 +2,7 @@
 "sport": "nhl",
 "date": "2027-01-01",
 "lock": "2027-01-01T19:00:00+00:00",
-"frozen_at": "2027-01-01T16:25:56.895Z",
+"frozen_at": "2027-01-01T16:29:05.708Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -60,7 +60,7 @@
 "name": "david pastrnak",
 "lab": "David Pastrnak to score",
 "p": 0.3829,
-"price": 151,
+"price": 155,
 "book": "Novig"
 },
 {
@@ -77,8 +77,42 @@
 }
 ],
 "p": 0.14402,
-"d": 6.4,
+"d": 6.502,
 "first": "2027-01-01T20:00:00+00:00",
+"res": null
+},
+{
+"card": "Anytime-goal parlays",
+"tier": "Best 2-leg",
+"legs": [
+{
+"gid": "2026020650",
+"start": "2027-01-01T19:00:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "steven stamkos",
+"lab": "Steven Stamkos to score",
+"p": 0.3852,
+"price": 168,
+"book": "Novig"
+},
+{
+"gid": "2026020652",
+"start": "2027-01-01T21:00:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "beckett sennecke",
+"lab": "Beckett Sennecke to score",
+"p": 0.3233,
+"price": 211,
+"book": "Novig"
+}
+],
+"p": 0.12453,
+"d": 8.335,
+"first": "2027-01-01T19:00:00+00:00",
 "res": null
 },
 {
@@ -116,40 +150,6 @@
 "res": null
 },
 {
-"card": "Anytime-goal parlays",
-"tier": "Best 2-leg",
-"legs": [
-{
-"gid": "2026020650",
-"start": "2027-01-01T19:00:00Z",
-"kind": "goal",
-"side": "o",
-"line": 0.5,
-"name": "sam reinhart",
-"lab": "Sam Reinhart to score",
-"p": 0.3864,
-"price": 165,
-"book": "Novig"
-},
-{
-"gid": "2026020652",
-"start": "2027-01-01T21:00:00Z",
-"kind": "goal",
-"side": "o",
-"line": 0.5,
-"name": "beckett sennecke",
-"lab": "Beckett Sennecke to score",
-"p": 0.3233,
-"price": 211,
-"book": "Novig"
-}
-],
-"p": 0.12492,
-"d": 8.242,
-"first": "2027-01-01T19:00:00+00:00",
-"res": null
-},
-{
 "card": "Same-game combos (experimental)",
 "tier": "3+ shots + goal",
 "legs": [
@@ -173,13 +173,13 @@
 "line": 2.5,
 "name": "filip forsberg",
 "lab": "Filip Forsberg 3+ shots",
-"p": 0.6046,
-"price": -196,
+"p": 0.5903,
+"price": -162,
 "book": "Novig"
 }
 ],
-"p": 0.31678,
-"d": 3.157,
+"p": 0.30929,
+"d": 3.233,
 "first": "2027-01-01T19:00:00+00:00",
 "res": null
 },
@@ -207,13 +207,13 @@
 "line": 2.5,
 "name": "sam reinhart",
 "lab": "Sam Reinhart 3+ shots",
-"p": 0.5168,
+"p": 0.5139,
 "price": 101,
 "book": "Novig"
 }
 ],
-"p": 0.28013,
-"d": 3.57,
+"p": 0.27855,
+"d": 3.59,
 "first": "2027-01-01T19:00:00+00:00",
 "res": null
 },
@@ -264,7 +264,7 @@
 "name": "steven stamkos",
 "lab": "Steven Stamkos to score",
 "p": 0.3852,
-"price": 161,
+"price": 168,
 "book": "Novig"
 },
 {
@@ -298,7 +298,7 @@
 "name": "david pastrnak",
 "lab": "David Pastrnak to score",
 "p": 0.3829,
-"price": 151,
+"price": 155,
 "book": "Novig"
 },
 {
@@ -344,7 +344,7 @@
 "name": "frank nazar",
 "lab": "Frank Nazar 3+ shots",
 "p": 0.3961,
-"price": 139,
+"price": 142,
 "book": "Novig"
 }
 ],
@@ -479,13 +479,13 @@
 "line": 2.5,
 "name": "beckett sennecke",
 "lab": "Beckett Sennecke 3+ shots",
-"p": 0.4953,
-"price": -104,
+"p": 0.497,
+"price": -106,
 "book": "Novig"
 }
 ],
-"p": 0.23092,
-"d": 4.33,
+"p": 0.23169,
+"d": 4.316,
 "first": "2027-01-01T21:00:00+00:00",
 "res": null
 },
@@ -547,13 +547,13 @@
 "line": 2.5,
 "name": "macklin celebrini",
 "lab": "Macklin Celebrini 3+ shots",
-"p": 0.6036,
+"p": 0.6002,
 "price": -188,
 "book": "Novig"
 }
 ],
-"p": 0.30172,
-"d": 3.314,
+"p": 0.30007,
+"d": 3.333,
 "first": "2027-01-01T21:00:00+00:00",
 "res": null
 },
@@ -706,7 +706,7 @@
 "name": "matt boldy",
 "lab": "Matt Boldy to score",
 "p": 0.4037,
-"price": 139,
+"price": 145,
 "book": "Novig"
 },
 {
@@ -717,47 +717,13 @@
 "line": 2.5,
 "name": "matt boldy",
 "lab": "Matt Boldy 3+ shots",
-"p": 0.6404,
-"price": -215,
-"book": "Novig"
-}
-],
-"p": 0.33249,
-"d": 3.008,
-"first": "2027-01-01T23:00:00+00:00",
-"res": null
-},
-{
-"card": "Same-game combos (experimental)",
-"tier": "Goal + win",
-"legs": [
-{
-"gid": "2026020654",
-"start": "2027-01-01T23:00:00Z",
-"kind": "goal",
-"side": "o",
-"line": 0.5,
-"name": "matt boldy",
-"lab": "Matt Boldy to score",
-"p": 0.4037,
-"price": 139,
-"book": "Novig"
-},
-{
-"gid": "2026020654",
-"start": "2027-01-01T23:00:00Z",
-"kind": "ml",
-"side": "away",
-"line": null,
-"name": null,
-"lab": "MIN moneyline",
-"p": 0.6518,
+"p": 0.6396,
 "price": -220,
 "book": "Novig"
 }
 ],
-"p": 0.31232,
-"d": 3.202,
+"p": 0.33205,
+"d": 3.012,
 "first": "2027-01-01T23:00:00+00:00",
 "res": null
 },
@@ -785,14 +751,82 @@
 "line": 2.5,
 "name": "kirill kaprizov",
 "lab": "Kirill Kaprizov 3+ shots",
-"p": 0.4757,
+"p": 0.4787,
 "price": -117,
 "book": "Novig"
 }
 ],
-"p": 0.31039,
-"d": 3.222,
+"p": 0.31238,
+"d": 3.201,
 "first": "2027-01-01T23:00:00+00:00",
+"res": null
+},
+{
+"card": "Same-game combos (experimental)",
+"tier": "Goal + win",
+"legs": [
+{
+"gid": "2026020654",
+"start": "2027-01-01T23:00:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "matt boldy",
+"lab": "Matt Boldy to score",
+"p": 0.4037,
+"price": 145,
+"book": "Novig"
+},
+{
+"gid": "2026020654",
+"start": "2027-01-01T23:00:00Z",
+"kind": "ml",
+"side": "away",
+"line": null,
+"name": null,
+"lab": "MIN moneyline",
+"p": 0.6518,
+"price": -220,
+"book": "Novig"
+}
+],
+"p": 0.31232,
+"d": 3.202,
+"first": "2027-01-01T23:00:00+00:00",
+"res": null
+},
+{
+"card": "Parlays by payout (your books)",
+"tier": "+250 to +600",
+"legs": [
+{
+"gid": "2026020653",
+"start": "2027-01-01T21:00:00Z",
+"kind": "sog",
+"side": "u",
+"line": 1.5,
+"name": "noah cates",
+"lab": "Noah Cates under 1.5 shots",
+"p": 0.5668,
+"price": 100,
+"book": "Hard Rock"
+},
+{
+"gid": "2026020654",
+"start": "2027-01-01T23:00:00Z",
+"kind": "sog",
+"side": "u",
+"line": 1.5,
+"name": "maxim shabanov",
+"lab": "Maxim Shabanov under 1.5 shots",
+"p": 0.5109,
+"price": 125,
+"book": "Hard Rock"
+}
+],
+"p": 0.28958,
+"d": 4.5,
+"first": "2027-01-01T21:00:00+00:00",
 "res": null
 },
 {
@@ -807,7 +841,7 @@
 "line": 1.5,
 "name": "travis konecny",
 "lab": "Travis Konecny under 1.5 shots",
-"p": 0.4531,
+"p": 0.452,
 "price": 139,
 "book": "Novig"
 },
@@ -824,7 +858,7 @@
 "book": "Novig"
 }
 ],
-"p": 0.1578,
+"p": 0.1574,
 "d": 7.194,
 "first": "2027-01-01T21:00:00+00:00",
 "res": null
@@ -834,142 +868,16 @@
 "tier": "+600 to +1500",
 "legs": [
 {
-"gid": "2026020651",
-"start": "2027-01-01T20:00:00Z",
-"kind": "sog",
-"side": "u",
-"line": 1.5,
-"name": "james hagens",
-"lab": "James Hagens under 1.5 shots",
-"p": 0.501,
-"price": 110,
-"book": "Hard Rock"
-},
-{
-"gid": "2026020653",
-"start": "2027-01-01T21:00:00Z",
-"kind": "sog",
-"side": "u",
-"line": 1.5,
-"name": "noah cates",
-"lab": "Noah Cates under 1.5 shots",
-"p": 0.5662,
-"price": 100,
-"book": "Hard Rock"
-},
-{
-"gid": "2026020654",
-"start": "2027-01-01T23:00:00Z",
-"kind": "sog",
-"side": "u",
-"line": 2.5,
-"name": "kirill kaprizov",
-"lab": "Kirill Kaprizov under 2.5 shots",
-"p": 0.5244,
-"price": 115,
-"book": "Hard Rock"
-}
-],
-"p": 0.14874,
-"d": 9.03,
-"first": "2027-01-01T20:00:00+00:00",
-"res": null
-},
-{
-"card": "Parlays by payout (your books)",
-"tier": "+600 to +1500",
-"legs": [
-{
-"gid": "2026020652",
-"start": "2027-01-01T21:00:00Z",
-"kind": "sog",
-"side": "u",
-"line": 1.5,
-"name": "mikael granlund",
-"lab": "Mikael Granlund under 1.5 shots",
-"p": 0.4979,
-"price": 120,
-"book": "Hard Rock"
-},
-{
-"gid": "2026020653",
-"start": "2027-01-01T21:00:00Z",
-"kind": "sog",
-"side": "u",
-"line": 1.5,
-"name": "noah cates",
-"lab": "Noah Cates under 1.5 shots",
-"p": 0.5662,
-"price": 100,
-"book": "Hard Rock"
-},
-{
-"gid": "2026020654",
-"start": "2027-01-01T23:00:00Z",
-"kind": "sog",
-"side": "u",
-"line": 2.5,
-"name": "kirill kaprizov",
-"lab": "Kirill Kaprizov under 2.5 shots",
-"p": 0.5244,
-"price": 115,
-"book": "Hard Rock"
-}
-],
-"p": 0.14782,
-"d": 9.46,
-"first": "2027-01-01T21:00:00+00:00",
-"res": null
-},
-{
-"card": "Shots + moneyline parlays",
-"tier": "+250 to +600",
-"legs": [
-{
 "gid": "2026020650",
 "start": "2027-01-01T19:00:00Z",
 "kind": "sog",
-"side": "o",
-"line": 2.5,
-"name": "sam reinhart",
-"lab": "Sam Reinhart over 2.5 shots",
-"p": 0.5167,
-"price": 105,
-"book": "MGM"
-},
-{
-"gid": "2026020652",
-"start": "2027-01-01T21:00:00Z",
-"kind": "ml",
-"side": "home",
-"line": null,
-"name": null,
-"lab": "ANA moneyline",
-"p": 0.4679,
-"price": 128,
+"side": "u",
+"line": 1.5,
+"name": "anton lundell",
+"lab": "Anton Lundell under 1.5 shots",
+"p": 0.4445,
+"price": 134,
 "book": "Novig"
-}
-],
-"p": 0.24178,
-"d": 4.674,
-"first": "2027-01-01T19:00:00+00:00",
-"res": null
-},
-{
-"card": "Shots + moneyline parlays",
-"tier": "+600 to +1500",
-"legs": [
-{
-"gid": "2026020652",
-"start": "2027-01-01T21:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 2.5,
-"name": "luke hughes",
-"lab": "Luke Hughes over 2.5 shots",
-"p": 0.4083,
-"price": 150,
-"book": "theScore"
 },
 {
 "gid": "2026020654",
@@ -984,9 +892,55 @@
 "book": "Novig"
 }
 ],
-"p": 0.14218,
-"d": 7.525,
-"first": "2027-01-01T21:00:00+00:00",
+"p": 0.15481,
+"d": 7.043,
+"first": "2027-01-01T19:00:00+00:00",
+"res": null
+},
+{
+"card": "Parlays by payout (your books)",
+"tier": "+600 to +1500",
+"legs": [
+{
+"gid": "2026020651",
+"start": "2027-01-01T20:00:00Z",
+"kind": "sog",
+"side": "u",
+"line": 1.5,
+"name": "james hagens",
+"lab": "James Hagens under 1.5 shots",
+"p": 0.503,
+"price": 110,
+"book": "Hard Rock"
+},
+{
+"gid": "2026020653",
+"start": "2027-01-01T21:00:00Z",
+"kind": "sog",
+"side": "u",
+"line": 1.5,
+"name": "noah cates",
+"lab": "Noah Cates under 1.5 shots",
+"p": 0.5668,
+"price": 100,
+"book": "Hard Rock"
+},
+{
+"gid": "2026020654",
+"start": "2027-01-01T23:00:00Z",
+"kind": "sog",
+"side": "u",
+"line": 2.5,
+"name": "kirill kaprizov",
+"lab": "Kirill Kaprizov under 2.5 shots",
+"p": 0.5213,
+"price": 115,
+"book": "Hard Rock"
+}
+],
+"p": 0.14865,
+"d": 9.03,
+"first": "2027-01-01T20:00:00+00:00",
 "res": null
 },
 {
@@ -1001,8 +955,54 @@
 "line": 2.5,
 "name": "sam reinhart",
 "lab": "Sam Reinhart over 2.5 shots",
-"p": 0.5167,
-"price": 105,
+"p": 0.5142,
+"price": 101,
+"book": "Novig"
+},
+{
+"gid": "2026020651",
+"start": "2027-01-01T20:00:00Z",
+"kind": "ml",
+"side": "home",
+"line": null,
+"name": null,
+"lab": "CHI moneyline",
+"p": 0.4558,
+"price": 130,
+"book": "Bally Bet"
+},
+{
+"gid": "2026020652",
+"start": "2027-01-01T21:00:00Z",
+"kind": "ml",
+"side": "home",
+"line": null,
+"name": null,
+"lab": "ANA moneyline",
+"p": 0.4679,
+"price": 128,
+"book": "Novig"
+}
+],
+"p": 0.10968,
+"d": 10.54,
+"first": "2027-01-01T19:00:00+00:00",
+"res": null
+},
+{
+"card": "Shots + moneyline parlays",
+"tier": "+600 to +1500",
+"legs": [
+{
+"gid": "2026020650",
+"start": "2027-01-01T19:00:00Z",
+"kind": "sog",
+"side": "o",
+"line": 2.5,
+"name": "steven stamkos",
+"lab": "Steven Stamkos over 2.5 shots",
+"p": 0.457,
+"price": 125,
 "book": "MGM"
 },
 {
@@ -1030,8 +1030,8 @@
 "book": "Novig"
 }
 ],
-"p": 0.1102,
-"d": 10.75,
+"p": 0.09747,
+"d": 11.799,
 "first": "2027-01-01T19:00:00+00:00",
 "res": null
 },
