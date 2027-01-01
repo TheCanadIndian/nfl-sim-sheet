@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2027-01-01",
 "lock": "2027-01-01T22:00:00+00:00",
-"frozen_at": "2027-01-01T21:57:46.773Z",
+"frozen_at": "2027-01-01T22:00:49.968Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -415,6 +415,23 @@
 "tier": "2-leg",
 "legs": [
 {
+"gid": "401910236",
+"start": "2027-01-02T00:30Z",
+"kind": "ast",
+"side": "o",
+"line": 6.5,
+"name": "daniss jenkins",
+"lab": "Daniss Jenkins 7+ ast",
+"p": 0.2939,
+"price": 300,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"price"
+]
+},
+{
 "gid": "401910238",
 "start": "2027-01-02T01:00Z",
 "kind": "reb",
@@ -422,7 +439,36 @@
 "line": 12.5,
 "name": "kelel ware",
 "lab": "Kel'el Ware 13+ reb",
-"p": 0.3069,
+"p": 0.2974,
+"price": 260,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game",
+"price"
+]
+}
+],
+"p": 0.08741,
+"d": 14.4,
+"first": "2027-01-02T00:30:00+00:00",
+"pick": "core",
+"res": null
+},
+{
+"card": "Path longshots",
+"tier": "2-leg",
+"legs": [
+{
+"gid": "401910238",
+"start": "2027-01-02T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 12.5,
+"name": "kelel ware",
+"lab": "Kel'el Ware 13+ reb",
+"p": 0.2974,
 "price": 260,
 "book": "Hard Rock",
 "f": [
@@ -437,68 +483,22 @@
 "start": "2027-01-02T02:30Z",
 "kind": "ast",
 "side": "o",
-"line": 2.5,
-"name": "jaren jackson",
-"lab": "Jaren Jackson Jr. 3+ ast",
-"p": 0.3367,
-"price": 260,
-"book": "Hard Rock",
-"f": [
-"usage",
-"rotation",
-"price"
-]
-}
-],
-"p": 0.10332,
-"d": 12.96,
-"first": "2027-01-02T01:00:00+00:00",
-"pick": "core",
-"res": null
-},
-{
-"card": "Path longshots",
-"tier": "2-leg",
-"legs": [
-{
-"gid": "401910236",
-"start": "2027-01-02T00:30Z",
-"kind": "ast",
-"side": "o",
-"line": 6.5,
-"name": "daniss jenkins",
-"lab": "Daniss Jenkins 7+ ast",
-"p": 0.2938,
+"line": 3.5,
+"name": "neemias queta",
+"lab": "Neemias Queta 4+ ast",
+"p": 0.2668,
 "price": 300,
 "book": "Hard Rock",
 "f": [
-"usage",
+"matchup",
 "rotation",
-"price"
-]
-},
-{
-"gid": "401910238",
-"start": "2027-01-02T01:00Z",
-"kind": "reb",
-"side": "o",
-"line": 12.5,
-"name": "kelel ware",
-"lab": "Kel'el Ware 13+ reb",
-"p": 0.3069,
-"price": 260,
-"book": "Hard Rock",
-"f": [
-"usage",
-"rotation",
-"game",
 "price"
 ]
 }
 ],
-"p": 0.09017,
+"p": 0.07936,
 "d": 14.4,
-"first": "2027-01-02T00:30:00+00:00",
+"first": "2027-01-02T01:00:00+00:00",
 "pick": "core",
 "res": null
 },
@@ -507,16 +507,16 @@
 "tier": "3-leg",
 "legs": [
 {
-"gid": "401910236",
+"gid": "401910237",
 "start": "2027-01-02T00:30Z",
-"kind": "ast",
+"kind": "fg3m",
 "side": "o",
-"line": 6.5,
-"name": "daniss jenkins",
-"lab": "Daniss Jenkins 7+ ast",
-"p": 0.2938,
-"price": 300,
-"book": "Hard Rock",
+"line": 1.5,
+"name": "aaron gordon",
+"lab": "Aaron Gordon 2+ threes",
+"p": 0.3252,
+"price": 228,
+"book": "Novig",
 "f": [
 "usage",
 "rotation",
@@ -531,7 +531,7 @@
 "line": 5.5,
 "name": "tyler herro",
 "lab": "Tyler Herro 6+ reb",
-"p": 0.253,
+"p": 0.2524,
 "price": 285,
 "book": "Novig",
 "f": [
@@ -544,25 +544,114 @@
 {
 "gid": "401910240",
 "start": "2027-01-02T02:30Z",
+"kind": "fg3m",
+"side": "o",
+"line": 3.5,
+"name": "paul george",
+"lab": "Paul George 4+ threes",
+"p": 0.4489,
+"price": 117,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation"
+]
+}
+],
+"p": 0.03684,
+"d": 27.403,
+"first": "2027-01-02T00:30:00+00:00",
+"res": null
+},
+{
+"card": "Sharp move parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910238",
+"start": "2027-01-02T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 11.5,
+"name": "kelel ware",
+"lab": "Kel'el Ware over 11.5 rebounds",
+"p": 0.3844,
+"fair": 0.3829,
+"price": 175,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.0571,
+"v": [
+"consensus line up + odds drop",
+"one rung above the main line (10.5)"
+]
+},
+{
+"gid": "401910236",
+"start": "2027-01-02T00:30Z",
+"kind": "reb",
+"side": "o",
+"line": 5.5,
+"name": "anthony black",
+"lab": "Anthony Black over 5.5 rebounds",
+"p": 0.2782,
+"fair": 0.2767,
+"price": 251,
+"book": "Novig",
+"sport": "nba",
+"edge": -0.0234,
+"v": [
+"consensus line up + odds drop",
+"one rung above the main line (4.5)"
+]
+}
+],
+"p": 0.10595,
+"d": 9.652,
+"first": "2027-01-02T00:30:00+00:00",
+"res": null
+},
+{
+"card": "Sweet-spot edge parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910240",
+"start": "2027-01-02T02:30:00+00:00",
 "kind": "ast",
 "side": "o",
 "line": 2.5,
 "name": "jaren jackson",
-"lab": "Jaren Jackson Jr. 3+ ast",
-"p": 0.3367,
+"lab": "Jaren Jackson Jr. over 2.5 assists",
+"p": 0.334,
 "price": 260,
 "book": "Hard Rock",
-"f": [
-"usage",
-"rotation",
-"price"
-]
+"sport": "nba",
+"edge": 0.2025,
+"fair": 0.3376,
+"main": false
+},
+{
+"gid": "401910236",
+"start": "2027-01-02T00:30:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 6.5,
+"name": "daniss jenkins",
+"lab": "Daniss Jenkins over 6.5 assists",
+"p": 0.2931,
+"price": 300,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.1724,
+"fair": 0.2947,
+"main": false
 }
 ],
-"p": 0.02502,
-"d": 55.44,
+"p": 0.0979,
+"d": 14.4,
 "first": "2027-01-02T00:30:00+00:00",
-"pick": "longshot",
 "res": null
 }
 ],
