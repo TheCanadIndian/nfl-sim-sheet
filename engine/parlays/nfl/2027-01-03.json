@@ -2,7 +2,7 @@
 "sport": "nfl",
 "date": "2027-01-03",
 "lock": "2027-01-03T18:00:00+00:00",
-"frozen_at": "2027-01-01T18:11:40.975Z",
+"frozen_at": "2027-01-01T18:18:36.103Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -15,6 +15,18 @@
 "tier": "+250 to +600",
 "legs": [
 {
+"gid": "2026_17_LA_TB",
+"start": "2027-01-03T13:00:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 17.5,
+"name": "chris godwin",
+"lab": "Chris Godwin over 17.5 rec yds",
+"p": 0.65,
+"price": -120,
+"book": "Hard Rock"
+},
+{
 "gid": "2026_17_DEN_NE",
 "start": "2027-01-03T20:20:00",
 "kind": "rec",
@@ -22,7 +34,41 @@
 "line": 1.5,
 "name": "courtland sutton",
 "lab": "Courtland Sutton over 1.5 receptions",
-"p": 0.4458,
+"p": 0.446,
+"price": 139,
+"book": "Novig"
+}
+],
+"p": 0.28992,
+"d": 4.382,
+"first": "2027-01-03T18:00:00+00:00",
+"pick": "core"
+},
+{
+"card": "Parlays by payout (your books)",
+"tier": "+600 to +1500",
+"legs": [
+{
+"gid": "2026_17_LA_TB",
+"start": "2027-01-03T13:00:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 17.5,
+"name": "chris godwin",
+"lab": "Chris Godwin over 17.5 rec yds",
+"p": 0.65,
+"price": -120,
+"book": "Hard Rock"
+},
+{
+"gid": "2026_17_DEN_NE",
+"start": "2027-01-03T20:20:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "courtland sutton",
+"lab": "Courtland Sutton over 1.5 receptions",
+"p": 0.446,
 "price": 139,
 "book": "Novig"
 },
@@ -39,8 +85,8 @@
 "book": "Novig"
 }
 ],
-"p": 0.16329,
-"d": 6.883,
+"p": 0.10619,
+"d": 12.619,
 "first": "2027-01-03T18:00:00+00:00",
 "pick": "core"
 },
@@ -26610,6 +26656,32 @@
 "tier": "straight",
 "legs": [
 {
+"gid": "2026_17_NO_ATL",
+"start": "2027-01-03T18:00:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "alvin kamara",
+"lab": "Alvin Kamara over 1.5 receptions",
+"p": 0.3808,
+"price": 176,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.0511,
+"fair": 0.351,
+"main": true
+}
+],
+"p": 0.3808,
+"d": 2.76,
+"first": "2027-01-03T18:00:00+00:00",
+"pick": "straight"
+},
+{
+"card": "NFL edge straights (experimental)",
+"tier": "straight",
+"legs": [
+{
 "gid": "2026_17_DEN_NE",
 "start": "2027-01-04T01:20:00+00:00",
 "kind": "rec",
@@ -26617,16 +26689,16 @@
 "line": 1.5,
 "name": "courtland sutton",
 "lab": "Courtland Sutton over 1.5 receptions",
-"p": 0.4438,
+"p": 0.4447,
 "price": 139,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0608,
-"fair": 0.4007,
+"edge": 0.0628,
+"fair": 0.4018,
 "main": true
 }
 ],
-"p": 0.4438,
+"p": 0.4447,
 "d": 2.39,
 "first": "2027-01-04T01:20:00+00:00",
 "pick": "straight"
