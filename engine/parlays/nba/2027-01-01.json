@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2027-01-01",
 "lock": "2027-01-01T22:00:00+00:00",
-"frozen_at": "2027-01-01T18:18:39.488Z",
+"frozen_at": "2027-01-01T18:25:14.982Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -126,23 +126,6 @@
 ]
 },
 {
-"gid": "401910236",
-"start": "2027-01-02T00:30Z",
-"kind": "ast",
-"side": "o",
-"line": 2.5,
-"name": "jalen duren",
-"lab": "Jalen Duren 3+ ast",
-"p": 0.293,
-"price": 260,
-"book": "Hard Rock",
-"f": [
-"usage",
-"matchup",
-"price"
-]
-},
-{
 "gid": "401910238",
 "start": "2027-01-02T01:00Z",
 "kind": "reb",
@@ -159,10 +142,27 @@
 "game",
 "price"
 ]
+},
+{
+"gid": "401910240",
+"start": "2027-01-02T02:30Z",
+"kind": "ast",
+"side": "o",
+"line": 9.5,
+"name": "keyonte george",
+"lab": "Keyonte George 10+ ast",
+"p": 0.2813,
+"price": 280,
+"book": "Kalshi",
+"f": [
+"usage",
+"rotation",
+"price"
+]
 }
 ],
-"p": 0.03963,
-"d": 32.011,
+"p": 0.03804,
+"d": 33.79,
 "first": "2027-01-01T22:00:00+00:00",
 "pick": "longshot",
 "res": null
@@ -189,23 +189,6 @@
 ]
 },
 {
-"gid": "401910236",
-"start": "2027-01-02T00:30Z",
-"kind": "ast",
-"side": "o",
-"line": 2.5,
-"name": "jalen duren",
-"lab": "Jalen Duren 3+ ast",
-"p": 0.293,
-"price": 260,
-"book": "Hard Rock",
-"f": [
-"usage",
-"matchup",
-"price"
-]
-},
-{
 "gid": "401910238",
 "start": "2027-01-02T01:00Z",
 "kind": "reb",
@@ -222,10 +205,27 @@
 "rotation",
 "game"
 ]
+},
+{
+"gid": "401910240",
+"start": "2027-01-02T02:30Z",
+"kind": "ast",
+"side": "o",
+"line": 9.5,
+"name": "keyonte george",
+"lab": "Keyonte George 10+ ast",
+"p": 0.2813,
+"price": 280,
+"book": "Kalshi",
+"f": [
+"usage",
+"rotation",
+"price"
+]
 }
 ],
-"p": 0.03228,
-"d": 34.234,
+"p": 0.03099,
+"d": 36.136,
 "first": "2027-01-01T22:00:00+00:00",
 "pick": "longshot",
 "res": null
@@ -261,6 +261,90 @@
 "edge": 0.0024
 },
 {
+"gid": "401910237",
+"start": "2027-01-02T00:30Z",
+"kind": "reb",
+"side": "o",
+"line": 7.5,
+"name": "collin murrayboyles",
+"lab": "Collin Murray-Boyles over 7.5 rebounds",
+"p": 0.4327,
+"price": 133,
+"book": "Novig",
+"f": [
+"usage",
+"rotation"
+],
+"v": [
+"usage",
+"rotation",
+"consensus up",
+"lc"
+],
+"sport": "nba",
+"edge": 0.0037
+}
+],
+"p": 0.19021,
+"d": 5.289,
+"first": "2027-01-02T00:30:00+00:00",
+"res": null
+},
+{
+"card": "Confluence parlays (experimental)",
+"tier": "4-leg longshot",
+"legs": [
+{
+"gid": "401910238",
+"start": "2027-01-02T01:00Z",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "joel embiid",
+"lab": "Joel Embiid over 3.5 assists",
+"p": 0.4396,
+"price": 127,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"game"
+],
+"v": [
+"usage",
+"matchup",
+"game",
+"our model above fair",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.0024
+},
+{
+"gid": "401910237",
+"start": "2027-01-02T00:30Z",
+"kind": "reb",
+"side": "o",
+"line": 7.5,
+"name": "collin murrayboyles",
+"lab": "Collin Murray-Boyles over 7.5 rebounds",
+"p": 0.4327,
+"price": 133,
+"book": "Novig",
+"f": [
+"usage",
+"rotation"
+],
+"v": [
+"usage",
+"rotation",
+"consensus up",
+"lc"
+],
+"sport": "nba",
+"edge": 0.0037
+},
+{
 "gid": "401910236",
 "start": "2027-01-02T00:30Z",
 "kind": "reb",
@@ -283,10 +367,83 @@
 ],
 "sport": "nba",
 "edge": 0.0054
+},
+{
+"gid": "401910235",
+"start": "2027-01-01T22:00Z",
+"kind": "reb",
+"side": "o",
+"line": 11.5,
+"name": "victor wembanyama",
+"lab": "Victor Wembanyama over 11.5 rebounds",
+"p": 0.5415,
+"price": -120,
+"book": "Novig",
+"f": [
+"usage",
+"rotation"
+],
+"v": [
+"usage",
+"rotation",
+"our model above fair",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.0003
 }
 ],
-"p": 0.17575,
-"d": 5.675,
+"p": 0.04118,
+"d": 24.242,
+"first": "2027-01-01T22:00:00+00:00",
+"res": null
+},
+{
+"card": "Sharp move parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910236",
+"start": "2027-01-02T00:30Z",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "jalen duren",
+"lab": "Jalen Duren over 2.5 assists",
+"p": 0.293,
+"fair": 0.2919,
+"price": 260,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.0548,
+"v": [
+"consensus odds drop",
+"one rung above the main line (1.5)",
+"soft matchup"
+]
+},
+{
+"gid": "401910239",
+"start": "2027-01-02T01:30Z",
+"kind": "reb",
+"side": "o",
+"line": 7.5,
+"name": "santi aldama",
+"lab": "Santi Aldama over 7.5 rebounds",
+"p": 0.3075,
+"fair": 0.3127,
+"price": 240,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.0456,
+"v": [
+"consensus odds drop",
+"one rung above the main line (6.5)"
+]
+}
+],
+"p": 0.09128,
+"d": 12.24,
 "first": "2027-01-02T00:30:00+00:00",
 "res": null
 },
