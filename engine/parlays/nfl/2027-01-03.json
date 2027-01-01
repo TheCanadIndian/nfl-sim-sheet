@@ -2,7 +2,7 @@
 "sport": "nfl",
 "date": "2027-01-03",
 "lock": "2027-01-03T18:00:00+00:00",
-"frozen_at": "2027-01-01T21:54:47.082Z",
+"frozen_at": "2027-01-01T22:06:27.849Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -11,38 +11,37 @@
 "final_at": "2027-01-03T16:00:00+00:00",
 "parlays": [
 {
-"card": "Parlays by payout (your books)",
-"tier": "+250 to +600",
+"card": "Value-tag parlays (higher odds)",
+"tier": "+300 to +1000",
 "legs": [
 {
-"gid": "2026_17_LA_TB",
-"start": "2027-01-03T13:00:00",
-"kind": "rec_yds",
-"side": "o",
-"line": 17.5,
-"name": "chris godwin",
-"lab": "Chris Godwin over 17.5 rec yds",
-"p": 0.5807,
-"price": -120,
-"book": "Hard Rock"
+"gid": "2026_17_PHI_SF",
+"start": "2027-01-03T16:25:00",
+"kind": "rec",
+"side": "u",
+"line": 3.5,
+"name": "makai lemon",
+"lab": "Makai Lemon under 3.5 receptions",
+"p": 0.4416,
+"price": 148,
+"book": "Novig"
 },
 {
 "gid": "2026_17_NYG_DAL",
 "start": "2027-01-03T13:00:00",
 "kind": "rec",
-"side": "o",
-"line": 1.5,
-"name": "darnell mooney",
-"lab": "Darnell Mooney over 1.5 receptions",
-"p": 0.3876,
-"price": 172,
+"side": "u",
+"line": 5.5,
+"name": "malik nabers",
+"lab": "Malik Nabers under 5.5 receptions",
+"p": 0.5077,
+"price": 123,
 "book": "Novig"
 }
 ],
-"p": 0.22509,
-"d": 4.987,
-"first": "2027-01-03T18:00:00+00:00",
-"pick": "core"
+"p": 0.22421,
+"d": 5.53,
+"first": "2027-01-03T18:00:00+00:00"
 },
 {
 "card": "Same-game parlays",
@@ -26895,6 +26894,47 @@
 "first": "2027-01-03T18:00:00+00:00"
 },
 {
+"card": "Sweet-spot edge parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "2026_17_NO_ATL",
+"start": "2027-01-03T18:00:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "alvin kamara",
+"lab": "Alvin Kamara over 1.5 receptions",
+"p": 0.3799,
+"price": 180,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.0636,
+"fair": 0.3498,
+"main": true
+},
+{
+"gid": "2026_17_NYG_DAL",
+"start": "2027-01-03T18:00:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "darnell mooney",
+"lab": "Darnell Mooney over 1.5 receptions",
+"p": 0.3873,
+"price": 172,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.0535,
+"fair": 0.3493,
+"main": true
+}
+],
+"p": 0.14714,
+"d": 7.616,
+"first": "2027-01-03T18:00:00+00:00"
+},
+{
 "card": "NFL edge straights (experimental)",
 "tier": "straight",
 "legs": [
@@ -26953,32 +26993,6 @@
 {
 "gid": "2026_17_NYG_DAL",
 "start": "2027-01-03T18:00:00+00:00",
-"kind": "rec_yds",
-"side": "o",
-"line": 89.5,
-"name": "george pickens",
-"lab": "George Pickens over 89.5 rec yds",
-"p": 0.5424,
-"price": -106,
-"book": "Novig",
-"sport": "nfl",
-"edge": 0.0541,
-"fair": 0.4999,
-"main": true
-}
-],
-"p": 0.5424,
-"d": 1.943,
-"first": "2027-01-03T18:00:00+00:00",
-"pick": "straight"
-},
-{
-"card": "NFL edge straights (experimental)",
-"tier": "straight",
-"legs": [
-{
-"gid": "2026_17_NYG_DAL",
-"start": "2027-01-03T18:00:00+00:00",
 "kind": "rec",
 "side": "o",
 "line": 1.5,
@@ -26995,6 +27009,32 @@
 ],
 "p": 0.3873,
 "d": 2.72,
+"first": "2027-01-03T18:00:00+00:00",
+"pick": "straight"
+},
+{
+"card": "NFL edge straights (experimental)",
+"tier": "straight",
+"legs": [
+{
+"gid": "2026_17_NYG_DAL",
+"start": "2027-01-03T18:00:00+00:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 89.5,
+"name": "george pickens",
+"lab": "George Pickens over 89.5 rec yds",
+"p": 0.5412,
+"price": -106,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.0518,
+"fair": 0.4983,
+"main": true
+}
+],
+"p": 0.5412,
+"d": 1.943,
 "first": "2027-01-03T18:00:00+00:00",
 "pick": "straight"
 }
