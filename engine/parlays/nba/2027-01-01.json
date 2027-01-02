@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2027-01-01",
 "lock": "2027-01-01T22:00:00+00:00",
-"frozen_at": "2027-01-02T00:15:47.392Z",
+"frozen_at": "2027-01-02T00:18:52.063Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -417,14 +417,14 @@
 {
 "gid": "401910238",
 "start": "2027-01-02T01:00Z",
-"kind": "ast",
+"kind": "fg3m",
 "side": "o",
-"line": 8.5,
+"line": 2.5,
 "name": "lebron james",
-"lab": "LeBron James 9+ ast",
-"p": 0.2744,
-"price": 260,
-"book": "Hard Rock",
+"lab": "LeBron James 3+ threes",
+"p": 0.2753,
+"price": 257,
+"book": "Novig",
 "f": [
 "usage",
 "matchup",
@@ -440,7 +440,7 @@
 "line": 6.5,
 "name": "santi aldama",
 "lab": "Santi Aldama 7+ reb",
-"p": 0.4026,
+"p": 0.4022,
 "price": 167,
 "book": "Novig",
 "f": [
@@ -450,8 +450,8 @@
 ]
 }
 ],
-"p": 0.11047,
-"d": 9.612,
+"p": 0.11073,
+"d": 9.532,
 "first": "2027-01-02T01:00:00+00:00",
 "pick": "core",
 "res": null
@@ -463,14 +463,77 @@
 {
 "gid": "401910238",
 "start": "2027-01-02T01:00Z",
-"kind": "ast",
+"kind": "fg3m",
 "side": "o",
-"line": 8.5,
-"name": "lebron james",
-"lab": "LeBron James 9+ ast",
-"p": 0.2744,
-"price": 260,
+"line": 1.5,
+"name": "kelel ware",
+"lab": "Kel'el Ware 2+ threes",
+"p": 0.4354,
+"price": 125,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910239",
+"start": "2027-01-02T01:30Z",
+"kind": "reb",
+"side": "o",
+"line": 6.5,
+"name": "santi aldama",
+"lab": "Santi Aldama 7+ reb",
+"p": 0.4022,
+"price": 167,
+"book": "Novig",
+"f": [
+"usage",
+"rotation",
+"price"
+]
+}
+],
+"p": 0.17514,
+"d": 6.008,
+"first": "2027-01-02T01:00:00+00:00",
+"pick": "core",
+"res": null
+},
+{
+"card": "Path longshots",
+"tier": "3-leg",
+"legs": [
+{
+"gid": "401910237",
+"start": "2027-01-02T00:30Z",
+"kind": "reb",
+"side": "o",
+"line": 6.5,
+"name": "allen graves",
+"lab": "Allen Graves 7+ reb",
+"p": 0.3672,
+"price": 190,
 "book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"price"
+]
+},
+{
+"gid": "401910238",
+"start": "2027-01-02T01:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "lebron james",
+"lab": "LeBron James 3+ threes",
+"p": 0.2753,
+"price": 257,
+"book": "Novig",
 "f": [
 "usage",
 "matchup",
@@ -486,7 +549,7 @@
 "line": 3.5,
 "name": "neemias queta",
 "lab": "Neemias Queta 4+ ast",
-"p": 0.2673,
+"p": 0.2676,
 "price": 300,
 "book": "Hard Rock",
 "f": [
@@ -496,10 +559,10 @@
 ]
 }
 ],
-"p": 0.07335,
-"d": 14.4,
-"first": "2027-01-02T01:00:00+00:00",
-"pick": "core",
+"p": 0.02705,
+"d": 41.412,
+"first": "2027-01-02T00:30:00+00:00",
+"pick": "longshot",
 "res": null
 },
 {
@@ -514,11 +577,11 @@
 "line": 2.5,
 "name": "kelel ware",
 "lab": "Kel'el Ware over 2.5 assists",
-"p": 0.3858,
+"p": 0.3857,
 "price": 200,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.1575,
+"edge": 0.157,
 "fair": 0.3954,
 "main": false
 },
@@ -530,75 +593,17 @@
 "line": 4.5,
 "name": "jordan walsh",
 "lab": "Jordan Walsh over 4.5 rebounds",
-"p": 0.366,
+"p": 0.3679,
 "price": 210,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.1346,
+"edge": 0.1404,
 "fair": 0.3625,
 "main": false
 }
 ],
-"p": 0.1412,
+"p": 0.1419,
 "d": 9.3,
-"first": "2027-01-02T01:00:00+00:00",
-"res": null
-},
-{
-"card": "Sweet-spot edge parlays (experimental)",
-"tier": "3 legs",
-"legs": [
-{
-"gid": "401910238",
-"start": "2027-01-02T01:00:00+00:00",
-"kind": "ast",
-"side": "o",
-"line": 2.5,
-"name": "kelel ware",
-"lab": "Kel'el Ware over 2.5 assists",
-"p": 0.3858,
-"price": 200,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.1575,
-"fair": 0.3954,
-"main": false
-},
-{
-"gid": "401910240",
-"start": "2027-01-02T02:30:00+00:00",
-"kind": "reb",
-"side": "o",
-"line": 4.5,
-"name": "jordan walsh",
-"lab": "Jordan Walsh over 4.5 rebounds",
-"p": 0.366,
-"price": 210,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.1346,
-"fair": 0.3625,
-"main": false
-},
-{
-"gid": "401910239",
-"start": "2027-01-02T01:30:00+00:00",
-"kind": "reb",
-"side": "o",
-"line": 6.5,
-"name": "santi aldama",
-"lab": "Santi Aldama over 6.5 rebounds",
-"p": 0.4044,
-"price": 167,
-"book": "Novig",
-"sport": "nba",
-"edge": 0.0798,
-"fair": 0.4007,
-"main": false
-}
-],
-"p": 0.0571,
-"d": 24.831,
 "first": "2027-01-02T01:00:00+00:00",
 "res": null
 },
