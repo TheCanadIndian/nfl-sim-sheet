@@ -2,7 +2,7 @@
 "sport": "nfl",
 "date": "2027-01-02",
 "lock": "2027-01-02T21:30:00+00:00",
-"frozen_at": "2027-01-02T19:43:55.603Z",
+"frozen_at": "2027-01-02T20:03:17.850Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -156,6 +156,41 @@
 "p": 0.01238,
 "d": 54.981,
 "first": "2027-01-03T01:00:00+00:00",
+"res": null
+},
+{
+"card": "Parlays by payout (your books)",
+"tier": "+250 to +600",
+"legs": [
+{
+"gid": "2026_17_NYG_DAL",
+"start": "2027-01-03T13:00:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 89.5,
+"name": "george pickens",
+"lab": "George Pickens over 89.5 rec yds",
+"p": 0.5567,
+"price": -110,
+"book": "Novig"
+},
+{
+"gid": "2026_17_WAS_JAX",
+"start": "2027-01-02T16:30:00",
+"kind": "rec",
+"side": "o",
+"line": 0.5,
+"name": "travis hunter",
+"lab": "Travis Hunter over 0.5 receptions",
+"p": 0.5066,
+"price": 109,
+"book": "Novig"
+}
+],
+"p": 0.28204,
+"d": 3.99,
+"first": "2027-01-02T21:30:00+00:00",
+"pick": "core",
 "res": null
 },
 {
@@ -4426,12 +4461,12 @@
 "line": 1.5,
 "name": "jacory croskeymerritt",
 "lab": "Jacory Croskey-Merritt over 1.5 receptions",
-"p": 0.2925,
+"p": 0.2894,
 "price": 275,
 "book": "Hard Rock",
 "sport": "nfl",
-"edge": 0.0968,
-"fair": 0.2755,
+"edge": 0.0854,
+"fair": 0.2797,
 "main": false
 },
 {
@@ -4442,16 +4477,16 @@
 "line": 1.5,
 "name": "alvin kamara",
 "lab": "Alvin Kamara over 1.5 receptions",
-"p": 0.3781,
+"p": 0.378,
 "price": 184,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0739,
-"fair": 0.3484,
+"edge": 0.0737,
+"fair": 0.3478,
 "main": true
 }
 ],
-"p": 0.11059,
+"p": 0.10939,
 "d": 10.65,
 "first": "2027-01-02T21:30:00+00:00",
 "res": null
@@ -4468,12 +4503,12 @@
 "line": 1.5,
 "name": "jacory croskeymerritt",
 "lab": "Jacory Croskey-Merritt over 1.5 receptions",
-"p": 0.2925,
+"p": 0.2894,
 "price": 275,
 "book": "Hard Rock",
 "sport": "nfl",
-"edge": 0.0968,
-"fair": 0.2755,
+"edge": 0.0854,
+"fair": 0.2797,
 "main": false
 },
 {
@@ -4484,12 +4519,12 @@
 "line": 1.5,
 "name": "alvin kamara",
 "lab": "Alvin Kamara over 1.5 receptions",
-"p": 0.3781,
+"p": 0.378,
 "price": 184,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0739,
-"fair": 0.3484,
+"edge": 0.0737,
+"fair": 0.3478,
 "main": true
 },
 {
@@ -4500,18 +4535,72 @@
 "line": 2.5,
 "name": "emmett johnson",
 "lab": "Emmett Johnson over 2.5 receptions",
-"p": 0.2632,
+"p": 0.2682,
 "price": 300,
 "book": "Hard Rock",
 "sport": "nfl",
-"edge": 0.0529,
-"fair": 0.2508,
+"edge": 0.0727,
+"fair": 0.2569,
 "main": false
 }
 ],
-"p": 0.02911,
+"p": 0.02934,
 "d": 42.6,
 "first": "2027-01-02T21:30:00+00:00",
+"res": null
+},
+{
+"card": "NFL edge straights (experimental)",
+"tier": "straight",
+"legs": [
+{
+"gid": "2026_17_WAS_JAX",
+"start": "2027-01-02T21:30:00+00:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 3.5,
+"name": "jauan jennings",
+"lab": "Jauan Jennings over 3.5 rec yds",
+"p": 0.5515,
+"price": -108,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.0621,
+"fair": 0.502,
+"main": true
+}
+],
+"p": 0.5515,
+"d": 1.926,
+"first": "2027-01-02T21:30:00+00:00",
+"pick": "straight",
+"res": null
+},
+{
+"card": "NFL edge straights (experimental)",
+"tier": "straight",
+"legs": [
+{
+"gid": "2026_17_WAS_JAX",
+"start": "2027-01-02T21:30:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 0.5,
+"name": "travis hunter",
+"lab": "Travis Hunter over 0.5 receptions",
+"p": 0.5068,
+"price": 109,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.0592,
+"fair": 0.466,
+"main": true
+}
+],
+"p": 0.5068,
+"d": 2.09,
+"first": "2027-01-02T21:30:00+00:00",
+"pick": "straight",
 "res": null
 }
 ],
