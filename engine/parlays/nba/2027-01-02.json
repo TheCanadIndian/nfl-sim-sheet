@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2027-01-02",
 "lock": "2027-01-02T18:00:00+00:00",
-"frozen_at": "2027-01-02T19:03:13.192Z",
+"frozen_at": "2027-01-02T19:17:06.725Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -479,30 +479,6 @@
 "tier": "2 legs",
 "legs": [
 {
-"gid": "401910246",
-"start": "2027-01-03T01:00Z",
-"kind": "reb",
-"side": "o",
-"line": 11.5,
-"name": "walker kessler",
-"lab": "Walker Kessler over 11.5 rebounds",
-"p": 0.4338,
-"price": 130,
-"book": "Novig",
-"f": [
-"usage",
-"game"
-],
-"v": [
-"usage",
-"game",
-"our model above fair",
-"consensus up"
-],
-"sport": "nba",
-"edge": 0.0011
-},
-{
 "gid": "401910245",
 "start": "2027-01-03T00:30Z",
 "kind": "reb",
@@ -525,14 +501,142 @@
 ],
 "sport": "nba",
 "edge": 0.0173
+},
+{
+"gid": "401910249",
+"start": "2027-01-03T02:00Z",
+"kind": "reb",
+"side": "o",
+"line": 3.5,
+"name": "devin booker",
+"lab": "Devin Booker over 3.5 rebounds",
+"p": 0.3979,
+"price": 153,
+"book": "Novig",
+"f": [
+"usage",
+"rotation"
+],
+"v": [
+"usage",
+"rotation",
+"our model above fair",
+"lc"
+],
+"sport": "nba",
+"edge": 0.0081
 }
 ],
-"p": 0.22913,
-"d": 4.391,
+"p": 0.21017,
+"d": 4.83,
 "first": "2027-01-03T00:30:00+00:00",
 "res": null
 },
 {
+"card": "Sharp move parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910244",
+"start": "2027-01-03T00:00Z",
+"kind": "ast",
+"side": "o",
+"line": 9.5,
+"name": "davion mitchell",
+"lab": "Davion Mitchell over 9.5 assists",
+"p": 0.3453,
+"fair": 0.3517,
+"price": 180,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": -0.033,
+"v": [
+"Pinnacle odds drop",
+"consensus odds drop",
+"one rung above the main line (8.5)"
+]
+},
+{
+"gid": "401910245",
+"start": "2027-01-03T00:30Z",
+"kind": "reb",
+"side": "o",
+"line": 8.5,
+"name": "cooper flagg",
+"lab": "Cooper Flagg over 8.5 rebounds",
+"p": 0.3139,
+"fair": 0.3193,
+"price": 185,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": -0.1053,
+"v": [
+"Pinnacle line up",
+"consensus line up",
+"one rung above the main line (7.5)"
+]
+}
+],
+"p": 0.1123,
+"d": 7.98,
+"first": "2027-01-03T00:00:00+00:00",
+"res": null
+},
+{
+"card": "Study-pick parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910244",
+"start": "2027-01-03T00:00:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "klay thompson",
+"lab": "Klay Thompson over 3.5 assists",
+"p": 0.11,
+"fair": 0.11,
+"ours": 0.1737,
+"price": 685,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.3635,
+"grp": "k15n",
+"v": [
+"Kalshi 4+ assists: our chance 17% vs 13% with the fee (+36%)",
+"game total 231.5",
+"projected 26 min"
+]
+},
+{
+"gid": "401910246",
+"start": "2027-01-03T01:00:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "walker kessler",
+"lab": "Walker Kessler over 3.5 assists",
+"p": 0.13,
+"fair": 0.13,
+"ours": 0.2013,
+"price": 574,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.3562,
+"grp": "k15n",
+"v": [
+"Kalshi 4+ assists: our chance 20% vs 15% with the fee (+36%)",
+"game total 230.5",
+"projected 32 min"
+]
+}
+],
+"p": 0.0143,
+"d": 52.909,
+"first": "2027-01-03T00:00:00+00:00",
+"res": null
+},
+{
 "card": "Study-pick parlays (experimental)",
 "tier": "2 legs",
 "legs": [
@@ -544,8 +648,8 @@
 "line": 3.5,
 "name": "walker kessler",
 "lab": "Walker Kessler over 3.5 assists",
-"p": 0.135,
-"fair": 0.135,
+"p": 0.13,
+"fair": 0.13,
 "ours": 0.2013,
 "price": 574,
 "book": "Kalshi",
@@ -581,7 +685,7 @@
 ]
 }
 ],
-"p": 0.00405,
+"p": 0.0039,
 "d": 157.918,
 "first": "2027-01-03T00:00:00+00:00",
 "res": null
@@ -669,82 +773,28 @@
 {
 "gid": "401910244",
 "start": "2027-01-03T00:00:00+00:00",
-"kind": "reb",
-"side": "o",
-"line": 7.5,
-"name": "jalen green",
-"lab": "Jalen Green over 7.5 rebounds",
-"p": 0.03,
-"fair": 0.03,
-"ours": 0.0562,
-"price": 2243,
-"book": "Kalshi",
-"sport": "nba",
-"edge": 0.3165,
-"grp": "k15n",
-"v": [
-"Kalshi 8+ rebounds: our chance 6% vs 4% with the fee (+32%)",
-"game total 231.5",
-"projected 29 min"
-]
-}
-],
-"p": 0.00165,
-"d": 314.196,
-"first": "2027-01-03T00:00:00+00:00",
-"res": null
-},
-{
-"card": "Study-pick parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401910244",
-"start": "2027-01-03T00:00:00+00:00",
-"kind": "reb",
-"side": "o",
-"line": 7.5,
-"name": "jalen green",
-"lab": "Jalen Green over 7.5 rebounds",
-"p": 0.03,
-"fair": 0.03,
-"ours": 0.0562,
-"price": 2243,
-"book": "Kalshi",
-"sport": "nba",
-"edge": 0.3165,
-"grp": "k15n",
-"v": [
-"Kalshi 8+ rebounds: our chance 6% vs 4% with the fee (+32%)",
-"game total 231.5",
-"projected 29 min"
-]
-},
-{
-"gid": "401910246",
-"start": "2027-01-03T01:00:00+00:00",
 "kind": "ast",
 "side": "o",
 "line": 3.5,
-"name": "walker kessler",
-"lab": "Walker Kessler over 3.5 assists",
-"p": 0.135,
-"fair": 0.135,
-"ours": 0.2013,
-"price": 574,
+"name": "klay thompson",
+"lab": "Klay Thompson over 3.5 assists",
+"p": 0.11,
+"fair": 0.11,
+"ours": 0.1737,
+"price": 685,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.3562,
+"edge": 0.3635,
 "grp": "k15n",
 "v": [
-"Kalshi 4+ assists: our chance 20% vs 15% with the fee (+36%)",
-"game total 230.5",
-"projected 32 min"
+"Kalshi 4+ assists: our chance 17% vs 13% with the fee (+36%)",
+"game total 231.5",
+"projected 26 min"
 ]
 }
 ],
-"p": 0.00405,
-"d": 157.918,
+"p": 0.00605,
+"d": 105.269,
 "first": "2027-01-03T00:00:00+00:00",
 "res": null
 }
