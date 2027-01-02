@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2027-01-02",
 "lock": "2027-01-02T18:00:00+00:00",
-"frozen_at": "2027-01-02T07:09:17.404Z",
+"frozen_at": "2027-01-02T07:24:04.378Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -223,6 +223,113 @@
 "res": null
 },
 {
+"card": "Confluence parlays (experimental)",
+"tier": "4-leg longshot",
+"legs": [
+{
+"gid": "401910246",
+"start": "2027-01-03T01:00Z",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "matas buzelis",
+"lab": "Matas Buzelis over 2.5 assists",
+"p": 0.4468,
+"price": 130,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"knee"
+],
+"sport": "nba",
+"edge": 0.0099
+},
+{
+"gid": "401910244",
+"start": "2027-01-03T00:00Z",
+"kind": "ast",
+"side": "o",
+"line": 1.5,
+"name": "klay thompson",
+"lab": "Klay Thompson over 1.5 assists",
+"p": 0.4975,
+"price": 100,
+"book": "Novig",
+"f": [
+"usage",
+"game"
+],
+"v": [
+"usage",
+"game",
+"our model above fair",
+"consensus up"
+],
+"sport": "nba",
+"edge": 0.001
+},
+{
+"gid": "401910242",
+"start": "2027-01-02T22:00Z",
+"kind": "ast",
+"side": "o",
+"line": 8.5,
+"name": "nikola jokic",
+"lab": "Nikola Jokic over 8.5 assists",
+"p": 0.4554,
+"price": 105,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"game"
+],
+"v": [
+"usage",
+"rotation",
+"game",
+"our model above fair"
+],
+"sport": "nba",
+"edge": 0.0042
+},
+{
+"gid": "401910250",
+"start": "2027-01-03T03:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 1.5,
+"name": "ja morant",
+"lab": "Ja Morant over 1.5 threes",
+"p": 0.3687,
+"price": 155,
+"book": "Hard Rock",
+"f": [
+"usage",
+"game"
+],
+"v": [
+"usage",
+"game",
+"our model above fair"
+],
+"sport": "nba",
+"edge": 0.0191
+}
+],
+"p": 0.03732,
+"d": 24.046,
+"first": "2027-01-02T22:00:00+00:00",
+"res": null
+},
+{
 "card": "Sharp move parlays (experimental)",
 "tier": "2 legs",
 "legs": [
@@ -294,28 +401,27 @@
 ]
 },
 {
-"gid": "401910246",
-"start": "2027-01-03T01:00Z",
-"kind": "ast",
+"gid": "401910248",
+"start": "2027-01-03T01:30Z",
+"kind": "reb",
 "side": "o",
-"line": 9.5,
-"name": "josh giddey",
-"lab": "Josh Giddey over 9.5 assists",
-"p": 0.3536,
-"fair": 0.3571,
-"price": 181,
-"book": "Kalshi",
+"line": 8.5,
+"name": "dayron sharpe",
+"lab": "Day'Ron Sharpe over 8.5 rebounds",
+"p": 0.4318,
+"fair": 0.433,
+"price": 127,
+"book": "Novig",
 "sport": "nba",
-"edge": -0.0063,
+"edge": -0.0198,
 "v": [
-"consensus line up",
-"one rung above the main line (8.5)",
-"soft matchup"
+"consensus odds drop",
+"one rung above the main line (7.5)"
 ]
 }
 ],
-"p": 0.09524,
-"d": 10.285,
+"p": 0.11548,
+"d": 8.308,
 "first": "2027-01-03T00:00:00+00:00",
 "res": null
 },
