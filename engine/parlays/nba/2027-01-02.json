@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2027-01-02",
 "lock": "2027-01-02T18:00:00+00:00",
-"frozen_at": "2027-01-02T07:38:34.719Z",
+"frozen_at": "2027-01-02T07:53:58.192Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -332,7 +332,7 @@
 },
 {
 "card": "Sharp move parlays (experimental)",
-"tier": "3 legs",
+"tier": "2 legs",
 "legs": [
 {
 "gid": "401910242",
@@ -371,29 +371,10 @@
 "consensus odds drop",
 "one rung above the main line (8.5)"
 ]
-},
-{
-"gid": "401910247",
-"start": "2027-01-03T01:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 3.5,
-"name": "jared mccain",
-"lab": "Jared McCain over 3.5 threes",
-"p": 0.398,
-"fair": 0.3994,
-"price": 152,
-"book": "Kalshi",
-"sport": "nba",
-"edge": 0.0029,
-"v": [
-"consensus odds drop",
-"one rung above the main line (2.5)"
-]
 }
 ],
-"p": 0.05065,
-"d": 20.976,
+"p": 0.12682,
+"d": 8.324,
 "first": "2027-01-02T18:00:00+00:00",
 "res": null
 },
@@ -401,25 +382,6 @@
 "card": "Sharp move parlays (experimental)",
 "tier": "2 legs",
 "legs": [
-{
-"gid": "401910247",
-"start": "2027-01-03T01:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 3.5,
-"name": "jared mccain",
-"lab": "Jared McCain over 3.5 threes",
-"p": 0.398,
-"fair": 0.3994,
-"price": 152,
-"book": "Kalshi",
-"sport": "nba",
-"edge": 0.0029,
-"v": [
-"consensus odds drop",
-"one rung above the main line (2.5)"
-]
-},
 {
 "gid": "401910243",
 "start": "2027-01-03T00:00Z",
@@ -438,10 +400,29 @@
 "consensus odds drop",
 "one rung above the main line (3.5)"
 ]
+},
+{
+"gid": "401910246",
+"start": "2027-01-03T01:00Z",
+"kind": "ast",
+"side": "o",
+"line": 9.5,
+"name": "luka doncic",
+"lab": "Luka Doncic over 9.5 assists",
+"p": 0.2796,
+"fair": 0.2824,
+"price": 252,
+"book": "Kalshi",
+"sport": "nba",
+"edge": -0.0159,
+"v": [
+"consensus odds drop",
+"one rung above the main line (7.5)"
+]
 }
 ],
-"p": 0.10652,
-"d": 9.223,
+"p": 0.07532,
+"d": 12.883,
 "first": "2027-01-03T00:00:00+00:00",
 "res": null
 },
@@ -551,6 +532,60 @@
 "kind": "ast",
 "side": "o",
 "line": 3.5,
+"name": "walker kessler",
+"lab": "Walker Kessler over 3.5 assists",
+"p": 0.145,
+"fair": 0.145,
+"ours": 0.2018,
+"price": 529,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.2698,
+"grp": "k15n",
+"v": [
+"Kalshi 4+ assists: our chance 20% vs 16% with the fee (+27%)",
+"game total 233.5",
+"projected 32 min"
+]
+},
+{
+"gid": "401910247",
+"start": "2027-01-03T01:00:00+00:00",
+"kind": "fg3m",
+"side": "o",
+"line": 4.5,
+"name": "kenrich williams",
+"lab": "Kenrich Williams over 4.5 threes",
+"p": 0.03,
+"fair": 0.03,
+"ours": 0.0497,
+"price": 2243,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.1643,
+"grp": "k15n",
+"v": [
+"Kalshi 5+ threes: our chance 5% vs 4% with the fee (+16%)",
+"game total 230.5",
+"projected 27 min"
+]
+}
+],
+"p": 0.00435,
+"d": 147.375,
+"first": "2027-01-03T01:00:00+00:00",
+"res": null
+},
+{
+"card": "Study-pick parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910246",
+"start": "2027-01-03T01:00:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
 "name": "quentin grimes",
 "lab": "Quentin Grimes over 3.5 assists",
 "p": 0.265,
@@ -593,6 +628,60 @@
 "p": 0.00795,
 "d": 79.662,
 "first": "2027-01-03T00:00:00+00:00",
+"res": null
+},
+{
+"card": "Study-pick parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910246",
+"start": "2027-01-03T01:00:00+00:00",
+"kind": "fg3m",
+"side": "o",
+"line": 4.5,
+"name": "quentin grimes",
+"lab": "Quentin Grimes over 4.5 threes",
+"p": 0.03,
+"fair": 0.03,
+"ours": 0.0518,
+"price": 2243,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.2135,
+"grp": "k15n",
+"v": [
+"Kalshi 5+ threes: our chance 5% vs 4% with the fee (+21%)",
+"game total 233.5",
+"projected 27 min"
+]
+},
+{
+"gid": "401910247",
+"start": "2027-01-03T01:00:00+00:00",
+"kind": "fg3m",
+"side": "o",
+"line": 4.5,
+"name": "kenrich williams",
+"lab": "Kenrich Williams over 4.5 threes",
+"p": 0.03,
+"fair": 0.03,
+"ours": 0.0497,
+"price": 2243,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.1643,
+"grp": "k15n",
+"v": [
+"Kalshi 5+ threes: our chance 5% vs 4% with the fee (+16%)",
+"game total 230.5",
+"projected 27 min"
+]
+}
+],
+"p": 0.0009,
+"d": 548.965,
+"first": "2027-01-03T01:00:00+00:00",
 "res": null
 }
 ],
