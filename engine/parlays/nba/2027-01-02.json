@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2027-01-02",
 "lock": "2027-01-02T18:00:00+00:00",
-"frozen_at": "2027-01-02T13:57:25.142Z",
+"frozen_at": "2027-01-02T14:12:08.450Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -22,14 +22,15 @@
 "line": 3.5,
 "name": "brandon miller",
 "lab": "Brandon Miller 4+ threes",
-"p": 0.3689,
-"price": 182,
+"p": 0.3721,
+"price": 186,
 "book": "Novig",
 "f": [
 "usage",
 "matchup",
 "rotation",
-"game"
+"game",
+"price"
 ]
 },
 {
@@ -50,8 +51,8 @@
 ]
 }
 ],
-"p": 0.12402,
-"d": 8.968,
+"p": 0.12511,
+"d": 9.095,
 "first": "2027-01-02T18:00:00+00:00",
 "pick": "core",
 "res": null
@@ -68,9 +69,9 @@
 "line": 3.5,
 "name": "grayson allen",
 "lab": "Grayson Allen 4+ threes",
-"p": 0.3541,
-"price": 181,
-"book": "Kalshi",
+"p": 0.3416,
+"price": 186,
+"book": "Novig",
 "f": [
 "usage",
 "matchup",
@@ -114,8 +115,8 @@
 ]
 }
 ],
-"p": 0.04723,
-"d": 22.071,
+"p": 0.04557,
+"d": 22.464,
 "first": "2027-01-02T18:00:00+00:00",
 "res": null
 },
@@ -131,9 +132,9 @@
 "line": 3.5,
 "name": "grayson allen",
 "lab": "Grayson Allen 4+ threes",
-"p": 0.3541,
-"price": 181,
-"book": "Kalshi",
+"p": 0.3416,
+"price": 186,
+"book": "Novig",
 "f": [
 "usage",
 "matchup",
@@ -176,8 +177,8 @@
 ]
 }
 ],
-"p": 0.03881,
-"d": 28.03,
+"p": 0.03745,
+"d": 28.529,
 "first": "2027-01-02T18:00:00+00:00",
 "pick": "longshot",
 "res": null
@@ -213,34 +214,33 @@
 "edge": 0.0022
 },
 {
-"gid": "401910243",
-"start": "2027-01-03T00:00Z",
-"kind": "reb",
+"gid": "401910241",
+"start": "2027-01-02T18:00Z",
+"kind": "fg3m",
 "side": "o",
-"line": 12.5,
-"name": "rudy gobert",
-"lab": "Rudy Gobert over 12.5 rebounds",
-"p": 0.4461,
-"price": 125,
+"line": 2.5,
+"name": "sam merrill",
+"lab": "Sam Merrill over 2.5 threes",
+"p": 0.4029,
+"price": 147,
 "book": "Novig",
 "f": [
-"usage",
 "rotation",
 "game"
 ],
 "v": [
-"usage",
 "rotation",
 "game",
-"our model above fair"
+"our model above fair",
+"consensus up"
 ],
 "sport": "nba",
-"edge": 0.0158
+"edge": 0.0006
 }
 ],
-"p": 0.19289,
-"d": 5.175,
-"first": "2027-01-02T22:00:00+00:00",
+"p": 0.17421,
+"d": 5.681,
+"first": "2027-01-02T18:00:00+00:00",
 "res": null
 },
 {
@@ -294,8 +294,47 @@
 },
 {
 "card": "Sharp move parlays (experimental)",
-"tier": "2 legs",
+"tier": "3 legs",
 "legs": [
+{
+"gid": "401910246",
+"start": "2027-01-03T01:00Z",
+"kind": "ast",
+"side": "o",
+"line": 9.5,
+"name": "josh giddey",
+"lab": "Josh Giddey over 9.5 assists",
+"p": 0.3596,
+"fair": 0.3641,
+"price": 166,
+"book": "Kalshi",
+"sport": "nba",
+"edge": -0.0434,
+"v": [
+"consensus line up + odds drop",
+"one rung above the main line (8.5)",
+"soft matchup"
+]
+},
+{
+"gid": "401910250",
+"start": "2027-01-03T03:00Z",
+"kind": "reb",
+"side": "o",
+"line": 6.5,
+"name": "toumani camara",
+"lab": "Toumani Camara over 6.5 rebounds",
+"p": 0.2635,
+"fair": 0.2642,
+"price": 210,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": -0.183,
+"v": [
+"consensus line up + odds drop",
+"one rung above the main line (5.5)"
+]
+},
 {
 "gid": "401910242",
 "start": "2027-01-02T22:00Z",
@@ -314,29 +353,10 @@
 "consensus odds drop",
 "one rung above the main line (5.5)"
 ]
-},
-{
-"gid": "401910244",
-"start": "2027-01-03T00:00Z",
-"kind": "ast",
-"side": "o",
-"line": 2.5,
-"name": "klay thompson",
-"lab": "Klay Thompson over 2.5 assists",
-"p": 0.2837,
-"fair": 0.2806,
-"price": 275,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.064,
-"v": [
-"consensus odds drop",
-"one rung above the main line (1.5)"
-]
 }
 ],
-"p": 0.12254,
-"d": 9.6,
+"p": 0.04201,
+"d": 21.11,
 "first": "2027-01-02T22:00:00+00:00",
 "res": null
 },
@@ -361,6 +381,22 @@
 "main": false
 },
 {
+"gid": "401910241",
+"start": "2027-01-02T18:00:00+00:00",
+"kind": "fg3m",
+"side": "o",
+"line": 3.5,
+"name": "brandon miller",
+"lab": "Brandon Miller over 3.5 threes",
+"p": 0.3723,
+"price": 186,
+"book": "Novig",
+"sport": "nba",
+"edge": 0.0647,
+"fair": 0.372,
+"main": false
+},
+{
 "gid": "401910247",
 "start": "2027-01-03T01:00:00+00:00",
 "kind": "reb",
@@ -375,27 +411,11 @@
 "edge": 0.0533,
 "fair": 0.4494,
 "main": false
-},
-{
-"gid": "401910250",
-"start": "2027-01-03T03:00:00+00:00",
-"kind": "reb",
-"side": "o",
-"line": 5.5,
-"name": "baylor scheierman",
-"lab": "Baylor Scheierman over 5.5 rebounds",
-"p": 0.4003,
-"price": 163,
-"book": "Novig",
-"sport": "nba",
-"edge": 0.0529,
-"fair": 0.4138,
-"main": false
 }
 ],
-"p": 0.07393,
-"d": 16.024,
-"first": "2027-01-02T22:00:00+00:00",
+"p": 0.06876,
+"d": 17.425,
+"first": "2027-01-02T18:00:00+00:00",
 "res": null
 },
 {
