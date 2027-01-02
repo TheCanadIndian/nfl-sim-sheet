@@ -2,7 +2,7 @@
 "sport": "nfl",
 "date": "2027-01-02",
 "lock": "2027-01-02T21:30:00+00:00",
-"frozen_at": "2027-01-02T19:38:21.113Z",
+"frozen_at": "2027-01-02T19:43:55.603Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -113,38 +113,49 @@
 "res": null
 },
 {
-"card": "Parlays by payout (your books)",
-"tier": "+250 to +600",
+"card": "Ladder longshots (experimental)",
+"tier": "3-leg",
 "legs": [
 {
-"gid": "2026_17_WAS_JAX",
-"start": "2027-01-02T16:30:00",
-"kind": "rec",
+"gid": "2026_17_KC_LAC",
+"start": "2027-01-02T20:00:00",
+"kind": "rec_yds",
 "side": "o",
-"line": 0.5,
-"name": "travis hunter",
-"lab": "Travis Hunter over 0.5 receptions",
-"p": 0.5084,
-"price": 109,
-"book": "Novig"
+"line": 29.5,
+"name": "kenneth walker",
+"lab": "Kenneth Walker III 30+ rec yds",
+"p": 0.245,
+"price": 266,
+"book": "Kalshi"
 },
 {
 "gid": "2026_17_NYG_DAL",
 "start": "2027-01-03T13:00:00",
 "kind": "rec_yds",
 "side": "o",
-"line": 89.5,
-"name": "george pickens",
-"lab": "George Pickens over 89.5 rec yds",
-"p": 0.5559,
-"price": -110,
-"book": "Novig"
+"line": 49.5,
+"name": "malachi fields",
+"lab": "Malachi Fields 50+ rec yds",
+"p": 0.235,
+"price": 280,
+"book": "Kalshi"
+},
+{
+"gid": "2026_17_PIT_TEN",
+"start": "2027-01-03T13:00:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 59.5,
+"name": "germie bernard",
+"lab": "Germie Bernard 60+ rec yds",
+"p": 0.215,
+"price": 296,
+"book": "Kalshi"
 }
 ],
-"p": 0.28258,
-"d": 3.99,
-"first": "2027-01-02T21:30:00+00:00",
-"pick": "core",
+"p": 0.01238,
+"d": 54.981,
+"first": "2027-01-03T01:00:00+00:00",
 "res": null
 },
 {
@@ -4415,12 +4426,12 @@
 "line": 1.5,
 "name": "jacory croskeymerritt",
 "lab": "Jacory Croskey-Merritt over 1.5 receptions",
-"p": 0.2886,
+"p": 0.2925,
 "price": 275,
 "book": "Hard Rock",
 "sport": "nfl",
-"edge": 0.0823,
-"fair": 0.2786,
+"edge": 0.0968,
+"fair": 0.2755,
 "main": false
 },
 {
@@ -4431,16 +4442,16 @@
 "line": 1.5,
 "name": "alvin kamara",
 "lab": "Alvin Kamara over 1.5 receptions",
-"p": 0.3785,
+"p": 0.3781,
 "price": 184,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0749,
+"edge": 0.0739,
 "fair": 0.3484,
 "main": true
 }
 ],
-"p": 0.10924,
+"p": 0.11059,
 "d": 10.65,
 "first": "2027-01-02T21:30:00+00:00",
 "res": null
@@ -4457,12 +4468,12 @@
 "line": 1.5,
 "name": "jacory croskeymerritt",
 "lab": "Jacory Croskey-Merritt over 1.5 receptions",
-"p": 0.2886,
+"p": 0.2925,
 "price": 275,
 "book": "Hard Rock",
 "sport": "nfl",
-"edge": 0.0823,
-"fair": 0.2786,
+"edge": 0.0968,
+"fair": 0.2755,
 "main": false
 },
 {
@@ -4473,11 +4484,11 @@
 "line": 1.5,
 "name": "alvin kamara",
 "lab": "Alvin Kamara over 1.5 receptions",
-"p": 0.3785,
+"p": 0.3781,
 "price": 184,
 "book": "Novig",
 "sport": "nfl",
-"edge": 0.0749,
+"edge": 0.0739,
 "fair": 0.3484,
 "main": true
 },
@@ -4489,72 +4500,18 @@
 "line": 2.5,
 "name": "emmett johnson",
 "lab": "Emmett Johnson over 2.5 receptions",
-"p": 0.2671,
+"p": 0.2632,
 "price": 300,
 "book": "Hard Rock",
 "sport": "nfl",
-"edge": 0.0682,
-"fair": 0.2554,
+"edge": 0.0529,
+"fair": 0.2508,
 "main": false
 }
 ],
-"p": 0.02918,
+"p": 0.02911,
 "d": 42.6,
 "first": "2027-01-02T21:30:00+00:00",
-"res": null
-},
-{
-"card": "NFL edge straights (experimental)",
-"tier": "straight",
-"legs": [
-{
-"gid": "2026_17_WAS_JAX",
-"start": "2027-01-02T21:30:00+00:00",
-"kind": "rec_yds",
-"side": "o",
-"line": 3.5,
-"name": "jauan jennings",
-"lab": "Jauan Jennings over 3.5 rec yds",
-"p": 0.5532,
-"price": -108,
-"book": "Novig",
-"sport": "nfl",
-"edge": 0.0655,
-"fair": 0.5043,
-"main": true
-}
-],
-"p": 0.5532,
-"d": 1.926,
-"first": "2027-01-02T21:30:00+00:00",
-"pick": "straight",
-"res": null
-},
-{
-"card": "NFL edge straights (experimental)",
-"tier": "straight",
-"legs": [
-{
-"gid": "2026_17_WAS_JAX",
-"start": "2027-01-02T21:30:00+00:00",
-"kind": "rec",
-"side": "o",
-"line": 0.5,
-"name": "travis hunter",
-"lab": "Travis Hunter over 0.5 receptions",
-"p": 0.5077,
-"price": 109,
-"book": "Novig",
-"sport": "nfl",
-"edge": 0.0611,
-"fair": 0.4672,
-"main": true
-}
-],
-"p": 0.5077,
-"d": 2.09,
-"first": "2027-01-02T21:30:00+00:00",
-"pick": "straight",
 "res": null
 }
 ],
