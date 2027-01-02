@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2027-01-01",
 "lock": "2027-01-01T22:00:00+00:00",
-"frozen_at": "2027-01-02T00:37:46.742Z",
+"frozen_at": "2027-01-02T00:40:30.842Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -586,13 +586,13 @@
 {
 "gid": "401910238",
 "start": "2027-01-02T01:00Z",
-"kind": "fg3m",
+"kind": "ast",
 "side": "o",
-"line": 2.5,
+"line": 7.5,
 "name": "lebron james",
-"lab": "LeBron James 3+ threes",
-"p": 0.2856,
-"price": 250,
+"lab": "LeBron James 8+ ast",
+"p": 0.4074,
+"price": 155,
 "book": "Hard Rock",
 "f": [
 "usage",
@@ -609,7 +609,7 @@
 "line": 6.5,
 "name": "santi aldama",
 "lab": "Santi Aldama 7+ reb",
-"p": 0.415,
+"p": 0.4147,
 "price": 167,
 "book": "Novig",
 "f": [
@@ -619,8 +619,8 @@
 ]
 }
 ],
-"p": 0.11851,
-"d": 9.345,
+"p": 0.16895,
+"d": 6.808,
 "first": "2027-01-02T01:00:00+00:00",
 "pick": "core",
 "res": null
@@ -632,13 +632,59 @@
 {
 "gid": "401910238",
 "start": "2027-01-02T01:00Z",
+"kind": "ast",
+"side": "o",
+"line": 7.5,
+"name": "lebron james",
+"lab": "LeBron James 8+ ast",
+"p": 0.4074,
+"price": 155,
+"book": "Hard Rock",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910239",
+"start": "2027-01-02T01:30Z",
 "kind": "reb",
 "side": "o",
-"line": 5.5,
-"name": "tyler herro",
-"lab": "Tyler Herro 6+ reb",
-"p": 0.2458,
-"price": 300,
+"line": 3.5,
+"name": "max christie",
+"lab": "Max Christie 4+ reb",
+"p": 0.4008,
+"price": 163,
+"book": "Novig",
+"f": [
+"usage",
+"rotation",
+"price"
+]
+}
+],
+"p": 0.16328,
+"d": 6.706,
+"first": "2027-01-02T01:00:00+00:00",
+"pick": "core",
+"res": null
+},
+{
+"card": "Path longshots",
+"tier": "3-leg",
+"legs": [
+{
+"gid": "401910238",
+"start": "2027-01-02T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 6.5,
+"name": "brayden burries",
+"lab": "Brayden Burries 7+ reb",
+"p": 0.445,
+"price": 117,
 "book": "Novig",
 "f": [
 "usage",
@@ -652,23 +698,39 @@
 "start": "2027-01-02T01:30Z",
 "kind": "reb",
 "side": "o",
-"line": 6.5,
-"name": "santi aldama",
-"lab": "Santi Aldama 7+ reb",
-"p": 0.415,
-"price": 167,
+"line": 3.5,
+"name": "max christie",
+"lab": "Max Christie 4+ reb",
+"p": 0.4008,
+"price": 163,
 "book": "Novig",
 "f": [
 "usage",
 "rotation",
 "price"
 ]
+},
+{
+"gid": "401910240",
+"start": "2027-01-02T02:30Z",
+"kind": "fg3m",
+"side": "o",
+"line": 3.5,
+"name": "paul george",
+"lab": "Paul George 4+ threes",
+"p": 0.4425,
+"price": 125,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation"
+]
 }
 ],
-"p": 0.10201,
-"d": 10.68,
+"p": 0.07893,
+"d": 12.841,
 "first": "2027-01-02T01:00:00+00:00",
-"pick": "core",
 "res": null
 },
 {
@@ -683,7 +745,7 @@
 "line": 7.5,
 "name": "santi aldama",
 "lab": "Santi Aldama 8+ rebounds",
-"p": 0.3417,
+"p": 0.3397,
 "price": 252,
 "book": "Kalshi"
 },
@@ -695,74 +757,56 @@
 "line": 4.5,
 "name": "jaren jackson",
 "lab": "Jaren Jackson over 4.5 rebounds",
-"p": 0.4584,
-"price": 135,
+"p": 0.4582,
+"price": 133,
 "book": "Novig"
 }
 ],
-"p": 0.15664,
-"d": 8.272,
+"p": 0.15565,
+"d": 8.202,
 "first": "2027-01-02T01:30:00+00:00",
 "pick": "core",
 "res": null
 },
 {
-"card": "Confluence parlays (experimental)",
+"card": "Sweet-spot edge parlays (experimental)",
 "tier": "2 legs",
 "legs": [
 {
-"gid": "401910238",
-"start": "2027-01-02T01:00Z",
-"kind": "ast",
+"gid": "401910239",
+"start": "2027-01-02T01:30:00+00:00",
+"kind": "reb",
 "side": "o",
-"line": 5.5,
-"name": "tyrese maxey",
-"lab": "Tyrese Maxey over 5.5 assists",
-"p": 0.4568,
-"price": 125,
-"book": "Hard Rock",
-"f": [
-"usage",
-"rotation",
-"game"
-],
-"v": [
-"usage",
-"rotation",
-"game",
-"consensus up",
-"pinnacle up"
-],
+"line": 6.5,
+"name": "santi aldama",
+"lab": "Santi Aldama over 6.5 rebounds",
+"p": 0.4287,
+"price": 167,
+"book": "Novig",
 "sport": "nba",
-"edge": 0.018
+"edge": 0.1447,
+"fair": 0.4007,
+"main": false
 },
 {
-"gid": "401910239",
-"start": "2027-01-02T01:30Z",
-"kind": "fg3m",
+"gid": "401910238",
+"start": "2027-01-02T01:00:00+00:00",
+"kind": "ast",
 "side": "o",
-"line": 1.5,
-"name": "santi aldama",
-"lab": "Santi Aldama over 1.5 threes",
-"p": 0.5287,
-"price": -115,
-"book": "Novig",
-"f": [
-"usage",
-"rotation"
-],
-"v": [
-"usage",
-"rotation",
-"our model above fair",
-"consensus up"
-],
+"line": 2.5,
+"name": "kelel ware",
+"lab": "Kel'el Ware over 2.5 assists",
+"p": 0.3777,
+"price": 200,
+"book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0046
+"edge": 0.133,
+"fair": 0.3854,
+"main": false
 }
 ],
-"p": 0.24151,
-"d": 4.207,
+"p": 0.16192,
+"d": 8.01,
 "first": "2027-01-02T01:00:00+00:00",
 "res": null
 }
