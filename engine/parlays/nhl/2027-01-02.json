@@ -2,7 +2,7 @@
 "sport": "nhl",
 "date": "2027-01-02",
 "lock": "2027-01-02T18:00:00+00:00",
-"frozen_at": "2027-01-02T09:09:02.281Z",
+"frozen_at": "2027-01-02T09:24:59.254Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -148,6 +148,40 @@
 },
 {
 "card": "Same-game combos (experimental)",
+"tier": "Goal + win",
+"legs": [
+{
+"gid": "2026020656",
+"start": "2027-01-02T18:00:00Z",
+"kind": "goal",
+"side": "o",
+"line": 0.5,
+"name": "sam reinhart",
+"lab": "Sam Reinhart to score",
+"p": 0.3599,
+"price": 172,
+"book": "Novig"
+},
+{
+"gid": "2026020656",
+"start": "2027-01-02T18:00:00Z",
+"kind": "ml",
+"side": "home",
+"line": null,
+"name": null,
+"lab": "FLA moneyline",
+"p": 0.5379,
+"price": -129,
+"book": "Novig"
+}
+],
+"p": 0.24179,
+"d": 4.136,
+"first": "2027-01-02T18:00:00+00:00",
+"res": null
+},
+{
+"card": "Same-game combos (experimental)",
 "tier": "3+ shots + goal",
 "legs": [
 {
@@ -177,40 +211,6 @@
 ],
 "p": 0.2413,
 "d": 4.144,
-"first": "2027-01-02T18:00:00+00:00",
-"res": null
-},
-{
-"card": "Same-game combos (experimental)",
-"tier": "Goal + win",
-"legs": [
-{
-"gid": "2026020656",
-"start": "2027-01-02T18:00:00Z",
-"kind": "goal",
-"side": "o",
-"line": 0.5,
-"name": "sam reinhart",
-"lab": "Sam Reinhart to score",
-"p": 0.3599,
-"price": 172,
-"book": "Novig"
-},
-{
-"gid": "2026020656",
-"start": "2027-01-02T18:00:00Z",
-"kind": "ml",
-"side": "home",
-"line": null,
-"name": null,
-"lab": "FLA moneyline",
-"p": 0.5365,
-"price": -129,
-"book": "Novig"
-}
-],
-"p": 0.24115,
-"d": 4.147,
 "first": "2027-01-02T18:00:00+00:00",
 "res": null
 },
@@ -1258,13 +1258,13 @@
 "line": null,
 "name": null,
 "lab": "TOR moneyline",
-"p": 0.524,
+"p": 0.5214,
 "price": -143,
 "book": "Novig"
 }
 ],
-"p": 0.28394,
-"d": 3.522,
+"p": 0.28253,
+"d": 3.539,
 "first": "2027-01-03T00:00:00+00:00",
 "res": null
 },
@@ -1292,13 +1292,13 @@
 "line": null,
 "name": null,
 "lab": "SJS moneyline",
-"p": 0.476,
+"p": 0.4786,
 "price": 131,
 "book": "Novig"
 }
 ],
-"p": 0.21992,
-"d": 4.547,
+"p": 0.22112,
+"d": 4.522,
 "first": "2027-01-03T00:00:00+00:00",
 "res": null
 },
@@ -1360,13 +1360,13 @@
 "line": null,
 "name": null,
 "lab": "DAL moneyline",
-"p": 0.7195,
+"p": 0.717,
 "price": -275,
 "book": "Hard Rock"
 }
 ],
-"p": 0.37791,
-"d": 2.646,
+"p": 0.37658,
+"d": 2.655,
 "first": "2027-01-03T01:00:00+00:00",
 "res": null
 },
@@ -1496,19 +1496,19 @@
 "line": null,
 "name": null,
 "lab": "LAK moneyline",
-"p": 0.5116,
+"p": 0.5162,
 "price": -102,
 "book": "Novig"
 }
 ],
-"p": 0.22247,
-"d": 4.495,
+"p": 0.22449,
+"d": 4.455,
 "first": "2027-01-03T02:00:00+00:00",
 "res": null
 },
 {
 "card": "Same-game combos (experimental)",
-"tier": "3+ shots + goal",
+"tier": "Goal + win",
 "legs": [
 {
 "gid": "2026020665",
@@ -1525,18 +1525,18 @@
 {
 "gid": "2026020665",
 "start": "2027-01-03T02:00:00Z",
-"kind": "sog",
-"side": "o",
-"line": 2.5,
-"name": "artemi panarin",
-"lab": "Artemi Panarin 3+ shots",
-"p": 0.4466,
-"price": -108,
+"kind": "ml",
+"side": "home",
+"line": null,
+"name": null,
+"lab": "LAK moneyline",
+"p": 0.5162,
+"price": -102,
 "book": "Novig"
 }
 ],
-"p": 0.21693,
-"d": 4.61,
+"p": 0.21776,
+"d": 4.592,
 "first": "2027-01-03T02:00:00+00:00",
 "res": null
 },
@@ -1870,13 +1870,13 @@
 "line": null,
 "name": null,
 "lab": "NYI moneyline",
-"p": 0.5515,
+"p": 0.5495,
 "price": -129,
 "book": "Novig"
 }
 ],
-"p": 0.2094,
-"d": 4.776,
+"p": 0.20864,
+"d": 4.793,
 "first": "2027-01-03T03:00:00+00:00",
 "res": null
 },
@@ -2110,40 +2110,6 @@
 },
 {
 "card": "Shots + moneyline parlays",
-"tier": "+600 to +1500",
-"legs": [
-{
-"gid": "2026020655",
-"start": "2027-01-02T20:30:00Z",
-"kind": "sog",
-"side": "o",
-"line": 2.5,
-"name": "moritz seider",
-"lab": "Moritz Seider over 2.5 shots",
-"p": 0.3624,
-"price": 176,
-"book": "Novig"
-},
-{
-"gid": "2026020662",
-"start": "2027-01-03T00:00:00Z",
-"kind": "ml",
-"side": "away",
-"line": null,
-"name": null,
-"lab": "CGY moneyline",
-"p": 0.4017,
-"price": 155,
-"book": "Novig"
-}
-],
-"p": 0.14554,
-"d": 7.038,
-"first": "2027-01-02T20:30:00+00:00",
-"res": null
-},
-{
-"card": "Shots + moneyline parlays",
 "tier": "Best shot",
 "legs": [
 {
@@ -2154,7 +2120,7 @@
 "line": null,
 "name": null,
 "lab": "SJS moneyline",
-"p": 0.476,
+"p": 0.4786,
 "price": 135,
 "book": "ProphetX"
 },
@@ -2171,7 +2137,7 @@
 "book": "Caesars"
 }
 ],
-"p": 0.24942,
+"p": 0.25079,
 "d": 4.632,
 "first": "2027-01-03T00:00:00+00:00",
 "res": null
