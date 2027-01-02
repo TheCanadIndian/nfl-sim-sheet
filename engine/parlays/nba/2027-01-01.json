@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2027-01-01",
 "lock": "2027-01-01T22:00:00+00:00",
-"frozen_at": "2027-01-02T00:18:52.063Z",
+"frozen_at": "2027-01-02T00:22:12.797Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -29,7 +29,8 @@
 "usage",
 "rotation",
 "price"
-]
+],
+"res": "L"
 },
 {
 "gid": "401910238",
@@ -71,7 +72,7 @@
 "d": 42.35,
 "first": "2027-01-01T22:00:00+00:00",
 "pick": "longshot",
-"res": null,
+"res": "L",
 "locked": true,
 "final": true
 },
@@ -126,13 +127,14 @@
 "consensus up"
 ],
 "sport": "nba",
-"edge": 0.0042
+"edge": 0.0042,
+"res": "L"
 }
 ],
 "p": 0.23733,
 "d": 4.173,
 "first": "2027-01-01T22:00:00+00:00",
-"res": null,
+"res": "L",
 "locked": true
 },
 {
@@ -186,7 +188,8 @@
 "consensus up"
 ],
 "sport": "nba",
-"edge": 0.0042
+"edge": 0.0042,
+"res": "L"
 },
 {
 "gid": "401910237",
@@ -240,7 +243,7 @@
 "p": 0.04286,
 "d": 22.828,
 "first": "2027-01-01T22:00:00+00:00",
-"res": null,
+"res": "L",
 "locked": true
 },
 {
@@ -286,13 +289,14 @@
 "consensus line up",
 "one rung above the main line (3.5)",
 "soft matchup"
-]
+],
+"res": "L"
 }
 ],
 "p": 0.10269,
 "d": 10.6,
 "first": "2027-01-01T22:00:00+00:00",
-"res": null,
+"res": "L",
 "locked": true
 },
 {
@@ -338,7 +342,8 @@
 "consensus line up",
 "one rung above the main line (3.5)",
 "soft matchup"
-]
+],
+"res": "L"
 },
 {
 "gid": "401910240",
@@ -364,7 +369,7 @@
 "p": 0.03059,
 "d": 34.238,
 "first": "2027-01-01T22:00:00+00:00",
-"res": null,
+"res": "L",
 "locked": true
 },
 {
@@ -385,7 +390,8 @@
 "sport": "nba",
 "edge": 0.0884,
 "fair": 0.3914,
-"main": false
+"main": false,
+"res": "L"
 },
 {
 "gid": "401910237",
@@ -407,6 +413,169 @@
 "p": 0.12808,
 "d": 9.02,
 "first": "2027-01-01T22:00:00+00:00",
+"res": "L",
+"locked": true
+},
+{
+"card": "Path longshots",
+"tier": "3-leg",
+"legs": [
+{
+"gid": "401910237",
+"start": "2027-01-02T00:30Z",
+"kind": "reb",
+"side": "o",
+"line": 6.5,
+"name": "allen graves",
+"lab": "Allen Graves 7+ reb",
+"p": 0.3672,
+"price": 190,
+"book": "Hard Rock",
+"f": [
+"usage",
+"rotation",
+"price"
+]
+},
+{
+"gid": "401910238",
+"start": "2027-01-02T01:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "lebron james",
+"lab": "LeBron James 3+ threes",
+"p": 0.2753,
+"price": 257,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910240",
+"start": "2027-01-02T02:30Z",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "neemias queta",
+"lab": "Neemias Queta 4+ ast",
+"p": 0.2676,
+"price": 300,
+"book": "Hard Rock",
+"f": [
+"matchup",
+"rotation",
+"price"
+]
+}
+],
+"p": 0.02705,
+"d": 41.412,
+"first": "2027-01-02T00:30:00+00:00",
+"pick": "longshot",
+"res": null,
+"locked": true,
+"final": true
+},
+{
+"card": "Study-pick parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910237",
+"start": "2027-01-02T00:30:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "collin murrayboyles",
+"lab": "Collin Murrayboyles over 3.5 assists",
+"p": 0.4317,
+"fair": 0.4317,
+"price": 127,
+"book": "Novig",
+"sport": "nba",
+"grp": "cs",
+"v": [
+"consensus line up + odds drop",
+"soft matchup (6%+) on this stat"
+]
+},
+{
+"gid": "401910238",
+"start": "2027-01-02T01:00:00+00:00",
+"kind": "fg3m",
+"side": "o",
+"line": 2.5,
+"name": "anfernee simons",
+"lab": "Anfernee Simons over 2.5 threes",
+"p": 0.4775,
+"fair": 0.4775,
+"price": 108,
+"book": "Novig",
+"sport": "nba",
+"grp": "cs",
+"v": [
+"consensus line up + odds drop",
+"soft matchup (6%+) on this stat"
+]
+}
+],
+"p": 0.20614,
+"d": 4.722,
+"first": "2027-01-02T00:30:00+00:00",
+"res": null,
+"locked": true
+},
+{
+"card": "Study-pick parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910238",
+"start": "2027-01-02T01:00:00+00:00",
+"kind": "reb",
+"side": "o",
+"line": 10.5,
+"name": "kelel ware",
+"lab": "Kelel Ware over 10.5 rebounds",
+"p": 0.5065,
+"fair": 0.5065,
+"price": -108,
+"book": "Novig",
+"sport": "nba",
+"grp": "cr",
+"v": [
+"consensus line up + odds drop",
+"Pinnacle higher-rung outlier"
+]
+},
+{
+"gid": "401910237",
+"start": "2027-01-02T00:30:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 3.5,
+"name": "collin murrayboyles",
+"lab": "Collin Murrayboyles over 3.5 assists",
+"p": 0.4317,
+"fair": 0.4317,
+"price": 127,
+"book": "Novig",
+"sport": "nba",
+"grp": "cs",
+"v": [
+"consensus line up + odds drop",
+"soft matchup (6%+) on this stat"
+]
+}
+],
+"p": 0.21866,
+"d": 4.372,
+"first": "2027-01-02T00:30:00+00:00",
 "res": null,
 "locked": true
 },
@@ -503,69 +672,6 @@
 "res": null
 },
 {
-"card": "Path longshots",
-"tier": "3-leg",
-"legs": [
-{
-"gid": "401910237",
-"start": "2027-01-02T00:30Z",
-"kind": "reb",
-"side": "o",
-"line": 6.5,
-"name": "allen graves",
-"lab": "Allen Graves 7+ reb",
-"p": 0.3672,
-"price": 190,
-"book": "Hard Rock",
-"f": [
-"usage",
-"rotation",
-"price"
-]
-},
-{
-"gid": "401910238",
-"start": "2027-01-02T01:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "lebron james",
-"lab": "LeBron James 3+ threes",
-"p": 0.2753,
-"price": 257,
-"book": "Novig",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-]
-},
-{
-"gid": "401910240",
-"start": "2027-01-02T02:30Z",
-"kind": "ast",
-"side": "o",
-"line": 3.5,
-"name": "neemias queta",
-"lab": "Neemias Queta 4+ ast",
-"p": 0.2676,
-"price": 300,
-"book": "Hard Rock",
-"f": [
-"matchup",
-"rotation",
-"price"
-]
-}
-],
-"p": 0.02705,
-"d": 41.412,
-"first": "2027-01-02T00:30:00+00:00",
-"pick": "longshot",
-"res": null
-},
-{
 "card": "Sweet-spot edge parlays (experimental)",
 "tier": "2 legs",
 "legs": [
@@ -605,102 +711,6 @@
 "p": 0.1419,
 "d": 9.3,
 "first": "2027-01-02T01:00:00+00:00",
-"res": null
-},
-{
-"card": "Study-pick parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401910237",
-"start": "2027-01-02T00:30:00+00:00",
-"kind": "ast",
-"side": "o",
-"line": 3.5,
-"name": "collin murrayboyles",
-"lab": "Collin Murrayboyles over 3.5 assists",
-"p": 0.4317,
-"fair": 0.4317,
-"price": 127,
-"book": "Novig",
-"sport": "nba",
-"grp": "cs",
-"v": [
-"consensus line up + odds drop",
-"soft matchup (6%+) on this stat"
-]
-},
-{
-"gid": "401910238",
-"start": "2027-01-02T01:00:00+00:00",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "anfernee simons",
-"lab": "Anfernee Simons over 2.5 threes",
-"p": 0.4775,
-"fair": 0.4775,
-"price": 108,
-"book": "Novig",
-"sport": "nba",
-"grp": "cs",
-"v": [
-"consensus line up + odds drop",
-"soft matchup (6%+) on this stat"
-]
-}
-],
-"p": 0.20614,
-"d": 4.722,
-"first": "2027-01-02T00:30:00+00:00",
-"res": null
-},
-{
-"card": "Study-pick parlays (experimental)",
-"tier": "2 legs",
-"legs": [
-{
-"gid": "401910238",
-"start": "2027-01-02T01:00:00+00:00",
-"kind": "reb",
-"side": "o",
-"line": 10.5,
-"name": "kelel ware",
-"lab": "Kelel Ware over 10.5 rebounds",
-"p": 0.5065,
-"fair": 0.5065,
-"price": -108,
-"book": "Novig",
-"sport": "nba",
-"grp": "cr",
-"v": [
-"consensus line up + odds drop",
-"Pinnacle higher-rung outlier"
-]
-},
-{
-"gid": "401910237",
-"start": "2027-01-02T00:30:00+00:00",
-"kind": "ast",
-"side": "o",
-"line": 3.5,
-"name": "collin murrayboyles",
-"lab": "Collin Murrayboyles over 3.5 assists",
-"p": 0.4317,
-"fair": 0.4317,
-"price": 127,
-"book": "Novig",
-"sport": "nba",
-"grp": "cs",
-"v": [
-"consensus line up + odds drop",
-"soft matchup (6%+) on this stat"
-]
-}
-],
-"p": 0.21866,
-"d": 4.372,
-"first": "2027-01-02T00:30:00+00:00",
 "res": null
 }
 ],
