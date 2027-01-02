@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2027-01-02",
 "lock": "2027-01-02T18:00:00+00:00",
-"frozen_at": "2027-01-02T16:08:50.918Z",
+"frozen_at": "2027-01-02T16:19:01.443Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -22,7 +22,7 @@
 "line": 3.5,
 "name": "brandon miller",
 "lab": "Brandon Miller 4+ threes",
-"p": 0.3669,
+"p": 0.3612,
 "price": 186,
 "book": "Novig",
 "f": [
@@ -33,25 +33,71 @@
 ]
 },
 {
-"gid": "401910248",
-"start": "2027-01-03T01:30Z",
+"gid": "401910242",
+"start": "2027-01-02T22:00Z",
 "kind": "fg3m",
 "side": "o",
-"line": 5.5,
-"name": "stephen curry",
-"lab": "Stephen Curry 6+ threes",
-"p": 0.3361,
-"price": 218,
-"book": "Kalshi",
+"line": 2.5,
+"name": "cameron johnson",
+"lab": "Cameron Johnson 3+ threes",
+"p": 0.3878,
+"price": 156,
+"book": "Novig",
 "f": [
 "usage",
+"matchup",
 "rotation",
+"game"
+]
+}
+],
+"p": 0.14008,
+"d": 7.322,
+"first": "2027-01-02T18:00:00+00:00",
+"res": null
+},
+{
+"card": "Path longshots",
+"tier": "2-leg",
+"legs": [
+{
+"gid": "401910241",
+"start": "2027-01-02T18:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 3.5,
+"name": "brandon miller",
+"lab": "Brandon Miller 4+ threes",
+"p": 0.3612,
+"price": 186,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910244",
+"start": "2027-01-03T00:00Z",
+"kind": "ast",
+"side": "o",
+"line": 2.5,
+"name": "klay thompson",
+"lab": "Klay Thompson 3+ ast",
+"p": 0.2806,
+"price": 275,
+"book": "Hard Rock",
+"f": [
+"usage",
+"game",
 "price"
 ]
 }
 ],
-"p": 0.12332,
-"d": 9.095,
+"p": 0.10135,
+"d": 10.725,
 "first": "2027-01-02T18:00:00+00:00",
 "pick": "core",
 "res": null
@@ -81,62 +127,16 @@
 {
 "gid": "401910242",
 "start": "2027-01-02T22:00Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "cameron johnson",
-"lab": "Cameron Johnson 3+ threes",
-"p": 0.3878,
-"price": 156,
-"book": "Novig",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
-]
-},
-{
-"gid": "401910248",
-"start": "2027-01-03T01:30Z",
-"kind": "fg3m",
-"side": "o",
-"line": 5.5,
-"name": "stephen curry",
-"lab": "Stephen Curry 6+ threes",
-"p": 0.3361,
-"price": 218,
-"book": "Kalshi",
-"f": [
-"usage",
-"rotation",
-"price"
-]
-}
-],
-"p": 0.0486,
-"d": 21.41,
-"first": "2027-01-02T18:00:00+00:00",
-"res": null
-},
-{
-"card": "Path longshots",
-"tier": "3-leg",
-"legs": [
-{
-"gid": "401910241",
-"start": "2027-01-02T18:00Z",
 "kind": "ast",
 "side": "o",
-"line": 3.5,
-"name": "grayson allen",
-"lab": "Grayson Allen 4+ ast",
-"p": 0.3729,
-"price": 163,
-"book": "Novig",
+"line": 9.5,
+"name": "nikola jokic",
+"lab": "Nikola Jokic 10+ ast",
+"p": 0.3763,
+"price": 175,
+"book": "Hard Rock",
 "f": [
 "usage",
-"matchup",
 "rotation",
 "game"
 ]
@@ -157,27 +157,10 @@
 "rotation",
 "game"
 ]
-},
-{
-"gid": "401910244",
-"start": "2027-01-03T00:00Z",
-"kind": "ast",
-"side": "o",
-"line": 2.5,
-"name": "klay thompson",
-"lab": "Klay Thompson 3+ ast",
-"p": 0.2806,
-"price": 275,
-"book": "Hard Rock",
-"f": [
-"usage",
-"game",
-"price"
-]
 }
 ],
-"p": 0.04354,
-"d": 24.656,
+"p": 0.0584,
+"d": 18.081,
 "first": "2027-01-02T18:00:00+00:00",
 "pick": "longshot",
 "res": null
@@ -294,75 +277,6 @@
 },
 {
 "card": "Sharp move parlays (experimental)",
-"tier": "3 legs",
-"legs": [
-{
-"gid": "401910242",
-"start": "2027-01-02T22:00Z",
-"kind": "ast",
-"side": "o",
-"line": 9.5,
-"name": "nikola jokic",
-"lab": "Nikola Jokic over 9.5 assists",
-"p": 0.3763,
-"fair": 0.3752,
-"price": 175,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.0348,
-"v": [
-"Pinnacle line up",
-"consensus line up",
-"one rung above the main line (8.5)"
-]
-},
-{
-"gid": "401910246",
-"start": "2027-01-03T01:00Z",
-"kind": "ast",
-"side": "o",
-"line": 9.5,
-"name": "josh giddey",
-"lab": "Josh Giddey over 9.5 assists",
-"p": 0.3595,
-"fair": 0.3641,
-"price": 173,
-"book": "Kalshi",
-"sport": "nba",
-"edge": -0.0187,
-"v": [
-"consensus line up + odds drop",
-"one rung above the main line (8.5)",
-"soft matchup"
-]
-},
-{
-"gid": "401910250",
-"start": "2027-01-03T03:00Z",
-"kind": "reb",
-"side": "o",
-"line": 6.5,
-"name": "toumani camara",
-"lab": "Toumani Camara over 6.5 rebounds",
-"p": 0.2666,
-"fair": 0.2669,
-"price": 210,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": -0.1736,
-"v": [
-"consensus line up + odds drop",
-"one rung above the main line (5.5)"
-]
-}
-],
-"p": 0.03646,
-"d": 23.273,
-"first": "2027-01-02T22:00:00+00:00",
-"res": null
-},
-{
-"card": "Sharp move parlays (experimental)",
 "tier": "2 legs",
 "legs": [
 {
@@ -411,8 +325,24 @@
 },
 {
 "card": "Sweet-spot edge parlays (experimental)",
-"tier": "3 legs",
+"tier": "2 legs",
 "legs": [
+{
+"gid": "401910241",
+"start": "2027-01-02T18:00:00+00:00",
+"kind": "reb",
+"side": "o",
+"line": 9.5,
+"name": "jarrett allen",
+"lab": "Jarrett Allen over 9.5 rebounds",
+"p": 0.34,
+"price": 250,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.1901,
+"fair": 0.3487,
+"main": false
+},
 {
 "gid": "401910250",
 "start": "2027-01-03T03:00:00+00:00",
@@ -428,21 +358,47 @@
 "edge": 0.0542,
 "fair": 0.4138,
 "main": false
+}
+],
+"p": 0.13631,
+"d": 9.205,
+"first": "2027-01-02T18:00:00+00:00",
+"res": null
 },
+{
+"card": "Sweet-spot edge parlays (experimental)",
+"tier": "3 legs",
+"legs": [
 {
 "gid": "401910241",
 "start": "2027-01-02T18:00:00+00:00",
-"kind": "fg3m",
+"kind": "reb",
 "side": "o",
-"line": 3.5,
-"name": "brandon miller",
-"lab": "Brandon Miller over 3.5 threes",
-"p": 0.3674,
-"price": 186,
+"line": 9.5,
+"name": "jarrett allen",
+"lab": "Jarrett Allen over 9.5 rebounds",
+"p": 0.34,
+"price": 250,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.1901,
+"fair": 0.3487,
+"main": false
+},
+{
+"gid": "401910250",
+"start": "2027-01-03T03:00:00+00:00",
+"kind": "reb",
+"side": "o",
+"line": 5.5,
+"name": "baylor scheierman",
+"lab": "Baylor Scheierman over 5.5 rebounds",
+"p": 0.4009,
+"price": 163,
 "book": "Novig",
 "sport": "nba",
-"edge": 0.0509,
-"fair": 0.3664,
+"edge": 0.0542,
+"fair": 0.4138,
 "main": false
 },
 {
@@ -462,8 +418,8 @@
 "main": false
 }
 ],
-"p": 0.06501,
-"d": 17.902,
+"p": 0.06017,
+"d": 21.908,
 "first": "2027-01-02T18:00:00+00:00",
 "res": null
 }
