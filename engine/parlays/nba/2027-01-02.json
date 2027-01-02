@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2027-01-02",
 "lock": "2027-01-02T18:00:00+00:00",
-"frozen_at": "2027-01-02T17:41:01.762Z",
+"frozen_at": "2027-01-02T17:46:42.088Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -22,14 +22,15 @@
 "line": 3.5,
 "name": "grayson allen",
 "lab": "Grayson Allen 4+ ast",
-"p": 0.3966,
+"p": 0.4151,
 "price": 163,
 "book": "Novig",
 "f": [
 "usage",
 "matchup",
 "rotation",
-"game"
+"game",
+"price"
 ]
 },
 {
@@ -40,7 +41,7 @@
 "line": 10.5,
 "name": "nikola jokic",
 "lab": "Nikola Jokic 11+ ast",
-"p": 0.2791,
+"p": 0.2796,
 "price": 300,
 "book": "Hard Rock",
 "f": [
@@ -51,7 +52,7 @@
 ]
 }
 ],
-"p": 0.11068,
+"p": 0.11607,
 "d": 10.52,
 "first": "2027-01-02T18:00:00+00:00",
 "pick": "core",
@@ -69,14 +70,15 @@
 "line": 3.5,
 "name": "grayson allen",
 "lab": "Grayson Allen 4+ ast",
-"p": 0.3966,
+"p": 0.4151,
 "price": 163,
 "book": "Novig",
 "f": [
 "usage",
 "matchup",
 "rotation",
-"game"
+"game",
+"price"
 ]
 },
 {
@@ -98,15 +100,34 @@
 ]
 }
 ],
-"p": 0.15588,
+"p": 0.16316,
 "d": 6.654,
 "first": "2027-01-02T18:00:00+00:00",
+"pick": "core",
 "res": null
 },
 {
 "card": "Path longshots",
 "tier": "3-leg",
 "legs": [
+{
+"gid": "401910241",
+"start": "2027-01-02T18:00Z",
+"kind": "fg3m",
+"side": "o",
+"line": 1.5,
+"name": "evan mobley",
+"lab": "Evan Mobley 2+ threes",
+"p": 0.3325,
+"price": 190,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
 {
 "gid": "401910242",
 "start": "2027-01-02T22:00Z",
@@ -115,7 +136,7 @@
 "line": 10.5,
 "name": "nikola jokic",
 "lab": "Nikola Jokic 11+ ast",
-"p": 0.2791,
+"p": 0.2796,
 "price": 300,
 "book": "Hard Rock",
 "f": [
@@ -133,7 +154,7 @@
 "line": 5.5,
 "name": "pascal siakam",
 "lab": "Pascal Siakam 6+ reb",
-"p": 0.4165,
+"p": 0.4164,
 "price": 150,
 "book": "Novig",
 "f": [
@@ -141,28 +162,11 @@
 "rotation",
 "game"
 ]
-},
-{
-"gid": "401910245",
-"start": "2027-01-03T00:30Z",
-"kind": "fg3m",
-"side": "o",
-"line": 2.5,
-"name": "cj mccollum",
-"lab": "CJ McCollum 3+ threes",
-"p": 0.2752,
-"price": 275,
-"book": "Hard Rock",
-"f": [
-"usage",
-"matchup",
-"rotation"
-]
 }
 ],
-"p": 0.03198,
-"d": 37.5,
-"first": "2027-01-02T22:00:00+00:00",
+"p": 0.0387,
+"d": 29,
+"first": "2027-01-02T18:00:00+00:00",
 "pick": "longshot",
 "res": null
 },
@@ -196,7 +200,7 @@
 "line": 5.5,
 "name": "pascal siakam",
 "lab": "Pascal Siakam 6+ reb",
-"p": 0.4165,
+"p": 0.4164,
 "price": 150,
 "book": "Novig",
 "f": [
@@ -257,62 +261,43 @@
 "consensus up"
 ],
 "sport": "nba",
-"edge": 0.0031
+"edge": 0.0034
 },
 {
-"gid": "401910246",
-"start": "2027-01-03T01:00Z",
-"kind": "reb",
+"gid": "401910241",
+"start": "2027-01-02T18:00Z",
+"kind": "ast",
 "side": "o",
-"line": 11.5,
-"name": "walker kessler",
-"lab": "Walker Kessler over 11.5 rebounds",
-"p": 0.4338,
-"price": 130,
-"book": "Novig",
+"line": 2.5,
+"name": "moussa diabate",
+"lab": "Moussa Diabate over 2.5 assists",
+"p": 0.4263,
+"price": 135,
+"book": "Hard Rock",
 "f": [
-"usage",
+"matchup",
+"rotation",
 "game"
 ],
 "v": [
-"usage",
+"matchup",
+"rotation",
 "game",
-"our model above fair",
-"consensus up"
+"our model above fair"
 ],
 "sport": "nba",
-"edge": 0.0003
+"edge": 0.004
 }
 ],
-"p": 0.19239,
-"d": 5.175,
-"first": "2027-01-02T22:00:00+00:00",
+"p": 0.18906,
+"d": 5.288,
+"first": "2027-01-02T18:00:00+00:00",
 "res": null
 },
 {
 "card": "Sharp move parlays (experimental)",
 "tier": "2 legs",
 "legs": [
-{
-"gid": "401910242",
-"start": "2027-01-02T22:00Z",
-"kind": "ast",
-"side": "o",
-"line": 9.5,
-"name": "nikola jokic",
-"lab": "Nikola Jokic over 9.5 assists",
-"p": 0.3762,
-"fair": 0.3752,
-"price": 175,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.0346,
-"v": [
-"Pinnacle line up + odds drop",
-"consensus line up + odds drop",
-"one rung above the main line (8.5)"
-]
-},
 {
 "gid": "401910241",
 "start": "2027-01-02T18:00Z",
@@ -321,20 +306,40 @@
 "line": 10.5,
 "name": "moussa diabate",
 "lab": "Moussa Diabate over 10.5 rebounds",
-"p": 0.3822,
-"fair": 0.3854,
+"p": 0.4027,
+"fair": 0.4065,
 "price": 165,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0128,
+"edge": 0.0671,
 "v": [
 "Pinnacle odds drop",
 "consensus line up + odds drop",
 "one rung above the main line (9.5)"
 ]
+},
+{
+"gid": "401910242",
+"start": "2027-01-02T22:00Z",
+"kind": "ast",
+"side": "o",
+"line": 9.5,
+"name": "nikola jokic",
+"lab": "Nikola Jokic over 9.5 assists",
+"p": 0.3763,
+"fair": 0.3752,
+"price": 175,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.0349,
+"v": [
+"Pinnacle line up + odds drop",
+"consensus line up + odds drop",
+"one rung above the main line (8.5)"
+]
 }
 ],
-"p": 0.1446,
+"p": 0.15252,
 "d": 7.287,
 "first": "2027-01-02T18:00:00+00:00",
 "res": null
@@ -344,26 +349,6 @@
 "tier": "3 legs",
 "legs": [
 {
-"gid": "401910242",
-"start": "2027-01-02T22:00Z",
-"kind": "ast",
-"side": "o",
-"line": 9.5,
-"name": "nikola jokic",
-"lab": "Nikola Jokic over 9.5 assists",
-"p": 0.3762,
-"fair": 0.3752,
-"price": 175,
-"book": "Hard Rock",
-"sport": "nba",
-"edge": 0.0346,
-"v": [
-"Pinnacle line up + odds drop",
-"consensus line up + odds drop",
-"one rung above the main line (8.5)"
-]
-},
-{
 "gid": "401910241",
 "start": "2027-01-02T18:00Z",
 "kind": "reb",
@@ -371,16 +356,36 @@
 "line": 10.5,
 "name": "moussa diabate",
 "lab": "Moussa Diabate over 10.5 rebounds",
-"p": 0.3822,
-"fair": 0.3854,
+"p": 0.4027,
+"fair": 0.4065,
 "price": 165,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": 0.0128,
+"edge": 0.0671,
 "v": [
 "Pinnacle odds drop",
 "consensus line up + odds drop",
 "one rung above the main line (9.5)"
+]
+},
+{
+"gid": "401910242",
+"start": "2027-01-02T22:00Z",
+"kind": "ast",
+"side": "o",
+"line": 9.5,
+"name": "nikola jokic",
+"lab": "Nikola Jokic over 9.5 assists",
+"p": 0.3763,
+"fair": 0.3752,
+"price": 175,
+"book": "Hard Rock",
+"sport": "nba",
+"edge": 0.0349,
+"v": [
+"Pinnacle line up + odds drop",
+"consensus line up + odds drop",
+"one rung above the main line (8.5)"
 ]
 },
 {
@@ -391,12 +396,12 @@
 "line": 9.5,
 "name": "josh giddey",
 "lab": "Josh Giddey over 9.5 assists",
-"p": 0.3581,
+"p": 0.3583,
 "fair": 0.3621,
 "price": 165,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": -0.051,
+"edge": -0.0505,
 "v": [
 "Pinnacle line up",
 "consensus line up",
@@ -405,7 +410,7 @@
 ]
 }
 ],
-"p": 0.05236,
+"p": 0.05523,
 "d": 19.312,
 "first": "2027-01-02T18:00:00+00:00",
 "res": null
@@ -422,12 +427,12 @@
 "line": 9.5,
 "name": "josh giddey",
 "lab": "Josh Giddey over 9.5 assists",
-"p": 0.3581,
+"p": 0.3583,
 "fair": 0.3621,
 "price": 165,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": -0.051,
+"edge": -0.0505,
 "v": [
 "Pinnacle line up",
 "consensus line up",
@@ -443,19 +448,19 @@
 "line": 6.5,
 "name": "toumani camara",
 "lab": "Toumani Camara over 6.5 rebounds",
-"p": 0.2596,
-"fair": 0.26,
+"p": 0.2662,
+"fair": 0.267,
 "price": 210,
 "book": "Hard Rock",
 "sport": "nba",
-"edge": -0.1951,
+"edge": -0.1748,
 "v": [
 "consensus line up + odds drop",
 "one rung above the main line (5.5)"
 ]
 }
 ],
-"p": 0.09415,
+"p": 0.09668,
 "d": 8.215,
 "first": "2027-01-03T01:00:00+00:00",
 "res": null
@@ -481,25 +486,73 @@
 "main": false
 },
 {
-"gid": "401910245",
-"start": "2027-01-03T00:30:00+00:00",
+"gid": "401910247",
+"start": "2027-01-03T01:00:00+00:00",
 "kind": "reb",
 "side": "o",
-"line": 5.5,
-"name": "zaccharie risacher",
-"lab": "Zaccharie Risacher over 5.5 rebounds",
-"p": 0.4178,
-"price": 153,
+"line": 11.5,
+"name": "isaiah hartenstein",
+"lab": "Isaiah Hartenstein over 11.5 rebounds",
+"p": 0.4388,
+"price": 141,
 "book": "Novig",
 "sport": "nba",
-"edge": 0.057,
-"fair": 0.4289,
+"edge": 0.0576,
+"fair": 0.4441,
 "main": false
 }
 ],
-"p": 0.16858,
-"d": 6.654,
-"first": "2027-01-03T00:30:00+00:00",
+"p": 0.17706,
+"d": 6.338,
+"first": "2027-01-03T01:00:00+00:00",
+"res": null
+},
+{
+"card": "Study-pick parlays (experimental)",
+"tier": "2 legs",
+"legs": [
+{
+"gid": "401910241",
+"start": "2027-01-02T18:00:00+00:00",
+"kind": "reb",
+"side": "o",
+"line": 9.5,
+"name": "moussa diabate",
+"lab": "Moussa Diabate over 9.5 rebounds",
+"p": 0.5194,
+"fair": 0.5194,
+"price": -108,
+"book": "Novig",
+"sport": "nba",
+"grp": "cr",
+"v": [
+"consensus line up + odds drop",
+"Pinnacle higher-rung outlier"
+]
+},
+{
+"gid": "401910242",
+"start": "2027-01-02T22:00:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 8.5,
+"name": "nikola jokic",
+"lab": "Nikola Jokic over 8.5 assists",
+"p": 0.4804,
+"fair": 0.4804,
+"price": -102,
+"book": "Novig",
+"sport": "nba",
+"grp": "cr",
+"v": [
+"consensus line up + odds drop",
+"Pinnacle higher-rung outlier"
+]
+}
+],
+"p": 0.24952,
+"d": 3.814,
+"first": "2027-01-02T18:00:00+00:00",
 "res": null
 },
 {
@@ -516,14 +569,14 @@
 "lab": "Quentin Grimes over 4.5 threes",
 "p": 0.03,
 "fair": 0.03,
-"ours": 0.0553,
+"ours": 0.0568,
 "price": 2243,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.2954,
+"edge": 0.3306,
 "grp": "k15n",
 "v": [
-"Kalshi 5+ threes: our chance 6% vs 4% with the fee (+30%)",
+"Kalshi 5+ threes: our chance 6% vs 4% with the fee (+33%)",
 "game total 231.5",
 "projected 27 min"
 ]
@@ -538,14 +591,14 @@
 "lab": "Klay Thompson over 3.5 assists",
 "p": 0.11,
 "fair": 0.11,
-"ours": 0.158,
+"ours": 0.1629,
 "price": 685,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.2403,
+"edge": 0.2787,
 "grp": "k15n",
 "v": [
-"Kalshi 4+ assists: our chance 16% vs 13% with the fee (+24%)",
+"Kalshi 4+ assists: our chance 16% vs 13% with the fee (+28%)",
 "game total 231.5",
 "projected 25 min"
 ]
@@ -561,6 +614,28 @@
 "tier": "2 legs",
 "legs": [
 {
+"gid": "401910246",
+"start": "2027-01-03T01:00:00+00:00",
+"kind": "ast",
+"side": "o",
+"line": 5.5,
+"name": "quentin grimes",
+"lab": "Quentin Grimes over 5.5 assists",
+"p": 0.065,
+"fair": 0.065,
+"ours": 0.1111,
+"price": 1074,
+"book": "Kalshi",
+"sport": "nba",
+"edge": 0.3047,
+"grp": "k15n",
+"v": [
+"Kalshi 6+ assists: our chance 11% vs 9% with the fee (+30%)",
+"game total 231.5",
+"projected 27 min"
+]
+},
+{
 "gid": "401910244",
 "start": "2027-01-03T00:00:00+00:00",
 "kind": "ast",
@@ -570,43 +645,21 @@
 "lab": "Klay Thompson over 3.5 assists",
 "p": 0.11,
 "fair": 0.11,
-"ours": 0.158,
+"ours": 0.1629,
 "price": 685,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.2403,
+"edge": 0.2787,
 "grp": "k15n",
 "v": [
-"Kalshi 4+ assists: our chance 16% vs 13% with the fee (+24%)",
+"Kalshi 4+ assists: our chance 16% vs 13% with the fee (+28%)",
 "game total 231.5",
 "projected 25 min"
 ]
-},
-{
-"gid": "401910246",
-"start": "2027-01-03T01:00:00+00:00",
-"kind": "ast",
-"side": "o",
-"line": 3.5,
-"name": "walker kessler",
-"lab": "Walker Kessler over 3.5 assists",
-"p": 0.14,
-"fair": 0.14,
-"ours": 0.1909,
-"price": 529,
-"book": "Kalshi",
-"sport": "nba",
-"edge": 0.2012,
-"grp": "k15n",
-"v": [
-"Kalshi 4+ assists: our chance 19% vs 16% with the fee (+20%)",
-"game total 231.5",
-"projected 32 min"
-]
 }
 ],
-"p": 0.0154,
-"d": 49.377,
+"p": 0.00715,
+"d": 92.159,
 "first": "2027-01-03T00:00:00+00:00",
 "res": null
 },
@@ -624,14 +677,14 @@
 "lab": "Klay Thompson over 5.5 rebounds",
 "p": 0.035,
 "fair": 0.035,
-"ours": 0.0646,
+"ours": 0.0626,
 "price": 1775,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.2114,
+"edge": 0.1739,
 "grp": "k15n",
 "v": [
-"Kalshi 6+ rebounds: our chance 6% vs 5% with the fee (+21%)",
+"Kalshi 6+ rebounds: our chance 6% vs 5% with the fee (+17%)",
 "game total 231.5",
 "projected 25 min"
 ]
@@ -646,14 +699,14 @@
 "lab": "Quentin Grimes over 4.5 threes",
 "p": 0.03,
 "fair": 0.03,
-"ours": 0.0553,
+"ours": 0.0568,
 "price": 2243,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.2954,
+"edge": 0.3306,
 "grp": "k15n",
 "v": [
-"Kalshi 5+ threes: our chance 6% vs 4% with the fee (+30%)",
+"Kalshi 5+ threes: our chance 6% vs 4% with the fee (+33%)",
 "game total 231.5",
 "projected 27 min"
 ]
@@ -673,21 +726,21 @@
 "start": "2027-01-03T01:00:00+00:00",
 "kind": "ast",
 "side": "o",
-"line": 3.5,
-"name": "walker kessler",
-"lab": "Walker Kessler over 3.5 assists",
-"p": 0.14,
-"fair": 0.14,
-"ours": 0.1909,
-"price": 529,
+"line": 5.5,
+"name": "quentin grimes",
+"lab": "Quentin Grimes over 5.5 assists",
+"p": 0.065,
+"fair": 0.065,
+"ours": 0.1111,
+"price": 1074,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.2012,
+"edge": 0.3047,
 "grp": "k15n",
 "v": [
-"Kalshi 4+ assists: our chance 19% vs 16% with the fee (+20%)",
+"Kalshi 6+ assists: our chance 11% vs 9% with the fee (+30%)",
 "game total 231.5",
-"projected 32 min"
+"projected 27 min"
 ]
 },
 {
@@ -700,21 +753,21 @@
 "lab": "Klay Thompson over 5.5 rebounds",
 "p": 0.035,
 "fair": 0.035,
-"ours": 0.0646,
+"ours": 0.0626,
 "price": 1775,
 "book": "Kalshi",
 "sport": "nba",
-"edge": 0.2114,
+"edge": 0.1739,
 "grp": "k15n",
 "v": [
-"Kalshi 6+ rebounds: our chance 6% vs 5% with the fee (+21%)",
+"Kalshi 6+ rebounds: our chance 6% vs 5% with the fee (+17%)",
 "game total 231.5",
 "projected 25 min"
 ]
 }
 ],
-"p": 0.0049,
-"d": 117.938,
+"p": 0.00228,
+"d": 220.125,
 "first": "2027-01-03T00:00:00+00:00",
 "res": null
 }
