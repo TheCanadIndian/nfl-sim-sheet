@@ -2,7 +2,7 @@
 "sport": "nba",
 "date": "2027-01-01",
 "lock": "2027-01-01T22:00:00+00:00",
-"frozen_at": "2027-01-02T00:07:17.677Z",
+"frozen_at": "2027-01-02T00:10:08.834Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -419,11 +419,11 @@
 "start": "2027-01-02T01:00Z",
 "kind": "ast",
 "side": "o",
-"line": 7.5,
+"line": 8.5,
 "name": "lebron james",
-"lab": "LeBron James 8+ ast",
-"p": 0.3871,
-"price": 155,
+"lab": "LeBron James 9+ ast",
+"p": 0.2744,
+"price": 260,
 "book": "Hard Rock",
 "f": [
 "usage",
@@ -433,25 +433,71 @@
 ]
 },
 {
-"gid": "401910240",
-"start": "2027-01-02T02:30Z",
-"kind": "ast",
+"gid": "401910239",
+"start": "2027-01-02T01:30Z",
+"kind": "reb",
 "side": "o",
-"line": 3.5,
-"name": "neemias queta",
-"lab": "Neemias Queta 4+ ast",
-"p": 0.2678,
-"price": 300,
-"book": "Hard Rock",
+"line": 6.5,
+"name": "santi aldama",
+"lab": "Santi Aldama 7+ reb",
+"p": 0.3996,
+"price": 170,
+"book": "Novig",
 "f": [
-"matchup",
+"usage",
 "rotation",
 "price"
 ]
 }
 ],
-"p": 0.10368,
-"d": 10.2,
+"p": 0.10967,
+"d": 9.72,
+"first": "2027-01-02T01:00:00+00:00",
+"pick": "core",
+"res": null
+},
+{
+"card": "Path longshots",
+"tier": "2-leg",
+"legs": [
+{
+"gid": "401910238",
+"start": "2027-01-02T01:00Z",
+"kind": "reb",
+"side": "o",
+"line": 5.5,
+"name": "tyler herro",
+"lab": "Tyler Herro 6+ reb",
+"p": 0.2462,
+"price": 300,
+"book": "Novig",
+"f": [
+"usage",
+"matchup",
+"rotation",
+"game"
+]
+},
+{
+"gid": "401910239",
+"start": "2027-01-02T01:30Z",
+"kind": "reb",
+"side": "o",
+"line": 6.5,
+"name": "santi aldama",
+"lab": "Santi Aldama 7+ reb",
+"p": 0.3996,
+"price": 170,
+"book": "Novig",
+"f": [
+"usage",
+"rotation",
+"price"
+]
+}
+],
+"p": 0.0984,
+"d": 10.8,
 "first": "2027-01-02T01:00:00+00:00",
 "pick": "core",
 "res": null
@@ -461,20 +507,20 @@
 "tier": "3-leg",
 "legs": [
 {
-"gid": "401910237",
+"gid": "401910236",
 "start": "2027-01-02T00:30Z",
-"kind": "ast",
+"kind": "fg3m",
 "side": "o",
-"line": 5.5,
-"name": "rj barrett",
-"lab": "RJ Barrett 6+ ast",
-"p": 0.3084,
-"price": 213,
-"book": "Novig",
+"line": 1.5,
+"name": "anthony black",
+"lab": "Anthony Black 2+ threes",
+"p": 0.3875,
+"price": 173,
+"book": "Kalshi",
 "f": [
 "usage",
-"matchup",
-"rotation"
+"rotation",
+"price"
 ]
 },
 {
@@ -482,11 +528,11 @@
 "start": "2027-01-02T01:00Z",
 "kind": "ast",
 "side": "o",
-"line": 7.5,
+"line": 8.5,
 "name": "lebron james",
-"lab": "LeBron James 8+ ast",
-"p": 0.3871,
-"price": 155,
+"lab": "LeBron James 9+ ast",
+"p": 0.2744,
+"price": 260,
 "book": "Hard Rock",
 "f": [
 "usage",
@@ -503,7 +549,7 @@
 "line": 6.5,
 "name": "paul george",
 "lab": "Paul George 7+ reb",
-"p": 0.3441,
+"p": 0.346,
 "price": 210,
 "book": "Hard Rock",
 "f": [
@@ -513,70 +559,58 @@
 ]
 }
 ],
-"p": 0.04107,
-"d": 24.743,
+"p": 0.03679,
+"d": 30.467,
 "first": "2027-01-02T00:30:00+00:00",
+"pick": "longshot",
 "res": null
 },
 {
-"card": "Path longshots",
-"tier": "3-leg",
+"card": "Sharp move parlays (experimental)",
+"tier": "2 legs",
 "legs": [
-{
-"gid": "401910237",
-"start": "2027-01-02T00:30Z",
-"kind": "ast",
-"side": "o",
-"line": 5.5,
-"name": "rj barrett",
-"lab": "RJ Barrett 6+ ast",
-"p": 0.3084,
-"price": 213,
-"book": "Novig",
-"f": [
-"usage",
-"matchup",
-"rotation"
-]
-},
 {
 "gid": "401910238",
 "start": "2027-01-02T01:00Z",
 "kind": "reb",
 "side": "o",
-"line": 5.5,
-"name": "tyler herro",
-"lab": "Tyler Herro 6+ reb",
-"p": 0.2458,
-"price": 300,
+"line": 11.5,
+"name": "kelel ware",
+"lab": "Kel'el Ware over 11.5 rebounds",
+"p": 0.4008,
+"fair": 0.3981,
+"price": 144,
 "book": "Novig",
-"f": [
-"usage",
-"matchup",
-"rotation",
-"game"
+"sport": "nba",
+"edge": -0.022,
+"v": [
+"Pinnacle line up",
+"consensus line up + odds drop",
+"one rung above the main line (10.5)"
 ]
 },
 {
-"gid": "401910240",
-"start": "2027-01-02T02:30Z",
+"gid": "401910236",
+"start": "2027-01-02T00:30Z",
 "kind": "reb",
 "side": "o",
-"line": 6.5,
-"name": "paul george",
-"lab": "Paul George 7+ reb",
-"p": 0.3441,
-"price": 210,
-"book": "Hard Rock",
-"f": [
-"usage",
-"rotation",
-"price"
+"line": 5.5,
+"name": "anthony black",
+"lab": "Anthony Black over 5.5 rebounds",
+"p": 0.2784,
+"fair": 0.2767,
+"price": 251,
+"book": "Novig",
+"sport": "nba",
+"edge": -0.0227,
+"v": [
+"consensus line up + odds drop",
+"one rung above the main line (4.5)"
 ]
 }
 ],
-"p": 0.02608,
-"d": 38.812,
+"p": 0.11015,
+"d": 8.564,
 "first": "2027-01-02T00:30:00+00:00",
 "res": null
 },
