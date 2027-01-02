@@ -2,7 +2,7 @@
 "sport": "nfl",
 "date": "2027-01-02",
 "lock": "2027-01-02T21:30:00+00:00",
-"frozen_at": "2027-01-02T12:56:14.038Z",
+"frozen_at": "2027-01-02T13:13:12.552Z",
 "books": [
 "Novig",
 "Kalshi",
@@ -10,40 +10,6 @@
 ],
 "final_at": "2027-01-02T19:30:00+00:00",
 "parlays": [
-{
-"card": "Primetime ladders (experimental)",
-"tier": "2-leg",
-"legs": [
-{
-"gid": "2026_17_KC_LAC",
-"start": "2027-01-02T20:00:00",
-"kind": "rec_yds",
-"side": "o",
-"line": 79.5,
-"name": "travis kelce",
-"lab": "Travis Kelce 80+ rec yds",
-"p": 0.265,
-"price": 229,
-"book": "Kalshi"
-},
-{
-"gid": "2026_17_KC_LAC",
-"start": "2027-01-02T20:00:00",
-"kind": "rec_yds",
-"side": "o",
-"line": 29.5,
-"name": "kenneth walker",
-"lab": "Kenneth Walker III 30+ rec yds",
-"p": 0.245,
-"price": 266,
-"book": "Kalshi"
-}
-],
-"p": 0.06006,
-"d": 12.012,
-"first": "2027-01-03T01:00:00+00:00",
-"res": null
-},
 {
 "card": "Ladder longshots (experimental)",
 "tier": "2-leg",
@@ -83,6 +49,40 @@
 "tier": "2-leg",
 "legs": [
 {
+"gid": "2026_17_LV_ARI",
+"start": "2027-01-03T16:05:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 69.5,
+"name": "harrison wallace",
+"lab": "Harrison Wallace III 70+ rec yds",
+"p": 0.315,
+"price": 189,
+"book": "Kalshi"
+},
+{
+"gid": "2026_17_KC_LAC",
+"start": "2027-01-02T20:00:00",
+"kind": "rec_yds",
+"side": "o",
+"line": 29.5,
+"name": "kenneth walker",
+"lab": "Kenneth Walker III 30+ rec yds",
+"p": 0.245,
+"price": 266,
+"book": "Kalshi"
+}
+],
+"p": 0.07717,
+"d": 10.585,
+"first": "2027-01-03T01:00:00+00:00",
+"res": null
+},
+{
+"card": "Ladder longshots (experimental)",
+"tier": "2-leg",
+"legs": [
+{
 "gid": "2026_17_WAS_JAX",
 "start": "2027-01-02T16:30:00",
 "kind": "rec_yds",
@@ -95,20 +95,20 @@
 "book": "Kalshi"
 },
 {
-"gid": "2026_17_SEA_CAR",
-"start": "2027-01-03T13:00:00",
+"gid": "2026_17_KC_LAC",
+"start": "2027-01-02T20:00:00",
 "kind": "rec_yds",
 "side": "o",
 "line": 29.5,
-"name": "cooper kupp",
-"lab": "Cooper Kupp 30+ rec yds",
-"p": 0.285,
-"price": 208,
+"name": "kenneth walker",
+"lab": "Kenneth Walker III 30+ rec yds",
+"p": 0.245,
+"price": 266,
 "book": "Kalshi"
 }
 ],
-"p": 0.08123,
-"d": 9.778,
+"p": 0.06983,
+"d": 11.62,
 "first": "2027-01-02T21:30:00+00:00",
 "res": null
 },
@@ -4357,30 +4357,103 @@
 "res": null
 },
 {
-"card": "NFL edge straights (experimental)",
-"tier": "straight",
+"card": "Sweet-spot edge parlays (experimental)",
+"tier": "2 legs",
 "legs": [
+{
+"gid": "2026_17_WAS_JAX",
+"start": "2027-01-02T21:30:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "jacory croskeymerritt",
+"lab": "Jacory Croskey-Merritt over 1.5 receptions",
+"p": 0.2979,
+"price": 275,
+"book": "Hard Rock",
+"sport": "nfl",
+"edge": 0.1171,
+"fair": 0.283,
+"main": false
+},
+{
+"gid": "2026_17_NO_ATL",
+"start": "2027-01-03T18:00:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "alvin kamara",
+"lab": "Alvin Kamara over 1.5 receptions",
+"p": 0.3786,
+"price": 184,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.0753,
+"fair": 0.3482,
+"main": true
+}
+],
+"p": 0.11278,
+"d": 10.65,
+"first": "2027-01-02T21:30:00+00:00",
+"res": null
+},
+{
+"card": "Sweet-spot edge parlays (experimental)",
+"tier": "3 legs",
+"legs": [
+{
+"gid": "2026_17_WAS_JAX",
+"start": "2027-01-02T21:30:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "jacory croskeymerritt",
+"lab": "Jacory Croskey-Merritt over 1.5 receptions",
+"p": 0.2979,
+"price": 275,
+"book": "Hard Rock",
+"sport": "nfl",
+"edge": 0.1171,
+"fair": 0.283,
+"main": false
+},
+{
+"gid": "2026_17_NO_ATL",
+"start": "2027-01-03T18:00:00+00:00",
+"kind": "rec",
+"side": "o",
+"line": 1.5,
+"name": "alvin kamara",
+"lab": "Alvin Kamara over 1.5 receptions",
+"p": 0.3786,
+"price": 184,
+"book": "Novig",
+"sport": "nfl",
+"edge": 0.0753,
+"fair": 0.3482,
+"main": true
+},
 {
 "gid": "2026_17_KC_LAC",
 "start": "2027-01-03T01:00:00+00:00",
 "kind": "rec",
 "side": "o",
-"line": 1.5,
-"name": "cyrus allen",
-"lab": "Cyrus Allen over 1.5 receptions",
-"p": 0.5242,
-"price": 120,
+"line": 2.5,
+"name": "emmett johnson",
+"lab": "Emmett Johnson over 2.5 receptions",
+"p": 0.2668,
+"price": 300,
 "book": "Hard Rock",
 "sport": "nfl",
-"edge": 0.1532,
-"fair": 0.5429,
-"main": true
+"edge": 0.0672,
+"fair": 0.2547,
+"main": false
 }
 ],
-"p": 0.5242,
-"d": 2.2,
-"first": "2027-01-03T01:00:00+00:00",
-"pick": "straight",
+"p": 0.03009,
+"d": 42.6,
+"first": "2027-01-02T21:30:00+00:00",
 "res": null
 }
 ],
